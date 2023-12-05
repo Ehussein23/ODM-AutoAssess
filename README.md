@@ -1,6 +1,6 @@
 Dieses Projekt trägt zum Management der Qualität gesundheitsbezogener Daten bei und erleichtert so die Entwicklung neuer medizinischer Anwendungen, indem es Methoden und Prozesse zur Automatisierung von Datenqualitätsprüfungen im wissenschaftlichen Umfeld der medizinischen Informatik etabliert. 
 
-Dies ist ein Proof-of-Concept-Ansatz für die automatisierte Prüfung von WHO-5 Fragebögen (https%3A%2F%2Fwww.psykiatri-regionh.dk%2Fwho-5%2FDocuments%2FWHO5_German)
+Dies ist ein Proof-of-Concept-Ansatz für die automatisierte Prüfung von [WHO-5 Fragebögen](https%3A%2F%2Fwww.psykiatri-regionh.dk%2Fwho-5%2FDocuments%2FWHO5_German.pdf)
 
 Im ersten Schritt wird WHO-5 ODM gelesen, die Fragen und Antwortoptionen werden extrahiert und die gewünschte Anzahl von zufälligen Testfällen wird erstellt. **Hierfür muss die Datei "Read_Extract_Generate.py" ausgeführt werden**. 
 1. Achtung! Der ODM-Pfad sollte in Codezeile 10 durch einen lokalen Pfad ersetzt werden.
