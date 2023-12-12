@@ -1,0 +1,679 @@
+
+    <html>
+    <head>
+        <style>
+            .item-defs-table { border-collapse: collapse; width: 100%; }
+            .item-defs-table th, .item-defs-table td { border: 1px solid #ddd; padding: 8px; text-align: left; }
+            .item-group-defs-table { border-collapse: collapse; width: 100%; }
+            .item-group-defs-table th, .item-group-defs-table td { border: 1px solid #ddd; padding: 8px; text-align: left; }
+            .code-lists-table { border-collapse: collapse; width: 100%; }
+            .code-lists-table th, .code-lists-table td { border: 1px solid #ddd; padding: 8px; text-align: left; }
+            .condition-defs-table { border-collapse: collapse; width: 100%; }
+            .condition-defs-table th, .condition-defs-table td { border: 1px solid #ddd; padding: 8px; text-align: left; }
+            .study-events-table { border-collapse: collapse; width: 100%; }
+            .study-events-table th, .study-events-table td { border: 1px solid #ddd; padding: 8px; text-align: left; }
+            .forms-table { border-collapse: collapse; width: 100%; }
+            .forms-table th, .forms-table td { border: 1px solid #ddd; padding: 8px; text-align: left; }
+        </style>
+        <title>ODM Metadata Tables</title>
+    </head>
+    <body>
+        <h1>Study Events</h1>
+        <table>
+    <tr>
+        <th>OID</th>
+        <th>Name</th>
+        <th>Repeating</th>
+        <th>Type</th>
+        <th>Forms</th>
+    </tr>
+    <tr>
+        <td>SE.1</td>
+        <td>ODM</td>
+        <td>No</td>
+        <td>Unscheduled</td>
+        <td>OrderNumber: 1, Mandatory: No, FormOID: F.1</td>
+    </tr>
+</table>
+        
+        <h1>Forms</h1>
+        <table>
+    <tr>
+        <th>OID</th>
+        <th>Name</th>
+        <th>Repeating</th>
+        <th>ItemGroupRefs</th>
+    </tr>
+    <tr>
+        <td>F.1</td>
+        <td>Iowa Hip Score (Larson Score 1)</td>
+        <td>No</td>
+        <td>ItemGroupOID: IG.7, Mandatory: No<br>ItemGroupOID: IG.1, Mandatory: No<br>ItemGroupOID: IG.2, Mandatory: No<br>ItemGroupOID: IG.3, Mandatory: No<br>ItemGroupOID: IG.4, Mandatory: No<br>ItemGroupOID: IG.5, Mandatory: No<br>ItemGroupOID: IG.6, Mandatory: No<br>ItemGroupOID: IG.11, Mandatory: No</td>
+    </tr>
+</table>
+
+        <h1>Item Group Definitions</h1>
+        <table>
+    <tr>
+        <th>OID</th>
+        <th>Name</th>
+        <th>Repeating</th>
+        <th>SASDatasetName</th>
+        <th>Comment</th>
+        <th>Description</th>
+        <th>ItemRefs</th>
+        <th>Aliases</th>
+    </tr>
+    <tr>
+        <td>IG.1</td>
+        <td>Function</td>
+        <td>No</td>
+        <td>None</td>
+        <td></td>
+        <td>A. Function (35 points)</td>
+        <td>[{&#x27;OrderNumber&#x27;: &#x27;1&#x27;, &#x27;Mandatory&#x27;: &#x27;No&#x27;, &#x27;ItemOID&#x27;: &#x27;I.1&#x27;}, {&#x27;OrderNumber&#x27;: &#x27;2&#x27;, &#x27;Mandatory&#x27;: &#x27;No&#x27;, &#x27;ItemOID&#x27;: &#x27;I.2&#x27;}, {&#x27;OrderNumber&#x27;: &#x27;3&#x27;, &#x27;Mandatory&#x27;: &#x27;No&#x27;, &#x27;ItemOID&#x27;: &#x27;I.3&#x27;}, {&#x27;OrderNumber&#x27;: &#x27;4&#x27;, &#x27;Mandatory&#x27;: &#x27;No&#x27;, &#x27;ItemOID&#x27;: &#x27;I.4&#x27;}, {&#x27;OrderNumber&#x27;: &#x27;5&#x27;, &#x27;Mandatory&#x27;: &#x27;No&#x27;, &#x27;ItemOID&#x27;: &#x27;I.5&#x27;}, {&#x27;OrderNumber&#x27;: &#x27;6&#x27;, &#x27;Mandatory&#x27;: &#x27;No&#x27;, &#x27;ItemOID&#x27;: &#x27;I.6&#x27;}, {&#x27;OrderNumber&#x27;: &#x27;7&#x27;, &#x27;Mandatory&#x27;: &#x27;No&#x27;, &#x27;ItemOID&#x27;: &#x27;I.7&#x27;}, {&#x27;OrderNumber&#x27;: &#x27;8&#x27;, &#x27;Mandatory&#x27;: &#x27;No&#x27;, &#x27;ItemOID&#x27;: &#x27;I.8&#x27;}, {&#x27;OrderNumber&#x27;: &#x27;9&#x27;, &#x27;Mandatory&#x27;: &#x27;No&#x27;, &#x27;ItemOID&#x27;: &#x27;I.9&#x27;}, {&#x27;OrderNumber&#x27;: &#x27;10&#x27;, &#x27;Mandatory&#x27;: &#x27;No&#x27;, &#x27;ItemOID&#x27;: &#x27;I.10&#x27;}]</td>
+        <td>OrderNumber: 1, Mandatory: No, ItemOID: I.1<br>OrderNumber: 2, Mandatory: No, ItemOID: I.2<br>OrderNumber: 3, Mandatory: No, ItemOID: I.3<br>OrderNumber: 4, Mandatory: No, ItemOID: I.4<br>OrderNumber: 5, Mandatory: No, ItemOID: I.5<br>OrderNumber: 6, Mandatory: No, ItemOID: I.6<br>OrderNumber: 7, Mandatory: No, ItemOID: I.7<br>OrderNumber: 8, Mandatory: No, ItemOID: I.8<br>OrderNumber: 9, Mandatory: No, ItemOID: I.9<br>OrderNumber: 10, Mandatory: No, ItemOID: I.10</td>
+    </tr>
+    <tr>
+        <td>IG.2</td>
+        <td>Freedom from pain</td>
+        <td>No</td>
+        <td>None</td>
+        <td></td>
+        <td>B. Freedom from pain (35 points)</td>
+        <td>[{&#x27;OrderNumber&#x27;: &#x27;1&#x27;, &#x27;Mandatory&#x27;: &#x27;No&#x27;, &#x27;ItemOID&#x27;: &#x27;I.11&#x27;}]</td>
+        <td>OrderNumber: 1, Mandatory: No, ItemOID: I.11</td>
+    </tr>
+    <tr>
+        <td>IG.3</td>
+        <td>Gait</td>
+        <td>No</td>
+        <td>None</td>
+        <td></td>
+        <td>C. Gait (10 points)</td>
+        <td>[{&#x27;OrderNumber&#x27;: &#x27;1&#x27;, &#x27;Mandatory&#x27;: &#x27;No&#x27;, &#x27;ItemOID&#x27;: &#x27;I.12&#x27;}]</td>
+        <td>OrderNumber: 1, Mandatory: No, ItemOID: I.12</td>
+    </tr>
+    <tr>
+        <td>IG.4</td>
+        <td>Absence of deformity</td>
+        <td>No</td>
+        <td>None</td>
+        <td></td>
+        <td>D. Absence of deformity (10 points)</td>
+        <td>[{&#x27;OrderNumber&#x27;: &#x27;1&#x27;, &#x27;Mandatory&#x27;: &#x27;No&#x27;, &#x27;ItemOID&#x27;: &#x27;I.13&#x27;}, {&#x27;OrderNumber&#x27;: &#x27;2&#x27;, &#x27;Mandatory&#x27;: &#x27;No&#x27;, &#x27;ItemOID&#x27;: &#x27;I.14&#x27;}, {&#x27;OrderNumber&#x27;: &#x27;3&#x27;, &#x27;Mandatory&#x27;: &#x27;No&#x27;, &#x27;ItemOID&#x27;: &#x27;I.15&#x27;}, {&#x27;OrderNumber&#x27;: &#x27;4&#x27;, &#x27;Mandatory&#x27;: &#x27;No&#x27;, &#x27;ItemOID&#x27;: &#x27;I.16&#x27;}]</td>
+        <td>OrderNumber: 1, Mandatory: No, ItemOID: I.13<br>OrderNumber: 2, Mandatory: No, ItemOID: I.14<br>OrderNumber: 3, Mandatory: No, ItemOID: I.15<br>OrderNumber: 4, Mandatory: No, ItemOID: I.16</td>
+    </tr>
+    <tr>
+        <td>IG.5</td>
+        <td>Range of motion</td>
+        <td>No</td>
+        <td>None</td>
+        <td></td>
+        <td>E. Range of motion (10 points)</td>
+        <td>[{&#x27;OrderNumber&#x27;: &#x27;1&#x27;, &#x27;Mandatory&#x27;: &#x27;No&#x27;, &#x27;ItemOID&#x27;: &#x27;I.17&#x27;}, {&#x27;OrderNumber&#x27;: &#x27;2&#x27;, &#x27;Mandatory&#x27;: &#x27;No&#x27;, &#x27;ItemOID&#x27;: &#x27;I.18&#x27;}, {&#x27;OrderNumber&#x27;: &#x27;3&#x27;, &#x27;Mandatory&#x27;: &#x27;No&#x27;, &#x27;ItemOID&#x27;: &#x27;I.19&#x27;}, {&#x27;OrderNumber&#x27;: &#x27;4&#x27;, &#x27;Mandatory&#x27;: &#x27;No&#x27;, &#x27;ItemOID&#x27;: &#x27;I.20&#x27;}, {&#x27;OrderNumber&#x27;: &#x27;5&#x27;, &#x27;Mandatory&#x27;: &#x27;No&#x27;, &#x27;ItemOID&#x27;: &#x27;I.21&#x27;}]</td>
+        <td>OrderNumber: 1, Mandatory: No, ItemOID: I.17<br>OrderNumber: 2, Mandatory: No, ItemOID: I.18<br>OrderNumber: 3, Mandatory: No, ItemOID: I.19<br>OrderNumber: 4, Mandatory: No, ItemOID: I.20<br>OrderNumber: 5, Mandatory: No, ItemOID: I.21</td>
+    </tr>
+    <tr>
+        <td>IG.6</td>
+        <td>Muscle strength</td>
+        <td>No</td>
+        <td>None</td>
+        <td></td>
+        <td>Muscle strength (no points)	</td>
+        <td>[{&#x27;OrderNumber&#x27;: &#x27;1&#x27;, &#x27;Mandatory&#x27;: &#x27;No&#x27;, &#x27;ItemOID&#x27;: &#x27;I.22&#x27;}, {&#x27;OrderNumber&#x27;: &#x27;2&#x27;, &#x27;Mandatory&#x27;: &#x27;No&#x27;, &#x27;ItemOID&#x27;: &#x27;I.23&#x27;}, {&#x27;OrderNumber&#x27;: &#x27;3&#x27;, &#x27;Mandatory&#x27;: &#x27;No&#x27;, &#x27;ItemOID&#x27;: &#x27;I.24&#x27;}, {&#x27;OrderNumber&#x27;: &#x27;4&#x27;, &#x27;Mandatory&#x27;: &#x27;No&#x27;, &#x27;ItemOID&#x27;: &#x27;I.26&#x27;}, {&#x27;OrderNumber&#x27;: &#x27;5&#x27;, &#x27;Mandatory&#x27;: &#x27;No&#x27;, &#x27;ItemOID&#x27;: &#x27;I.25&#x27;}, {&#x27;OrderNumber&#x27;: &#x27;6&#x27;, &#x27;Mandatory&#x27;: &#x27;No&#x27;, &#x27;ItemOID&#x27;: &#x27;I.27&#x27;}, {&#x27;OrderNumber&#x27;: &#x27;7&#x27;, &#x27;Mandatory&#x27;: &#x27;No&#x27;, &#x27;ItemOID&#x27;: &#x27;I.29&#x27;}, {&#x27;OrderNumber&#x27;: &#x27;8&#x27;, &#x27;Mandatory&#x27;: &#x27;No&#x27;, &#x27;ItemOID&#x27;: &#x27;I.28&#x27;}, {&#x27;OrderNumber&#x27;: &#x27;9&#x27;, &#x27;Mandatory&#x27;: &#x27;No&#x27;, &#x27;ItemOID&#x27;: &#x27;I.30&#x27;}]</td>
+        <td>OrderNumber: 1, Mandatory: No, ItemOID: I.22<br>OrderNumber: 2, Mandatory: No, ItemOID: I.23<br>OrderNumber: 3, Mandatory: No, ItemOID: I.24<br>OrderNumber: 4, Mandatory: No, ItemOID: I.26<br>OrderNumber: 5, Mandatory: No, ItemOID: I.25<br>OrderNumber: 6, Mandatory: No, ItemOID: I.27<br>OrderNumber: 7, Mandatory: No, ItemOID: I.29<br>OrderNumber: 8, Mandatory: No, ItemOID: I.28<br>OrderNumber: 9, Mandatory: No, ItemOID: I.30</td>
+    </tr>
+    <tr>
+        <td>IG.11</td>
+        <td>Total points</td>
+        <td>No</td>
+        <td>None</td>
+        <td></td>
+        <td>Total points</td>
+        <td>[{&#x27;OrderNumber&#x27;: &#x27;1&#x27;, &#x27;Mandatory&#x27;: &#x27;No&#x27;, &#x27;ItemOID&#x27;: &#x27;I.42&#x27;}]</td>
+        <td>OrderNumber: 1, Mandatory: No, ItemOID: I.42</td>
+    </tr>
+    <tr>
+        <td>IG.7</td>
+        <td>Patient data</td>
+        <td>No</td>
+        <td>None</td>
+        <td></td>
+        <td>Patient data</td>
+        <td>[{&#x27;OrderNumber&#x27;: &#x27;1&#x27;, &#x27;Mandatory&#x27;: &#x27;No&#x27;, &#x27;ItemOID&#x27;: &#x27;I.31&#x27;}, {&#x27;OrderNumber&#x27;: &#x27;2&#x27;, &#x27;Mandatory&#x27;: &#x27;No&#x27;, &#x27;ItemOID&#x27;: &#x27;I.32&#x27;}, {&#x27;OrderNumber&#x27;: &#x27;3&#x27;, &#x27;Mandatory&#x27;: &#x27;No&#x27;, &#x27;ItemOID&#x27;: &#x27;I.33&#x27;}]</td>
+        <td>OrderNumber: 1, Mandatory: No, ItemOID: I.31<br>OrderNumber: 2, Mandatory: No, ItemOID: I.32<br>OrderNumber: 3, Mandatory: No, ItemOID: I.33</td>
+    </tr>
+</table>
+
+        <h1>Item Definitions</h1>
+        <table>
+    <tr>
+        <th>OID</th>
+        <th>Name</th>
+        <th>DataType</th>
+        <th>SASFieldName</th>
+        <th>Comment</th>
+        <th>Question</th>
+        <th>MeasurementUnitRef</th>
+        <th>RangeChecks</th>
+        <th>ItemGroupOrderNumber</th>
+        <th>ItemGroupMandatory</th>
+        <th>ItemGroupOID</th>
+    </tr>
+    <tr>
+        <td>I.1</td>
+        <td>housework or job</td>
+        <td>integer</td>
+        <td>None</td>
+        <td>None</td>
+        <td>Does most of housework or job which requires moving about</td>
+        <td></td>
+        <td></td>
+        <td>1</td>
+        <td>No</td>
+        <td>IG.1</td>
+    </tr>
+    <tr>
+        <td>I.2</td>
+        <td>Dressing</td>
+        <td>integer</td>
+        <td>None</td>
+        <td>None</td>
+        <td>Dresses unaided (includes tying shoes and putting socks)</td>
+        <td></td>
+        <td></td>
+        <td>2</td>
+        <td>No</td>
+        <td>IG.1</td>
+    </tr>
+    <tr>
+        <td>I.3</td>
+        <td>Walking</td>
+        <td>integer</td>
+        <td>None</td>
+        <td>None</td>
+        <td>Walks enough to be independent</td>
+        <td></td>
+        <td></td>
+        <td>3</td>
+        <td>No</td>
+        <td>IG.1</td>
+    </tr>
+    <tr>
+        <td>I.4</td>
+        <td>Sitting</td>
+        <td>integer</td>
+        <td>None</td>
+        <td>None</td>
+        <td>Sits without difficulty at table or toilet</td>
+        <td></td>
+        <td></td>
+        <td>4</td>
+        <td>No</td>
+        <td>IG.1</td>
+    </tr>
+    <tr>
+        <td>I.5</td>
+        <td>Picking up objects</td>
+        <td>integer</td>
+        <td>None</td>
+        <td>None</td>
+        <td>Picks up objects from floor by squatting</td>
+        <td></td>
+        <td></td>
+        <td>5</td>
+        <td>No</td>
+        <td>IG.1</td>
+    </tr>
+    <tr>
+        <td>I.6</td>
+        <td>Bathing</td>
+        <td>integer</td>
+        <td>None</td>
+        <td>None</td>
+        <td>Bathes without help</td>
+        <td></td>
+        <td></td>
+        <td>6</td>
+        <td>No</td>
+        <td>IG.1</td>
+    </tr>
+    <tr>
+        <td>I.7</td>
+        <td>stairs</td>
+        <td>integer</td>
+        <td>None</td>
+        <td>None</td>
+        <td>Negotiates stairs foot over foot</td>
+        <td></td>
+        <td></td>
+        <td>7</td>
+        <td>No</td>
+        <td>IG.1</td>
+    </tr>
+    <tr>
+        <td>I.8</td>
+        <td>carrying objects</td>
+        <td>integer</td>
+        <td>None</td>
+        <td>None</td>
+        <td>Carries objects comparable to suitcase</td>
+        <td></td>
+        <td></td>
+        <td>8</td>
+        <td>No</td>
+        <td>IG.1</td>
+    </tr>
+    <tr>
+        <td>I.9</td>
+        <td>car or public conveyance</td>
+        <td>integer</td>
+        <td>None</td>
+        <td>None</td>
+        <td>Gets into car or public conveyance unaided and rides comfortably</td>
+        <td></td>
+        <td></td>
+        <td>9</td>
+        <td>No</td>
+        <td>IG.1</td>
+    </tr>
+    <tr>
+        <td>I.10</td>
+        <td>driving a car</td>
+        <td>integer</td>
+        <td>None</td>
+        <td>None</td>
+        <td>Drives a car</td>
+        <td></td>
+        <td></td>
+        <td>10</td>
+        <td>No</td>
+        <td>IG.1</td>
+    </tr>
+    <tr>
+        <td>I.11</td>
+        <td>Freedom from pain</td>
+        <td>integer</td>
+        <td>None</td>
+        <td>None</td>
+        <td>Freedom from pain</td>
+        <td></td>
+        <td></td>
+        <td>1</td>
+        <td>No</td>
+        <td>IG.2</td>
+    </tr>
+    <tr>
+        <td>I.12</td>
+        <td>Gait</td>
+        <td>integer</td>
+        <td>None</td>
+        <td>None</td>
+        <td>Gait</td>
+        <td></td>
+        <td></td>
+        <td>1</td>
+        <td>No</td>
+        <td>IG.3</td>
+    </tr>
+    <tr>
+        <td>I.13</td>
+        <td>flexion</td>
+        <td>integer</td>
+        <td>None</td>
+        <td>None</td>
+        <td>No fixed flexion over 30°</td>
+        <td></td>
+        <td></td>
+        <td>1</td>
+        <td>No</td>
+        <td>IG.4</td>
+    </tr>
+    <tr>
+        <td>I.14</td>
+        <td>adduction</td>
+        <td>integer</td>
+        <td>None</td>
+        <td>None</td>
+        <td>No fixed adduction over 10°</td>
+        <td></td>
+        <td></td>
+        <td>2</td>
+        <td>No</td>
+        <td>IG.4</td>
+    </tr>
+    <tr>
+        <td>I.15</td>
+        <td>rotation</td>
+        <td>integer</td>
+        <td>None</td>
+        <td>None</td>
+        <td>No fixed rotation over 10°</td>
+        <td></td>
+        <td></td>
+        <td>3</td>
+        <td>No</td>
+        <td>IG.4</td>
+    </tr>
+    <tr>
+        <td>I.16</td>
+        <td>shortening</td>
+        <td>integer</td>
+        <td>None</td>
+        <td>None</td>
+        <td>Not over 1&quot; shortening</td>
+        <td></td>
+        <td></td>
+        <td>4</td>
+        <td>No</td>
+        <td>IG.4</td>
+    </tr>
+    <tr>
+        <td>I.17</td>
+        <td>Flexion-extension</td>
+        <td>integer</td>
+        <td>None</td>
+        <td>None</td>
+        <td>Flexion-extension (normal 140°)</td>
+        <td>MU.1</td>
+        <td></td>
+        <td>1</td>
+        <td>No</td>
+        <td>IG.5</td>
+    </tr>
+    <tr>
+        <td>I.18</td>
+        <td>Abduction-adduction</td>
+        <td>integer</td>
+        <td>None</td>
+        <td>None</td>
+        <td>Abduction-adduction (normal 80°)</td>
+        <td>MU.1</td>
+        <td></td>
+        <td>2</td>
+        <td>No</td>
+        <td>IG.5</td>
+    </tr>
+    <tr>
+        <td>I.19</td>
+        <td>External-internal rotation</td>
+        <td>integer</td>
+        <td>None</td>
+        <td>None</td>
+        <td>External-internal rotation (normal 80°)</td>
+        <td>MU.1</td>
+        <td></td>
+        <td>3</td>
+        <td>No</td>
+        <td>IG.5</td>
+    </tr>
+    <tr>
+        <td>I.20</td>
+        <td>Total degrees</td>
+        <td>integer</td>
+        <td>None</td>
+        <td>None</td>
+        <td>Total degrees</td>
+        <td>MU.1</td>
+        <td></td>
+        <td>4</td>
+        <td>No</td>
+        <td>IG.5</td>
+    </tr>
+    <tr>
+        <td>I.21</td>
+        <td>Points Range of motion</td>
+        <td>integer</td>
+        <td>None</td>
+        <td>None</td>
+        <td>Points (1 point/30°)</td>
+        <td></td>
+        <td>[{&#x27;Comparator&#x27;: &#x27;GE&#x27;, &#x27;SoftHard&#x27;: &#x27;Soft&#x27;, &#x27;CheckValue&#x27;: &#x27;0&#x27;, &#x27;ErrorMessage&#x27;: &#x27;Value has to be greater than or equal 0&#x27;}, {&#x27;Comparator&#x27;: &#x27;LE&#x27;, &#x27;SoftHard&#x27;: &#x27;Soft&#x27;, &#x27;CheckValue&#x27;: &#x27;10&#x27;, &#x27;ErrorMessage&#x27;: &#x27;Value has to be less than or equal 10&#x27;}]</td>
+        <td>5</td>
+        <td>No</td>
+        <td>IG.5</td>
+    </tr>
+    <tr>
+        <td>I.22</td>
+        <td>Straight leg-raising Less than gravity</td>
+        <td>text</td>
+        <td>None</td>
+        <td>None</td>
+        <td>Straight leg-raising: Less than gravity</td>
+        <td></td>
+        <td></td>
+        <td>1</td>
+        <td>No</td>
+        <td>IG.6</td>
+    </tr>
+    <tr>
+        <td>I.25</td>
+        <td>Abduction Less than gravity</td>
+        <td>text</td>
+        <td>None</td>
+        <td>None</td>
+        <td>Abduction: Less than gravity</td>
+        <td></td>
+        <td></td>
+        <td>5</td>
+        <td>No</td>
+        <td>IG.6</td>
+    </tr>
+    <tr>
+        <td>I.28</td>
+        <td>Extension Less than gravity</td>
+        <td>text</td>
+        <td>None</td>
+        <td>None</td>
+        <td>Extension: Less than gravity</td>
+        <td></td>
+        <td></td>
+        <td>8</td>
+        <td>No</td>
+        <td>IG.6</td>
+    </tr>
+    <tr>
+        <td>I.23</td>
+        <td>Straight leg-raising Gravity</td>
+        <td>text</td>
+        <td>None</td>
+        <td>None</td>
+        <td>Straight leg-raising: Gravity</td>
+        <td></td>
+        <td></td>
+        <td>2</td>
+        <td>No</td>
+        <td>IG.6</td>
+    </tr>
+    <tr>
+        <td>I.26</td>
+        <td>Abduction Gravity</td>
+        <td>text</td>
+        <td>None</td>
+        <td>None</td>
+        <td>Abduction: Gravity</td>
+        <td></td>
+        <td></td>
+        <td>4</td>
+        <td>No</td>
+        <td>IG.6</td>
+    </tr>
+    <tr>
+        <td>I.29</td>
+        <td>Extension Gravity</td>
+        <td>text</td>
+        <td>None</td>
+        <td>None</td>
+        <td>Extension: Gravity</td>
+        <td></td>
+        <td></td>
+        <td>7</td>
+        <td>No</td>
+        <td>IG.6</td>
+    </tr>
+    <tr>
+        <td>I.24</td>
+        <td>Straight leg-raising Gravity and resistance</td>
+        <td>text</td>
+        <td>None</td>
+        <td>None</td>
+        <td>Straight leg-raising: Gravity + resistance</td>
+        <td></td>
+        <td></td>
+        <td>3</td>
+        <td>No</td>
+        <td>IG.6</td>
+    </tr>
+    <tr>
+        <td>I.27</td>
+        <td>Abduction Gravity and resistance</td>
+        <td>text</td>
+        <td>None</td>
+        <td>None</td>
+        <td>Abduction: Gravity + resistance</td>
+        <td></td>
+        <td></td>
+        <td>6</td>
+        <td>No</td>
+        <td>IG.6</td>
+    </tr>
+    <tr>
+        <td>I.30</td>
+        <td>Extension Gravity and resistance</td>
+        <td>text</td>
+        <td>None</td>
+        <td>None</td>
+        <td>Extension: Gravity + resistance</td>
+        <td></td>
+        <td></td>
+        <td>9</td>
+        <td>No</td>
+        <td>IG.6</td>
+    </tr>
+    <tr>
+        <td>I.42</td>
+        <td>Total points</td>
+        <td>integer</td>
+        <td>None</td>
+        <td>None</td>
+        <td>Total points</td>
+        <td></td>
+        <td></td>
+        <td>1</td>
+        <td>No</td>
+        <td>IG.11</td>
+    </tr>
+    <tr>
+        <td>I.31</td>
+        <td>Date</td>
+        <td>date</td>
+        <td>None</td>
+        <td>None</td>
+        <td>Date</td>
+        <td></td>
+        <td></td>
+        <td>1</td>
+        <td>No</td>
+        <td>IG.7</td>
+    </tr>
+    <tr>
+        <td>I.32</td>
+        <td>Name</td>
+        <td>text</td>
+        <td>None</td>
+        <td>None</td>
+        <td>Name</td>
+        <td></td>
+        <td></td>
+        <td>2</td>
+        <td>No</td>
+        <td>IG.7</td>
+    </tr>
+    <tr>
+        <td>I.33</td>
+        <td>Age</td>
+        <td>integer</td>
+        <td>None</td>
+        <td>None</td>
+        <td>Age</td>
+        <td>MU.2</td>
+        <td></td>
+        <td>3</td>
+        <td>No</td>
+        <td>IG.7</td>
+    </tr>
+</table>
+        
+        <h1>Code Lists</h1>
+        <table>
+    <tr>
+        <th>OID</th>
+        <th>Name</th>
+        <th>DataType</th>
+        <th>SASFormatName</th>
+        <th>CodeListItems</th>
+    </tr>
+    <tr>
+        <td>CL.1</td>
+        <td>housework or job</td>
+        <td>integer</td>
+        <td>None</td>
+        <td>[{&#x27;CodedValue&#x27;: &#x27;5&#x27;, &#x27;Decode&#x27;: &#x27;yes&#x27;}, {&#x27;CodedValue&#x27;: &#x27;0&#x27;, &#x27;Decode&#x27;: &#x27;no&#x27;}]</td>
+    </tr>
+    <tr>
+        <td>CL.2</td>
+        <td>Sitting</td>
+        <td>integer</td>
+        <td>None</td>
+        <td>[{&#x27;CodedValue&#x27;: &#x27;4&#x27;, &#x27;Decode&#x27;: &#x27;yes&#x27;}, {&#x27;CodedValue&#x27;: &#x27;0&#x27;, &#x27;Decode&#x27;: &#x27;no&#x27;}]</td>
+    </tr>
+    <tr>
+        <td>CL.3</td>
+        <td>Picking up objects</td>
+        <td>integer</td>
+        <td>None</td>
+        <td>[{&#x27;CodedValue&#x27;: &#x27;3&#x27;, &#x27;Decode&#x27;: &#x27;yes&#x27;}, {&#x27;CodedValue&#x27;: &#x27;0&#x27;, &#x27;Decode&#x27;: &#x27;no&#x27;}]</td>
+    </tr>
+    <tr>
+        <td>CL.4</td>
+        <td>carrying objects</td>
+        <td>integer</td>
+        <td>None</td>
+        <td>[{&#x27;CodedValue&#x27;: &#x27;2&#x27;, &#x27;Decode&#x27;: &#x27;yes&#x27;}, {&#x27;CodedValue&#x27;: &#x27;0&#x27;, &#x27;Decode&#x27;: &#x27;no&#x27;}]</td>
+    </tr>
+    <tr>
+        <td>CL.5</td>
+        <td>driving a car</td>
+        <td>integer</td>
+        <td>None</td>
+        <td>[{&#x27;CodedValue&#x27;: &#x27;1&#x27;, &#x27;Decode&#x27;: &#x27;yes&#x27;}, {&#x27;CodedValue&#x27;: &#x27;0&#x27;, &#x27;Decode&#x27;: &#x27;no&#x27;}]</td>
+    </tr>
+    <tr>
+        <td>CL.6</td>
+        <td>Freedom from pain</td>
+        <td>integer</td>
+        <td>None</td>
+        <td>[{&#x27;CodedValue&#x27;: &#x27;35&#x27;, &#x27;Decode&#x27;: &#x27;No pain&#x27;}, {&#x27;CodedValue&#x27;: &#x27;30&#x27;, &#x27;Decode&#x27;: &#x27;Pain only with fatigue&#x27;}, {&#x27;CodedValue&#x27;: &#x27;20&#x27;, &#x27;Decode&#x27;: &#x27;Pain only with weight-bearing&#x27;}, {&#x27;CodedValue&#x27;: &#x27;15&#x27;, &#x27;Decode&#x27;: &#x27;Pain at rest but not with weight-bearing (less than above)&#x27;}, {&#x27;CodedValue&#x27;: &#x27;10&#x27;, &#x27;Decode&#x27;: &#x27;Pain sitting or in bed&#x27;}, {&#x27;CodedValue&#x27;: &#x27;0&#x27;, &#x27;Decode&#x27;: &#x27;Continuous pain&#x27;}]</td>
+    </tr>
+    <tr>
+        <td>CL.7</td>
+        <td>Gait</td>
+        <td>integer</td>
+        <td>None</td>
+        <td>[{&#x27;CodedValue&#x27;: &#x27;10&#x27;, &#x27;Decode&#x27;: &#x27;No limp; no support&#x27;}, {&#x27;CodedValue&#x27;: &#x27;8&#x27;, &#x27;Decode&#x27;: &#x27;No limp using cane / Abductor limp / Short-leg limp&#x27;}, {&#x27;CodedValue&#x27;: &#x27;6&#x27;, &#x27;Decode&#x27;: &#x27;Needs 2 canes&#x27;}, {&#x27;CodedValue&#x27;: &#x27;4&#x27;, &#x27;Decode&#x27;: &#x27;Needs 2 crutches&#x27;}, {&#x27;CodedValue&#x27;: &#x27;0&#x27;, &#x27;Decode&#x27;: &#x27;Cannot walk&#x27;}]</td>
+    </tr>
+</table>
+        
+        <h1>Condition Definitions</h1>
+        <table>
+    <tr>
+        <th>OID</th>
+        <th>Name</th>
+        <th>Description</th>
+    </tr>
+</table>
+       
+    </body>
+    </html>
+    
