@@ -1,5 +1,34 @@
 import xml.etree.ElementTree as ET
 from prettytable import PrettyTable
+import itertools
+import random
+
+
+def generate_test_cases(item_defs, code_lists, num_test_cases=1):
+    test_cases = []
+
+    for _ in range(num_test_cases):
+        # Für jeden Testfall wird eine zufällige Antwort für jede Frage ausgewählt
+        test_case = {
+            'OID': [],
+            'Question': [],
+            'Answers': []
+        }
+
+        for item_def in item_defs:
+            test_case['OID'].append(item_def['OID'])
+            test_case['Question'].append(item_def['Question'])
+            
+            # Zufällige Auswahl einer Antwort aus CodeListItems
+            code_list_oid = item_def.get('CodeListRef', '')
+            if code_list_oid:
+                code_list_items = code_lists.get(code_list_oid, {}).get('CodeListItems', [])
+                random_answer = random.choice(code_list_items)
+                test_case['Answers'].append(random_answer)
+
+        test_cases.append(test_case)
+
+    return test_cases
 
 def extract_metadata(xml_file):
     tree = ET.parse(xml_file)
@@ -50,7 +79,7 @@ def extract_metadata(xml_file):
         }
         forms.append(form_info)
 
-   # Extrahiere ItemGroupDef
+    # Extrahiere ItemGroupDef
     item_group_defs = []
     for item_group_def in root.findall('.//odm:ItemGroupDef', ns):
         item_group_info = {
@@ -68,7 +97,8 @@ def extract_metadata(xml_file):
                 }
                 for item_ref in item_group_def.findall('./odm:ItemRef', ns)
             ],
-            'Aliases': [{'Context': alias.get('Context'), 'Name': alias.get('Name')} for alias in item_group_def.findall('./odm:Alias', ns)]
+            'Aliases': [{'Context': alias.get('Context'), 'Name': alias.get('Name')} 
+                        for alias in item_group_def.findall('./odm:Alias', ns)]
             # Fügen Sie weitere relevante Informationen hinzu
         }
 
@@ -87,9 +117,15 @@ def extract_metadata(xml_file):
             'Aliases': [{'Context': alias.get('Context'), 'Name': alias.get('Name')} for alias in item_def.findall('./odm:Alias', ns)],
             'ItemGroupOrderNumber': '',
             'ItemGroupMandatory': '',
-            'ItemGroupOID': ''
-            # Fügen Sie weitere relevante Informationen hinzu
+            'ItemGroupOID': '',
+            'CodeListRef': ''
+        # Fügen Sie weitere relevante Informationen hinzu
         }
+
+        # Extrahiere CodeListRef, wenn vorhanden
+        code_list_ref = item_def.find('./odm:CodeListRef', ns)
+        if code_list_ref is not None:
+            item_info['CodeListRef'] = code_list_ref.get('CodeListOID', '')
 
         # Extrahiere MeasurementUnitRef, wenn vorhanden
         measurement_unit_ref = item_def.find('./odm:MeasurementUnitRef', ns)
@@ -123,7 +159,7 @@ def extract_metadata(xml_file):
 
     # Erstelle PrettyTable für Item Definitions mit CSS-Klasse
     table_item_defs = create_pretty_table(
-        ['OID', 'Name', 'DataType', 'SASFieldName', 'Comment', 'Question', 'MeasurementUnitRef', 'RangeChecks', 'ItemGroupOrderNumber', 'ItemGroupMandatory', 'ItemGroupOID'],
+        ['OID', 'Name', 'DataType', 'SASFieldName', 'Comment', 'Question', 'MeasurementUnitRef', 'RangeChecks', 'ItemGroupOrderNumber', 'ItemGroupMandatory', 'ItemGroupOID', 'CodeListRef'],
         'item-defs-table'
     )
 
@@ -139,7 +175,13 @@ def extract_metadata(xml_file):
             'Name': code_list.get('Name'),
             'DataType': code_list.get('DataType'),
             'SASFormatName': code_list.get('SASFormatName'),
-            'CodeListItems': [{'CodedValue': item.get('CodedValue'), 'Decode': item.find('./odm:Decode/odm:TranslatedText', ns).text} for item in code_list.findall('./odm:CodeListItem', ns)]
+            'CodeListItems': [
+                    {
+                        'CodedValue': item.get('CodedValue'),
+                        'Decode': item.find('./odm:Decode/odm:TranslatedText', ns).text if item.find('./odm:Decode/odm:TranslatedText', ns) is not None else ''
+                    }
+                    for item in code_list.findall('./odm:CodeListItem', ns)
+                ]
         }
         code_lists[code_list_info['OID']] = code_list_info
 
@@ -149,11 +191,34 @@ def extract_metadata(xml_file):
         condition_info = {
             'OID': condition_def.get('OID'),
             'Name': condition_def.get('Name'),
-            'Description': condition_def.find('./odm:Description/odm:TranslatedText', ns).text
+            'Description': condition_def.find('./odm:Description/odm:TranslatedText', ns).text if condition_def.find('./odm:Description/odm:TranslatedText', ns) is not None else '',
+            'FormalExpression': condition_def.find('./odm:FormalExpression', ns).text if condition_def.find('./odm:FormalExpression', ns) is not None else ''
             # Fügen Sie weitere relevante Informationen hinzu
         }
         condition_defs.append(condition_info)
 
+    # Extrahiere MethodDefs
+    method_defs = []
+    for method_def in root.findall('.//odm:MethodDef', ns):
+        method_info = {
+            'OID': method_def.get('OID'),
+            'Name': method_def.get('Name'),
+            'Type': method_def.get('Type'),
+            'Description': method_def.find('./odm:Description/odm:TranslatedText', ns).text if method_def.find('./odm:Description/odm:TranslatedText', ns) is not None else '',
+            'FormalExpression': method_def.find('./odm:FormalExpression', ns).text if method_def.find('./odm:FormalExpression', ns) is not None else ''
+            # Fügen Sie weitere relevante Informationen hinzu
+        }
+        method_defs.append(method_info)
+
+    # Erstelle PrettyTable für Item Definitions mit CSS-Klasse
+    table_method_defs = create_pretty_table(
+        ['OID', 'Name', 'Type', 'Description', 'FormalExpression'],
+        'method-defs-table'
+    )
+
+    for method_def in method_defs:
+        row = [method_def.get(field, '') for field in table_method_defs.field_names]
+        table_method_defs.add_row(row)
 
     # Erstelle PrettyTable für Study Events mit CSS-Klasse
     table_study_events = create_pretty_table(
@@ -189,9 +254,12 @@ def extract_metadata(xml_file):
 
     for item_group_info in item_group_defs:
         # Extrahiere ItemRefs-Informationen in lesbare Zeichenfolge
-        item_refs_str = "\n".join([f"OrderNumber: {item_ref['OrderNumber']}, Mandatory: {item_ref['Mandatory']}, ItemOID: {item_ref['ItemOID']}" for item_ref in item_group_info.get('ItemRefs', [])])
-        
-        row = [item_group_info.get(field, '') for field in table_item_group_defs.field_names[:-1]] + [item_refs_str]
+        item_refs_str = "\n".join([f"{{ItemOID: {item_ref['ItemOID']}, OrderNumber: {item_ref['OrderNumber']}, Mandatory: {item_ref['Mandatory']}}}" for item_ref in item_group_info.get('ItemRefs', [])])
+
+        # Extrahiere Aliases-Informationen in lesbare Zeichenfolge
+        aliases_str = "\n".join([f"Context: {alias['Context']}, Name: {alias['Name']}" for alias in item_group_info.get('Aliases', [])])
+
+        row = [item_group_info.get(field, '') for field in table_item_group_defs.field_names[:-2]] + [item_refs_str, aliases_str]
         table_item_group_defs.add_row(row)
 
     # Erstelle PrettyTable für Code Lists mit CSS-Klasse
@@ -206,7 +274,7 @@ def extract_metadata(xml_file):
 
     # Erstelle PrettyTable für Condition Definitions mit CSS-Klasse
     table_condition_defs = create_pretty_table(
-        ['OID', 'Name', 'Description'],
+        ['OID', 'Name', 'Description', 'FormalExpression'],
         'condition-defs-table'
     )
 
@@ -216,52 +284,79 @@ def extract_metadata(xml_file):
 
     # Kombiniere HTML-Strings der Tabellen
     html_content = f"""
-    <html>
-    <head>
-        <style>
-            .item-defs-table {{ border-collapse: collapse; width: 100%; }}
-            .item-defs-table th, .item-defs-table td {{ border: 1px solid #ddd; padding: 8px; text-align: left; }}
-            .item-group-defs-table {{ border-collapse: collapse; width: 100%; }}
-            .item-group-defs-table th, .item-group-defs-table td {{ border: 1px solid #ddd; padding: 8px; text-align: left; }}
-            .code-lists-table {{ border-collapse: collapse; width: 100%; }}
-            .code-lists-table th, .code-lists-table td {{ border: 1px solid #ddd; padding: 8px; text-align: left; }}
-            .condition-defs-table {{ border-collapse: collapse; width: 100%; }}
-            .condition-defs-table th, .condition-defs-table td {{ border: 1px solid #ddd; padding: 8px; text-align: left; }}
-            .study-events-table {{ border-collapse: collapse; width: 100%; }}
-            .study-events-table th, .study-events-table td {{ border: 1px solid #ddd; padding: 8px; text-align: left; }}
-            .forms-table {{ border-collapse: collapse; width: 100%; }}
-            .forms-table th, .forms-table td {{ border: 1px solid #ddd; padding: 8px; text-align: left; }}
-        </style>
-        <title>ODM Metadata Tables</title>
-    </head>
-    <body>
-        <h1>Study Events</h1>
-        {table_study_events.get_html_string()}
-        
-        <h1>Forms</h1>
-        {table_forms.get_html_string()}
+        <html>
+        <head>
+            <style>
+                table {{
+                    width: 100%;
+                    border-collapse: collapse;
+                }}
 
-        <h1>Item Group Definitions</h1>
-        {table_item_group_defs.get_html_string()}
+                th, td {{
+                    border: 1px solid #ddd;
+                    padding: 8px;
+                    text-align: left;
+                }}
 
-        <h1>Item Definitions</h1>
-        {table_item_defs.get_html_string()}
-        
-        <h1>Code Lists</h1>
-        {table_code_lists.get_html_string()}
-        
-        <h1>Condition Definitions</h1>
-        {table_condition_defs.get_html_string()}
-       
-    </body>
-    </html>
+                .table-title {{
+                    font-size: 1.5em;
+                    margin-top: 20px;
+                }}
+            </style>
+            <title>ODM Metadata Tables</title>
+        </head>
+        <body>
+
+            <h1 class="table-title">Study Events</h1>
+            {table_study_events.get_html_string()}
+
+            <h1 class="table-title">Forms</h1>
+            {table_forms.get_html_string()}
+
+            <h1 class="table-title">Item Group Definitions</h1>
+            {table_item_group_defs.get_html_string()}
+
+            <h1 class="table-title">Item Definitions</h1>
+            {table_item_defs.get_html_string()}
+
+            <h1 class="table-title">Code Lists</h1>
+            {table_code_lists.get_html_string()}
+
+            <h1 class="table-title">Condition Definitions</h1>
+            {table_condition_defs.get_html_string()}
+
+            <h1 class="table-title">Method Definitions</h1>
+            {table_method_defs.get_html_string()}
+
+        </body>
+        </html>
     """
 
     # Speichere kombinierten HTML-String
     with open('odm_metadata_tables.html', 'w', encoding='utf-8') as html_file:
         html_file.write(html_content)
 
+   
+    num_test_cases = 5  # Anzahl der gewünschten Testfälle
+    test_cases = generate_test_cases(item_defs, code_lists, num_test_cases)
+
+    # Zeige die generierten Testfälle an
+    for i, test_case in enumerate(test_cases, start=1):
+        print(f"Testfall {i}: Gesamtscore: {sum(answer.get('Score', 0) for answer in test_case['Answers'])}")
+        print("Frage\tAntwort\tCodedValue\tScore")
+        
+        for q, a in zip(test_case['Question'], test_case['Answers']):
+            print(f"{q}\t{a['Decode']}\t{a['CodedValue']}\t{a['Score']}")
+        
+    print("\n")
+
+
+
 # Beispielaufruf
-#xml_file_path = r"C:\Users\Elyas Hussein\Downloads\20291_Admission M012 Patient Admission and Nutrition MaAN NCT02962726 .xml" #41590_Eligibility Subclinical Hypothyroidism NCT01853579
-xml_file_path = r"C:\Users\Elyas Hussein\Downloads\30015_28854_Iowa Hip Score (Larson Score 1).xml" #41590_Eligibility Subclinical Hypothyroidism NCT01853579
+xml_file_path = r"C:\Users\Elyas Hussein\Downloads\20291_Admission M012 Patient Admission and Nutrition MaAN NCT02962726 .xml"
+#xml_file_path = r"C:\Users\Elyas Hussein\Downloads\42580_WHO-5.xml" #41590_Eligibility Subclinical Hypothyroidism NCT01853579
+#xml_file_path = r"C:\Users\Elyas Hussein\Downloads\41590_Eligibility Subclinical Hypothyroidism NCT01853579.xml"
+#xml_file_path = r"C:\Users\Elyas Hussein\Downloads\Psychosomatik_metadata.xml"
+#xml_file_path = r"C:\Users\Elyas Hussein\Downloads\Psychosomatik Konsil Screener_metadata.xml"
 extract_metadata(xml_file_path)
+# Beispielaufruf

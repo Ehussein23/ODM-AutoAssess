@@ -1,0 +1,30 @@
+Question: I have felt cheerful and in good spirits, Answer: {'CodedValue': '5', 'Decode': 'All of the time'}
+Question: I have felt cheerful and in good spirits, Answer: {'CodedValue': '4', 'Decode': 'Most of the time'}
+Question: I have felt cheerful and in good spirits, Answer: {'CodedValue': '3', 'Decode': 'More than half of the time'}
+Question: I have felt cheerful and in good spirits, Answer: {'CodedValue': '2', 'Decode': 'Less than half of the time'}
+Question: I have felt cheerful and in good spirits, Answer: {'CodedValue': '1', 'Decode': 'Some of the time'}
+Question: I have felt cheerful and in good spirits, Answer: {'CodedValue': '0', 'Decode': 'At no time'}
+Question: I have felt calm and relaxed, Answer: {'CodedValue': '5', 'Decode': 'All of the time'}
+Question: I have felt calm and relaxed, Answer: {'CodedValue': '4', 'Decode': 'Most of the time'}
+Question: I have felt calm and relaxed, Answer: {'CodedValue': '3', 'Decode': 'More than half of the time'}
+Question: I have felt calm and relaxed, Answer: {'CodedValue': '2', 'Decode': 'Less than half of the time'}
+Question: I have felt calm and relaxed, Answer: {'CodedValue': '1', 'Decode': 'Some of the time'}
+Question: I have felt calm and relaxed, Answer: {'CodedValue': '0', 'Decode': 'At no time'}
+Question: I have felt active and vigorous, Answer: {'CodedValue': '5', 'Decode': 'All of the time'}
+Question: I have felt active and vigorous, Answer: {'CodedValue': '4', 'Decode': 'Most of the time'}
+Question: I have felt active and vigorous, Answer: {'CodedValue': '3', 'Decode': 'More than half of the time'}
+Question: I have felt active and vigorous, Answer: {'CodedValue': '2', 'Decode': 'Less than half of the time'}
+Question: I have felt active and vigorous, Answer: {'CodedValue': '1', 'Decode': 'Some of the time'}
+Question: I have felt active and vigorous, Answer: {'CodedValue': '0', 'Decode': 'At no time'}
+Question: I woke up feeling fresh and rested, Answer: {'CodedValue': '5', 'Decode': 'All of the time'}
+Question: I woke up feeling fresh and rested, Answer: {'CodedValue': '4', 'Decode': 'Most of the time'}
+Question: I woke up feeling fresh and rested, Answer: {'CodedValue': '3', 'Decode': 'More than half of the time'}
+Question: I woke up feeling fresh and rested, Answer: {'CodedValue': '2', 'Decode': 'Less than half of the time'}
+Question: I woke up feeling fresh and rested, Answer: {'CodedValue': '1', 'Decode': 'Some of the time'}
+Question: I woke up feeling fresh and rested, Answer: {'CodedValue': '0', 'Decode': 'At no time'}
+Question: My daily life has been filled with things that interest me, Answer: {'CodedValue': '5', 'Decode': 'All of the time'}
+Question: My daily life has been filled with things that interest me, Answer: {'CodedValue': '4', 'Decode': 'Most of the time'}
+Question: My daily life has been filled with things that interest me, Answer: {'CodedValue': '3', 'Decode': 'More than half of the time'}
+Question: My daily life has been filled with things that interest me, Answer: {'CodedValue': '2', 'Decode': 'Less than half of the time'}
+Question: My daily life has been filled with things that interest me, Answer: {'CodedValue': '1', 'Decode': 'Some of the time'}
+Question: My daily life has been filled with things that interest me, Answer: {'CodedValue': '0', 'Decode': 'At no time'}
