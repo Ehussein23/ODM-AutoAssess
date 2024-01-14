@@ -75,6 +75,25 @@ def generate_test_cases(item_defs, code_lists, num_test_cases=1):
 
         test_cases.append(test_case)
 
+    # Zeige die generierten Testfälle an
+    for i, test_case in enumerate(test_cases, start=1):
+        print(f"Testfall {i}:")
+        print("ItemGroupOID\tItemOID\tQuestionText\tAnswers-Text\tDataType\tCodedValue\tFormalExpressionOID")
+        
+        for item_group_oid, item_oid, question, answers_text, coded_value, data_type, formal_Expression_OID in zip(
+            test_case['ItemGroupOID'],
+            test_case['ItemOID'],
+            test_case['QuestionText'],
+            test_case['Answers-Text'],
+            test_case['CodedValue'],
+            test_case['DataType'],
+            test_case['FormalExpressionOID']
+            
+        ):
+            print(f"{item_group_oid}\t{item_oid}\t{question}\t{answers_text}\t{coded_value}\t{data_type}\t{formal_Expression_OID}")
+
+        print("\n")
+
     return test_cases
 
 
@@ -463,26 +482,6 @@ def extract_metadata(xml_file):
     num_test_cases = 5  # Anzahl der gewünschten Testfälle
     test_cases = generate_test_cases(item_defs, code_lists, num_test_cases)     
     
-
-    # Zeige die generierten Testfälle an
-    for i, test_case in enumerate(test_cases, start=1):
-        print(f"Testfall {i}:")
-        print("ItemGroupOID\tItemOID\tQuestionText\tAnswers-Text\tDataType\tCodedValue\tFormalExpressionOID")
-        
-        for item_group_oid, item_oid, question, answers_text, coded_value, data_type, formal_Expression_OID in zip(
-            test_case['ItemGroupOID'],
-            test_case['ItemOID'],
-            test_case['QuestionText'],
-            test_case['Answers-Text'],
-            test_case['CodedValue'],
-            test_case['DataType'],
-            test_case['FormalExpressionOID']
-            
-        ):
-            print(f"{item_group_oid}\t{item_oid}\t{question}\t{answers_text}\t{coded_value}\t{data_type}\t{formal_Expression_OID}")
-
-        print("\n")
-
 
 
 # Beispielaufruf
