@@ -1,102 +1,11 @@
+from asyncio.windows_events import NULL
 import xml.etree.ElementTree as ET
 from prettytable import PrettyTable
 import itertools
 import random
 import datetime
 import string
-
-import random
-import datetime
-import string
-
-def generate_test_cases(item_defs, code_lists, num_test_cases=1):
-    test_cases = []
-
-    for _ in range(num_test_cases):
-        # Für jeden Testfall wird eine zufällige Antwort für jede Frage ausgewählt
-        test_case = {
-            'ItemGroupOID': [],
-            'ItemOID': [],
-            'QuestionText': [],
-            'Answers-Text': [],
-            'DataType': [],
-            'CodedValue': [],
-            'FormalExpressionOID': []
-        }
-
-        for item_def in item_defs:
-            test_case['ItemGroupOID'].append(item_def.get('ItemGroupOID', '-'))
-            test_case['DataType'].append(item_def.get('DataType', '-'))
-            test_case['ItemOID'].append(item_def.get('OID', '-'))
-            test_case['QuestionText'].append(item_def.get('Question', '-'))
-            
-            # das muss angepasst werden, da es nicht immer die Expression OID gelich ist ..................................!!!
-            item_group_oid = item_def.get('ItemGroupOID', '-')
-            item_oid = item_def.get('OID', '-')
-            test_case['FormalExpressionOID'].append(f"{item_def.get('ItemFormsOID', '-')}-{item_group_oid}-{item_oid}")
-            #####################################################################################################################
-
-            if item_def['CodeListRef'] == '-':
-                # Ohne CodeListRef: Generiere zufällige Antwort basierend auf Datentyp und RangeChecks
-                if item_def['DataType'] == 'integer':
-                    random_answer = random.randint(0, 100)  # Beispiel: Zufällige Ganzzahl zwischen 0 und 100
-                elif item_def['DataType'] == 'float':
-                    random_answer = round(random.uniform(0, 100), 2)  # Beispiel: Zufällige Fließkommazahl zwischen 0 und 100
-                elif item_def['DataType'] == 'text':
-                    random_answer = ''.join(random.choice(string.ascii_letters) for _ in range(10))  # Beispiel: Zufälliger Text
-                elif item_def['DataType'] == 'boolean':
-                    # Beispiel: Zufällige Auswahl zwischen True und False
-                    random_answer = random.choice([True, False])
-                elif item_def['DataType'] == 'date':
-                    # Beispiel: Zufälliges Datum zwischen 2000-01-01 und dem aktuellen Datum
-                    start_date = datetime.date(1900, 1, 1)
-                    end_date = datetime.date.today()
-                    random_answer = (start_date + datetime.timedelta(days=random.randint(0, (end_date - start_date).days))).isoformat()
-
-                # Nutzen Sie random_answer für die weiteren Verarbeitungen
-                test_case['Answers-Text'].append(str(random_answer))
-                test_case['CodedValue'].append(str(random_answer))
-                
-            else:
-                # Mit CodeListRef: Zufällige Auswahl einer Antwort aus CodeListItems
-                code_list_oid = item_def.get('CodeListRef')
-                if code_list_oid:
-                    code_list_items = code_lists.get(code_list_oid, {}).get('CodeListItems', [])
-                    if code_list_items:
-                        random_answer = random.choice(code_list_items)
-                    else:
-                        random_answer = {'Decode': '-', 'CodedValue': '-'}
-                else:
-                    random_answer = {'Decode': '-', 'CodedValue': '-'}
-
-                # Nutzen Sie random_answer für die weiteren Verarbeitungen
-                test_case['Answers-Text'].append(random_answer.get('Decode', '-'))
-                test_case['CodedValue'].append(random_answer.get('CodedValue', '-'))
-
-        test_cases.append(test_case)
-
-    # Zeige die generierten Testfälle an
-    for i, test_case in enumerate(test_cases, start=1):
-        print(f"Testfall {i}:")
-        print("ItemGroupOID\tItemOID\tQuestionText\tAnswers-Text\tDataType\tCodedValue\tFormalExpressionOID")
-        
-        for item_group_oid, item_oid, question, answers_text, coded_value, data_type, formal_Expression_OID in zip(
-            test_case['ItemGroupOID'],
-            test_case['ItemOID'],
-            test_case['QuestionText'],
-            test_case['Answers-Text'],
-            test_case['CodedValue'],
-            test_case['DataType'],
-            test_case['FormalExpressionOID']
-            
-        ):
-            print(f"{item_group_oid}\t{item_oid}\t{question}\t{answers_text}\t{coded_value}\t{data_type}\t{formal_Expression_OID}")
-
-        print("\n")
-
-    return test_cases
-
-
+import re
 
 
 def extract_metadata(xml_file):
@@ -479,17 +388,346 @@ def extract_metadata(xml_file):
         html_file.write(html_content)
 
    
-    num_test_cases = 5  # Anzahl der gewünschten Testfälle
-    test_cases = generate_test_cases(item_defs, code_lists, num_test_cases)     
+    num_test_cases = 2  # Anzahl der gewünschten Testfälle
+    test_cases = generate_test_cases(item_defs, code_lists, method_defs, num_test_cases)     
+
+def generate_test_cases(item_defs, code_lists, method_defs, num_test_cases=1):
+    test_cases = []
+
+    for _ in range(num_test_cases):
+        test_case = {
+            'ItemGroupOID': [],
+            'ItemOID': [],
+            'QuestionText': [],
+            'Answers-Text': [],
+            'DataType': [],
+            'CodedValue': [],
+            'ItemMethodOID': [],
+            'FormalExpressionOID': []
+        }
+
+        for item_def in item_defs:
+            test_case['ItemGroupOID'].append(item_def.get('ItemGroupOID', '-'))
+            test_case['DataType'].append(item_def.get('DataType', '-'))
+            test_case['ItemOID'].append(item_def.get('OID', '-'))
+            test_case['QuestionText'].append(item_def.get('Question', '-'))
+            test_case['ItemMethodOID'].append(item_def.get('ItemMethodOID', '-'))
+
+            item_group_oid = item_def.get('ItemGroupOID', '-')
+            item_oid = item_def.get('OID', '-')
+            test_case['FormalExpressionOID'].append(f"{item_def.get('ItemFormsOID', '-')}-{item_group_oid}-{item_oid}")
+
+            if item_def['CodeListRef'] == '-':
+                if item_def['ItemMethodOID'] is None:
+                    if item_def['DataType'] == 'integer':
+                        range_checks = item_def.get('RangeChecks', [])
+                        random_answer = generate_random_integer(range_checks)
+                    elif item_def['DataType'] == 'float':
+                        range_checks = item_def.get('RangeChecks', [])
+                        random_answer = generate_random_float(range_checks)
+                    elif item_def['DataType'] == 'text':
+                        random_answer = ''.join(random.choice(string.ascii_letters) for _ in range(10))
+                    elif item_def['DataType'] == 'date':
+                        start_date = datetime.date(1900, 1, 1)
+                        end_date = datetime.date.today()
+                        random_answer = (start_date + datetime.timedelta(days=random.randint(0, (end_date - start_date).days))).isoformat()
+                    elif item_def['DataType'] == 'boolean':
+                        random_answer = random.choice([True, False])
+                        # Set CodedValue and Answers-Text based on the boolean value
+                    
+                    if random_answer:
+                        test_case['Answers-Text'].append('True')
+                        test_case['CodedValue'].append('1')
+                    elif random_answer == False:
+                        test_case['Answers-Text'].append('False')
+                        test_case['CodedValue'].append('0')
+                    
+                    else:
+                        test_case['Answers-Text'].append(random_answer)
+                        test_case['CodedValue'].append(random_answer)
+                
+                elif item_def['ItemMethodOID'] is not None:
+                    for method_def in method_defs:
+                        if method_def ['OID'] == item_def ['ItemMethodOID'] :
+                            result = calculate_method_value(method_def, test_case)
+                            test_case['Answers-Text'].append(result)
+                            test_case['CodedValue'].append(result)
+                                
+            elif item_def['CodeListRef'] != '-':
+                code_list_oid = item_def.get('CodeListRef')
+                if code_list_oid:
+                    code_list_items = code_lists.get(code_list_oid, {}).get('CodeListItems', [])
+                    if code_list_items:
+                        random_answer = random.choice(code_list_items)
+                    else:
+                        random_answer = {'Decode': '-', 'CodedValue': '-'}
+                else:
+                    random_answer = {'Decode': '-', 'CodedValue': '-'}
+
+                test_case['Answers-Text'].append(random_answer.get('Decode', '-'))
+                test_case['CodedValue'].append(random_answer.get('CodedValue', '-'))          
+
+        test_cases.append(test_case)
+
+    for i, test_case in enumerate(test_cases, start=1):
+        print(f"Testfall {i}:")
+        print("ItemGroupOID\tItemOID\tQuestionText\tAnswers-Text\tDataType\tCodedValue\tFormalExpressionOID")
+        
+        for item_group_oid, item_oid, question, answers_text, coded_value, data_type, formal_Expression_OID in zip(
+            test_case['ItemGroupOID'],
+            test_case['ItemOID'],
+            test_case['QuestionText'],
+            test_case['Answers-Text'],
+            test_case['CodedValue'],
+            test_case['DataType'],
+            test_case['FormalExpressionOID']
+            
+        ):
+            print(f"{item_group_oid}\t{item_oid}\t{question}\t{answers_text}\t{coded_value}\t{data_type}\t{formal_Expression_OID}")
+
+        print("\n")
+
+    save_test_cases_to_html(test_cases)
+
+    return test_cases
+
+def check_value_range(value, range_checks):
+    for check in range_checks:
+        comparator = check.get('Comparator', '')
+        check_value = float(check.get('CheckValue', 0))
+
+        if comparator == 'GE' and value < check_value:
+            return False
+        elif comparator == 'LE' and value > check_value:
+            return False
+        elif comparator == 'GT' and value <= check_value:
+            return False
+        elif comparator == 'LT' and value >= check_value:
+            return False
+
+    return True
+
+def generate_random_integer(range_checks):
+    while True:
+        random_answer = random.randint(-1000, 1000)
+        if check_value_range(random_answer, range_checks):
+            return random_answer
+
+def generate_random_float(range_checks):
+    while True:
+        random_answer = round(random.uniform(-1000, 1000), 2)
+        if check_value_range(random_answer, range_checks):
+            return random_answer
+
+def calculate_method_value(method_def, test_case):
+    # Here we split the FormalExpression into parts
+    expression_parts = re.findall(r'[\w.]+|[ - ]|[+\-*/^()<>=:?!&|"]', method_def.get('FormalExpression', ''))
     
+    # print (expression_parts)
+    
+    # Hier wird das Minuszeichen mit dem vorherigen und nachfolgenden Teil verbunden
+    merged_parts = []
+    current_part = ''
+
+    for part in expression_parts:
+        if part == '(' or part == ')':
+            # '(' und ')' werden als separate Teile betrachtet
+            if current_part is not '':
+                merged_parts.append(current_part) 
+                merged_parts.append(part)
+                current_part = ''
+            else: 
+                merged_parts.append(part)
+                current_part = ''
+        elif part == '-':
+            # Minuszeichen wird dem vorherigen und nachfolgenden Teil zugefügt
+            current_part += part
+        elif part.isspace():
+            # Wenn ein Leerzeichen gefunden wird, füge das aktuelle Teil zu den zusammengefügten Teilen hinzu und setze es zurück
+            if current_part:
+                merged_parts.append(current_part)
+                current_part = ''
+        else:
+            # Füge den aktuellen Teil zu den zusammengefügten Teilen hinzu
+            current_part += part
+
+    # Füge das letzte aktuelle Teil hinzu
+    if current_part:
+        merged_parts.append(current_part)
+
+    # Nun enthält merged_parts die Teile mit korrekter Zusammenführung
+    print(merged_parts)
+
+    # Here we set the values of the operands with the corresponding values from the test case
+    operand_values = []
+
+    for part in merged_parts:
+        matching_value = part
+        found = False
+
+        # Iterate over ItemOID and CodedValue in parallel
+        for item_oid, coded_value in zip(test_case.get('ItemOID', []), test_case.get('CodedValue', [])):
+            if part.endswith(item_oid):
+                matching_value = (coded_value)
+                found = True
+                break  # No need to continue searching once a match is found
+
+        # Convert the value to float (if not already) and append to operand_values
+        operand_values.append(matching_value)
+
+    print (operand_values)
+    
+    expression_string = ' '.join(operand_values)
+    print(expression_string)
+
+    result = evaluate_expression(expression_string)
+    # Here we return the calculated value
+    return result
+
+def evaluate_expression(expr):
+    # Basisfall: Wenn der Ausdruck nur aus Zahlen oder Buchstaben besteht, geben Sie ihn einfach zurück
+    
+    if expr.isdigit() or expr.isalpha():
+        return expr
+    
+    # Finde die innersten Klammern und werte ihren Inhalt aus
+    start = expr.rfind('(')  # Findet die letzte öffnende Klammer
+    end = expr.find(')', start)  # Findet die schließende Klammer entsprechend zur letzten öffnenden Klammer
+    
+    if start != -1 and end != -1:  # Wenn Klammern gefunden wurden
+        inner_expr = expr[start + 1:end]  # Extrahiere den Inhalt zwischen den Klammern
+        result_inner = calc(inner_expr)  # Rekursiver Aufruf für den inneren Ausdruck
+        expr = expr[:start] + str(result_inner) + expr[end + 1:]  # Ersetze den inneren Ausdruck durch das Ergebnis
+
+    elif start == -1 and end == -1:
+        result = calc(expr)
+        return result
+
+    # Rekursiver Aufruf für den restlichen Ausdruck
+    return evaluate_expression(expr)
+
+def calc(expr):
+    expr = re.findall(r'\S+', expr)
+    
+    operands = []
+    operators = []
+
+    for part in expr:
+        if part in ['==', '&&', '||', '?', '>=', '<=', '>', '<', '!=', '+', '-', '*', '/', '^', ':', '!']:
+            operators.append(part)
+        elif part not in ['(', ')', ' ']:
+            if part.isdigit():
+                operands.append(float(part))
+            else:
+                operands.append(part)
+
+    result = operands[0]
+
+    if any(operator in ['+', '-', '*', '/', '^'] for operator in operators):
+        for operator, operand in zip(operators, operands[1:]):
+            if operator == '+':
+                result += operand
+            elif operator == '-':
+                result -= operand
+            elif operator == '*':
+                result *= operand
+            elif operator == '/':
+                # Handle division by zero
+                result /= operand if operand != 0 else float('inf')
+            elif operator == '^':
+                result = result ** operand
+
+    elif any(operator in ['>=', '?', ':', '==', '&&', '||', '?', '>=', '<=', '>', '<', '!='] for operator in operators):
+        check = evaluate_expr(result, operands[1], operators[0])
+        if check:
+            result = operands[2]
+        else:
+            result = operands[3]
+
+    return result
+
+def evaluate_expr(left_operand, right_operand, token):
+    stack = []
+    if token == '==':
+        stack.append(left_operand == right_operand)
+    elif token == '!=':
+        stack.append(left_operand != right_operand)
+    elif token == '&&':
+        stack.append(left_operand and right_operand)
+    elif token == '||':
+        stack.append(left_operand or right_operand)
+    elif token == '>=':
+        stack.append(left_operand >= right_operand)
+    elif token == '<=':
+        stack.append(left_operand <= right_operand)
+    elif token == '>':
+        stack.append(left_operand > right_operand)
+    elif token == '<':
+        stack.append(left_operand < right_operand)
+
+    return stack[0]
+
+def save_test_cases_to_html(test_cases):
+    with open("output.html", "w") as file:
+        file.write("""
+            <html>
+            <head>
+                <style>
+                    table {
+                        width: 100%;
+                        border-collapse: collapse;
+                    }
+
+                    th, td {
+                        border: 1px solid #ddd;
+                        padding: 8px;
+                        text-align: left;
+                    }
+
+                    .table-title {
+                        font-size: 1.5em;
+                        margin-top: 20px;
+                    }
+                </style>
+                <title>ODM Metadata Tables</title>
+            </head>
+            <body>
+        """)
+
+        for i, test_case in enumerate(test_cases, start=1):
+            file.write(f"<h2 class='table-title'>Testfall {i}</h2>")
+            file.write("<table>")
+            file.write("<tr><th>ItemGroupOID</th><th>ItemOID</th><th>QuestionText</th><th>Answers-Text</th><th>CodedValue</th><th>DataType</th><th>FormalExpressionOID</th></tr>")
+
+            for item_group_oid, item_oid, question, answers_text, coded_value, data_type, formal_expression_oid in zip(
+                test_case['ItemGroupOID'],
+                test_case['ItemOID'],
+                test_case['QuestionText'],
+                test_case['Answers-Text'],
+                test_case['CodedValue'],
+                test_case['DataType'],
+                test_case['FormalExpressionOID']
+            ):
+                file.write(f"<tr><td>{item_group_oid}</td><td>{item_oid}</td><td>{question}</td><td>{answers_text}</td><td>{coded_value}</td><td>{data_type}</td><td>{formal_expression_oid}</td></tr>")
+
+            file.write("</table>")
+            file.write("<br>")
+
+        file.write("""
+            </body>
+            </html>
+        """)
+
+
 
 
 # Beispielaufruf
 #xml_file_path = r"C:\Users\elyas\OneDrive - bwstaff\Apps\Downloads\20291_Admission M012 Patient Admission and Nutrition MaAN NCT02962726 .xml"
-xml_file_path = r"C:\Users\elyas\Downloads\Beispielprojekt_metadata.xml" #41590_Eligibility Subclinical Hypothyroidism NCT01853579
-#xml_file_path = r"C:\Users\elyas\Downloads\WHO-5_metadata.xml" #41590_Eligibility Subclinical Hypothyroidism NCT01853579
+#xml_file_path = r"C:\Users\elyas\Downloads\Beispielprojekt_metadata.xml" #41590_Eligibility Subclinical Hypothyroidism NCT01853579
+#xml_file_path = r"C:\Users\elyas\Downloads\Beispielprojekt_metadata (1).xml"
+xml_file_path = r"C:\Users\elyas\Downloads\WHO-5_metadata.xml" #41590_Eligibility Subclinical Hypothyroidism NCT01853579
 #xml_file_path = r"C:\Users\Elyas Hussein\Downloads\41590_Eligibility Subclinical Hypothyroidism NCT01853579.xml"
 #xml_file_path = r"C:\Users\Elyas Hussein\Downloads\Psychosomatik_metadata.xml"
-#xml_file_path = r"C:\Users\Elyas Hussein\Downloads\Psychosomatik Konsil Screener_metadata.xml"
+#xml_file_path = r"C:\Users\elyas\OneDrive - bwstaff\Apps\Downloads\Psychosomatik Konsil Screener_metadata.xml"
 extract_metadata(xml_file_path)
-# Beispielaufruf
+# Beispielaufru
