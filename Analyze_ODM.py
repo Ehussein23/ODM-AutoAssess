@@ -521,7 +521,7 @@ def generate_random_float(range_checks):
 
 def calculate_method_value(method_def, test_case):
     # Here we split the FormalExpression into parts
-    expression_parts = re.findall(r'[\w.]+|[ - ]|[+\-*/^()<>=:?!&|"]', method_def.get('FormalExpression', ''))
+    expression_parts = re.findall(r'[\w.]+|[ - ]|[+\-*/^()<>=:?!&|]', method_def.get('FormalExpression', ''))
     
     # print (expression_parts)
     
@@ -556,7 +556,7 @@ def calculate_method_value(method_def, test_case):
         merged_parts.append(current_part)
 
     # Nun enthält merged_parts die Teile mit korrekter Zusammenführung
-    print(merged_parts)
+    #print(merged_parts)
 
     # Here we set the values of the operands with the corresponding values from the test case
     operand_values = []
@@ -575,7 +575,7 @@ def calculate_method_value(method_def, test_case):
         # Convert the value to float (if not already) and append to operand_values
         operand_values.append(matching_value)
 
-    print (operand_values)
+    #print (operand_values)
     
     expression_string = ' '.join(operand_values)
     print(expression_string)
@@ -630,23 +630,38 @@ def calc(expr):
             elif operator == '-':
                 result -= operand
             elif operator == '*':
-                result *= operand
+                result = float(result) * operand
             elif operator == '/':
                 # Handle division by zero
                 result /= operand if operand != 0 else float('inf')
             elif operator == '^':
-                result = result ** operand
+                result = float(result) ** operand
 
-    elif any(operator in ['>=', '?', ':', '==', '&&', '||', '?', '>=', '<=', '>', '<', '!='] for operator in operators):
-        check = evaluate_expr(result, operands[1], operators[0])
-        if check:
-            result = operands[2]
-        else:
-            result = operands[3]
+    elif any(operator in ['>=', '?', ':', '==', '&&', '||', '>=', '<=', '>', '<', '!='] for operator in operators):
+        if any(operator in ['>=', '==', '&&', '||', '>=', '<=', '>', '<', '!='] for operator in operators):
+            check = evaluate_expr(result, operands[1], operators[0])
+            if len(operands)>=4 and operands[2]is not None and operands[3] is not None:
+                if check:
+                    result = operands[2]
 
+                else:
+                    result = operands[3]
+            
+            else:
+                result = float(check)
+    
+        elif any(operator in ['?', ':'] for operator in operators):
+            if operands[0]:
+                result = operands[1]
+            else:
+                result = operands[2]
     return result
 
 def evaluate_expr(left_operand, right_operand, token):
+    
+    left_operand =float(left_operand)
+    right_operand =float(right_operand)
+
     stack = []
     if token == '==':
         stack.append(left_operand == right_operand)
@@ -725,7 +740,10 @@ def save_test_cases_to_html(test_cases):
 #xml_file_path = r"C:\Users\elyas\OneDrive - bwstaff\Apps\Downloads\20291_Admission M012 Patient Admission and Nutrition MaAN NCT02962726 .xml"
 #xml_file_path = r"C:\Users\elyas\Downloads\Beispielprojekt_metadata.xml" #41590_Eligibility Subclinical Hypothyroidism NCT01853579
 #xml_file_path = r"C:\Users\elyas\Downloads\Beispielprojekt_metadata (1).xml"
-xml_file_path = r"C:\Users\elyas\Downloads\WHO-5_metadata.xml" #41590_Eligibility Subclinical Hypothyroidism NCT01853579
+#xml_file_path = r"C:\Users\elya5s\Downloads\WHO-5_metadata.xml" #41590_Eligibility Subclinical Hypothyroidism NCT01853579 
+#xml_file_path = r"C:\Users\Elyas Hussein\OneDrive - Universität Heidelberg\Elyas_Phd\Doku\ODM\WHO-5_metadata.xml" #Myelom_metadata_2023-01-09_cleaned
+#xml_file_path = r"C:\Users\Elyas Hussein\OneDrive - Universität Heidelberg\Elyas_Phd\Doku\ODM\Myelom_metadata_2023-01-09_cleaned.xml" #
+xml_file_path = r"C:\Users\Elyas Hussein\OneDrive - Universität Heidelberg\Elyas_Phd\Doku\ODM\Psychosomatik Konsil Screener_metadata.xml" #
 #xml_file_path = r"C:\Users\Elyas Hussein\Downloads\41590_Eligibility Subclinical Hypothyroidism NCT01853579.xml"
 #xml_file_path = r"C:\Users\Elyas Hussein\Downloads\Psychosomatik_metadata.xml"
 #xml_file_path = r"C:\Users\elyas\OneDrive - bwstaff\Apps\Downloads\Psychosomatik Konsil Screener_metadata.xml"
