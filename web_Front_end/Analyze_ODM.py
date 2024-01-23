@@ -462,8 +462,12 @@ def generate_test_cases(item_defs, code_lists, method_defs, condition_defs, num_
                         for method_def in method_defs:
                             if method_def ['OID'] == item_def ['ItemMethodOID'] :
                                 result = calculate_method_value(method_def, test_case)
-                                test_case['Answers-Text'].append(result)
-                                test_case['CodedValue'].append(result)
+                                if result:
+                                    test_case['Answers-Text'].append(result)
+                                    test_case['CodedValue'].append(result)
+                                elif result is None:
+                                    test_case['Answers-Text'].append('Insufficient calculation')
+                                    test_case['CodedValue'].append('Insufficient calculation')
                 
             elif item_def['ItemConditionOID'] is not None:
                 for condition_def in condition_defs:
@@ -514,8 +518,12 @@ def generate_test_cases(item_defs, code_lists, method_defs, condition_defs, num_
                                     for method_def in method_defs:
                                         if method_def ['OID'] == item_def ['ItemMethodOID'] :
                                             result = calculate_method_value(method_def, test_case)
-                                            test_case['Answers-Text'].append(result)
-                                            test_case['CodedValue'].append(result)
+                                            if result:
+                                                test_case['Answers-Text'].append(result)
+                                                test_case['CodedValue'].append(result)
+                                            elif result is None:
+                                                test_case['Answers-Text'].append('Insufficient calculation')
+                                                test_case['CodedValue'].append('Insufficient calculation')
                             else:
                                 test_case['Answers-Text'].append('-')
                                 test_case['CodedValue'].append('-')
@@ -525,9 +533,15 @@ def generate_test_cases(item_defs, code_lists, method_defs, condition_defs, num_
                             
                             test_case['Answers-Text'].append('-')
                             test_case['CodedValue'].append('-')
+                        
+                        elif result is None:
+                            test_case['ItemConditionOID'].append(f"{item_def['ItemConditionOID']} Condition is calculated incorrectly")
+                            
+                            test_case['Answers-Text'].append('-')
+                            test_case['CodedValue'].append('-')
    
         test_cases.append(test_case)
-
+ 
     for i, test_case in enumerate(test_cases, start=1):
         print(f"Testfall {i}:")
         print("ItemGroupOID\tItemOID\tQuestionText\tAnswers-Text\tDataType\tCodedValue\tFormalExpressionOID")
@@ -551,246 +565,295 @@ def generate_test_cases(item_defs, code_lists, method_defs, condition_defs, num_
     return test_cases
 
 def generate_random_integer(min_value, max_value):
-    return random.randint(min_value, max_value)
-
+    try:
+        return random.randint(min_value, max_value)
+    except Exception as e:
+    # Handle exceptions here, you can print an error message or log the exception
+        print(f"Error: {e}")
+        return None
+    
 def generate_random_float(min_value, max_value, decimal_places=2):
-    return round(random.uniform(min_value, max_value), decimal_places)
+    try:
+        return round(random.uniform(min_value, max_value), decimal_places)
+    except Exception as e:
+    # Handle exceptions here, you can print an error message or log the exception
+        print(f"Error: {e}")
+        return None
 
 def get_range_from_checks(range_checks, data_type):
-    # Extract the minimum and maximum values from the range_checks function
-    if data_type == 'integer':
+    try:
+        # Extract the minimum and maximum values from the range_checks function
         min_value = float('-inf')
         max_value = float('inf')
-    elif data_type == 'float':
-        min_value = float('-inf')
-        max_value = float('inf')
-    else:
-        raise TypeError("Unsupported data type. Please use 'integer' or 'float'.")
 
-    for check in range_checks:
-        comparator = check.get('Comparator', '')
-        check_value = float(check.get('CheckValue', 0))
+        for check in range_checks:
+            comparator = check.get('Comparator', '')
+            check_value = float(check.get('CheckValue', 0))
 
-        if comparator == 'GE' and check_value >= min_value:
-            min_value = check_value
-        elif comparator == 'LE' and check_value <= max_value:
-            max_value = check_value
-        elif comparator == 'GT' and check_value > min_value:
-            min_value = check_value
-        elif comparator == 'LT' and check_value < max_value:
-            max_value = check_value
+            if comparator == 'GE' and check_value > min_value:
+                min_value = check_value
+            elif comparator == 'LE' and check_value < max_value:
+                max_value = check_value
+            elif comparator == 'GT' and check_value >= min_value:
+                min_value = check_value
+            elif comparator == 'LT' and check_value <= max_value:
+                max_value = check_value
 
-    if data_type == 'integer':
-        return int(min_value), int(max_value)
-    elif data_type == 'float':
-        return min_value, max_value
-    else:
-        raise TypeError("Unsupported data type. Please use 'integer' or 'float'.")
+        if data_type == 'integer':
+            return int(min_value), int(max_value)
+        elif data_type == 'float':
+            return min_value, max_value
+        else:
+            raise ValueError("Unsupported data type. Please use 'integer' or 'float'.")
+        
+    except Exception as e:
+    # Handle exceptions here, you can print an error message or log the exception
+        print(f"Error: {e}")
+        return None
 
 def generate_random_number(data_type='float', range_checks=None):
-    if data_type == 'integer':
-        generator_func = generate_random_integer
-    elif data_type == 'float':
-        generator_func = generate_random_float
-    else:
-        raise ValueError("Unsupported data type. Please use 'integer' or 'float'.")
+    try:
+        if data_type == 'integer':
+            generator_func = generate_random_integer
+        elif data_type == 'float':
+            generator_func = generate_random_float
+        else:
+            raise ValueError("Unsupported data type. Please use 'integer' or 'float'.")
 
-    if  range_checks:
-        # If range_checks is provided, use it
-        min_range, max_range = get_range_from_checks(range_checks, data_type)
-        random_answer = generator_func(min_range, max_range)
+        if  range_checks:
+            # If range_checks is provided, use it
+            min_range, max_range = get_range_from_checks(range_checks, data_type)
+            random_answer = generator_func(min_range, max_range)
 
-    else:
-        # If range_checks is not provided, use the default range
-        random_answer = generator_func(-1000, 1000)
+        else:
+            # If range_checks is not provided, use the default range
+            random_answer = generator_func(-1000, 1000)
 
-    return random_answer
+        return random_answer
+    except Exception as e:
+    # Handle exceptions here, you can print an error message or log the exception
+        print(f"Error: {e}")
+        return None
         
 def calculate_method_value(Condition_method_def, test_case):
-    # Here we split the FormalExpression into parts
-    expression_parts = re.findall(r'[\w.]+|[ - ]|[+\-*/^()<>=:?!&|]', Condition_method_def.get('FormalExpression', ''))
-    
-    print (expression_parts)
-    
-    # Hier wird das Minuszeichen mit dem vorherigen und nachfolgenden Teil verbunden
-    merged_parts = []
-    current_part = ''
+    try:
+        # Here we split the FormalExpression into parts
+        expression_parts = re.findall(r'[\w.]+|[ - ]|[+\-*/^()<>=:?!&|]', Condition_method_def.get('FormalExpression', ''))
+        
+        print (expression_parts)
+        
+        # Hier wird das Minuszeichen mit dem vorherigen und nachfolgenden Teil verbunden
+        merged_parts = []
+        current_part = ''
 
-    for part in expression_parts:
-        if part == '(' or part == ')':
-            # '(' und ')' werden als separate Teile betrachtet
-            if current_part is not '':
-                merged_parts.append(current_part) 
-                merged_parts.append(part)
-                current_part = ''
-            else: 
-                merged_parts.append(part)
-                current_part = ''
-        elif part == '-':
-            # Minuszeichen wird dem vorherigen und nachfolgenden Teil zugefügt
-            current_part += part
-        elif part.isspace():
-            # Wenn ein Leerzeichen gefunden wird, füge das aktuelle Teil zu den zusammengefügten Teilen hinzu und setze es zurück
-            if current_part:
-                merged_parts.append(current_part)
-                current_part = ''
-        else:
-            # Füge den aktuellen Teil zu den zusammengefügten Teilen hinzu
-            current_part += part
+        for part in expression_parts:
+            if part == '(' or part == ')':
+                # '(' und ')' werden als separate Teile betrachtet
+                if current_part is not '':
+                    merged_parts.append(current_part) 
+                    merged_parts.append(part)
+                    current_part = ''
+                else: 
+                    merged_parts.append(part)
+                    current_part = ''
+            elif part == '-':
+                # Minuszeichen wird dem vorherigen und nachfolgenden Teil zugefügt
+                current_part += part
+            elif part.isspace():
+                # Wenn ein Leerzeichen gefunden wird, füge das aktuelle Teil zu den zusammengefügten Teilen hinzu und setze es zurück
+                if current_part:
+                    merged_parts.append(current_part)
+                    current_part = ''
+            else:
+                # Füge den aktuellen Teil zu den zusammengefügten Teilen hinzu
+                current_part += part
 
-    # Füge das letzte aktuelle Teil hinzu
-    if current_part:
-        merged_parts.append(current_part)
+        # Füge das letzte aktuelle Teil hinzu
+        if current_part:
+            merged_parts.append(current_part)
 
-    # Nun enthält merged_parts die Teile mit korrekter Zusammenführung
-    print(merged_parts)
+        # Nun enthält merged_parts die Teile mit korrekter Zusammenführung
+        print(merged_parts)
 
-    # Here we set the values of the operands with the corresponding values from the test case
-    operand_values = []
+        # Here we set the values of the operands with the corresponding values from the test case
+        operand_values = []
 
-    for part in merged_parts:
-        matching_value = part
-        found = False
+        for part in merged_parts:
+            matching_value = part
+            found = False
 
-        # Iterate over ItemOID and CodedValue in parallel
-        for item_oid, coded_value in zip(test_case.get('ItemOID', []), test_case.get('CodedValue', [])):
-            if part.endswith(item_oid):
-                matching_value = (coded_value)
-                found = True
-                break  # No need to continue searching once a match is found
+            # Iterate over ItemOID and CodedValue in parallel
+            for item_oid, coded_value in zip(test_case.get('ItemOID', []), test_case.get('CodedValue', [])):
+                if part.endswith(item_oid):
+                    matching_value = (coded_value)
+                    found = True
+                    break  # No need to continue searching once a match is found
 
-        # Convert the value to float (if not already) and append to operand_values
-        operand_values.append(matching_value)
+            # Convert the value to float (if not already) and append to operand_values
+            operand_values.append(matching_value)
 
-    print (operand_values)
-    
-    expression_string = ' '.join(map(str, operand_values))
-    print(expression_string)
+        print (operand_values)
+        
+        expression_string = ' '.join(map(str, operand_values))
+        print(expression_string)
 
-    result = evaluate_expression(expression_string)
-    # Here we return the math_calc_expressionulated value
-    return result
+        if ('isSet' in expression_string):
+            numbers = [int(match.group(1)) for match in re.finditer(r'\b(\d+)\b', expression_string)]
 
-def evaluate_expression(expr):
-    # Basisfall: Wenn der Ausdruck nur aus Zahlen oder Buchstaben besteht, geben Sie ihn einfach zurück
-    
-    if expr.isdigit() or expr.isalpha():
-        return expr
-    
-    # Finde die innersten Klammern und werte ihren Inhalt aus
-    start = expr.rfind('(')  # Findet die letzte öffnende Klammer
-    end = expr.find(')', start)  # Findet die schließende Klammer entsprechend zur letzten öffnenden Klammer
-    
-    if start != -1 and end != -1:  # Wenn Klammern gefunden wurden
-        inner_expr = expr[start + 1:end]  # Extrahiere den Inhalt zwischen den Klammern
-        result_inner = math_calc_expression(inner_expr)  # Rekursiver Aufruf für den inneren Ausdruck
-        expr = expr[:start] + str(result_inner) + expr[end + 1:]  # Ersetze den inneren Ausdruck durch das Ergebnis
+            # Überprüfe, ob alle Zahlen nicht None sind
+            if all(x is not None for x in numbers):
+                result = False
+                return result
+            else:
+                result = True
+                return result
 
-    elif start == -1 and end == -1:
-        result = math_calc_expression(expr)
-        print(result)
+        result = evaluate_expression(expression_string)
+        # Here we return the math_calc_expressionulated value
         return result
+    except Exception as e:
+    # Handle exceptions here, you can print an error message or log the exception
+        print(f"Error: {e}")
+        return None
+    
+def evaluate_expression(expr):
+    try:
+        # Basisfall: Wenn der Ausdruck nur aus Zahlen oder Buchstaben besteht, geben Sie ihn einfach zurück
+        
+        if expr.isdigit() or expr.isalpha():
+            return expr
+        
+        # Finde die innersten Klammern und werte ihren Inhalt aus
+        start = expr.rfind('(')  # Findet die letzte öffnende Klammer
+        end = expr.find(')', start)  # Findet die schließende Klammer entsprechend zur letzten öffnenden Klammer
+        
+        if start != -1 and end != -1:  # Wenn Klammern gefunden wurden
+            inner_expr = expr[start + 1:end]  # Extrahiere den Inhalt zwischen den Klammern
+            result_inner = math_calc_expression(inner_expr)  # Rekursiver Aufruf für den inneren Ausdruck
+            expr = expr[:start] + str(result_inner) + expr[end + 1:]  # Ersetze den inneren Ausdruck durch das Ergebnis
 
-    # Rekursiver Aufruf für den restlichen Ausdruck
-    return evaluate_expression(expr)
+        elif start == -1 and end == -1:
+            result = math_calc_expression(expr)
+            print(result)
+            return result
+
+        # Rekursiver Aufruf für den restlichen Ausdruck
+        return evaluate_expression(expr)
+    except Exception as e:
+    # Handle exceptions here, you can print an error message or log the exception
+        print(f"Error: {e}")
+        return None
 
 def math_calc_expression(expr):
-    expr = re.findall(r'\S+', expr)
-    
-    operands = []
-    operators = []
+    try:
+        expr = re.findall(r'\S+', expr)
 
-    for part in expr:
-        if part in ['==', '&&', '||', '?', '>=', '<=', '>', '<', '!=', '+', '-', '*', '/', '^', ':', '!']:
-            operators.append(part)
-        elif part not in ['(', ')', ' ']:
-            if part.isdigit():
-                operands.append(float(part))
-            else:
-                operands.append(part)
+        operands = []
+        operators = []
 
-    result = operands[0]
-
-    if len(operands) <= 1 and len (operators) >= 2:
-        result = 0
-
-    elif any(operator in ['+', '-', '*', '/', '^'] for operator in operators):
-        for operator, operand in zip(operators, operands[1:]):
-            if operator == '+':
-                result = float(result) + operand
-            elif operator == '-':
-                result = float(result) - operand
-            elif operator == '*':
-                result = float(result) * operand
-            elif operator == '/':
-                # Handle division by zero
-                result = float(result) / float(operand) if operand != 0 else float('inf')
-            elif operator == '^':
-                result = float(result) ** float(operand)
-
-    elif any(operator in ['>=', '?', ':', '==', '&&', '||', '>=', '<=', '>', '<', '!=', '!'] for operator in operators):
-        if any(operator in ['>=', '==', '&&', '||', '>=', '<=', '>', '<', '!='] for operator in operators):
-            check = logical_calc_expression(result, operands[1], operators[0])
-            if len(operands)>=4 and operands[2]is not None and operands[3] is not None:
-                if check:
-                    result = operands[2]
+        for part in expr:
+            if part in ['==', '&&', '||', '?', '>=', '<=', '>', '<', '!=', '+', '-', '*', '/', '^', ':', '!']:
+                operators.append(part)
+            elif part not in ['(', ')', ' ']:
+                if part.isdigit():
+                    operands.append(float(part))
                 else:
-                    result = operands[3] 
-            else:
-                result = float(check)
-    
-        elif any(operator in ['?', ':'] for operator in operators):
-            if operands[0]:
-                result = operands[1]
-            else:
-                result = operands[2]
-        
-        elif len(operands) <= 1 and operators[0] == '!':
-            operand_value = float (operands[0])
-            if operand_value == 1:
-                result = False
-            elif operand_value == 0:
-                result = True
-            else:
-                # Handle other cases or raise an exception based on your requirements
-                raise ValueError(f"Unexpected value for negation: {operand_value}")
-   
-    if result is float:
-        result = round (result,2)
-    
-    return result
+                    operands.append(part)
+
+        result = operands[0]
+
+        if len(operands) <= 1 and len(operators) >= 2:
+            result = 0
+
+        elif any(operator in ['+', '-', '*', '/', '^'] for operator in operators):
+            for operator, operand in zip(operators, operands[1:]):
+                if operator == '+':
+                    result = float(result) + operand
+                elif operator == '-':
+                    result = float(result) - operand
+                elif operator == '*':
+                    result = float(result) * operand
+                elif operator == '/':
+                    # Handle division by zero
+                    result = float(result) / float(operand) if operand != 0 else float('inf')
+                elif operator == '^':
+                    result = float(result) ** float(operand)
+
+        elif any(operator in ['>=', '?', ':', '==', '&&', '||', '>=', '<=', '>', '<', '!=', '!'] for operator in operators):
+            if any(operator in ['>=', '==', '&&', '||', '>=', '<=', '>', '<', '!='] for operator in operators):
+                check = logical_calc_expression(result, operands[1], operators[0])
+                if len(operands) >= 4 and operands[2] is not None and operands[3] is not None:
+                    if check:
+                        result = operands[2]
+                    else:
+                        result = operands[3]
+                else:
+                    result = float(check)
+
+            elif any(operator in ['?', ':'] for operator in operators):
+                if operands[0]:
+                    result = operands[1]
+                else:
+                    result = operands[2]
+
+            elif len(operands) <= 1 and operators[0] == '!':
+                operand_value = float(operands[0])
+                if operand_value == 1:
+                    result = False
+                elif operand_value == 0:
+                    result = True
+                else:
+                    # Handle other cases or raise an exception based on your requirements
+                    raise ValueError(f"Unexpected value for negation: {operand_value}")
+
+        if isinstance(result, float):
+            result = round(result, 2)
+
+        return result
+
+    except Exception as e:
+        # Handle exceptions here, you can print an error message or log the exception
+        print(f"Error: {e}")
+        return None
+
 
 def logical_calc_expression(left_operand, right_operand, operator):
     # Attempt to convert to float, if it fails, handle as strings
-    try:
-        left_operand_float = float(left_operand)
-        right_operand_float = float(right_operand)
-    except ValueError:
-        left_operand_float = left_operand
-        right_operand_float = right_operand
+    try: 
+        try:
+            left_operand_float = float(left_operand)
+            right_operand_float = float(right_operand)
+        except ValueError:
+            left_operand_float = left_operand
+            right_operand_float = right_operand
 
-    stack = []
-    if left_operand_float != '-' and right_operand_float != '-':
-        if operator == '==':
-            stack.append(left_operand_float == right_operand_float)
-        elif operator == '!=':
-            stack.append(left_operand_float != right_operand_float)
-        elif operator == '&&':
-            stack.append(bool(left_operand_float) and bool(right_operand_float))
-        elif operator == '||':
-            stack.append(bool(left_operand_float) or bool(right_operand_float))
-        elif operator == '>=':
-            stack.append(left_operand_float >= right_operand_float)
-        elif operator == '<=':
-            stack.append(left_operand_float <= right_operand_float)
-        elif operator == '>':
-            stack.append(left_operand_float > right_operand_float)
-        elif operator == '<':
-            stack.append(left_operand_float < right_operand_float)
-    else:
-        stack[0] = None
+        stack = []
+        if left_operand_float != '-' and right_operand_float != '-':
+            if operator == '==':
+                stack.append(left_operand_float == right_operand_float)
+            elif operator == '!=':
+                stack.append(left_operand_float != right_operand_float)
+            elif operator == '&&':
+                stack.append(bool(left_operand_float) and bool(right_operand_float))
+            elif operator == '||':
+                stack.append(bool(left_operand_float) or bool(right_operand_float))
+            elif operator == '>=':
+                stack.append(left_operand_float >= right_operand_float)
+            elif operator == '<=':
+                stack.append(left_operand_float <= right_operand_float)
+            elif operator == '>':
+                stack.append(left_operand_float > right_operand_float)
+            elif operator == '<':
+                stack.append(left_operand_float < right_operand_float)
+        else:
+            stack[0] = None
 
-    return stack[0]
+        return stack[0]
+    
+    except Exception as e:
+    # Handle exceptions here, you can print an error message or log the exception
+        print(f"Error: {e}")
+        return None
 
 def save_test_cases_to_html(test_cases):
     with open(r"web_Front_end\test_cases.html", "w", encoding='utf-8' ) as file:
