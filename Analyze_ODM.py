@@ -638,7 +638,7 @@ def calculate_method_value(Condition_method_def, test_case):
         for part in expression_parts:
             if part == '(' or part == ')':
                 # '(' und ')' werden als separate Teile betrachtet
-                if current_part is not '':
+                if current_part is not None and current_part != '':
                     merged_parts.append(current_part) 
                     merged_parts.append(part)
                     current_part = ''
