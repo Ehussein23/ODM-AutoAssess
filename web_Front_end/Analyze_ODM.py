@@ -1,7 +1,7 @@
 from asyncio.windows_events import NULL
 import xml.etree.ElementTree as ET
-from numpy import empty
 from prettytable import PrettyTable
+from functools import reduce
 import os
 import random
 import datetime
@@ -21,8 +21,11 @@ def initialize_logging(FileOID):
     timestamp = datetime.datetime.now().strftime("%Y-%m-%d_%H-%M-%S")
     logfile = os.path.join(log_folder, f"log_report_{FileOID}_{timestamp}.log")
 
-    # Konfiguriere das Logging mit dem neuen Dateinamen
-    logging.basicConfig(filename=logfile, level=logging.INFO, format='%(asctime)s - %(levelname)s - %(message)s')
+    # Überprüfe, ob bereits ein Handler für das Root-Logger-Objekt vorhanden ist
+    if not any(isinstance(handler, logging.FileHandler) for handler in logging.getLogger().handlers):
+        # Konfiguriere das Logging mit dem neuen Dateinamen
+        logging.basicConfig(filename=logfile, level=logging.INFO, format='%(asctime)s - %(levelname)s - %(message)s')
+        print(logfile)
 
     
 # Funktion zum Erstellen von PrettyTable mit CSS-Klasse
@@ -409,6 +412,20 @@ def extract_metadata(xml_file, num_test_cases):
     
         num_test_cases = num_test_cases  # Anzahl der gewünschten Testfälle
         test_cases = generate_test_cases(item_defs, code_lists, method_defs, condition_defs, num_test_cases)
+
+    
+        # Identifizieren Sie den Handler
+        root_logger = logging.getLogger()
+        file_handler = None
+        for handler in root_logger.handlers:
+            if isinstance(handler, logging.FileHandler):
+                file_handler = handler
+                break
+
+        # Schließen Sie den Handler, wenn er vorhanden ist
+        if file_handler:
+            file_handler.close()
+            root_logger.removeHandler(file_handler)
    
     except Exception as e:
         # Fehlerbehandlung und Protokollierung von Fehlern
@@ -793,20 +810,33 @@ def math_calc_expression(expr):
         operators = []
 
         for part in expr:
-            if part in ['==', '&&', '||', '?', '>=', '<=', '>', '<', '!=', '+', '-', '*', '/', '^', ':', '!']:
+            if part in ['==', '&&', '||', '?', '>=', '<=', '>', '<', '!=', '+', '-', '*', '/', '^', ':', '!', 'OR', 'AND']:
                 operators.append(part)
             elif part not in ['(', ')', ' ']:
                 if part.isdigit():
                     operands.append(float(part))
                 else:
                     operands.append(part)
-
+        
         result = operands[0]
 
         if not operators:
             print(f"Error: {'keine mathematische Operation'}")
             logging.info(f"Error: {'keine mathematische Operation'}")
             return None
+        
+        elif all(operator == 'OR' for operator in operators):
+            # Verodern Sie alle Operanden mit dem OR-Operator
+            bool_operands = [float(operand) != 0.0  for operand in operands]
+            # Verodern Sie alle Operanden mit dem OR-Operator
+            result = any(bool_operands)
+            return int(result)
+        
+        elif all(operator == 'AND' for operator in operators):
+            bool_operands = [float(operand) != 0.0  for operand in operands]
+            # Verodern Sie alle Operanden mit dem OR-Operator
+            result = all(bool_operands)
+            return int(result)
 
         elif len(operands) <= 1 and len(operators) >= 2:
             result = 0
@@ -882,9 +912,9 @@ def logical_calc_expression(left_operand, right_operand, operator):
                 stack.append(left_operand_float == right_operand_float)
             elif operator == '!=':
                 stack.append(left_operand_float != right_operand_float)
-            elif operator == '&&':
+            elif operator == '&&' or operator == 'AND':
                 stack.append(bool(left_operand_float) and bool(right_operand_float))
-            elif operator == '||':
+            elif operator == '||' or operator == 'OR':
                 stack.append(bool(left_operand_float) or bool(right_operand_float))
             elif operator == '>=':
                 stack.append(left_operand_float >= right_operand_float)

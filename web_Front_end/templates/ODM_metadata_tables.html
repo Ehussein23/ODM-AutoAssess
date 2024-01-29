@@ -28,7 +28,7 @@
                         <th>Attribute</th>
                         <th>Value</th>
                     </tr>
-                    <tr><td>Description</td><td>WHO (Five) Well-Being Index</td></tr><tr><td>FileOID</td><td>WHO-5</td></tr><tr><td>CreationDateTime</td><td>2024-01-11T17:36:19.010Z</td></tr><tr><td>ODMVersion</td><td>1.3</td></tr><tr><td>MetaDataVersionOID</td><td>MD.0000</td></tr>
+                    <tr><td>Description</td><td>None</td></tr><tr><td>FileOID</td><td>Autologe TPL Edited</td></tr><tr><td>CreationDateTime</td><td>2023-02-07T09:07:40.177Z</td></tr><tr><td>ODMVersion</td><td>1.3.2</td></tr><tr><td>MetaDataVersionOID</td><td>MDV.1</td></tr>
                 </table>
 
                 <h1 class="table-title">Study Events (Ereignisse)</h1>
@@ -44,11 +44,81 @@
     </thead>
     <tbody>
         <tr>
+            <td>SE.4</td>
+            <td>Final Check</td>
+            <td>Yes</td>
+            <td>Common</td>
+            <td>OrderNumber: None, Mandatory: No, FormOID: F.0<br>OrderNumber: None, Mandatory: No, FormOID: F.1<br>OrderNumber: None, Mandatory: No, FormOID: F.2<br>OrderNumber: None, Mandatory: No, FormOID: F.3</td>
+        </tr>
+        <tr>
+            <td>SE.5</td>
+            <td>während Hochdosis-Therapie</td>
+            <td>Yes</td>
+            <td>Common</td>
+            <td>OrderNumber: None, Mandatory: No, FormOID: F.0<br>OrderNumber: None, Mandatory: No, FormOID: F.4</td>
+        </tr>
+        <tr>
             <td>SE.1</td>
-            <td>WHO-5</td>
+            <td>Erstvorstellung</td>
             <td>No</td>
-            <td>Unscheduled</td>
-            <td>OrderNumber: 1, Mandatory: No, FormOID: F.1</td>
+            <td>Common</td>
+            <td>OrderNumber: None, Mandatory: No, FormOID: F.0<br>OrderNumber: None, Mandatory: No, FormOID: F.1<br>OrderNumber: None, Mandatory: No, FormOID: F.2</td>
+        </tr>
+        <tr>
+            <td>SE.11</td>
+            <td>Rezidiv</td>
+            <td>Yes</td>
+            <td>Common</td>
+            <td>OrderNumber: None, Mandatory: No, FormOID: F.0<br>OrderNumber: None, Mandatory: No, FormOID: F.1<br>OrderNumber: None, Mandatory: No, FormOID: F.2</td>
+        </tr>
+        <tr>
+            <td>SE.10</td>
+            <td>Erhaltungstherapie</td>
+            <td>Yes</td>
+            <td>Common</td>
+            <td>OrderNumber: None, Mandatory: No, FormOID: F.0<br>OrderNumber: None, Mandatory: No, FormOID: F.1<br>OrderNumber: None, Mandatory: No, FormOID: F.2</td>
+        </tr>
+        <tr>
+            <td>SE.9</td>
+            <td>6 Monate nach ABSCT</td>
+            <td>Yes</td>
+            <td>Common</td>
+            <td>OrderNumber: None, Mandatory: No, FormOID: F.0<br>OrderNumber: None, Mandatory: No, FormOID: F.1<br>OrderNumber: None, Mandatory: No, FormOID: F.2</td>
+        </tr>
+        <tr>
+            <td>SE.8</td>
+            <td>3 Monate nach ABSCT</td>
+            <td>Yes</td>
+            <td>Common</td>
+            <td>OrderNumber: None, Mandatory: No, FormOID: F.0<br>OrderNumber: None, Mandatory: No, FormOID: F.1<br>OrderNumber: None, Mandatory: No, FormOID: F.2</td>
+        </tr>
+        <tr>
+            <td>SE.7</td>
+            <td>6 Wochen nach ABSCT</td>
+            <td>Yes</td>
+            <td>Common</td>
+            <td>OrderNumber: None, Mandatory: No, FormOID: F.0<br>OrderNumber: None, Mandatory: No, FormOID: F.1<br>OrderNumber: None, Mandatory: No, FormOID: F.2</td>
+        </tr>
+        <tr>
+            <td>SE.6</td>
+            <td>Entlassung aus Hochdosis-Therapie</td>
+            <td>Yes</td>
+            <td>Common</td>
+            <td>OrderNumber: None, Mandatory: No, FormOID: F.0<br>OrderNumber: None, Mandatory: No, FormOID: F.1<br>OrderNumber: None, Mandatory: No, FormOID: F.2</td>
+        </tr>
+        <tr>
+            <td>SE.3</td>
+            <td>TPL-Vorbereitung</td>
+            <td>Yes</td>
+            <td>Common</td>
+            <td>OrderNumber: None, Mandatory: No, FormOID: F.0<br>OrderNumber: None, Mandatory: No, FormOID: F.1<br>OrderNumber: None, Mandatory: No, FormOID: F.2</td>
+        </tr>
+        <tr>
+            <td>SE.2</td>
+            <td>nach Induktion</td>
+            <td>No</td>
+            <td>Common</td>
+            <td>OrderNumber: None, Mandatory: No, FormOID: F.0<br>OrderNumber: None, Mandatory: No, FormOID: F.1<br>OrderNumber: None, Mandatory: No, FormOID: F.2</td>
         </tr>
     </tbody>
 </table>
@@ -65,10 +135,34 @@
     </thead>
     <tbody>
         <tr>
-            <td>F.1</td>
-            <td>WHO (Five) Well-Being Index</td>
+            <td>F.4</td>
+            <td>PRO-CTCAE® (während Hochdosis-Therapie)</td>
             <td>No</td>
-            <td>ItemGroupOID: IG.1, Mandatory: Yes</td>
+            <td>ItemGroupOID: IG.11, Mandatory: No<br>ItemGroupOID: IG.12, Mandatory: No<br>ItemGroupOID: IG.13, Mandatory: No<br>ItemGroupOID: IG.14, Mandatory: No</td>
+        </tr>
+        <tr>
+            <td>F.3</td>
+            <td>PRO-CTCAE® (vor Therapiebeginn)</td>
+            <td>No</td>
+            <td>ItemGroupOID: IG.7, Mandatory: No<br>ItemGroupOID: IG.8, Mandatory: No<br>ItemGroupOID: IG.9, Mandatory: No<br>ItemGroupOID: IG.10, Mandatory: No</td>
+        </tr>
+        <tr>
+            <td>F.2</td>
+            <td>EORTC QLQ-MY20</td>
+            <td>No</td>
+            <td>ItemGroupOID: IG.20, Mandatory: No<br>ItemGroupOID: IG.21, Mandatory: No<br>ItemGroupOID: IG.5, Mandatory: No<br>ItemGroupOID: IG.6, Mandatory: No</td>
+        </tr>
+        <tr>
+            <td>F.1</td>
+            <td>EORTC QLQ-C30</td>
+            <td>No</td>
+            <td>ItemGroupOID: IG.17, Mandatory: No<br>ItemGroupOID: IG.18, Mandatory: No<br>ItemGroupOID: IG.19, Mandatory: No<br>ItemGroupOID: IG.2, Mandatory: No<br>ItemGroupOID: IG.3, Mandatory: No<br>ItemGroupOID: IG.4, Mandatory: No</td>
+        </tr>
+        <tr>
+            <td>F.0</td>
+            <td>Datenerfassung starten</td>
+            <td>No</td>
+            <td>ItemGroupOID: IG.1, Mandatory: No<br>ItemGroupOID: IG.15, Mandatory: No<br>ItemGroupOID: IG.16, Mandatory: No</td>
         </tr>
     </tbody>
 </table>
@@ -90,15 +184,235 @@
     </thead>
     <tbody>
         <tr>
-            <td>IG.1</td>
-            <td>Over the last two weeks</td>
+            <td>IG.11</td>
+            <td>IG.9</td>
             <td>No</td>
             <td>None</td>
-            <td>WHO-5 Well-being Index</td>
-            <td>Over the last two weeks</td>
+            <td>None</td>
+            <td>BITTE BEACHTEN</td>
+            <td>F.4</td>
+            <td>{ItemOID: I.H4, OrderNumber: None, Mandatory: No, MethodOID: M.1, CollectionExceptionConditionOID: None}</td>
+            <td></td>
+        </tr>
+        <tr>
+            <td>IG.7</td>
+            <td>IG.9</td>
+            <td>No</td>
+            <td>None</td>
+            <td>None</td>
+            <td>BITTE BEACHTEN</td>
+            <td>F.3</td>
+            <td>{ItemOID: I.H3, OrderNumber: None, Mandatory: No, MethodOID: M.1, CollectionExceptionConditionOID: None}</td>
+            <td></td>
+        </tr>
+        <tr>
+            <td>IG.5</td>
+            <td>BITTE BEACHTEN</td>
+            <td>No</td>
+            <td>None</td>
+            <td>None</td>
+            <td>BITTE BEACHTEN</td>
+            <td>F.2</td>
+            <td>{ItemOID: I.H2, OrderNumber: None, Mandatory: No, MethodOID: M.1, CollectionExceptionConditionOID: None}</td>
+            <td></td>
+        </tr>
+        <tr>
+            <td>IG.1</td>
+            <td>BITTE BEACHTEN</td>
+            <td>No</td>
+            <td>None</td>
+            <td>None</td>
+            <td>BITTE BEACHTEN</td>
+            <td>F.0</td>
+            <td>{ItemOID: I.H1, OrderNumber: None, Mandatory: No, MethodOID: M.1, CollectionExceptionConditionOID: None}</td>
+            <td></td>
+        </tr>
+        <tr>
+            <td>IG.6</td>
+            <td>Während der letzten Woche</td>
+            <td>No</td>
+            <td>None</td>
+            <td>None</td>
+            <td>Während der letzten Woche</td>
+            <td>F.2</td>
+            <td>{ItemOID: I.31, OrderNumber: None, Mandatory: Yes, MethodOID: None, CollectionExceptionConditionOID: None}<br>{ItemOID: I.32, OrderNumber: None, Mandatory: Yes, MethodOID: None, CollectionExceptionConditionOID: None}<br>{ItemOID: I.33, OrderNumber: None, Mandatory: Yes, MethodOID: None, CollectionExceptionConditionOID: None}<br>{ItemOID: I.34, OrderNumber: None, Mandatory: Yes, MethodOID: None, CollectionExceptionConditionOID: None}<br>{ItemOID: I.35, OrderNumber: None, Mandatory: Yes, MethodOID: None, CollectionExceptionConditionOID: None}<br>{ItemOID: I.36, OrderNumber: None, Mandatory: Yes, MethodOID: None, CollectionExceptionConditionOID: None}<br>{ItemOID: I.37, OrderNumber: None, Mandatory: Yes, MethodOID: None, CollectionExceptionConditionOID: None}<br>{ItemOID: I.38, OrderNumber: None, Mandatory: Yes, MethodOID: None, CollectionExceptionConditionOID: None}<br>{ItemOID: I.39, OrderNumber: None, Mandatory: Yes, MethodOID: None, CollectionExceptionConditionOID: None}<br>{ItemOID: I.40, OrderNumber: None, Mandatory: Yes, MethodOID: None, CollectionExceptionConditionOID: None}<br>{ItemOID: I.41, OrderNumber: None, Mandatory: Yes, MethodOID: None, CollectionExceptionConditionOID: None}<br>{ItemOID: I.42, OrderNumber: None, Mandatory: Yes, MethodOID: None, CollectionExceptionConditionOID: C.24}<br>{ItemOID: I.43, OrderNumber: None, Mandatory: Yes, MethodOID: None, CollectionExceptionConditionOID: None}<br>{ItemOID: I.44, OrderNumber: None, Mandatory: Yes, MethodOID: None, CollectionExceptionConditionOID: None}<br>{ItemOID: I.45, OrderNumber: None, Mandatory: Yes, MethodOID: None, CollectionExceptionConditionOID: None}<br>{ItemOID: I.46, OrderNumber: None, Mandatory: Yes, MethodOID: None, CollectionExceptionConditionOID: None}<br>{ItemOID: I.47, OrderNumber: None, Mandatory: Yes, MethodOID: None, CollectionExceptionConditionOID: None}<br>{ItemOID: I.48, OrderNumber: None, Mandatory: Yes, MethodOID: None, CollectionExceptionConditionOID: None}<br>{ItemOID: I.49, OrderNumber: None, Mandatory: Yes, MethodOID: None, CollectionExceptionConditionOID: None}<br>{ItemOID: I.50, OrderNumber: None, Mandatory: Yes, MethodOID: None, CollectionExceptionConditionOID: None}</td>
+            <td></td>
+        </tr>
+        <tr>
+            <td>IG.3</td>
+            <td>Während der letzten Woche</td>
+            <td>No</td>
+            <td>None</td>
+            <td>None</td>
+            <td>Während der letzten Woche</td>
             <td>F.1</td>
-            <td>{ItemOID: I.1, OrderNumber: 1, Mandatory: Yes, MethodOID: None, CollectionExceptionConditionOID: None}<br>{ItemOID: I.2, OrderNumber: 2, Mandatory: Yes, MethodOID: None, CollectionExceptionConditionOID: None}<br>{ItemOID: I.3, OrderNumber: 3, Mandatory: Yes, MethodOID: None, CollectionExceptionConditionOID: None}<br>{ItemOID: I.4, OrderNumber: 4, Mandatory: Yes, MethodOID: None, CollectionExceptionConditionOID: None}<br>{ItemOID: I.5, OrderNumber: 5, Mandatory: Yes, MethodOID: None, CollectionExceptionConditionOID: None}<br>{ItemOID: I.6, OrderNumber: None, Mandatory: No, MethodOID: M.2, CollectionExceptionConditionOID: C.1}</td>
-            <td>Context: UMLS CUI-1, Name: C1442457</td>
+            <td>{ItemOID: I.6, OrderNumber: None, Mandatory: Yes, MethodOID: None, CollectionExceptionConditionOID: None}<br>{ItemOID: I.7, OrderNumber: None, Mandatory: Yes, MethodOID: None, CollectionExceptionConditionOID: None}<br>{ItemOID: I.8, OrderNumber: None, Mandatory: Yes, MethodOID: None, CollectionExceptionConditionOID: None}<br>{ItemOID: I.9, OrderNumber: None, Mandatory: Yes, MethodOID: None, CollectionExceptionConditionOID: None}<br>{ItemOID: I.10, OrderNumber: None, Mandatory: Yes, MethodOID: None, CollectionExceptionConditionOID: None}<br>{ItemOID: I.11, OrderNumber: None, Mandatory: Yes, MethodOID: None, CollectionExceptionConditionOID: None}<br>{ItemOID: I.12, OrderNumber: None, Mandatory: Yes, MethodOID: None, CollectionExceptionConditionOID: None}<br>{ItemOID: I.13, OrderNumber: None, Mandatory: Yes, MethodOID: None, CollectionExceptionConditionOID: None}<br>{ItemOID: I.14, OrderNumber: None, Mandatory: Yes, MethodOID: None, CollectionExceptionConditionOID: None}<br>{ItemOID: I.15, OrderNumber: None, Mandatory: Yes, MethodOID: None, CollectionExceptionConditionOID: None}<br>{ItemOID: I.16, OrderNumber: None, Mandatory: Yes, MethodOID: None, CollectionExceptionConditionOID: None}<br>{ItemOID: I.17, OrderNumber: None, Mandatory: Yes, MethodOID: None, CollectionExceptionConditionOID: None}<br>{ItemOID: I.18, OrderNumber: None, Mandatory: Yes, MethodOID: None, CollectionExceptionConditionOID: None}<br>{ItemOID: I.19, OrderNumber: None, Mandatory: Yes, MethodOID: None, CollectionExceptionConditionOID: None}<br>{ItemOID: I.20, OrderNumber: None, Mandatory: Yes, MethodOID: None, CollectionExceptionConditionOID: None}<br>{ItemOID: I.21, OrderNumber: None, Mandatory: Yes, MethodOID: None, CollectionExceptionConditionOID: None}<br>{ItemOID: I.22, OrderNumber: None, Mandatory: Yes, MethodOID: None, CollectionExceptionConditionOID: None}<br>{ItemOID: I.23, OrderNumber: None, Mandatory: Yes, MethodOID: None, CollectionExceptionConditionOID: None}<br>{ItemOID: I.24, OrderNumber: None, Mandatory: Yes, MethodOID: None, CollectionExceptionConditionOID: None}<br>{ItemOID: I.25, OrderNumber: None, Mandatory: Yes, MethodOID: None, CollectionExceptionConditionOID: None}<br>{ItemOID: I.26, OrderNumber: None, Mandatory: Yes, MethodOID: None, CollectionExceptionConditionOID: None}<br>{ItemOID: I.27, OrderNumber: None, Mandatory: Yes, MethodOID: None, CollectionExceptionConditionOID: None}<br>{ItemOID: I.28, OrderNumber: None, Mandatory: Yes, MethodOID: None, CollectionExceptionConditionOID: None}</td>
+            <td></td>
+        </tr>
+        <tr>
+            <td>IG.4</td>
+            <td>Gesamteinschätzung</td>
+            <td>No</td>
+            <td>None</td>
+            <td>None</td>
+            <td>Bitte treffen Sie eine allgemeine Einschätzung über die letzte Woche (1 = sehr schlecht, 7 = ausgezeichnet)</td>
+            <td>F.1</td>
+            <td>{ItemOID: I.29, OrderNumber: None, Mandatory: Yes, MethodOID: None, CollectionExceptionConditionOID: None}<br>{ItemOID: I.30, OrderNumber: None, Mandatory: Yes, MethodOID: None, CollectionExceptionConditionOID: None}</td>
+            <td></td>
+        </tr>
+        <tr>
+            <td>IG.2</td>
+            <td>Aktuell</td>
+            <td>No</td>
+            <td>None</td>
+            <td>None</td>
+            <td>Aktuell</td>
+            <td>F.1</td>
+            <td>{ItemOID: I.1, OrderNumber: None, Mandatory: Yes, MethodOID: None, CollectionExceptionConditionOID: None}<br>{ItemOID: I.2, OrderNumber: None, Mandatory: Yes, MethodOID: None, CollectionExceptionConditionOID: None}<br>{ItemOID: I.3, OrderNumber: None, Mandatory: Yes, MethodOID: None, CollectionExceptionConditionOID: None}<br>{ItemOID: I.4, OrderNumber: None, Mandatory: Yes, MethodOID: None, CollectionExceptionConditionOID: None}<br>{ItemOID: I.5, OrderNumber: None, Mandatory: Yes, MethodOID: None, CollectionExceptionConditionOID: None}</td>
+            <td></td>
+        </tr>
+        <tr>
+            <td>IG.8</td>
+            <td>Symptome_Frequenz</td>
+            <td>No</td>
+            <td>None</td>
+            <td>None</td>
+            <td>Wie **_häufig_** hatten Sie folgende Beschwerden?</td>
+            <td>F.3</td>
+            <td>{ItemOID: I.51, OrderNumber: None, Mandatory: Yes, MethodOID: None, CollectionExceptionConditionOID: None}<br>{ItemOID: I.52, OrderNumber: None, Mandatory: Yes, MethodOID: None, CollectionExceptionConditionOID: None}<br>{ItemOID: I.53, OrderNumber: None, Mandatory: Yes, MethodOID: None, CollectionExceptionConditionOID: None}<br>{ItemOID: I.54, OrderNumber: None, Mandatory: Yes, MethodOID: None, CollectionExceptionConditionOID: None}<br>{ItemOID: I.55, OrderNumber: None, Mandatory: Yes, MethodOID: None, CollectionExceptionConditionOID: None}<br>{ItemOID: I.56, OrderNumber: None, Mandatory: Yes, MethodOID: None, CollectionExceptionConditionOID: None}<br>{ItemOID: I.57, OrderNumber: None, Mandatory: Yes, MethodOID: None, CollectionExceptionConditionOID: None}</td>
+            <td></td>
+        </tr>
+        <tr>
+            <td>IG.12</td>
+            <td>Symptome_Frequenz</td>
+            <td>No</td>
+            <td>None</td>
+            <td>None</td>
+            <td>Wie **_häufig_** hatten Sie folgende Beschwerden?</td>
+            <td>F.4</td>
+            <td>{ItemOID: I.51, OrderNumber: None, Mandatory: Yes, MethodOID: None, CollectionExceptionConditionOID: None}<br>{ItemOID: I.52, OrderNumber: None, Mandatory: Yes, MethodOID: None, CollectionExceptionConditionOID: None}<br>{ItemOID: I.53, OrderNumber: None, Mandatory: Yes, MethodOID: None, CollectionExceptionConditionOID: None}<br>{ItemOID: I.54, OrderNumber: None, Mandatory: Yes, MethodOID: None, CollectionExceptionConditionOID: None}<br>{ItemOID: I.55, OrderNumber: None, Mandatory: Yes, MethodOID: None, CollectionExceptionConditionOID: None}<br>{ItemOID: I.56, OrderNumber: None, Mandatory: Yes, MethodOID: None, CollectionExceptionConditionOID: None}<br>{ItemOID: I.57, OrderNumber: None, Mandatory: Yes, MethodOID: None, CollectionExceptionConditionOID: None}</td>
+            <td></td>
+        </tr>
+        <tr>
+            <td>IG.9</td>
+            <td>Symptome_Intensität</td>
+            <td>No</td>
+            <td>None</td>
+            <td>None</td>
+            <td>Wie **_stark_** waren folgende Beschwerden **_im schlimmsten Fall_**?</td>
+            <td>F.3</td>
+            <td>{ItemOID: I.58, OrderNumber: None, Mandatory: Yes, MethodOID: None, CollectionExceptionConditionOID: None}<br>{ItemOID: I.59, OrderNumber: None, Mandatory: Yes, MethodOID: None, CollectionExceptionConditionOID: None}<br>{ItemOID: I.60, OrderNumber: None, Mandatory: Yes, MethodOID: None, CollectionExceptionConditionOID: C.1}<br>{ItemOID: I.61, OrderNumber: None, Mandatory: Yes, MethodOID: None, CollectionExceptionConditionOID: C.2}<br>{ItemOID: I.62, OrderNumber: None, Mandatory: Yes, MethodOID: None, CollectionExceptionConditionOID: None}<br>{ItemOID: I.63, OrderNumber: None, Mandatory: Yes, MethodOID: None, CollectionExceptionConditionOID: C.3}<br>{ItemOID: I.64, OrderNumber: None, Mandatory: Yes, MethodOID: None, CollectionExceptionConditionOID: C.4}<br>{ItemOID: I.65, OrderNumber: None, Mandatory: Yes, MethodOID: None, CollectionExceptionConditionOID: None}<br>{ItemOID: I.66, OrderNumber: None, Mandatory: Yes, MethodOID: None, CollectionExceptionConditionOID: C.5}<br>{ItemOID: I.67, OrderNumber: None, Mandatory: Yes, MethodOID: None, CollectionExceptionConditionOID: None}<br>{ItemOID: I.68, OrderNumber: None, Mandatory: Yes, MethodOID: None, CollectionExceptionConditionOID: C.6}</td>
+            <td></td>
+        </tr>
+        <tr>
+            <td>IG.13</td>
+            <td>Symptome_Intensität</td>
+            <td>No</td>
+            <td>None</td>
+            <td>None</td>
+            <td>Wie **_stark_** waren folgende Beschwerden **_im schlimmsten Fall_**?</td>
+            <td>F.4</td>
+            <td>{ItemOID: I.58, OrderNumber: None, Mandatory: Yes, MethodOID: None, CollectionExceptionConditionOID: None}<br>{ItemOID: I.59, OrderNumber: None, Mandatory: Yes, MethodOID: None, CollectionExceptionConditionOID: None}<br>{ItemOID: I.60, OrderNumber: None, Mandatory: Yes, MethodOID: None, CollectionExceptionConditionOID: C.12}<br>{ItemOID: I.61, OrderNumber: None, Mandatory: Yes, MethodOID: None, CollectionExceptionConditionOID: C.13}<br>{ItemOID: I.62, OrderNumber: None, Mandatory: Yes, MethodOID: None, CollectionExceptionConditionOID: None}<br>{ItemOID: I.63, OrderNumber: None, Mandatory: Yes, MethodOID: None, CollectionExceptionConditionOID: C.14}<br>{ItemOID: I.64, OrderNumber: None, Mandatory: Yes, MethodOID: None, CollectionExceptionConditionOID: C.15}<br>{ItemOID: I.65, OrderNumber: None, Mandatory: Yes, MethodOID: None, CollectionExceptionConditionOID: None}<br>{ItemOID: I.66, OrderNumber: None, Mandatory: Yes, MethodOID: None, CollectionExceptionConditionOID: C.16}<br>{ItemOID: I.67, OrderNumber: None, Mandatory: Yes, MethodOID: None, CollectionExceptionConditionOID: None}<br>{ItemOID: I.68, OrderNumber: None, Mandatory: Yes, MethodOID: None, CollectionExceptionConditionOID: C.17}</td>
+            <td></td>
+        </tr>
+        <tr>
+            <td>IG.10</td>
+            <td>Symptome_Beeinträchtigung</td>
+            <td>No</td>
+            <td>None</td>
+            <td>None</td>
+            <td>Wie sehr haben Sie folgende Beschwerden in ihren täglichen Aktivitäten **_gestört_**?</td>
+            <td>F.3</td>
+            <td>{ItemOID: I.69, OrderNumber: None, Mandatory: Yes, MethodOID: None, CollectionExceptionConditionOID: C.7}<br>{ItemOID: I.70, OrderNumber: None, Mandatory: Yes, MethodOID: None, CollectionExceptionConditionOID: C.8}<br>{ItemOID: I.71, OrderNumber: None, Mandatory: Yes, MethodOID: None, CollectionExceptionConditionOID: C.9}<br>{ItemOID: I.72, OrderNumber: None, Mandatory: Yes, MethodOID: None, CollectionExceptionConditionOID: C.3}<br>{ItemOID: I.73, OrderNumber: None, Mandatory: Yes, MethodOID: None, CollectionExceptionConditionOID: C.10}<br>{ItemOID: I.74, OrderNumber: None, Mandatory: Yes, MethodOID: None, CollectionExceptionConditionOID: C.5}<br>{ItemOID: I.75, OrderNumber: None, Mandatory: Yes, MethodOID: None, CollectionExceptionConditionOID: C.11}</td>
+            <td></td>
+        </tr>
+        <tr>
+            <td>IG.14</td>
+            <td>Symptome_Beeinträchtigung</td>
+            <td>No</td>
+            <td>None</td>
+            <td>None</td>
+            <td>Wie sehr haben Sie folgende Beschwerden in ihren täglichen Aktivitäten **_gestört_**?</td>
+            <td>F.4</td>
+            <td>{ItemOID: I.69, OrderNumber: None, Mandatory: Yes, MethodOID: None, CollectionExceptionConditionOID: C.18}<br>{ItemOID: I.70, OrderNumber: None, Mandatory: Yes, MethodOID: None, CollectionExceptionConditionOID: C.19}<br>{ItemOID: I.71, OrderNumber: None, Mandatory: Yes, MethodOID: None, CollectionExceptionConditionOID: C.20}<br>{ItemOID: I.72, OrderNumber: None, Mandatory: Yes, MethodOID: None, CollectionExceptionConditionOID: C.14}<br>{ItemOID: I.73, OrderNumber: None, Mandatory: Yes, MethodOID: None, CollectionExceptionConditionOID: C.21}<br>{ItemOID: I.74, OrderNumber: None, Mandatory: Yes, MethodOID: None, CollectionExceptionConditionOID: C.16}<br>{ItemOID: I.75, OrderNumber: None, Mandatory: Yes, MethodOID: None, CollectionExceptionConditionOID: C.22}</td>
+            <td></td>
+        </tr>
+        <tr>
+            <td>IG.15</td>
+            <td>Datum</td>
+            <td>No</td>
+            <td>None</td>
+            <td>None</td>
+            <td>Datum</td>
+            <td>F.0</td>
+            <td>{ItemOID: I.76, OrderNumber: None, Mandatory: Yes, MethodOID: None, CollectionExceptionConditionOID: None}</td>
+            <td></td>
+        </tr>
+        <tr>
+            <td>IG.16</td>
+            <td>Aktuelle Situation</td>
+            <td>No</td>
+            <td>None</td>
+            <td>None</td>
+            <td>aktuelle Situation</td>
+            <td>F.0</td>
+            <td>{ItemOID: I.77, OrderNumber: None, Mandatory: Yes, MethodOID: None, CollectionExceptionConditionOID: None}<br>{ItemOID: I.78, OrderNumber: None, Mandatory: Yes, MethodOID: None, CollectionExceptionConditionOID: C.23}</td>
+            <td></td>
+        </tr>
+        <tr>
+            <td>IG.17</td>
+            <td>QoL</td>
+            <td>No</td>
+            <td>None</td>
+            <td>None</td>
+            <td>Global health status / QoL</td>
+            <td>F.1</td>
+            <td>{ItemOID: I.79, OrderNumber: None, Mandatory: No, MethodOID: M.2, CollectionExceptionConditionOID: None}</td>
+            <td>Context: openedc-settings, Name: {&quot;OpenEDC&quot;:{&quot;no-survey&quot;:true}}</td>
+        </tr>
+        <tr>
+            <td>IG.18</td>
+            <td>Functional_scales</td>
+            <td>No</td>
+            <td>None</td>
+            <td>None</td>
+            <td>Functional scales</td>
+            <td>F.1</td>
+            <td>{ItemOID: I.80, OrderNumber: None, Mandatory: No, MethodOID: M.3, CollectionExceptionConditionOID: None}<br>{ItemOID: I.81, OrderNumber: None, Mandatory: No, MethodOID: M.4, CollectionExceptionConditionOID: None}<br>{ItemOID: I.82, OrderNumber: None, Mandatory: No, MethodOID: M.5, CollectionExceptionConditionOID: None}<br>{ItemOID: I.83, OrderNumber: None, Mandatory: No, MethodOID: M.6, CollectionExceptionConditionOID: None}<br>{ItemOID: I.84, OrderNumber: None, Mandatory: No, MethodOID: M.7, CollectionExceptionConditionOID: None}</td>
+            <td>Context: openedc-settings, Name: {&quot;OpenEDC&quot;:{&quot;no-survey&quot;:true}}</td>
+        </tr>
+        <tr>
+            <td>IG.19</td>
+            <td>Symptom_scales</td>
+            <td>No</td>
+            <td>None</td>
+            <td>None</td>
+            <td>Symptom scales</td>
+            <td>F.1</td>
+            <td>{ItemOID: I.85, OrderNumber: None, Mandatory: No, MethodOID: M.8, CollectionExceptionConditionOID: None}<br>{ItemOID: I.86, OrderNumber: None, Mandatory: No, MethodOID: M.9, CollectionExceptionConditionOID: None}<br>{ItemOID: I.87, OrderNumber: None, Mandatory: No, MethodOID: M.10, CollectionExceptionConditionOID: None}<br>{ItemOID: I.88, OrderNumber: None, Mandatory: No, MethodOID: M.11, CollectionExceptionConditionOID: None}<br>{ItemOID: I.89, OrderNumber: None, Mandatory: No, MethodOID: M.12, CollectionExceptionConditionOID: None}<br>{ItemOID: I.90, OrderNumber: None, Mandatory: No, MethodOID: M.13, CollectionExceptionConditionOID: None}<br>{ItemOID: I.91, OrderNumber: None, Mandatory: No, MethodOID: M.14, CollectionExceptionConditionOID: None}<br>{ItemOID: I.92, OrderNumber: None, Mandatory: No, MethodOID: M.15, CollectionExceptionConditionOID: None}<br>{ItemOID: I.93, OrderNumber: None, Mandatory: No, MethodOID: M.16, CollectionExceptionConditionOID: None}</td>
+            <td>Context: openedc-settings, Name: {&quot;OpenEDC&quot;:{&quot;no-survey&quot;:true}}</td>
+        </tr>
+        <tr>
+            <td>IG.20</td>
+            <td>Symptom_scales</td>
+            <td>No</td>
+            <td>None</td>
+            <td>None</td>
+            <td>Symptom scales</td>
+            <td>F.2</td>
+            <td>{ItemOID: I.94, OrderNumber: None, Mandatory: No, MethodOID: M.17, CollectionExceptionConditionOID: None}<br>{ItemOID: I.95a, OrderNumber: None, Mandatory: No, MethodOID: M.18, CollectionExceptionConditionOID: C.26}<br>{ItemOID: I.95b, OrderNumber: None, Mandatory: No, MethodOID: M.21, CollectionExceptionConditionOID: CD.1}</td>
+            <td>Context: openedc-settings, Name: {&quot;OpenEDC&quot;:{&quot;no-survey&quot;:true}}</td>
+        </tr>
+        <tr>
+            <td>IG.21</td>
+            <td>Functional_scales</td>
+            <td>No</td>
+            <td>None</td>
+            <td>None</td>
+            <td>Functional scales</td>
+            <td>F.2</td>
+            <td>{ItemOID: I.96, OrderNumber: None, Mandatory: No, MethodOID: M.19, CollectionExceptionConditionOID: None}<br>{ItemOID: I.97, OrderNumber: None, Mandatory: No, MethodOID: M.20, CollectionExceptionConditionOID: None}</td>
+            <td>Context: openedc-settings, Name: {&quot;OpenEDC&quot;:{&quot;no-survey&quot;:true}}</td>
         </tr>
     </tbody>
 </table>
@@ -126,106 +440,1738 @@
     </thead>
     <tbody>
         <tr>
+            <td>I.51</td>
+            <td>Q.3a</td>
+            <td>text</td>
+            <td>None</td>
+            <td>None</td>
+            <td>NAUSEA</td>
+            <td>-</td>
+            <td>-</td>
+            <td>F.4</td>
+            <td>IG.12</td>
+            <td>None</td>
+            <td>Yes</td>
+            <td>CL.90</td>
+            <td>None</td>
+            <td>None</td>
+        </tr>
+        <tr>
+            <td>I.60</td>
+            <td>Q.3b</td>
+            <td>text</td>
+            <td>None</td>
+            <td>None</td>
+            <td>NAUSEA</td>
+            <td>-</td>
+            <td>-</td>
+            <td>F.4</td>
+            <td>IG.13</td>
+            <td>None</td>
+            <td>Yes</td>
+            <td>CL.97</td>
+            <td>None</td>
+            <td>C.12</td>
+        </tr>
+        <tr>
+            <td>I.52</td>
+            <td>Q.4a</td>
+            <td>text</td>
+            <td>None</td>
+            <td>None</td>
+            <td>ERBRECHEN</td>
+            <td>-</td>
+            <td>-</td>
+            <td>F.4</td>
+            <td>IG.12</td>
+            <td>None</td>
+            <td>Yes</td>
+            <td>CL.90</td>
+            <td>None</td>
+            <td>None</td>
+        </tr>
+        <tr>
+            <td>I.61</td>
+            <td>Q.4b</td>
+            <td>text</td>
+            <td>None</td>
+            <td>None</td>
+            <td>ERBRECHEN</td>
+            <td>-</td>
+            <td>-</td>
+            <td>F.4</td>
+            <td>IG.13</td>
+            <td>None</td>
+            <td>Yes</td>
+            <td>CL.97</td>
+            <td>None</td>
+            <td>C.13</td>
+        </tr>
+        <tr>
+            <td>I.53</td>
+            <td>Q.5a</td>
+            <td>text</td>
+            <td>None</td>
+            <td>None</td>
+            <td>DURCHFALL</td>
+            <td>-</td>
+            <td>-</td>
+            <td>F.4</td>
+            <td>IG.12</td>
+            <td>None</td>
+            <td>Yes</td>
+            <td>CL.90</td>
+            <td>None</td>
+            <td>None</td>
+        </tr>
+        <tr>
+            <td>I.59</td>
+            <td>Q.2a</td>
+            <td>text</td>
+            <td>None</td>
+            <td>None</td>
+            <td>APPETITMANGEL</td>
+            <td>-</td>
+            <td>-</td>
+            <td>F.4</td>
+            <td>IG.13</td>
+            <td>None</td>
+            <td>Yes</td>
+            <td>CL.97</td>
+            <td>None</td>
+            <td>None</td>
+        </tr>
+        <tr>
+            <td>I.70</td>
+            <td>Q.2b</td>
+            <td>text</td>
+            <td>None</td>
+            <td>None</td>
+            <td>APPETITMANGEL</td>
+            <td>-</td>
+            <td>-</td>
+            <td>F.4</td>
+            <td>IG.14</td>
+            <td>None</td>
+            <td>Yes</td>
+            <td>CL.112</td>
+            <td>None</td>
+            <td>C.19</td>
+        </tr>
+        <tr>
+            <td>I.67</td>
+            <td>Q.11a</td>
+            <td>text</td>
+            <td>None</td>
+            <td>None</td>
+            <td>MÜDIGKEIT, ERSCHÖPFUNG ODER FEHLENDE ENERGIE</td>
+            <td>-</td>
+            <td>-</td>
+            <td>F.4</td>
+            <td>IG.13</td>
+            <td>None</td>
+            <td>Yes</td>
+            <td>CL.97</td>
+            <td>None</td>
+            <td>None</td>
+        </tr>
+        <tr>
+            <td>I.75</td>
+            <td>Q.11b</td>
+            <td>text</td>
+            <td>None</td>
+            <td>None</td>
+            <td>MÜDIGKEIT, ERSCHÖPFUNG ODER FEHLENDE ENERGIE</td>
+            <td>-</td>
+            <td>-</td>
+            <td>F.4</td>
+            <td>IG.14</td>
+            <td>None</td>
+            <td>Yes</td>
+            <td>CL.112</td>
+            <td>None</td>
+            <td>C.22</td>
+        </tr>
+        <tr>
+            <td>I.62</td>
+            <td>Q.6a</td>
+            <td>text</td>
+            <td>None</td>
+            <td>None</td>
+            <td>KURZATMIGKEIT</td>
+            <td>-</td>
+            <td>-</td>
+            <td>F.4</td>
+            <td>IG.13</td>
+            <td>None</td>
+            <td>Yes</td>
+            <td>CL.97</td>
+            <td>None</td>
+            <td>None</td>
+        </tr>
+        <tr>
+            <td>I.71</td>
+            <td>Q.6b</td>
+            <td>text</td>
+            <td>None</td>
+            <td>None</td>
+            <td>KURZATMIGKEIT</td>
+            <td>-</td>
+            <td>-</td>
+            <td>F.4</td>
+            <td>IG.14</td>
+            <td>None</td>
+            <td>Yes</td>
+            <td>CL.112</td>
+            <td>None</td>
+            <td>C.20</td>
+        </tr>
+        <tr>
+            <td>I.54</td>
+            <td>Q.7a</td>
+            <td>text</td>
+            <td>None</td>
+            <td>None</td>
+            <td>GESCHWOLLENE ARME ODER BEINE</td>
+            <td>-</td>
+            <td>-</td>
+            <td>F.4</td>
+            <td>IG.12</td>
+            <td>None</td>
+            <td>Yes</td>
+            <td>CL.90</td>
+            <td>None</td>
+            <td>None</td>
+        </tr>
+        <tr>
+            <td>I.63</td>
+            <td>Q.7b</td>
+            <td>text</td>
+            <td>None</td>
+            <td>None</td>
+            <td>GESCHWOLLENE ARME ODER BEINE</td>
+            <td>-</td>
+            <td>-</td>
+            <td>F.4</td>
+            <td>IG.13</td>
+            <td>None</td>
+            <td>Yes</td>
+            <td>CL.97</td>
+            <td>None</td>
+            <td>C.14</td>
+        </tr>
+        <tr>
+            <td>I.72</td>
+            <td>Q.7c</td>
+            <td>text</td>
+            <td>None</td>
+            <td>None</td>
+            <td>GESCHWOLLENE ARME ODER BEINE</td>
+            <td>-</td>
+            <td>-</td>
+            <td>F.4</td>
+            <td>IG.14</td>
+            <td>None</td>
+            <td>Yes</td>
+            <td>CL.112</td>
+            <td>None</td>
+            <td>C.14</td>
+        </tr>
+        <tr>
+            <td>I.65</td>
+            <td>Q.9a</td>
+            <td>text</td>
+            <td>None</td>
+            <td>None</td>
+            <td>TAUBHEIT ODER KRIBBELN IN HÄNDEN ODER FÜSSEN</td>
+            <td>-</td>
+            <td>-</td>
+            <td>F.4</td>
+            <td>IG.13</td>
+            <td>None</td>
+            <td>Yes</td>
+            <td>CL.97</td>
+            <td>None</td>
+            <td>None</td>
+        </tr>
+        <tr>
+            <td>I.73</td>
+            <td>Q.9b</td>
+            <td>text</td>
+            <td>None</td>
+            <td>None</td>
+            <td>TAUBHEIT ODER KRIBBELN IN HÄNDEN ODER FÜSSEN</td>
+            <td>-</td>
+            <td>-</td>
+            <td>F.4</td>
+            <td>IG.14</td>
+            <td>None</td>
+            <td>Yes</td>
+            <td>CL.112</td>
+            <td>None</td>
+            <td>C.21</td>
+        </tr>
+        <tr>
+            <td>I.58</td>
+            <td>Q.1a</td>
+            <td>text</td>
+            <td>None</td>
+            <td>None</td>
+            <td>WUNDE ODER OFFENE STELLEN IN MUND ODER HALS</td>
+            <td>-</td>
+            <td>-</td>
+            <td>F.4</td>
+            <td>IG.13</td>
+            <td>None</td>
+            <td>Yes</td>
+            <td>CL.97</td>
+            <td>None</td>
+            <td>None</td>
+        </tr>
+        <tr>
+            <td>I.69</td>
+            <td>Q.1b</td>
+            <td>text</td>
+            <td>None</td>
+            <td>None</td>
+            <td>WUNDE ODER OFFENE STELLEN IN MUND ODER HALS</td>
+            <td>-</td>
+            <td>-</td>
+            <td>F.4</td>
+            <td>IG.14</td>
+            <td>None</td>
+            <td>Yes</td>
+            <td>CL.112</td>
+            <td>None</td>
+            <td>C.18</td>
+        </tr>
+        <tr>
+            <td>I.55</td>
+            <td>Q.8a</td>
+            <td>text</td>
+            <td>None</td>
+            <td>None</td>
+            <td>HERZKLOPFEN, HERZRASEN ODER EINEN UNREGELMÄSSIGEN PULS</td>
+            <td>-</td>
+            <td>-</td>
+            <td>F.4</td>
+            <td>IG.12</td>
+            <td>None</td>
+            <td>Yes</td>
+            <td>CL.90</td>
+            <td>None</td>
+            <td>None</td>
+        </tr>
+        <tr>
+            <td>I.64</td>
+            <td>Q.8b</td>
+            <td>text</td>
+            <td>None</td>
+            <td>None</td>
+            <td>HERZKLOPFEN, HERZRASEN ODER UNREGELMÄSSIGER PULS</td>
+            <td>-</td>
+            <td>-</td>
+            <td>F.4</td>
+            <td>IG.13</td>
+            <td>None</td>
+            <td>Yes</td>
+            <td>CL.97</td>
+            <td>None</td>
+            <td>C.15</td>
+        </tr>
+        <tr>
+            <td>I.57</td>
+            <td>Q.12a</td>
+            <td>text</td>
+            <td>None</td>
+            <td>None</td>
+            <td>SCHÜTTELFROST</td>
+            <td>-</td>
+            <td>-</td>
+            <td>F.4</td>
+            <td>IG.12</td>
+            <td>None</td>
+            <td>Yes</td>
+            <td>CL.90</td>
+            <td>None</td>
+            <td>None</td>
+        </tr>
+        <tr>
+            <td>I.68</td>
+            <td>Q.12b</td>
+            <td>text</td>
+            <td>None</td>
+            <td>None</td>
+            <td>SCHÜTTELFROST</td>
+            <td>-</td>
+            <td>-</td>
+            <td>F.4</td>
+            <td>IG.13</td>
+            <td>None</td>
+            <td>Yes</td>
+            <td>CL.97</td>
+            <td>None</td>
+            <td>C.17</td>
+        </tr>
+        <tr>
+            <td>I.56</td>
+            <td>Q.10a</td>
+            <td>text</td>
+            <td>None</td>
+            <td>None</td>
+            <td>SCHMERZEN</td>
+            <td>-</td>
+            <td>-</td>
+            <td>F.4</td>
+            <td>IG.12</td>
+            <td>None</td>
+            <td>Yes</td>
+            <td>CL.90</td>
+            <td>None</td>
+            <td>None</td>
+        </tr>
+        <tr>
+            <td>I.66</td>
+            <td>Q.10b</td>
+            <td>text</td>
+            <td>None</td>
+            <td>None</td>
+            <td>SCHMERZEN</td>
+            <td>-</td>
+            <td>-</td>
+            <td>F.4</td>
+            <td>IG.13</td>
+            <td>None</td>
+            <td>Yes</td>
+            <td>CL.97</td>
+            <td>None</td>
+            <td>C.16</td>
+        </tr>
+        <tr>
+            <td>I.74</td>
+            <td>Q.10c</td>
+            <td>text</td>
+            <td>None</td>
+            <td>None</td>
+            <td>SCHMERZEN</td>
+            <td>-</td>
+            <td>-</td>
+            <td>F.4</td>
+            <td>IG.14</td>
+            <td>None</td>
+            <td>Yes</td>
+            <td>CL.112</td>
+            <td>None</td>
+            <td>C.16</td>
+        </tr>
+        <tr>
+            <td>I.H4</td>
+            <td>Neue Frage</td>
+            <td>string</td>
+            <td>None</td>
+            <td>None</td>
+            <td>All diese Fragen beziehen sich auf die *_vergangenen 24 Stunden_*</td>
+            <td>-</td>
+            <td>-</td>
+            <td>F.4</td>
+            <td>IG.11</td>
+            <td>None</td>
+            <td>No</td>
+            <td>-</td>
+            <td>M.1</td>
+            <td>None</td>
+        </tr>
+        <tr>
+            <td>I.H3</td>
+            <td>Hinweis</td>
+            <td>string</td>
+            <td>None</td>
+            <td>None</td>
+            <td>All diese Fragen beziehen sich auf den *_vergangenen Monat_*</td>
+            <td>-</td>
+            <td>-</td>
+            <td>F.3</td>
+            <td>IG.7</td>
+            <td>None</td>
+            <td>No</td>
+            <td>-</td>
+            <td>M.1</td>
+            <td>None</td>
+        </tr>
+        <tr>
+            <td>I.H2</td>
+            <td>Hinweis</td>
+            <td>string</td>
+            <td>None</td>
+            <td>None</td>
+            <td>Patienten berichten manchmal die nachfolgend beschriebenen Symptome oder Probleme. Bitte beschreiben Sie, wie stark Sie diese Symptome oder Probleme _während der letzten Woche_ empfunden haben.</td>
+            <td>-</td>
+            <td>-</td>
+            <td>F.2</td>
+            <td>IG.5</td>
+            <td>None</td>
+            <td>No</td>
+            <td>-</td>
+            <td>M.1</td>
+            <td>None</td>
+        </tr>
+        <tr>
+            <td>I.H1</td>
+            <td>Hinweis</td>
+            <td>string</td>
+            <td>None</td>
+            <td>None</td>
+            <td>Wir sind an einigen Angaben interessiert, die Sie und Ihre Gesundheit betreffen. Es gibt keine „richtigen“ oder „falschen“ Antworten. Ihre Angaben werden streng vertraulich behandelt.</td>
+            <td>-</td>
+            <td>-</td>
+            <td>F.0</td>
+            <td>IG.1</td>
+            <td>None</td>
+            <td>No</td>
+            <td>-</td>
+            <td>M.1</td>
+            <td>None</td>
+        </tr>
+        <tr>
             <td>I.1</td>
-            <td>Lately cheerful</td>
+            <td>EORTC-Q1</td>
             <td>integer</td>
             <td>None</td>
             <td>None</td>
-            <td>I have felt cheerful and in good spirits</td>
+            <td>Bereitet es Ihnen Schwierigkeiten, sich körperlich anzustrengen (z. B. eine schwere Einkaufstasche oder einen Koffer zu tragen)?</td>
             <td>-</td>
             <td>-</td>
             <td>F.1</td>
-            <td>IG.1</td>
-            <td>1</td>
+            <td>IG.2</td>
+            <td>None</td>
+            <td>Yes</td>
+            <td>CL.6</td>
+            <td>None</td>
+            <td>None</td>
+        </tr>
+        <tr>
+            <td>I.2</td>
+            <td>EORTC-Q2</td>
+            <td>integer</td>
+            <td>None</td>
+            <td>None</td>
+            <td>Bereitet es Ihnen Schwierigkeiten, einen *_längeren_* Spaziergang zu machen?</td>
+            <td>-</td>
+            <td>-</td>
+            <td>F.1</td>
+            <td>IG.2</td>
+            <td>None</td>
+            <td>Yes</td>
+            <td>CL.6</td>
+            <td>None</td>
+            <td>None</td>
+        </tr>
+        <tr>
+            <td>I.3</td>
+            <td>EORTC-Q3</td>
+            <td>integer</td>
+            <td>None</td>
+            <td>None</td>
+            <td>Bereitet es Ihnen Schwierigkeiten, eine *_kurze_*<br>Strecke außer Haus zu gehen?</td>
+            <td>-</td>
+            <td>-</td>
+            <td>F.1</td>
+            <td>IG.2</td>
+            <td>None</td>
+            <td>Yes</td>
+            <td>CL.6</td>
+            <td>None</td>
+            <td>None</td>
+        </tr>
+        <tr>
+            <td>I.4</td>
+            <td>EORTC-Q4</td>
+            <td>integer</td>
+            <td>None</td>
+            <td>None</td>
+            <td>Müssen Sie tagsüber im Bett liegen oder in einem Sessel sitzen?</td>
+            <td>-</td>
+            <td>-</td>
+            <td>F.1</td>
+            <td>IG.2</td>
+            <td>None</td>
+            <td>Yes</td>
+            <td>CL.6</td>
+            <td>None</td>
+            <td>None</td>
+        </tr>
+        <tr>
+            <td>I.5</td>
+            <td>EORTC-Q5</td>
+            <td>integer</td>
+            <td>None</td>
+            <td>None</td>
+            <td>Brauchen Sie Hilfe beim Essen, Anziehen, Waschen<br>oder Benutzen der Toilette?</td>
+            <td>-</td>
+            <td>-</td>
+            <td>F.1</td>
+            <td>IG.2</td>
+            <td>None</td>
+            <td>Yes</td>
+            <td>CL.6</td>
+            <td>None</td>
+            <td>None</td>
+        </tr>
+        <tr>
+            <td>I.6</td>
+            <td>EORTC-Q6</td>
+            <td>integer</td>
+            <td>None</td>
+            <td>None</td>
+            <td>Waren Sie bei Ihrer Arbeit oder bei anderen tagtäglichen Beschäftigungen eingeschränkt?</td>
+            <td>-</td>
+            <td>-</td>
+            <td>F.1</td>
+            <td>IG.3</td>
+            <td>None</td>
+            <td>Yes</td>
+            <td>CL.6</td>
+            <td>None</td>
+            <td>None</td>
+        </tr>
+        <tr>
+            <td>I.7</td>
+            <td>EORTC-Q7</td>
+            <td>integer</td>
+            <td>None</td>
+            <td>None</td>
+            <td>Waren Sie bei Ihren Hobbys oder anderen Freizeitbeschäftigungen eingeschränkt?</td>
+            <td>-</td>
+            <td>-</td>
+            <td>F.1</td>
+            <td>IG.3</td>
+            <td>None</td>
+            <td>Yes</td>
+            <td>CL.6</td>
+            <td>None</td>
+            <td>None</td>
+        </tr>
+        <tr>
+            <td>I.8</td>
+            <td>EORTC-Q8</td>
+            <td>integer</td>
+            <td>None</td>
+            <td>None</td>
+            <td>Waren Sie kurzatmig?</td>
+            <td>-</td>
+            <td>-</td>
+            <td>F.1</td>
+            <td>IG.3</td>
+            <td>None</td>
+            <td>Yes</td>
+            <td>CL.6</td>
+            <td>None</td>
+            <td>None</td>
+        </tr>
+        <tr>
+            <td>I.9</td>
+            <td>EORTC-Q9</td>
+            <td>integer</td>
+            <td>None</td>
+            <td>None</td>
+            <td>Hatten Sie Schmerzen?</td>
+            <td>-</td>
+            <td>-</td>
+            <td>F.1</td>
+            <td>IG.3</td>
+            <td>None</td>
+            <td>Yes</td>
+            <td>CL.6</td>
+            <td>None</td>
+            <td>None</td>
+        </tr>
+        <tr>
+            <td>I.10</td>
+            <td>EORTC-Q10</td>
+            <td>integer</td>
+            <td>None</td>
+            <td>None</td>
+            <td>Mussten Sie sich ausruhen?</td>
+            <td>-</td>
+            <td>-</td>
+            <td>F.1</td>
+            <td>IG.3</td>
+            <td>None</td>
+            <td>Yes</td>
+            <td>CL.6</td>
+            <td>None</td>
+            <td>None</td>
+        </tr>
+        <tr>
+            <td>I.11</td>
+            <td>EORTC-Q11</td>
+            <td>integer</td>
+            <td>None</td>
+            <td>None</td>
+            <td>Hatten Sie Schlafstörungen?</td>
+            <td>-</td>
+            <td>-</td>
+            <td>F.1</td>
+            <td>IG.3</td>
+            <td>None</td>
+            <td>Yes</td>
+            <td>CL.6</td>
+            <td>None</td>
+            <td>None</td>
+        </tr>
+        <tr>
+            <td>I.12</td>
+            <td>EORTC-Q12</td>
+            <td>integer</td>
+            <td>None</td>
+            <td>None</td>
+            <td>Fühlten Sie sich schwach?</td>
+            <td>-</td>
+            <td>-</td>
+            <td>F.1</td>
+            <td>IG.3</td>
+            <td>None</td>
+            <td>Yes</td>
+            <td>CL.6</td>
+            <td>None</td>
+            <td>None</td>
+        </tr>
+        <tr>
+            <td>I.13</td>
+            <td>EORTC-Q13</td>
+            <td>integer</td>
+            <td>None</td>
+            <td>None</td>
+            <td>Hatten Sie Appetitmangel?</td>
+            <td>-</td>
+            <td>-</td>
+            <td>F.1</td>
+            <td>IG.3</td>
+            <td>None</td>
+            <td>Yes</td>
+            <td>CL.6</td>
+            <td>None</td>
+            <td>None</td>
+        </tr>
+        <tr>
+            <td>I.14</td>
+            <td>EORTC-Q14</td>
+            <td>integer</td>
+            <td>None</td>
+            <td>None</td>
+            <td>War Ihnen übel?</td>
+            <td>-</td>
+            <td>-</td>
+            <td>F.1</td>
+            <td>IG.3</td>
+            <td>None</td>
+            <td>Yes</td>
+            <td>CL.6</td>
+            <td>None</td>
+            <td>None</td>
+        </tr>
+        <tr>
+            <td>I.15</td>
+            <td>EORTC-Q15</td>
+            <td>integer</td>
+            <td>None</td>
+            <td>None</td>
+            <td>Haben Sie erbrochen?</td>
+            <td>-</td>
+            <td>-</td>
+            <td>F.1</td>
+            <td>IG.3</td>
+            <td>None</td>
+            <td>Yes</td>
+            <td>CL.6</td>
+            <td>None</td>
+            <td>None</td>
+        </tr>
+        <tr>
+            <td>I.16</td>
+            <td>EORTC-Q16</td>
+            <td>integer</td>
+            <td>None</td>
+            <td>None</td>
+            <td>Hatten Sie Verstopfung?</td>
+            <td>-</td>
+            <td>-</td>
+            <td>F.1</td>
+            <td>IG.3</td>
+            <td>None</td>
+            <td>Yes</td>
+            <td>CL.6</td>
+            <td>None</td>
+            <td>None</td>
+        </tr>
+        <tr>
+            <td>I.17</td>
+            <td>EORTC-Q17</td>
+            <td>integer</td>
+            <td>None</td>
+            <td>None</td>
+            <td>Hatten Sie Durchfall?</td>
+            <td>-</td>
+            <td>-</td>
+            <td>F.1</td>
+            <td>IG.3</td>
+            <td>None</td>
+            <td>Yes</td>
+            <td>CL.6</td>
+            <td>None</td>
+            <td>None</td>
+        </tr>
+        <tr>
+            <td>I.18</td>
+            <td>EORTC-Q18</td>
+            <td>integer</td>
+            <td>None</td>
+            <td>None</td>
+            <td>Waren Sie müde?</td>
+            <td>-</td>
+            <td>-</td>
+            <td>F.1</td>
+            <td>IG.3</td>
+            <td>None</td>
+            <td>Yes</td>
+            <td>CL.6</td>
+            <td>None</td>
+            <td>None</td>
+        </tr>
+        <tr>
+            <td>I.19</td>
+            <td>EORTC-Q19</td>
+            <td>integer</td>
+            <td>None</td>
+            <td>None</td>
+            <td>Fühlten Sie sich durch Schmerzen in Ihrem<br>alltäglichen Leben beeinträchtigt?</td>
+            <td>-</td>
+            <td>-</td>
+            <td>F.1</td>
+            <td>IG.3</td>
+            <td>None</td>
+            <td>Yes</td>
+            <td>CL.6</td>
+            <td>None</td>
+            <td>None</td>
+        </tr>
+        <tr>
+            <td>I.20</td>
+            <td>EORTC-Q20</td>
+            <td>integer</td>
+            <td>None</td>
+            <td>None</td>
+            <td>Hatten Sie Schwierigkeiten, sich auf etwas zu konzentrieren, z. B. auf Zeitunglesen oder Fernsehen?</td>
+            <td>-</td>
+            <td>-</td>
+            <td>F.1</td>
+            <td>IG.3</td>
+            <td>None</td>
+            <td>Yes</td>
+            <td>CL.6</td>
+            <td>None</td>
+            <td>None</td>
+        </tr>
+        <tr>
+            <td>I.21</td>
+            <td>EORTC-Q21</td>
+            <td>integer</td>
+            <td>None</td>
+            <td>None</td>
+            <td>Fühlten Sie sich angespannt?</td>
+            <td>-</td>
+            <td>-</td>
+            <td>F.1</td>
+            <td>IG.3</td>
+            <td>None</td>
+            <td>Yes</td>
+            <td>CL.6</td>
+            <td>None</td>
+            <td>None</td>
+        </tr>
+        <tr>
+            <td>I.22</td>
+            <td>EORTC-Q22</td>
+            <td>integer</td>
+            <td>None</td>
+            <td>None</td>
+            <td>Haben Sie sich Sorgen gemacht?</td>
+            <td>-</td>
+            <td>-</td>
+            <td>F.1</td>
+            <td>IG.3</td>
+            <td>None</td>
+            <td>Yes</td>
+            <td>CL.6</td>
+            <td>None</td>
+            <td>None</td>
+        </tr>
+        <tr>
+            <td>I.23</td>
+            <td>EORTC-Q23</td>
+            <td>integer</td>
+            <td>None</td>
+            <td>None</td>
+            <td>Waren Sie reizbar?</td>
+            <td>-</td>
+            <td>-</td>
+            <td>F.1</td>
+            <td>IG.3</td>
+            <td>None</td>
+            <td>Yes</td>
+            <td>CL.6</td>
+            <td>None</td>
+            <td>None</td>
+        </tr>
+        <tr>
+            <td>I.24</td>
+            <td>EORTC-Q24</td>
+            <td>integer</td>
+            <td>None</td>
+            <td>None</td>
+            <td>Fühlten Sie sich niedergeschlagen?</td>
+            <td>-</td>
+            <td>-</td>
+            <td>F.1</td>
+            <td>IG.3</td>
+            <td>None</td>
+            <td>Yes</td>
+            <td>CL.6</td>
+            <td>None</td>
+            <td>None</td>
+        </tr>
+        <tr>
+            <td>I.25</td>
+            <td>EORTC-Q25</td>
+            <td>integer</td>
+            <td>None</td>
+            <td>None</td>
+            <td>Hatten Sie Schwierigkeiten, sich an Dinge zu erinnern?</td>
+            <td>-</td>
+            <td>-</td>
+            <td>F.1</td>
+            <td>IG.3</td>
+            <td>None</td>
+            <td>Yes</td>
+            <td>CL.6</td>
+            <td>None</td>
+            <td>None</td>
+        </tr>
+        <tr>
+            <td>I.26</td>
+            <td>EORTC-Q26</td>
+            <td>integer</td>
+            <td>None</td>
+            <td>None</td>
+            <td>Hat Ihr körperlicher Zustand oder Ihre medizinische<br>Behandlung Ihr *_Familienleben_* beeinträchtigt?</td>
+            <td>-</td>
+            <td>-</td>
+            <td>F.1</td>
+            <td>IG.3</td>
+            <td>None</td>
+            <td>Yes</td>
+            <td>CL.6</td>
+            <td>None</td>
+            <td>None</td>
+        </tr>
+        <tr>
+            <td>I.27</td>
+            <td>EORTC-Q27</td>
+            <td>integer</td>
+            <td>None</td>
+            <td>None</td>
+            <td>Hat Ihr körperlicher Zustand oder Ihre medizinische Behandlung Ihr Zusammensein oder Ihre gemeinsamen Unternehmungen *_mit anderen Menschen_* beeinträchtigt?</td>
+            <td>-</td>
+            <td>-</td>
+            <td>F.1</td>
+            <td>IG.3</td>
+            <td>None</td>
+            <td>Yes</td>
+            <td>CL.6</td>
+            <td>None</td>
+            <td>None</td>
+        </tr>
+        <tr>
+            <td>I.28</td>
+            <td>EORTC-Q28</td>
+            <td>integer</td>
+            <td>None</td>
+            <td>None</td>
+            <td>Hat Ihr körperlicher Zustand oder Ihre medizinische Behandlung für Sie finanzielle Schwierigkeiten mit sich gebracht?</td>
+            <td>-</td>
+            <td>-</td>
+            <td>F.1</td>
+            <td>IG.3</td>
+            <td>None</td>
+            <td>Yes</td>
+            <td>CL.6</td>
+            <td>None</td>
+            <td>None</td>
+        </tr>
+        <tr>
+            <td>I.29</td>
+            <td>EORTC-Q29</td>
+            <td>integer</td>
+            <td>None</td>
+            <td>None</td>
+            <td>Wie würden Sie insgesamt Ihren *_Gesundheitszustand_* während der letzten Woche einschätzen?</td>
+            <td>-</td>
+            <td>-</td>
+            <td>F.1</td>
+            <td>IG.4</td>
+            <td>None</td>
+            <td>Yes</td>
+            <td>CL.39</td>
+            <td>None</td>
+            <td>None</td>
+        </tr>
+        <tr>
+            <td>I.30</td>
+            <td>EORTC-Q30</td>
+            <td>integer</td>
+            <td>None</td>
+            <td>None</td>
+            <td>Wie würden Sie insgesamt Ihre *_Lebensqualität_* während der letzten Woche einschätzen?</td>
+            <td>-</td>
+            <td>-</td>
+            <td>F.1</td>
+            <td>IG.4</td>
+            <td>None</td>
+            <td>Yes</td>
+            <td>CL.39</td>
+            <td>None</td>
+            <td>None</td>
+        </tr>
+        <tr>
+            <td>I.32</td>
+            <td>EORTC-Q32</td>
+            <td>integer</td>
+            <td>None</td>
+            <td>None</td>
+            <td>Hatten Sie Rückenschmerzen?</td>
+            <td>-</td>
+            <td>-</td>
+            <td>F.2</td>
+            <td>IG.6</td>
+            <td>None</td>
+            <td>Yes</td>
+            <td>CL.6</td>
+            <td>None</td>
+            <td>None</td>
+        </tr>
+        <tr>
+            <td>I.33</td>
+            <td>EORTC-Q33</td>
+            <td>integer</td>
+            <td>None</td>
+            <td>None</td>
+            <td>Hatten Sie Schmerzen in der Hüfte?</td>
+            <td>-</td>
+            <td>-</td>
+            <td>F.2</td>
+            <td>IG.6</td>
+            <td>None</td>
+            <td>Yes</td>
+            <td>CL.6</td>
+            <td>None</td>
+            <td>None</td>
+        </tr>
+        <tr>
+            <td>I.34</td>
+            <td>EORTC-Q34</td>
+            <td>integer</td>
+            <td>None</td>
+            <td>None</td>
+            <td>Hatten Sie Schmerzen in den Armen oder Schultern?</td>
+            <td>-</td>
+            <td>-</td>
+            <td>F.2</td>
+            <td>IG.6</td>
+            <td>None</td>
+            <td>Yes</td>
+            <td>CL.6</td>
+            <td>None</td>
+            <td>None</td>
+        </tr>
+        <tr>
+            <td>I.35</td>
+            <td>EORTC-Q35</td>
+            <td>integer</td>
+            <td>None</td>
+            <td>None</td>
+            <td>Hatten Sie Brustschmerzen?</td>
+            <td>-</td>
+            <td>-</td>
+            <td>F.2</td>
+            <td>IG.6</td>
+            <td>None</td>
+            <td>Yes</td>
+            <td>CL.6</td>
+            <td>None</td>
+            <td>None</td>
+        </tr>
+        <tr>
+            <td>I.36</td>
+            <td>EORTC-Q36</td>
+            <td>integer</td>
+            <td>None</td>
+            <td>None</td>
+            <td>Wenn Sie Schmerzen hatten, verstärkten sie sich bei körperlicher Tätigkeit?</td>
+            <td>-</td>
+            <td>-</td>
+            <td>F.2</td>
+            <td>IG.6</td>
+            <td>None</td>
+            <td>Yes</td>
+            <td>CL.6</td>
+            <td>None</td>
+            <td>None</td>
+        </tr>
+        <tr>
+            <td>I.37</td>
+            <td>EORTC-Q37</td>
+            <td>integer</td>
+            <td>None</td>
+            <td>None</td>
+            <td>Fühlten Sie sich schläfrig?</td>
+            <td>-</td>
+            <td>-</td>
+            <td>F.2</td>
+            <td>IG.6</td>
+            <td>None</td>
+            <td>Yes</td>
+            <td>CL.6</td>
+            <td>None</td>
+            <td>None</td>
+        </tr>
+        <tr>
+            <td>I.38</td>
+            <td>EORTC-Q38</td>
+            <td>integer</td>
+            <td>None</td>
+            <td>None</td>
+            <td>Waren Sie durstig?</td>
+            <td>-</td>
+            <td>-</td>
+            <td>F.2</td>
+            <td>IG.6</td>
+            <td>None</td>
+            <td>Yes</td>
+            <td>CL.6</td>
+            <td>None</td>
+            <td>None</td>
+        </tr>
+        <tr>
+            <td>I.39</td>
+            <td>EORTC-Q39</td>
+            <td>integer</td>
+            <td>None</td>
+            <td>None</td>
+            <td>Fühlten Sie sich krank?</td>
+            <td>-</td>
+            <td>-</td>
+            <td>F.2</td>
+            <td>IG.6</td>
+            <td>None</td>
+            <td>Yes</td>
+            <td>CL.6</td>
+            <td>None</td>
+            <td>None</td>
+        </tr>
+        <tr>
+            <td>I.40</td>
+            <td>EORTC-Q40</td>
+            <td>integer</td>
+            <td>None</td>
+            <td>None</td>
+            <td>Hatten Sie einen trockenen Mund?</td>
+            <td>-</td>
+            <td>-</td>
+            <td>F.2</td>
+            <td>IG.6</td>
+            <td>None</td>
+            <td>Yes</td>
+            <td>CL.6</td>
+            <td>None</td>
+            <td>None</td>
+        </tr>
+        <tr>
+            <td>I.41</td>
+            <td>EORTC-Q41</td>
+            <td>integer</td>
+            <td>None</td>
+            <td>None</td>
+            <td>Hatten Sie Haarausfall?</td>
+            <td>-</td>
+            <td>-</td>
+            <td>F.2</td>
+            <td>IG.6</td>
+            <td>None</td>
+            <td>Yes</td>
+            <td>CL.6</td>
+            <td>None</td>
+            <td>None</td>
+        </tr>
+        <tr>
+            <td>I.42</td>
+            <td>EORTC-Q42</td>
+            <td>integer</td>
+            <td>None</td>
+            <td>None</td>
+            <td>Hat Sie der Haarausfall belastet?</td>
+            <td>-</td>
+            <td>-</td>
+            <td>F.2</td>
+            <td>IG.6</td>
+            <td>None</td>
+            <td>Yes</td>
+            <td>CL.6</td>
+            <td>None</td>
+            <td>C.24</td>
+        </tr>
+        <tr>
+            <td>I.43</td>
+            <td>EORTC-Q43</td>
+            <td>integer</td>
+            <td>None</td>
+            <td>None</td>
+            <td>Verspürten Sie ein Kribbeln in Händen oder Füßen?</td>
+            <td>-</td>
+            <td>-</td>
+            <td>F.2</td>
+            <td>IG.6</td>
+            <td>None</td>
+            <td>Yes</td>
+            <td>CL.6</td>
+            <td>None</td>
+            <td>None</td>
+        </tr>
+        <tr>
+            <td>I.44</td>
+            <td>EORTC-Q44</td>
+            <td>integer</td>
+            <td>None</td>
+            <td>None</td>
+            <td>Fühlten Sie sich unruhig oder aufgeregt?</td>
+            <td>-</td>
+            <td>-</td>
+            <td>F.2</td>
+            <td>IG.6</td>
+            <td>None</td>
+            <td>Yes</td>
+            <td>CL.6</td>
+            <td>None</td>
+            <td>None</td>
+        </tr>
+        <tr>
+            <td>I.45</td>
+            <td>EORTC-Q45</td>
+            <td>integer</td>
+            <td>None</td>
+            <td>None</td>
+            <td>Hatten Sie saures Aufstoßen oder Sodbrennen?</td>
+            <td>-</td>
+            <td>-</td>
+            <td>F.2</td>
+            <td>IG.6</td>
+            <td>None</td>
+            <td>Yes</td>
+            <td>CL.6</td>
+            <td>None</td>
+            <td>None</td>
+        </tr>
+        <tr>
+            <td>I.46</td>
+            <td>EORTC-Q46</td>
+            <td>integer</td>
+            <td>None</td>
+            <td>None</td>
+            <td>Hatten Sie brennende oder entzündete Augen?</td>
+            <td>-</td>
+            <td>-</td>
+            <td>F.2</td>
+            <td>IG.6</td>
+            <td>None</td>
+            <td>Yes</td>
+            <td>CL.6</td>
+            <td>None</td>
+            <td>None</td>
+        </tr>
+        <tr>
+            <td>I.47</td>
+            <td>EORTC-Q47</td>
+            <td>integer</td>
+            <td>None</td>
+            <td>None</td>
+            <td>Fühlten Sie sich wegen Ihrer Erkrankung oder Behandlung körperlich weniger anziehend?</td>
+            <td>-</td>
+            <td>-</td>
+            <td>F.2</td>
+            <td>IG.6</td>
+            <td>None</td>
+            <td>Yes</td>
+            <td>CL.6</td>
+            <td>None</td>
+            <td>None</td>
+        </tr>
+        <tr>
+            <td>I.48</td>
+            <td>EORTC-Q48</td>
+            <td>integer</td>
+            <td>None</td>
+            <td>None</td>
+            <td>Haben Sie sich Gedanken über Ihre Krankheit gemacht?</td>
+            <td>-</td>
+            <td>-</td>
+            <td>F.2</td>
+            <td>IG.6</td>
+            <td>None</td>
+            <td>Yes</td>
+            <td>CL.6</td>
+            <td>None</td>
+            <td>None</td>
+        </tr>
+        <tr>
+            <td>I.49</td>
+            <td>EORTC-Q49</td>
+            <td>integer</td>
+            <td>None</td>
+            <td>None</td>
+            <td>Befürchteten Sie, sterben zu müssen?</td>
+            <td>-</td>
+            <td>-</td>
+            <td>F.2</td>
+            <td>IG.6</td>
+            <td>None</td>
+            <td>Yes</td>
+            <td>CL.6</td>
+            <td>None</td>
+            <td>None</td>
+        </tr>
+        <tr>
+            <td>I.50</td>
+            <td>EORTC-Q50</td>
+            <td>integer</td>
+            <td>None</td>
+            <td>None</td>
+            <td>Haben Sie sich Sorgen über Ihre künftige Gesundheit gemacht?</td>
+            <td>-</td>
+            <td>-</td>
+            <td>F.2</td>
+            <td>IG.6</td>
+            <td>None</td>
+            <td>Yes</td>
+            <td>CL.6</td>
+            <td>None</td>
+            <td>None</td>
+        </tr>
+        <tr>
+            <td>I.31</td>
+            <td>EORTC-Q31</td>
+            <td>integer</td>
+            <td>None</td>
+            <td>None</td>
+            <td>Hatten Sie Knochenschmerzen?</td>
+            <td>-</td>
+            <td>-</td>
+            <td>F.2</td>
+            <td>IG.6</td>
+            <td>None</td>
+            <td>Yes</td>
+            <td>CL.6</td>
+            <td>None</td>
+            <td>None</td>
+        </tr>
+        <tr>
+            <td>I.76</td>
+            <td>Datum_Erfassung</td>
+            <td>date</td>
+            <td>None</td>
+            <td>None</td>
+            <td>Bitte geben Sie das Datum an, für welches die aktuelle Erfassung gilt (z.B. heute)</td>
+            <td>-</td>
+            <td>-</td>
+            <td>F.0</td>
+            <td>IG.15</td>
+            <td>None</td>
+            <td>Yes</td>
+            <td>-</td>
+            <td>None</td>
+            <td>None</td>
+        </tr>
+        <tr>
+            <td>I.77</td>
+            <td>Wo wird dieser Fragebogen ausgefüllt?</td>
+            <td>text</td>
+            <td>None</td>
+            <td>None</td>
+            <td>Wo wird dieser Fragebogen ausgefüllt?</td>
+            <td>-</td>
+            <td>-</td>
+            <td>F.0</td>
+            <td>IG.16</td>
+            <td>None</td>
             <td>Yes</td>
             <td>CL.1</td>
             <td>None</td>
             <td>None</td>
         </tr>
         <tr>
-            <td>I.2</td>
-            <td>Lately relaxed</td>
-            <td>integer</td>
+            <td>I.78</td>
+            <td>Sonstiges</td>
+            <td>string</td>
             <td>None</td>
             <td>None</td>
-            <td>I have felt calm and relaxed</td>
+            <td>Sonstiges</td>
             <td>-</td>
             <td>-</td>
-            <td>F.1</td>
-            <td>IG.1</td>
-            <td>2</td>
+            <td>F.0</td>
+            <td>IG.16</td>
+            <td>None</td>
             <td>Yes</td>
-            <td>CL.2</td>
+            <td>-</td>
             <td>None</td>
-            <td>None</td>
+            <td>C.23</td>
         </tr>
         <tr>
-            <td>I.3</td>
-            <td>Lately active and vigorous</td>
-            <td>integer</td>
+            <td>I.79</td>
+            <td>QL2</td>
+            <td>float</td>
             <td>None</td>
             <td>None</td>
-            <td>I have felt active and vigorous</td>
+            <td>Global health status / QoL</td>
             <td>-</td>
             <td>-</td>
             <td>F.1</td>
-            <td>IG.1</td>
-            <td>3</td>
-            <td>Yes</td>
-            <td>CL.3</td>
-            <td>None</td>
-            <td>None</td>
-        </tr>
-        <tr>
-            <td>I.4</td>
-            <td>Lately slept well</td>
-            <td>integer</td>
-            <td>None</td>
-            <td>None</td>
-            <td>I woke up feeling fresh and rested</td>
-            <td>-</td>
-            <td>-</td>
-            <td>F.1</td>
-            <td>IG.1</td>
-            <td>4</td>
-            <td>Yes</td>
-            <td>CL.4</td>
-            <td>None</td>
-            <td>None</td>
-        </tr>
-        <tr>
-            <td>I.5</td>
-            <td>Lately daily life interesting</td>
-            <td>integer</td>
-            <td>None</td>
-            <td>None</td>
-            <td>My daily life has been filled with things that interest me</td>
-            <td>-</td>
-            <td>-</td>
-            <td>F.1</td>
-            <td>IG.1</td>
-            <td>5</td>
-            <td>Yes</td>
-            <td>CL.5</td>
-            <td>None</td>
-            <td>None</td>
-        </tr>
-        <tr>
-            <td>I.6</td>
-            <td>Score</td>
-            <td>integer</td>
-            <td>None</td>
-            <td>None</td>
-            <td>Score <br><br>[Berechnung ohne Gewähr, eine ärztliche Überprüfung muss erfolgen]</td>
-            <td>-</td>
-            <td>-</td>
-            <td>F.1</td>
-            <td>IG.1</td>
+            <td>IG.17</td>
             <td>None</td>
             <td>No</td>
             <td>-</td>
             <td>M.2</td>
-            <td>C.1</td>
+            <td>None</td>
+        </tr>
+        <tr>
+            <td>I.80</td>
+            <td>PF2</td>
+            <td>float</td>
+            <td>None</td>
+            <td>None</td>
+            <td>Physical functioning</td>
+            <td>-</td>
+            <td>-</td>
+            <td>F.1</td>
+            <td>IG.18</td>
+            <td>None</td>
+            <td>No</td>
+            <td>-</td>
+            <td>M.3</td>
+            <td>None</td>
+        </tr>
+        <tr>
+            <td>I.81</td>
+            <td>RF2</td>
+            <td>float</td>
+            <td>None</td>
+            <td>None</td>
+            <td>Role functioning</td>
+            <td>-</td>
+            <td>-</td>
+            <td>F.1</td>
+            <td>IG.18</td>
+            <td>None</td>
+            <td>No</td>
+            <td>-</td>
+            <td>M.4</td>
+            <td>None</td>
+        </tr>
+        <tr>
+            <td>I.82</td>
+            <td>EF</td>
+            <td>float</td>
+            <td>None</td>
+            <td>None</td>
+            <td>Emotional functioning</td>
+            <td>-</td>
+            <td>-</td>
+            <td>F.1</td>
+            <td>IG.18</td>
+            <td>None</td>
+            <td>No</td>
+            <td>-</td>
+            <td>M.5</td>
+            <td>None</td>
+        </tr>
+        <tr>
+            <td>I.83</td>
+            <td>CF</td>
+            <td>float</td>
+            <td>None</td>
+            <td>None</td>
+            <td>Cognitive functioning</td>
+            <td>-</td>
+            <td>-</td>
+            <td>F.1</td>
+            <td>IG.18</td>
+            <td>None</td>
+            <td>No</td>
+            <td>-</td>
+            <td>M.6</td>
+            <td>None</td>
+        </tr>
+        <tr>
+            <td>I.84</td>
+            <td>SF</td>
+            <td>float</td>
+            <td>None</td>
+            <td>None</td>
+            <td>Social functioning</td>
+            <td>-</td>
+            <td>-</td>
+            <td>F.1</td>
+            <td>IG.18</td>
+            <td>None</td>
+            <td>No</td>
+            <td>-</td>
+            <td>M.7</td>
+            <td>None</td>
+        </tr>
+        <tr>
+            <td>I.85</td>
+            <td>FA</td>
+            <td>integer</td>
+            <td>None</td>
+            <td>None</td>
+            <td>Fatigue</td>
+            <td>-</td>
+            <td>-</td>
+            <td>F.1</td>
+            <td>IG.19</td>
+            <td>None</td>
+            <td>No</td>
+            <td>-</td>
+            <td>M.8</td>
+            <td>None</td>
+        </tr>
+        <tr>
+            <td>I.86</td>
+            <td>NV</td>
+            <td>integer</td>
+            <td>None</td>
+            <td>None</td>
+            <td>Nausea and vomiting</td>
+            <td>-</td>
+            <td>-</td>
+            <td>F.1</td>
+            <td>IG.19</td>
+            <td>None</td>
+            <td>No</td>
+            <td>-</td>
+            <td>M.9</td>
+            <td>None</td>
+        </tr>
+        <tr>
+            <td>I.87</td>
+            <td>PA</td>
+            <td>integer</td>
+            <td>None</td>
+            <td>None</td>
+            <td>Pain</td>
+            <td>-</td>
+            <td>-</td>
+            <td>F.1</td>
+            <td>IG.19</td>
+            <td>None</td>
+            <td>No</td>
+            <td>-</td>
+            <td>M.10</td>
+            <td>None</td>
+        </tr>
+        <tr>
+            <td>I.88</td>
+            <td>DY</td>
+            <td>integer</td>
+            <td>None</td>
+            <td>None</td>
+            <td>Dyspnoea</td>
+            <td>-</td>
+            <td>-</td>
+            <td>F.1</td>
+            <td>IG.19</td>
+            <td>None</td>
+            <td>No</td>
+            <td>-</td>
+            <td>M.11</td>
+            <td>None</td>
+        </tr>
+        <tr>
+            <td>I.89</td>
+            <td>SL</td>
+            <td>integer</td>
+            <td>None</td>
+            <td>None</td>
+            <td>Insomnia</td>
+            <td>-</td>
+            <td>-</td>
+            <td>F.1</td>
+            <td>IG.19</td>
+            <td>None</td>
+            <td>No</td>
+            <td>-</td>
+            <td>M.12</td>
+            <td>None</td>
+        </tr>
+        <tr>
+            <td>I.90</td>
+            <td>AP</td>
+            <td>integer</td>
+            <td>None</td>
+            <td>None</td>
+            <td>Appetite loss</td>
+            <td>-</td>
+            <td>-</td>
+            <td>F.1</td>
+            <td>IG.19</td>
+            <td>None</td>
+            <td>No</td>
+            <td>-</td>
+            <td>M.13</td>
+            <td>None</td>
+        </tr>
+        <tr>
+            <td>I.91</td>
+            <td>CO</td>
+            <td>integer</td>
+            <td>None</td>
+            <td>None</td>
+            <td>Constipation</td>
+            <td>-</td>
+            <td>-</td>
+            <td>F.1</td>
+            <td>IG.19</td>
+            <td>None</td>
+            <td>No</td>
+            <td>-</td>
+            <td>M.14</td>
+            <td>None</td>
+        </tr>
+        <tr>
+            <td>I.92</td>
+            <td>DI</td>
+            <td>integer</td>
+            <td>None</td>
+            <td>None</td>
+            <td>Diarrhoea</td>
+            <td>-</td>
+            <td>-</td>
+            <td>F.1</td>
+            <td>IG.19</td>
+            <td>None</td>
+            <td>No</td>
+            <td>-</td>
+            <td>M.15</td>
+            <td>None</td>
+        </tr>
+        <tr>
+            <td>I.93</td>
+            <td>FI</td>
+            <td>integer</td>
+            <td>None</td>
+            <td>None</td>
+            <td>Financial difficulties</td>
+            <td>-</td>
+            <td>-</td>
+            <td>F.1</td>
+            <td>IG.19</td>
+            <td>None</td>
+            <td>No</td>
+            <td>-</td>
+            <td>M.16</td>
+            <td>None</td>
+        </tr>
+        <tr>
+            <td>I.94</td>
+            <td>DS</td>
+            <td>float</td>
+            <td>None</td>
+            <td>None</td>
+            <td>Disease Symptoms</td>
+            <td>-</td>
+            <td>-</td>
+            <td>F.2</td>
+            <td>IG.20</td>
+            <td>None</td>
+            <td>No</td>
+            <td>-</td>
+            <td>M.17</td>
+            <td>None</td>
+        </tr>
+        <tr>
+            <td>I.95a</td>
+            <td>SEa</td>
+            <td>float</td>
+            <td>None</td>
+            <td>None</td>
+            <td>Side Effects of Treatment</td>
+            <td>-</td>
+            <td>-</td>
+            <td>F.2</td>
+            <td>IG.20</td>
+            <td>None</td>
+            <td>No</td>
+            <td>-</td>
+            <td>M.18</td>
+            <td>C.26</td>
+        </tr>
+        <tr>
+            <td>I.95b</td>
+            <td>SEb</td>
+            <td>float</td>
+            <td>None</td>
+            <td>None</td>
+            <td>Side Effects of Treatment</td>
+            <td>-</td>
+            <td>-</td>
+            <td>F.2</td>
+            <td>IG.20</td>
+            <td>None</td>
+            <td>No</td>
+            <td>-</td>
+            <td>M.21</td>
+            <td>CD.1</td>
+        </tr>
+        <tr>
+            <td>I.96</td>
+            <td>BI</td>
+            <td>float</td>
+            <td>None</td>
+            <td>None</td>
+            <td>Body Image</td>
+            <td>-</td>
+            <td>-</td>
+            <td>F.2</td>
+            <td>IG.21</td>
+            <td>None</td>
+            <td>No</td>
+            <td>-</td>
+            <td>M.19</td>
+            <td>None</td>
+        </tr>
+        <tr>
+            <td>I.97</td>
+            <td>FP</td>
+            <td>float</td>
+            <td>None</td>
+            <td>None</td>
+            <td>Future Perspective</td>
+            <td>-</td>
+            <td>-</td>
+            <td>F.2</td>
+            <td>IG.21</td>
+            <td>None</td>
+            <td>No</td>
+            <td>-</td>
+            <td>M.20</td>
+            <td>None</td>
         </tr>
     </tbody>
 </table>
@@ -243,39 +2189,46 @@
     </thead>
     <tbody>
         <tr>
-            <td>CL.1</td>
-            <td>Lately I felt cheerful</td>
-            <td>integer</td>
+            <td>CL.97</td>
+            <td>WHO-5 CodeList</td>
+            <td>text</td>
             <td>None</td>
-            <td>[{&#x27;CodedValue&#x27;: &#x27;5&#x27;, &#x27;Decode&#x27;: &#x27;All of the time&#x27;}, {&#x27;CodedValue&#x27;: &#x27;4&#x27;, &#x27;Decode&#x27;: &#x27;Most of the time&#x27;}, {&#x27;CodedValue&#x27;: &#x27;3&#x27;, &#x27;Decode&#x27;: &#x27;More than half of the time&#x27;}, {&#x27;CodedValue&#x27;: &#x27;2&#x27;, &#x27;Decode&#x27;: &#x27;Less than half of the time&#x27;}, {&#x27;CodedValue&#x27;: &#x27;1&#x27;, &#x27;Decode&#x27;: &#x27;Some of the time&#x27;}, {&#x27;CodedValue&#x27;: &#x27;0&#x27;, &#x27;Decode&#x27;: &#x27;At no time&#x27;}]</td>
+            <td>[{&#x27;CodedValue&#x27;: &#x27;0&#x27;, &#x27;Decode&#x27;: &#x27;None&#x27;}, {&#x27;CodedValue&#x27;: &#x27;1&#x27;, &#x27;Decode&#x27;: &#x27;Mild&#x27;}, {&#x27;CodedValue&#x27;: &#x27;2&#x27;, &#x27;Decode&#x27;: &#x27;Moderate&#x27;}, {&#x27;CodedValue&#x27;: &#x27;3&#x27;, &#x27;Decode&#x27;: &#x27;Severe&#x27;}, {&#x27;CodedValue&#x27;: &#x27;4&#x27;, &#x27;Decode&#x27;: &#x27;Very severe&#x27;}]</td>
         </tr>
         <tr>
-            <td>CL.2</td>
-            <td>Lately I was able to be at ease and feel relaxed</td>
-            <td>integer</td>
+            <td>CL.112</td>
+            <td>WHO-5 CodeList</td>
+            <td>text</td>
             <td>None</td>
-            <td>[{&#x27;CodedValue&#x27;: &#x27;5&#x27;, &#x27;Decode&#x27;: &#x27;All of the time&#x27;}, {&#x27;CodedValue&#x27;: &#x27;4&#x27;, &#x27;Decode&#x27;: &#x27;Most of the time&#x27;}, {&#x27;CodedValue&#x27;: &#x27;3&#x27;, &#x27;Decode&#x27;: &#x27;More than half of the time&#x27;}, {&#x27;CodedValue&#x27;: &#x27;2&#x27;, &#x27;Decode&#x27;: &#x27;Less than half of the time&#x27;}, {&#x27;CodedValue&#x27;: &#x27;1&#x27;, &#x27;Decode&#x27;: &#x27;Some of the time&#x27;}, {&#x27;CodedValue&#x27;: &#x27;0&#x27;, &#x27;Decode&#x27;: &#x27;At no time&#x27;}]</td>
+            <td>[{&#x27;CodedValue&#x27;: &#x27;0&#x27;, &#x27;Decode&#x27;: &#x27;All of the time&#x27;}, {&#x27;CodedValue&#x27;: &#x27;1&#x27;, &#x27;Decode&#x27;: &#x27;Most of the time&#x27;}, {&#x27;CodedValue&#x27;: &#x27;2&#x27;, &#x27;Decode&#x27;: &#x27;More than half of the time&#x27;}, {&#x27;CodedValue&#x27;: &#x27;3&#x27;, &#x27;Decode&#x27;: &#x27;Less than half of the time&#x27;}, {&#x27;CodedValue&#x27;: &#x27;4&#x27;, &#x27;Decode&#x27;: &#x27;Some of the time&#x27;}]</td>
         </tr>
         <tr>
+            <td>CL.90</td>
+            <td>WHO-5 CodeList</td>
+            <td>text</td>
+            <td>None</td>
+            <td>[{&#x27;CodedValue&#x27;: &#x27;0&#x27;, &#x27;Decode&#x27;: &#x27;Never&#x27;}, {&#x27;CodedValue&#x27;: &#x27;1&#x27;, &#x27;Decode&#x27;: &#x27;Rarely&#x27;}, {&#x27;CodedValue&#x27;: &#x27;2&#x27;, &#x27;Decode&#x27;: &#x27;Occasionally&#x27;}, {&#x27;CodedValue&#x27;: &#x27;3&#x27;, &#x27;Decode&#x27;: &#x27;Frequently&#x27;}, {&#x27;CodedValue&#x27;: &#x27;4&#x27;, &#x27;Decode&#x27;: &#x27;Almost constantly&#x27;}]</td>
+        </tr>
+        <tr>
+            <td>CL.6</td>
             <td>CL.3</td>
-            <td>Lately active and vigorous</td>
             <td>integer</td>
             <td>None</td>
-            <td>[{&#x27;CodedValue&#x27;: &#x27;5&#x27;, &#x27;Decode&#x27;: &#x27;All of the time&#x27;}, {&#x27;CodedValue&#x27;: &#x27;4&#x27;, &#x27;Decode&#x27;: &#x27;Most of the time&#x27;}, {&#x27;CodedValue&#x27;: &#x27;3&#x27;, &#x27;Decode&#x27;: &#x27;More than half of the time&#x27;}, {&#x27;CodedValue&#x27;: &#x27;2&#x27;, &#x27;Decode&#x27;: &#x27;Less than half of the time&#x27;}, {&#x27;CodedValue&#x27;: &#x27;1&#x27;, &#x27;Decode&#x27;: &#x27;Some of the time&#x27;}, {&#x27;CodedValue&#x27;: &#x27;0&#x27;, &#x27;Decode&#x27;: &#x27;At no time&#x27;}]</td>
+            <td>[{&#x27;CodedValue&#x27;: &#x27;1&#x27;, &#x27;Decode&#x27;: &#x27;Überhaupt nicht&#x27;}, {&#x27;CodedValue&#x27;: &#x27;2&#x27;, &#x27;Decode&#x27;: &#x27;Wenig&#x27;}, {&#x27;CodedValue&#x27;: &#x27;3&#x27;, &#x27;Decode&#x27;: &#x27;Mäßig&#x27;}, {&#x27;CodedValue&#x27;: &#x27;4&#x27;, &#x27;Decode&#x27;: &#x27;Sehr&#x27;}]</td>
         </tr>
         <tr>
-            <td>CL.4</td>
-            <td>Lately slept well</td>
+            <td>CL.39</td>
+            <td>CL.33</td>
             <td>integer</td>
             <td>None</td>
-            <td>[{&#x27;CodedValue&#x27;: &#x27;5&#x27;, &#x27;Decode&#x27;: &#x27;All of the time&#x27;}, {&#x27;CodedValue&#x27;: &#x27;4&#x27;, &#x27;Decode&#x27;: &#x27;Most of the time&#x27;}, {&#x27;CodedValue&#x27;: &#x27;3&#x27;, &#x27;Decode&#x27;: &#x27;More than half of the time&#x27;}, {&#x27;CodedValue&#x27;: &#x27;2&#x27;, &#x27;Decode&#x27;: &#x27;Less than half of the time&#x27;}, {&#x27;CodedValue&#x27;: &#x27;1&#x27;, &#x27;Decode&#x27;: &#x27;Some of the time&#x27;}, {&#x27;CodedValue&#x27;: &#x27;0&#x27;, &#x27;Decode&#x27;: &#x27;At no time&#x27;}]</td>
+            <td>[{&#x27;CodedValue&#x27;: &#x27;1&#x27;, &#x27;Decode&#x27;: &#x27;1 (sehr schlecht)&#x27;}, {&#x27;CodedValue&#x27;: &#x27;2&#x27;, &#x27;Decode&#x27;: &#x27;2&#x27;}, {&#x27;CodedValue&#x27;: &#x27;3&#x27;, &#x27;Decode&#x27;: &#x27;3&#x27;}, {&#x27;CodedValue&#x27;: &#x27;4&#x27;, &#x27;Decode&#x27;: &#x27;4&#x27;}, {&#x27;CodedValue&#x27;: &#x27;5&#x27;, &#x27;Decode&#x27;: &#x27;5&#x27;}, {&#x27;CodedValue&#x27;: &#x27;6&#x27;, &#x27;Decode&#x27;: &#x27;6&#x27;}, {&#x27;CodedValue&#x27;: &#x27;7&#x27;, &#x27;Decode&#x27;: &#x27;7 (ausgezeichnet)&#x27;}]</td>
         </tr>
         <tr>
-            <td>CL.5</td>
-            <td>Lately daily life interesting</td>
-            <td>integer</td>
+            <td>CL.1</td>
+            <td>CL.1</td>
+            <td>text</td>
             <td>None</td>
-            <td>[{&#x27;CodedValue&#x27;: &#x27;5&#x27;, &#x27;Decode&#x27;: &#x27;All of the time&#x27;}, {&#x27;CodedValue&#x27;: &#x27;4&#x27;, &#x27;Decode&#x27;: &#x27;Most of the time&#x27;}, {&#x27;CodedValue&#x27;: &#x27;3&#x27;, &#x27;Decode&#x27;: &#x27;More than half of the time&#x27;}, {&#x27;CodedValue&#x27;: &#x27;2&#x27;, &#x27;Decode&#x27;: &#x27;Less than half of the time&#x27;}, {&#x27;CodedValue&#x27;: &#x27;1&#x27;, &#x27;Decode&#x27;: &#x27;Some of the time&#x27;}, {&#x27;CodedValue&#x27;: &#x27;0&#x27;, &#x27;Decode&#x27;: &#x27;At no time&#x27;}]</td>
+            <td>[{&#x27;CodedValue&#x27;: &#x27;Tagesklinik&#x27;, &#x27;Decode&#x27;: &#x27;Tagesklinik&#x27;}, {&#x27;CodedValue&#x27;: &#x27;Ambulanz&#x27;, &#x27;Decode&#x27;: &#x27;Ambulanz&#x27;}, {&#x27;CodedValue&#x27;: &#x27;Station&#x27;, &#x27;Decode&#x27;: &#x27;Station&#x27;}, {&#x27;CodedValue&#x27;: &#x27;zu_Hause&#x27;, &#x27;Decode&#x27;: &#x27;zu Hause&#x27;}, {&#x27;CodedValue&#x27;: &#x27;Sonstiges&#x27;, &#x27;Decode&#x27;: &#x27;Sonstiges&#x27;}]</td>
         </tr>
     </tbody>
 </table>
@@ -295,7 +2248,169 @@
             <td>C.1</td>
             <td>C.1</td>
             <td>C.1</td>
-            <td>!(isSet(I.3) AND isSet(I.4) AND isSet(I.5) AND isSet(I.1) AND isSet(I.2)? (I.3 + I.4 + I.5 + I.1 + I.2)*4 : undefined)</td>
+            <td>!(IG.8-I.51 != &quot;0&quot;)</td>
+        </tr>
+        <tr>
+            <td>C.2</td>
+            <td>C.2</td>
+            <td>C.2</td>
+            <td>!(IG.8-I.52 != &quot;0&quot;)</td>
+        </tr>
+        <tr>
+            <td>C.3</td>
+            <td>C.3</td>
+            <td>C.3</td>
+            <td>!(IG.8-I.54 != &quot;0&quot;)</td>
+        </tr>
+        <tr>
+            <td>C.4</td>
+            <td>C.4</td>
+            <td>C.4</td>
+            <td>!(IG.8-I.55 != &quot;0&quot;)</td>
+        </tr>
+        <tr>
+            <td>C.5</td>
+            <td>C.5</td>
+            <td>C.5</td>
+            <td>!(IG.8-I.56 != &quot;0&quot;)</td>
+        </tr>
+        <tr>
+            <td>C.6</td>
+            <td>C.6</td>
+            <td>C.6</td>
+            <td>!(IG.8-I.57 != &quot;0&quot;)</td>
+        </tr>
+        <tr>
+            <td>C.7</td>
+            <td>C.7</td>
+            <td>C.7</td>
+            <td>!(IG.9-I.58 != &quot;0&quot;)</td>
+        </tr>
+        <tr>
+            <td>C.8</td>
+            <td>C.8</td>
+            <td>C.8</td>
+            <td>!(IG.9-I.59 != &quot;0&quot;)</td>
+        </tr>
+        <tr>
+            <td>C.9</td>
+            <td>C.9</td>
+            <td>C.9</td>
+            <td>!(IG.9-I.62 != &quot;0&quot;)</td>
+        </tr>
+        <tr>
+            <td>C.10</td>
+            <td>C.10</td>
+            <td>C.10</td>
+            <td>!(IG.9-I.65 != &quot;0&quot;)</td>
+        </tr>
+        <tr>
+            <td>C.11</td>
+            <td>C.11</td>
+            <td>C.11</td>
+            <td>!(IG.9-I.67 != &quot;0&quot;)</td>
+        </tr>
+        <tr>
+            <td>C.12</td>
+            <td>C.12</td>
+            <td>C.12</td>
+            <td>!(IG.12-I.51 != &quot;0&quot;)</td>
+        </tr>
+        <tr>
+            <td>C.13</td>
+            <td>C.13</td>
+            <td>C.13</td>
+            <td>!(IG.12-I.52 != &quot;0&quot;)</td>
+        </tr>
+        <tr>
+            <td>C.14</td>
+            <td>C.14</td>
+            <td>C.14</td>
+            <td>!(IG.12-I.54 != &quot;0&quot;)</td>
+        </tr>
+        <tr>
+            <td>C.15</td>
+            <td>C.15</td>
+            <td>C.15</td>
+            <td>!(IG.12-I.55 != &quot;0&quot;)</td>
+        </tr>
+        <tr>
+            <td>C.16</td>
+            <td>C.16</td>
+            <td>C.16</td>
+            <td>!(IG.12-I.56 != &quot;0&quot;)</td>
+        </tr>
+        <tr>
+            <td>C.17</td>
+            <td>C.17</td>
+            <td>C.17</td>
+            <td>!(IG.12-I.57 != &quot;0&quot;)</td>
+        </tr>
+        <tr>
+            <td>C.18</td>
+            <td>C.18</td>
+            <td>C.18</td>
+            <td>!(IG.13-I.58 != &quot;0&quot;)</td>
+        </tr>
+        <tr>
+            <td>C.19</td>
+            <td>C.19</td>
+            <td>C.19</td>
+            <td>!(IG.13-I.59 != &quot;0&quot;)</td>
+        </tr>
+        <tr>
+            <td>C.20</td>
+            <td>C.20</td>
+            <td>C.20</td>
+            <td>!(IG.13-I.62 != &quot;0&quot;)</td>
+        </tr>
+        <tr>
+            <td>C.21</td>
+            <td>C.21</td>
+            <td>C.21</td>
+            <td>!(IG.13-I.65 != &quot;0&quot;)</td>
+        </tr>
+        <tr>
+            <td>C.22</td>
+            <td>C.22</td>
+            <td>C.22</td>
+            <td>!(IG.13-I.67 != &quot;0&quot;)</td>
+        </tr>
+        <tr>
+            <td>C.23</td>
+            <td>C.23</td>
+            <td>C.23</td>
+            <td>!(I.77 == &quot;5&quot;)</td>
+        </tr>
+        <tr>
+            <td>C.24</td>
+            <td>C.24</td>
+            <td>C.24</td>
+            <td>!(I.41 != &quot;1&quot;)</td>
+        </tr>
+        <tr>
+            <td>CD.1</td>
+            <td>C.24</td>
+            <td>C.24</td>
+            <td>!(IG.6-I.41 == &quot;1&quot;)</td>
+        </tr>
+        <tr>
+            <td>C.25</td>
+            <td>C.25</td>
+            <td>C.25</td>
+            <td>!((IG.9-I.58 != &quot;0&quot;) AND (IG.9-I.59 != &quot;0&quot;) AND (IG.9-I.62 != &quot;0&quot;) AND (IG.8-I.54 != &quot;0&quot;) AND (IG.9-I.65 != &quot;0&quot;) AND (IG.8-I.56 != &quot;0&quot;) AND (IG.9-I.67 != &quot;0&quot;))</td>
+        </tr>
+        <tr>
+            <td>C.26</td>
+            <td>C.26</td>
+            <td>C.26</td>
+            <td>!((IG.13-I.58 != &quot;0&quot;) OR (IG.13-I.59 != &quot;0&quot;) OR (IG.13-I.62 != &quot;0&quot;) OR (IG.12-I.54 != &quot;0&quot;) OR (IG.13-I.65 != &quot;0&quot;) OR (IG.12-I.56 != &quot;0&quot;) OR (IG.13-I.67 != &quot;0&quot;))</td>
+        </tr>
+        <tr>
+            <td>C.27</td>
+            <td>C.27</td>
+            <td>C.27</td>
+            <td>!(IG.6-I.41 != &quot;1&quot;)</td>
         </tr>
     </tbody>
 </table>
@@ -317,21 +2432,147 @@
             <td>M.1</td>
             <td>Computation</td>
             <td>M.1</td>
-            <td>( I.5 + I.1 + I.2 + I.3 + I.4 ) * 4</td>
+            <td>&quot;&quot;</td>
         </tr>
         <tr>
             <td>M.2</td>
-            <td>M.1</td>
+            <td>M.2</td>
             <td>Computation</td>
-            <td>M.1</td>
-            <td>( I.5 + I.1 + I.2 + I.3 + I.4 ) * 4</td>
+            <td>M.2</td>
+            <td>((((IG.4-I.29 + IG.4-I.30) / 2) - 1) / 6) * 100</td>
         </tr>
         <tr>
             <td>M.3</td>
             <td>M.3</td>
             <td>Computation</td>
             <td>M.3</td>
-            <td>(F.1-IG.1-I.5 + F.1-IG.1-I.1 + F.1-IG.1-I.2 + F.1-IG.1-I.3 + F.1-IG.1-I.4) *  4</td>
+            <td>(1 - ((((IG.2-I.1 + IG.2-I.2 + IG.2-I.3 + IG.2-I.4 + IG.2-I.5) / 5) - 1) / 3)) * 100</td>
+        </tr>
+        <tr>
+            <td>M.4</td>
+            <td>M.4</td>
+            <td>Computation</td>
+            <td>M.4</td>
+            <td>(1 - ((((IG.3-I.6 + IG.3-I.7) / 2) - 1) / 3)) * 100</td>
+        </tr>
+        <tr>
+            <td>M.5</td>
+            <td>M.5</td>
+            <td>Computation</td>
+            <td>M.5</td>
+            <td>(1 - ((((IG.3-I.21 + IG.3-I.22 + IG.3-I.23 + IG.3-I.24) / 4) - 1) / 3)) * 100</td>
+        </tr>
+        <tr>
+            <td>M.6</td>
+            <td>M.6</td>
+            <td>Computation</td>
+            <td>M.6</td>
+            <td>(1 - ((((IG.3-I.20 + IG.3-I.25) / 2) - 1) / 3)) * 100</td>
+        </tr>
+        <tr>
+            <td>M.7</td>
+            <td>M.7</td>
+            <td>Computation</td>
+            <td>M.7</td>
+            <td>(1 - ((((IG.3-I.26 + IG.3-I.27) / 2) - 1) / 3)) * 100</td>
+        </tr>
+        <tr>
+            <td>M.8</td>
+            <td>M.8</td>
+            <td>Computation</td>
+            <td>M.8</td>
+            <td>((((IG.3-I.10 + IG.3-I.12 + IG.3-I.18) / 3) - 1) / 3) * 100</td>
+        </tr>
+        <tr>
+            <td>M.9</td>
+            <td>M.9</td>
+            <td>Computation</td>
+            <td>M.9</td>
+            <td>((((IG.3-I.14 + IG.3-I.15) / 2) - 1) / 3) * 100</td>
+        </tr>
+        <tr>
+            <td>M.10</td>
+            <td>M.10</td>
+            <td>Computation</td>
+            <td>M.10</td>
+            <td>((((IG.3-I.9 + IG.3-I.19) / 2) - 1) / 3) * 100</td>
+        </tr>
+        <tr>
+            <td>M.11</td>
+            <td>M.11</td>
+            <td>Computation</td>
+            <td>M.11</td>
+            <td>((IG.3-I.8 - 1) / 3) * 100</td>
+        </tr>
+        <tr>
+            <td>M.12</td>
+            <td>M.12</td>
+            <td>Computation</td>
+            <td>M.12</td>
+            <td>((IG.3-I.11 - 1) / 3) * 100</td>
+        </tr>
+        <tr>
+            <td>M.13</td>
+            <td>M.13</td>
+            <td>Computation</td>
+            <td>M.13</td>
+            <td>((IG.3-I.13 - 1) / 3) * 100</td>
+        </tr>
+        <tr>
+            <td>M.14</td>
+            <td>M.14</td>
+            <td>Computation</td>
+            <td>M.14</td>
+            <td>((IG.3-I.16 - 1) / 3) * 100</td>
+        </tr>
+        <tr>
+            <td>M.15</td>
+            <td>M.15</td>
+            <td>Computation</td>
+            <td>M.15</td>
+            <td>((IG.3-I.17 - 1) / 3) * 100</td>
+        </tr>
+        <tr>
+            <td>M.16</td>
+            <td>M.16</td>
+            <td>Computation</td>
+            <td>M.16</td>
+            <td>((IG.3-I.28 - 1) / 3) * 100</td>
+        </tr>
+        <tr>
+            <td>M.17</td>
+            <td>M.17</td>
+            <td>Computation</td>
+            <td>M.17</td>
+            <td>((((IG.6-I.31 + IG.6-I.32 + IG.6-I.33 + IG.6-I.34 + IG.6-I.35 + IG.6-I.36) / 6) - 1) / 3 ) * 100</td>
+        </tr>
+        <tr>
+            <td>M.18</td>
+            <td>M.18</td>
+            <td>Computation</td>
+            <td>M.18</td>
+            <td>((((IG.6-I.37 + IG.6-I.38 + IG.6-I.39 + IG.6-I.40 + IG.6-I.41 + IG.6-I.42 + IG.6-I.43 + IG.6-I.44 + IG.6-I.45 + IG.6-I.46) / 10) - 1) / 3) * 100</td>
+        </tr>
+        <tr>
+            <td>M.21</td>
+            <td>M.18</td>
+            <td>Computation</td>
+            <td>M.18</td>
+            <td>((((IG.6-I.37 + IG.6-I.38 + IG.6-I.39 + IG.6-I.40 + IG.6-I.41 + IG.6-I.43 + IG.6-I.44 + IG.6-I.45 + IG.6-I.46) / 10) - 1) / 3) * 100</td>
+        </tr>
+        <tr>
+            <td>M.19</td>
+            <td>M.19</td>
+            <td>Computation</td>
+            <td>M.19</td>
+            <td>(1 - ((IG.6-I.47 - 1) / 3)) * 100</td>
+        </tr>
+        <tr>
+            <td>M.20</td>
+            <td>M.20</td>
+            <td>Computation</td>
+            <td>M.20</td>
+            <td>(1 - ((((IG.6-I.48 + IG.6-I.49 + IG.6-I.50) / 3) - 1) / 3)) * 100</td>
         </tr>
     </tbody>
 </table>

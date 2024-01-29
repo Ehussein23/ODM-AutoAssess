@@ -1,0 +1,224 @@
+2024-01-29 19:09:10,856 - INFO - C.12 Formal expression: ['!', '(', 'IG.12-I.51', '!=', '0', ')']
+2024-01-29 19:09:10,856 - INFO - expression_value: ! ( 1 != 0 )
+2024-01-29 19:09:10,856 - INFO - expression_result: False
+2024-01-29 19:09:10,857 - INFO - C.13 Formal expression: ['!', '(', 'IG.12-I.52', '!=', '0', ')']
+2024-01-29 19:09:10,857 - INFO - expression_value: ! ( 3 != 0 )
+2024-01-29 19:09:10,857 - INFO - expression_result: False
+2024-01-29 19:09:10,857 - INFO - C.19 Formal expression: ['!', '(', 'IG.13-I.59', '!=', '0', ')']
+2024-01-29 19:09:10,857 - INFO - expression_value: ! ( 3 != 0 )
+2024-01-29 19:09:10,857 - INFO - expression_result: False
+2024-01-29 19:09:10,858 - INFO - C.22 Formal expression: ['!', '(', 'IG.13-I.67', '!=', '0', ')']
+2024-01-29 19:09:10,858 - INFO - expression_value: ! ( 3 != 0 )
+2024-01-29 19:09:10,858 - INFO - expression_result: False
+2024-01-29 19:09:10,858 - INFO - C.20 Formal expression: ['!', '(', 'IG.13-I.62', '!=', '0', ')']
+2024-01-29 19:09:10,858 - INFO - expression_value: ! ( 4 != 0 )
+2024-01-29 19:09:10,858 - INFO - expression_result: False
+2024-01-29 19:09:10,858 - INFO - C.14 Formal expression: ['!', '(', 'IG.12-I.54', '!=', '0', ')']
+2024-01-29 19:09:10,858 - INFO - expression_value: ! ( 1 != 0 )
+2024-01-29 19:09:10,859 - INFO - expression_result: False
+2024-01-29 19:09:10,859 - INFO - C.14 Formal expression: ['!', '(', 'IG.12-I.54', '!=', '0', ')']
+2024-01-29 19:09:10,859 - INFO - expression_value: ! ( 1 != 0 )
+2024-01-29 19:09:10,859 - INFO - expression_result: False
+2024-01-29 19:09:10,859 - INFO - C.21 Formal expression: ['!', '(', 'IG.13-I.65', '!=', '0', ')']
+2024-01-29 19:09:10,859 - INFO - expression_value: ! ( 4 != 0 )
+2024-01-29 19:09:10,859 - INFO - expression_result: False
+2024-01-29 19:09:10,859 - INFO - C.18 Formal expression: ['!', '(', 'IG.13-I.58', '!=', '0', ')']
+2024-01-29 19:09:10,860 - INFO - expression_value: ! ( 2 != 0 )
+2024-01-29 19:09:10,860 - INFO - expression_result: False
+2024-01-29 19:09:10,860 - INFO - C.15 Formal expression: ['!', '(', 'IG.12-I.55', '!=', '0', ')']
+2024-01-29 19:09:10,860 - INFO - expression_value: ! ( 2 != 0 )
+2024-01-29 19:09:10,860 - INFO - expression_result: False
+2024-01-29 19:09:10,860 - INFO - C.17 Formal expression: ['!', '(', 'IG.12-I.57', '!=', '0', ')']
+2024-01-29 19:09:10,860 - INFO - expression_value: ! ( 4 != 0 )
+2024-01-29 19:09:10,860 - INFO - expression_result: False
+2024-01-29 19:09:10,861 - INFO - C.16 Formal expression: ['!', '(', 'IG.12-I.56', '!=', '0', ')']
+2024-01-29 19:09:10,861 - INFO - expression_value: ! ( 4 != 0 )
+2024-01-29 19:09:10,861 - INFO - expression_result: False
+2024-01-29 19:09:10,861 - INFO - C.16 Formal expression: ['!', '(', 'IG.12-I.56', '!=', '0', ')']
+2024-01-29 19:09:10,861 - INFO - expression_value: ! ( 4 != 0 )
+2024-01-29 19:09:10,861 - INFO - expression_result: False
+2024-01-29 19:09:10,861 - INFO - Error:'keine mathematische Operation moeglich. M.1 FormalExpression is empty'
+2024-01-29 19:09:10,861 - INFO - Error:'keine mathematische Operation moeglich. M.1 FormalExpression is empty'
+2024-01-29 19:09:10,862 - INFO - Error:'keine mathematische Operation moeglich. M.1 FormalExpression is empty'
+2024-01-29 19:09:10,862 - INFO - Error:'keine mathematische Operation moeglich. M.1 FormalExpression is empty'
+2024-01-29 19:09:10,862 - INFO - C.24 Formal expression: ['!', '(', 'I.41', '!=', '1', ')']
+2024-01-29 19:09:10,862 - INFO - expression_value: ! ( 4 != 1 )
+2024-01-29 19:09:10,862 - INFO - expression_result: False
+2024-01-29 19:09:10,862 - INFO - C.23 Formal expression: ['!', '(', 'I.77', '==', '5', ')']
+2024-01-29 19:09:10,862 - INFO - expression_value: ! ( Tagesklinik == 5 )
+2024-01-29 19:09:10,863 - INFO - expression_result: True
+2024-01-29 19:09:10,863 - INFO - M.2 Formal expression: ['(', '(', '(', '(', 'IG.4-I.29', '+', 'IG.4-I.30', ')', '/', '2', ')', '-', '1', ')', '/', '6', ')', '*', '100']
+2024-01-29 19:09:10,863 - INFO - expression_value: ( ( ( ( 4 + 1 ) / 2 ) - 1 ) / 6 ) * 100
+2024-01-29 19:09:10,863 - INFO - expression_result: 25.0
+2024-01-29 19:09:10,863 - INFO - M.3 Formal expression: ['(', '1', '-', '(', '(', '(', '(', 'IG.2-I.1', '+', 'IG.2-I.2', '+', 'IG.2-I.3', '+', 'IG.2-I.4', '+', 'IG.2-I.5', ')', '/', '5', ')', '-', '1', ')', '/', '3', ')', ')', '*', '100']
+2024-01-29 19:09:10,864 - INFO - expression_value: ( 1 - ( ( ( ( 1 + 2 + 1 + 1 + 1 ) / 5 ) - 1 ) / 3 ) ) * 100
+2024-01-29 19:09:10,864 - INFO - expression_result: 93.0
+2024-01-29 19:09:10,864 - INFO - M.4 Formal expression: ['(', '1', '-', '(', '(', '(', '(', 'IG.3-I.6', '+', 'IG.3-I.7', ')', '/', '2', ')', '-', '1', ')', '/', '3', ')', ')', '*', '100']
+2024-01-29 19:09:10,864 - INFO - expression_value: ( 1 - ( ( ( ( 2 + 2 ) / 2 ) - 1 ) / 3 ) ) * 100
+2024-01-29 19:09:10,864 - INFO - expression_result: 67.0
+2024-01-29 19:09:10,865 - INFO - M.5 Formal expression: ['(', '1', '-', '(', '(', '(', '(', 'IG.3-I.21', '+', 'IG.3-I.22', '+', 'IG.3-I.23', '+', 'IG.3-I.24', ')', '/', '4', ')', '-', '1', ')', '/', '3', ')', ')', '*', '100']
+2024-01-29 19:09:10,865 - INFO - expression_value: ( 1 - ( ( ( ( 2 + 2 + 1 + 3 ) / 4 ) - 1 ) / 3 ) ) * 100
+2024-01-29 19:09:10,865 - INFO - expression_result: 67.0
+2024-01-29 19:09:10,865 - INFO - M.6 Formal expression: ['(', '1', '-', '(', '(', '(', '(', 'IG.3-I.20', '+', 'IG.3-I.25', ')', '/', '2', ')', '-', '1', ')', '/', '3', ')', ')', '*', '100']
+2024-01-29 19:09:10,865 - INFO - expression_value: ( 1 - ( ( ( ( 1 + 2 ) / 2 ) - 1 ) / 3 ) ) * 100
+2024-01-29 19:09:10,865 - INFO - expression_result: 83.0
+2024-01-29 19:09:10,866 - INFO - M.7 Formal expression: ['(', '1', '-', '(', '(', '(', '(', 'IG.3-I.26', '+', 'IG.3-I.27', ')', '/', '2', ')', '-', '1', ')', '/', '3', ')', ')', '*', '100']
+2024-01-29 19:09:10,866 - INFO - expression_value: ( 1 - ( ( ( ( 3 + 2 ) / 2 ) - 1 ) / 3 ) ) * 100
+2024-01-29 19:09:10,866 - INFO - expression_result: 50.0
+2024-01-29 19:09:10,866 - INFO - M.8 Formal expression: ['(', '(', '(', '(', 'IG.3-I.10', '+', 'IG.3-I.12', '+', 'IG.3-I.18', ')', '/', '3', ')', '-', '1', ')', '/', '3', ')', '*', '100']
+2024-01-29 19:09:10,867 - INFO - expression_value: ( ( ( ( 3 + 4 + 4 ) / 3 ) - 1 ) / 3 ) * 100
+2024-01-29 19:09:10,867 - INFO - expression_result: 89.0
+2024-01-29 19:09:10,867 - INFO - M.9 Formal expression: ['(', '(', '(', '(', 'IG.3-I.14', '+', 'IG.3-I.15', ')', '/', '2', ')', '-', '1', ')', '/', '3', ')', '*', '100']
+2024-01-29 19:09:10,867 - INFO - expression_value: ( ( ( ( 1 + 4 ) / 2 ) - 1 ) / 3 ) * 100
+2024-01-29 19:09:10,867 - INFO - expression_result: 50.0
+2024-01-29 19:09:10,867 - INFO - M.10 Formal expression: ['(', '(', '(', '(', 'IG.3-I.9', '+', 'IG.3-I.19', ')', '/', '2', ')', '-', '1', ')', '/', '3', ')', '*', '100']
+2024-01-29 19:09:10,868 - INFO - expression_value: ( ( ( ( 1 + 2 ) / 2 ) - 1 ) / 3 ) * 100
+2024-01-29 19:09:10,868 - INFO - expression_result: 17.0
+2024-01-29 19:09:10,868 - INFO - M.11 Formal expression: ['(', '(', 'IG.3-I.8', '-', '1', ')', '/', '3', ')', '*', '100']
+2024-01-29 19:09:10,868 - INFO - expression_value: ( ( 1 - 1 ) / 3 ) * 100
+2024-01-29 19:09:10,868 - INFO - expression_result: 0.0
+2024-01-29 19:09:10,868 - INFO - M.12 Formal expression: ['(', '(', 'IG.3-I.11', '-', '1', ')', '/', '3', ')', '*', '100']
+2024-01-29 19:09:10,868 - INFO - expression_value: ( ( 4 - 1 ) / 3 ) * 100
+2024-01-29 19:09:10,868 - INFO - expression_result: 100.0
+2024-01-29 19:09:10,869 - INFO - M.13 Formal expression: ['(', '(', 'IG.3-I.13', '-', '1', ')', '/', '3', ')', '*', '100']
+2024-01-29 19:09:10,869 - INFO - expression_value: ( ( 1 - 1 ) / 3 ) * 100
+2024-01-29 19:09:10,869 - INFO - expression_result: 0.0
+2024-01-29 19:09:10,869 - INFO - M.14 Formal expression: ['(', '(', 'IG.3-I.16', '-', '1', ')', '/', '3', ')', '*', '100']
+2024-01-29 19:09:10,869 - INFO - expression_value: ( ( 1 - 1 ) / 3 ) * 100
+2024-01-29 19:09:10,869 - INFO - expression_result: 0.0
+2024-01-29 19:09:10,869 - INFO - M.15 Formal expression: ['(', '(', 'IG.3-I.17', '-', '1', ')', '/', '3', ')', '*', '100']
+2024-01-29 19:09:10,870 - INFO - expression_value: ( ( 1 - 1 ) / 3 ) * 100
+2024-01-29 19:09:10,870 - INFO - expression_result: 0.0
+2024-01-29 19:09:10,870 - INFO - M.16 Formal expression: ['(', '(', 'IG.3-I.28', '-', '1', ')', '/', '3', ')', '*', '100']
+2024-01-29 19:09:10,870 - INFO - expression_value: ( ( 2 - 1 ) / 3 ) * 100
+2024-01-29 19:09:10,870 - INFO - expression_result: 33.0
+2024-01-29 19:09:10,870 - INFO - M.17 Formal expression: ['(', '(', '(', '(', 'IG.6-I.31', '+', 'IG.6-I.32', '+', 'IG.6-I.33', '+', 'IG.6-I.34', '+', 'IG.6-I.35', '+', 'IG.6-I.36', ')', '/', '6', ')', '-', '1', ')', '/', '3', ')', '*', '100']
+2024-01-29 19:09:10,871 - INFO - expression_value: ( ( ( ( 1 + 1 + 4 + 3 + 4 + 4 ) / 6 ) - 1 ) / 3 ) * 100
+2024-01-29 19:09:10,871 - INFO - expression_result: 61.0
+2024-01-29 19:09:10,871 - INFO - C.26 Formal expression: ['!', '(', '(', 'IG.13-I.58', '!=', '0', ')', 'OR', '(', 'IG.13-I.59', '!=', '0', ')', 'OR', '(', 'IG.13-I.62', '!=', '0', ')', 'OR', '(', 'IG.12-I.54', '!=', '0', ')', 'OR', '(', 'IG.13-I.65', '!=', '0', ')', 'OR', '(', 'IG.12-I.56', '!=', '0', ')', 'OR', '(', 'IG.13-I.67', '!=', '0', ')', ')']
+2024-01-29 19:09:10,872 - INFO - expression_value: ! ( ( 2 != 0 ) OR ( 3 != 0 ) OR ( 4 != 0 ) OR ( 1 != 0 ) OR ( 4 != 0 ) OR ( 4 != 0 ) OR ( 3 != 0 ) )
+2024-01-29 19:09:10,872 - INFO - expression_result: False
+2024-01-29 19:09:10,872 - INFO - M.18 Formal expression: ['(', '(', '(', '(', 'IG.6-I.37', '+', 'IG.6-I.38', '+', 'IG.6-I.39', '+', 'IG.6-I.40', '+', 'IG.6-I.41', '+', 'IG.6-I.42', '+', 'IG.6-I.43', '+', 'IG.6-I.44', '+', 'IG.6-I.45', '+', 'IG.6-I.46', ')', '/', '10', ')', '-', '1', ')', '/', '3', ')', '*', '100']
+2024-01-29 19:09:10,872 - INFO - expression_value: ( ( ( ( 4 + 2 + 1 + 1 + 4 + 3 + 4 + 4 + 2 + 3 ) / 10 ) - 1 ) / 3 ) * 100
+2024-01-29 19:09:10,872 - INFO - expression_result: 60.0
+2024-01-29 19:09:10,873 - INFO - CD.1 Formal expression: ['!', '(', 'IG.6-I.41', '==', '1', ')']
+2024-01-29 19:09:10,873 - INFO - expression_value: ! ( 4 == 1 )
+2024-01-29 19:09:10,873 - INFO - expression_result: True
+2024-01-29 19:09:10,873 - INFO - M.19 Formal expression: ['(', '1', '-', '(', '(', 'IG.6-I.47', '-', '1', ')', '/', '3', ')', ')', '*', '100']
+2024-01-29 19:09:10,873 - INFO - expression_value: ( 1 - ( ( 3 - 1 ) / 3 ) ) * 100
+2024-01-29 19:09:10,873 - INFO - expression_result: 33.0
+2024-01-29 19:09:10,873 - INFO - M.20 Formal expression: ['(', '1', '-', '(', '(', '(', '(', 'IG.6-I.48', '+', 'IG.6-I.49', '+', 'IG.6-I.50', ')', '/', '3', ')', '-', '1', ')', '/', '3', ')', ')', '*', '100']
+2024-01-29 19:09:10,874 - INFO - expression_value: ( 1 - ( ( ( ( 3 + 4 + 4 ) / 3 ) - 1 ) / 3 ) ) * 100
+2024-01-29 19:09:10,874 - INFO - expression_result: 11.0
+2024-01-29 19:09:10,874 - INFO - C.12 Formal expression: ['!', '(', 'IG.12-I.51', '!=', '0', ')']
+2024-01-29 19:09:10,874 - INFO - expression_value: ! ( 2 != 0 )
+2024-01-29 19:09:10,874 - INFO - expression_result: False
+2024-01-29 19:09:10,874 - INFO - C.13 Formal expression: ['!', '(', 'IG.12-I.52', '!=', '0', ')']
+2024-01-29 19:09:10,874 - INFO - expression_value: ! ( 3 != 0 )
+2024-01-29 19:09:10,875 - INFO - expression_result: False
+2024-01-29 19:09:10,875 - INFO - C.19 Formal expression: ['!', '(', 'IG.13-I.59', '!=', '0', ')']
+2024-01-29 19:09:10,875 - INFO - expression_value: ! ( 3 != 0 )
+2024-01-29 19:09:10,875 - INFO - expression_result: False
+2024-01-29 19:09:10,875 - INFO - C.22 Formal expression: ['!', '(', 'IG.13-I.67', '!=', '0', ')']
+2024-01-29 19:09:10,875 - INFO - expression_value: ! ( 2 != 0 )
+2024-01-29 19:09:10,875 - INFO - expression_result: False
+2024-01-29 19:09:10,875 - INFO - C.20 Formal expression: ['!', '(', 'IG.13-I.62', '!=', '0', ')']
+2024-01-29 19:09:10,876 - INFO - expression_value: ! ( 3 != 0 )
+2024-01-29 19:09:10,876 - INFO - expression_result: False
+2024-01-29 19:09:10,876 - INFO - C.14 Formal expression: ['!', '(', 'IG.12-I.54', '!=', '0', ')']
+2024-01-29 19:09:10,876 - INFO - expression_value: ! ( 0 != 0 )
+2024-01-29 19:09:10,876 - INFO - expression_result: True
+2024-01-29 19:09:10,876 - INFO - C.14 Formal expression: ['!', '(', 'IG.12-I.54', '!=', '0', ')']
+2024-01-29 19:09:10,876 - INFO - expression_value: ! ( 0 != 0 )
+2024-01-29 19:09:10,876 - INFO - expression_result: True
+2024-01-29 19:09:10,877 - INFO - C.21 Formal expression: ['!', '(', 'IG.13-I.65', '!=', '0', ')']
+2024-01-29 19:09:10,877 - INFO - expression_value: ! ( 1 != 0 )
+2024-01-29 19:09:10,877 - INFO - expression_result: False
+2024-01-29 19:09:10,877 - INFO - C.18 Formal expression: ['!', '(', 'IG.13-I.58', '!=', '0', ')']
+2024-01-29 19:09:10,877 - INFO - expression_value: ! ( 3 != 0 )
+2024-01-29 19:09:10,877 - INFO - expression_result: False
+2024-01-29 19:09:10,877 - INFO - C.15 Formal expression: ['!', '(', 'IG.12-I.55', '!=', '0', ')']
+2024-01-29 19:09:10,877 - INFO - expression_value: ! ( 4 != 0 )
+2024-01-29 19:09:10,877 - INFO - expression_result: False
+2024-01-29 19:09:10,878 - INFO - C.17 Formal expression: ['!', '(', 'IG.12-I.57', '!=', '0', ')']
+2024-01-29 19:09:10,878 - INFO - expression_value: ! ( 0 != 0 )
+2024-01-29 19:09:10,878 - INFO - expression_result: True
+2024-01-29 19:09:10,878 - INFO - C.16 Formal expression: ['!', '(', 'IG.12-I.56', '!=', '0', ')']
+2024-01-29 19:09:10,878 - INFO - expression_value: ! ( 4 != 0 )
+2024-01-29 19:09:10,878 - INFO - expression_result: False
+2024-01-29 19:09:10,878 - INFO - C.16 Formal expression: ['!', '(', 'IG.12-I.56', '!=', '0', ')']
+2024-01-29 19:09:10,879 - INFO - expression_value: ! ( 4 != 0 )
+2024-01-29 19:09:10,879 - INFO - expression_result: False
+2024-01-29 19:09:10,879 - INFO - Error:'keine mathematische Operation moeglich. M.1 FormalExpression is empty'
+2024-01-29 19:09:10,879 - INFO - Error:'keine mathematische Operation moeglich. M.1 FormalExpression is empty'
+2024-01-29 19:09:10,879 - INFO - Error:'keine mathematische Operation moeglich. M.1 FormalExpression is empty'
+2024-01-29 19:09:10,879 - INFO - Error:'keine mathematische Operation moeglich. M.1 FormalExpression is empty'
+2024-01-29 19:09:10,879 - INFO - C.24 Formal expression: ['!', '(', 'I.41', '!=', '1', ')']
+2024-01-29 19:09:10,879 - INFO - expression_value: ! ( 4 != 1 )
+2024-01-29 19:09:10,879 - INFO - expression_result: False
+2024-01-29 19:09:10,880 - INFO - C.23 Formal expression: ['!', '(', 'I.77', '==', '5', ')']
+2024-01-29 19:09:10,880 - INFO - expression_value: ! ( Tagesklinik == 5 )
+2024-01-29 19:09:10,880 - INFO - expression_result: True
+2024-01-29 19:09:10,880 - INFO - M.2 Formal expression: ['(', '(', '(', '(', 'IG.4-I.29', '+', 'IG.4-I.30', ')', '/', '2', ')', '-', '1', ')', '/', '6', ')', '*', '100']
+2024-01-29 19:09:10,880 - INFO - expression_value: ( ( ( ( 6 + 3 ) / 2 ) - 1 ) / 6 ) * 100
+2024-01-29 19:09:10,880 - INFO - expression_result: 58.0
+2024-01-29 19:09:10,880 - INFO - M.3 Formal expression: ['(', '1', '-', '(', '(', '(', '(', 'IG.2-I.1', '+', 'IG.2-I.2', '+', 'IG.2-I.3', '+', 'IG.2-I.4', '+', 'IG.2-I.5', ')', '/', '5', ')', '-', '1', ')', '/', '3', ')', ')', '*', '100']
+2024-01-29 19:09:10,881 - INFO - expression_value: ( 1 - ( ( ( ( 2 + 4 + 1 + 2 + 1 ) / 5 ) - 1 ) / 3 ) ) * 100
+2024-01-29 19:09:10,881 - INFO - expression_result: 67.0
+2024-01-29 19:09:10,881 - INFO - M.4 Formal expression: ['(', '1', '-', '(', '(', '(', '(', 'IG.3-I.6', '+', 'IG.3-I.7', ')', '/', '2', ')', '-', '1', ')', '/', '3', ')', ')', '*', '100']
+2024-01-29 19:09:10,881 - INFO - expression_value: ( 1 - ( ( ( ( 2 + 4 ) / 2 ) - 1 ) / 3 ) ) * 100
+2024-01-29 19:09:10,881 - INFO - expression_result: 33.0
+2024-01-29 19:09:10,882 - INFO - M.5 Formal expression: ['(', '1', '-', '(', '(', '(', '(', 'IG.3-I.21', '+', 'IG.3-I.22', '+', 'IG.3-I.23', '+', 'IG.3-I.24', ')', '/', '4', ')', '-', '1', ')', '/', '3', ')', ')', '*', '100']
+2024-01-29 19:09:10,882 - INFO - expression_value: ( 1 - ( ( ( ( 3 + 1 + 4 + 4 ) / 4 ) - 1 ) / 3 ) ) * 100
+2024-01-29 19:09:10,882 - INFO - expression_result: 33.0
+2024-01-29 19:09:10,882 - INFO - M.6 Formal expression: ['(', '1', '-', '(', '(', '(', '(', 'IG.3-I.20', '+', 'IG.3-I.25', ')', '/', '2', ')', '-', '1', ')', '/', '3', ')', ')', '*', '100']
+2024-01-29 19:09:10,882 - INFO - expression_value: ( 1 - ( ( ( ( 4 + 2 ) / 2 ) - 1 ) / 3 ) ) * 100
+2024-01-29 19:09:10,882 - INFO - expression_result: 33.0
+2024-01-29 19:09:10,883 - INFO - M.7 Formal expression: ['(', '1', '-', '(', '(', '(', '(', 'IG.3-I.26', '+', 'IG.3-I.27', ')', '/', '2', ')', '-', '1', ')', '/', '3', ')', ')', '*', '100']
+2024-01-29 19:09:10,883 - INFO - expression_value: ( 1 - ( ( ( ( 2 + 1 ) / 2 ) - 1 ) / 3 ) ) * 100
+2024-01-29 19:09:10,883 - INFO - expression_result: 83.0
+2024-01-29 19:09:10,883 - INFO - M.8 Formal expression: ['(', '(', '(', '(', 'IG.3-I.10', '+', 'IG.3-I.12', '+', 'IG.3-I.18', ')', '/', '3', ')', '-', '1', ')', '/', '3', ')', '*', '100']
+2024-01-29 19:09:10,883 - INFO - expression_value: ( ( ( ( 3 + 2 + 2 ) / 3 ) - 1 ) / 3 ) * 100
+2024-01-29 19:09:10,883 - INFO - expression_result: 44.0
+2024-01-29 19:09:10,884 - INFO - M.9 Formal expression: ['(', '(', '(', '(', 'IG.3-I.14', '+', 'IG.3-I.15', ')', '/', '2', ')', '-', '1', ')', '/', '3', ')', '*', '100']
+2024-01-29 19:09:10,884 - INFO - expression_value: ( ( ( ( 3 + 2 ) / 2 ) - 1 ) / 3 ) * 100
+2024-01-29 19:09:10,884 - INFO - expression_result: 50.0
+2024-01-29 19:09:10,884 - INFO - M.10 Formal expression: ['(', '(', '(', '(', 'IG.3-I.9', '+', 'IG.3-I.19', ')', '/', '2', ')', '-', '1', ')', '/', '3', ')', '*', '100']
+2024-01-29 19:09:10,884 - INFO - expression_value: ( ( ( ( 1 + 2 ) / 2 ) - 1 ) / 3 ) * 100
+2024-01-29 19:09:10,884 - INFO - expression_result: 17.0
+2024-01-29 19:09:10,884 - INFO - M.11 Formal expression: ['(', '(', 'IG.3-I.8', '-', '1', ')', '/', '3', ')', '*', '100']
+2024-01-29 19:09:10,885 - INFO - expression_value: ( ( 3 - 1 ) / 3 ) * 100
+2024-01-29 19:09:10,885 - INFO - expression_result: 67.0
+2024-01-29 19:09:10,885 - INFO - M.12 Formal expression: ['(', '(', 'IG.3-I.11', '-', '1', ')', '/', '3', ')', '*', '100']
+2024-01-29 19:09:10,885 - INFO - expression_value: ( ( 4 - 1 ) / 3 ) * 100
+2024-01-29 19:09:10,885 - INFO - expression_result: 100.0
+2024-01-29 19:09:10,885 - INFO - M.13 Formal expression: ['(', '(', 'IG.3-I.13', '-', '1', ')', '/', '3', ')', '*', '100']
+2024-01-29 19:09:10,885 - INFO - expression_value: ( ( 3 - 1 ) / 3 ) * 100
+2024-01-29 19:09:10,885 - INFO - expression_result: 67.0
+2024-01-29 19:09:10,886 - INFO - M.14 Formal expression: ['(', '(', 'IG.3-I.16', '-', '1', ')', '/', '3', ')', '*', '100']
+2024-01-29 19:09:10,886 - INFO - expression_value: ( ( 4 - 1 ) / 3 ) * 100
+2024-01-29 19:09:10,886 - INFO - expression_result: 100.0
+2024-01-29 19:09:10,886 - INFO - M.15 Formal expression: ['(', '(', 'IG.3-I.17', '-', '1', ')', '/', '3', ')', '*', '100']
+2024-01-29 19:09:10,886 - INFO - expression_value: ( ( 3 - 1 ) / 3 ) * 100
+2024-01-29 19:09:10,886 - INFO - expression_result: 67.0
+2024-01-29 19:09:10,887 - INFO - M.16 Formal expression: ['(', '(', 'IG.3-I.28', '-', '1', ')', '/', '3', ')', '*', '100']
+2024-01-29 19:09:10,887 - INFO - expression_value: ( ( 2 - 1 ) / 3 ) * 100
+2024-01-29 19:09:10,887 - INFO - expression_result: 33.0
+2024-01-29 19:09:10,887 - INFO - M.17 Formal expression: ['(', '(', '(', '(', 'IG.6-I.31', '+', 'IG.6-I.32', '+', 'IG.6-I.33', '+', 'IG.6-I.34', '+', 'IG.6-I.35', '+', 'IG.6-I.36', ')', '/', '6', ')', '-', '1', ')', '/', '3', ')', '*', '100']
+2024-01-29 19:09:10,888 - INFO - expression_value: ( ( ( ( 3 + 4 + 4 + 1 + 2 + 4 ) / 6 ) - 1 ) / 3 ) * 100
+2024-01-29 19:09:10,888 - INFO - expression_result: 67.0
+2024-01-29 19:09:10,888 - INFO - C.26 Formal expression: ['!', '(', '(', 'IG.13-I.58', '!=', '0', ')', 'OR', '(', 'IG.13-I.59', '!=', '0', ')', 'OR', '(', 'IG.13-I.62', '!=', '0', ')', 'OR', '(', 'IG.12-I.54', '!=', '0', ')', 'OR', '(', 'IG.13-I.65', '!=', '0', ')', 'OR', '(', 'IG.12-I.56', '!=', '0', ')', 'OR', '(', 'IG.13-I.67', '!=', '0', ')', ')']
+2024-01-29 19:09:10,889 - INFO - expression_value: ! ( ( 3 != 0 ) OR ( 3 != 0 ) OR ( 3 != 0 ) OR ( 0 != 0 ) OR ( 1 != 0 ) OR ( 4 != 0 ) OR ( 2 != 0 ) )
+2024-01-29 19:09:10,889 - INFO - expression_result: False
+2024-01-29 19:09:10,889 - INFO - M.18 Formal expression: ['(', '(', '(', '(', 'IG.6-I.37', '+', 'IG.6-I.38', '+', 'IG.6-I.39', '+', 'IG.6-I.40', '+', 'IG.6-I.41', '+', 'IG.6-I.42', '+', 'IG.6-I.43', '+', 'IG.6-I.44', '+', 'IG.6-I.45', '+', 'IG.6-I.46', ')', '/', '10', ')', '-', '1', ')', '/', '3', ')', '*', '100']
+2024-01-29 19:09:10,889 - INFO - expression_value: ( ( ( ( 3 + 3 + 1 + 1 + 4 + 3 + 3 + 1 + 1 + 1 ) / 10 ) - 1 ) / 3 ) * 100
+2024-01-29 19:09:10,890 - INFO - expression_result: 37.0
+2024-01-29 19:09:10,890 - INFO - CD.1 Formal expression: ['!', '(', 'IG.6-I.41', '==', '1', ')']
+2024-01-29 19:09:10,890 - INFO - expression_value: ! ( 4 == 1 )
+2024-01-29 19:09:10,890 - INFO - expression_result: True
+2024-01-29 19:09:10,890 - INFO - M.19 Formal expression: ['(', '1', '-', '(', '(', 'IG.6-I.47', '-', '1', ')', '/', '3', ')', ')', '*', '100']
+2024-01-29 19:09:10,890 - INFO - expression_value: ( 1 - ( ( 1 - 1 ) / 3 ) ) * 100
+2024-01-29 19:09:10,890 - INFO - expression_result: 100.0
+2024-01-29 19:09:10,891 - INFO - M.20 Formal expression: ['(', '1', '-', '(', '(', '(', '(', 'IG.6-I.48', '+', 'IG.6-I.49', '+', 'IG.6-I.50', ')', '/', '3', ')', '-', '1', ')', '/', '3', ')', ')', '*', '100']
+2024-01-29 19:09:10,891 - INFO - expression_value: ( 1 - ( ( ( ( 1 + 1 + 4 ) / 3 ) - 1 ) / 3 ) ) * 100
+2024-01-29 19:09:10,891 - INFO - expression_result: 67.0
