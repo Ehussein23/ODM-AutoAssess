@@ -1,4 +1,3 @@
-from asyncio.windows_events import NULL
 import xml.etree.ElementTree as ET
 from prettytable import PrettyTable
 from functools import reduce
@@ -350,6 +349,7 @@ def extract_metadata(xml_file, num_test_cases):
                 <style>
                     table {{
                         width: 100%;
+                        max-width: 100%;
                         border-collapse: collapse;
                     }}
 
@@ -945,6 +945,7 @@ def save_test_cases_to_html(test_cases):
                     <style>
                         table {
                             width: 100%;
+                            max-width: 100%;
                             border-collapse: collapse;
                         }
 

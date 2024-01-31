@@ -1,14 +1,10 @@
-from asyncio.windows_events import NULL
 import xml.etree.ElementTree as ET
-from numpy import empty
 from prettytable import PrettyTable
-import itertools
 import random
 import datetime
 import string
 import re
 
-from sympy import true
 
 
 def extract_metadata(xml_file, num_test_cases):

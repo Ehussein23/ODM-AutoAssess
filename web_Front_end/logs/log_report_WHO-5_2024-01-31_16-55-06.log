@@ -1,0 +1,25 @@
+2024-01-31 16:55:06,215 - INFO - C.1 Formal expression: ['!', '(', 'isSet', '(', 'I.3', ')', 'AND', 'isSet', '(', 'I.4', ')', 'AND', 'isSet', '(', 'I.5', ')', 'AND', 'isSet', '(', 'I.1', ')', 'AND', 'isSet', '(', 'I.2', ')', '?', '(', 'I.3', '+', 'I.4', '+', 'I.5', '+', 'I.1', '+', 'I.2', ')', '*4', ':', 'undefined', ')']
+2024-01-31 16:55:06,216 - INFO - expression_value: ! ( isSet ( 2 ) AND isSet ( 2 ) AND isSet ( 1 ) AND isSet ( 2 ) AND isSet ( 5 ) ? ( 2 + 2 + 1 + 2 + 5 ) *4 : undefined )
+2024-01-31 16:55:06,217 - INFO - M.2 Formal expression: ['(', 'I.5', '+', 'I.1', '+', 'I.2', '+', 'I.3', '+', 'I.4', ')', '*', '4']
+2024-01-31 16:55:06,218 - INFO - expression_value: ( 1 + 2 + 5 + 2 + 2 ) * 4
+2024-01-31 16:55:06,219 - INFO - expression_result: 48.0
+2024-01-31 16:55:06,219 - INFO - C.1 Formal expression: ['!', '(', 'isSet', '(', 'I.3', ')', 'AND', 'isSet', '(', 'I.4', ')', 'AND', 'isSet', '(', 'I.5', ')', 'AND', 'isSet', '(', 'I.1', ')', 'AND', 'isSet', '(', 'I.2', ')', '?', '(', 'I.3', '+', 'I.4', '+', 'I.5', '+', 'I.1', '+', 'I.2', ')', '*4', ':', 'undefined', ')']
+2024-01-31 16:55:06,220 - INFO - expression_value: ! ( isSet ( 2 ) AND isSet ( 1 ) AND isSet ( 4 ) AND isSet ( 3 ) AND isSet ( 3 ) ? ( 2 + 1 + 4 + 3 + 3 ) *4 : undefined )
+2024-01-31 16:55:06,220 - INFO - M.2 Formal expression: ['(', 'I.5', '+', 'I.1', '+', 'I.2', '+', 'I.3', '+', 'I.4', ')', '*', '4']
+2024-01-31 16:55:06,221 - INFO - expression_value: ( 4 + 3 + 3 + 2 + 1 ) * 4
+2024-01-31 16:55:06,221 - INFO - expression_result: 52.0
+2024-01-31 16:55:06,222 - INFO - C.1 Formal expression: ['!', '(', 'isSet', '(', 'I.3', ')', 'AND', 'isSet', '(', 'I.4', ')', 'AND', 'isSet', '(', 'I.5', ')', 'AND', 'isSet', '(', 'I.1', ')', 'AND', 'isSet', '(', 'I.2', ')', '?', '(', 'I.3', '+', 'I.4', '+', 'I.5', '+', 'I.1', '+', 'I.2', ')', '*4', ':', 'undefined', ')']
+2024-01-31 16:55:06,223 - INFO - expression_value: ! ( isSet ( 0 ) AND isSet ( 4 ) AND isSet ( 3 ) AND isSet ( 4 ) AND isSet ( 1 ) ? ( 0 + 4 + 3 + 4 + 1 ) *4 : undefined )
+2024-01-31 16:55:06,223 - INFO - M.2 Formal expression: ['(', 'I.5', '+', 'I.1', '+', 'I.2', '+', 'I.3', '+', 'I.4', ')', '*', '4']
+2024-01-31 16:55:06,224 - INFO - expression_value: ( 3 + 4 + 1 + 0 + 4 ) * 4
+2024-01-31 16:55:06,224 - INFO - expression_result: 48.0
+2024-01-31 16:55:06,224 - INFO - C.1 Formal expression: ['!', '(', 'isSet', '(', 'I.3', ')', 'AND', 'isSet', '(', 'I.4', ')', 'AND', 'isSet', '(', 'I.5', ')', 'AND', 'isSet', '(', 'I.1', ')', 'AND', 'isSet', '(', 'I.2', ')', '?', '(', 'I.3', '+', 'I.4', '+', 'I.5', '+', 'I.1', '+', 'I.2', ')', '*4', ':', 'undefined', ')']
+2024-01-31 16:55:06,225 - INFO - expression_value: ! ( isSet ( 2 ) AND isSet ( 4 ) AND isSet ( 2 ) AND isSet ( 3 ) AND isSet ( 4 ) ? ( 2 + 4 + 2 + 3 + 4 ) *4 : undefined )
+2024-01-31 16:55:06,226 - INFO - M.2 Formal expression: ['(', 'I.5', '+', 'I.1', '+', 'I.2', '+', 'I.3', '+', 'I.4', ')', '*', '4']
+2024-01-31 16:55:06,226 - INFO - expression_value: ( 2 + 3 + 4 + 2 + 4 ) * 4
+2024-01-31 16:55:06,227 - INFO - expression_result: 60.0
+2024-01-31 16:55:06,228 - INFO - C.1 Formal expression: ['!', '(', 'isSet', '(', 'I.3', ')', 'AND', 'isSet', '(', 'I.4', ')', 'AND', 'isSet', '(', 'I.5', ')', 'AND', 'isSet', '(', 'I.1', ')', 'AND', 'isSet', '(', 'I.2', ')', '?', '(', 'I.3', '+', 'I.4', '+', 'I.5', '+', 'I.1', '+', 'I.2', ')', '*4', ':', 'undefined', ')']
+2024-01-31 16:55:06,228 - INFO - expression_value: ! ( isSet ( 2 ) AND isSet ( 4 ) AND isSet ( 3 ) AND isSet ( 5 ) AND isSet ( 2 ) ? ( 2 + 4 + 3 + 5 + 2 ) *4 : undefined )
+2024-01-31 16:55:06,228 - INFO - M.2 Formal expression: ['(', 'I.5', '+', 'I.1', '+', 'I.2', '+', 'I.3', '+', 'I.4', ')', '*', '4']
+2024-01-31 16:55:06,229 - INFO - expression_value: ( 3 + 5 + 2 + 2 + 4 ) * 4
+2024-01-31 16:55:06,229 - INFO - expression_result: 64.0
