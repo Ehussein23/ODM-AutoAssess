@@ -16,8 +16,32 @@
             min-height: 250vh;
         }
 
-        h1 {
+        hx {
+            font-family: "Arial", sans-serif;
+            font-size: 40px;
+            color: transparent;
             text-align: center;
+            color: #222222;
+            margin-top: 50px;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 2px rgba(0, 0, 0, 0.5);
+        }
+
+        h0 {
+            font-family: "Arial", sans-serif;
+            font-size: 30px;
+            color: transparent;
+            text-align: center;
+            color: #222222;
+            margin-top: 50px;
+            margin-bottom: 30px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+
+        h1 {
+            color: transparent;
+            text-align: center;
+            font-size: 10px;
             color: #333;
             margin-top: 100px;
         }
@@ -108,7 +132,7 @@
     </style>
 </head>
 <body>
-    <h1>ODM Validator</h1>
+    <hx>ODM Validator</hx>
     <form method="post" action="/">
         <label for="xml_file">XML File Path:</label>
         <input type="text" id="xml_file" name="xml_file" required>
@@ -122,7 +146,7 @@
     <div class="frame">
         {% if html_content_1 %}
             <div id="metadata-frame">
-                <h2 class="table-title">Metadata</h2>
+                <h0 font-size = 20px>Metadata - "{{ ODMFileName }}"</h0>
                 {{ html_content_1 | safe }}
             </div>
         {% endif %}
@@ -130,20 +154,24 @@
     <div class="frame">
         {% if html_content_2 %}
             <div id="testcases-frame">
-                <h2 class="table-title">Testcases</h2>
+                <h0>Test cases</h0>
                 {{ html_content_2 | safe }}
             </div>
         {% endif %}
     </div>
 
     <!-- Add download buttons -->
-    <div class="frame">
+    <div class="frame" >
         <form action="/download_pdf" method="post">
             <button type="submit">Download PDF</button>
         </form>
 
         <form action="/download_html" method="post">
-            <button type="submit">Download HTML</button>
+            <button style="background-color: rgb(124, 152, 182);" type="submit">Download HTML</button>
+        </form>
+
+        <form action="/download_log" method="post">
+            <button style="background-color: rgb(179, 153, 70);" type="submit">Download Logging report</button>
         </form>
     </div>
 </body>

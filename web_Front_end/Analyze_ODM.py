@@ -9,7 +9,7 @@ import re
 import logging
 
 
-def initialize_logging(FileOID):
+def initialize_logging(FileName):
     # Definiere den Dateipfad zum Ordner, in dem das Protokoll gespeichert werden soll
     log_folder = os.path.join("web_Front_end", "logs")
 
@@ -17,14 +17,13 @@ def initialize_logging(FileOID):
     os.makedirs(log_folder, exist_ok=True)
 
     # Generiere einen eindeutigen Dateinamen für das Protokoll basierend auf dem aktuellen Zeitstempel
-    timestamp = datetime.datetime.now().strftime("%Y-%m-%d_%H-%M-%S")
-    logfile = os.path.join(log_folder, f"log_report_{FileOID}_{timestamp}.log")
+    logfile = os.path.join(log_folder, f"{FileName}.log")
 
     # Überprüfe, ob bereits ein Handler für das Root-Logger-Objekt vorhanden ist
     if not any(isinstance(handler, logging.FileHandler) for handler in logging.getLogger().handlers):
         # Konfiguriere das Logging mit dem neuen Dateinamen
         logging.basicConfig(filename=logfile, level=logging.INFO, format='%(asctime)s - %(levelname)s - %(message)s')
-        print(logfile)
+        print(logfile) 
 
     
 # Funktion zum Erstellen von PrettyTable mit CSS-Klasse
@@ -52,7 +51,10 @@ def extract_metadata(xml_file, num_test_cases):
             'MetaDataVersionOID': MetaData_Version.get('OID')
         }
         
-        initialize_logging(odm_info.get('FileOID'))
+        timestamp = datetime.datetime.now().strftime("%Y-%m-%d_%H-%M")
+        FileOID = odm_info.get('FileOID')
+        ODMFileName = f"{FileOID}_{timestamp}"
+        initialize_logging(ODMFileName)
 
         # Extrahiere MeasurementUnits
         measurement_units = []
@@ -406,12 +408,13 @@ def extract_metadata(xml_file, num_test_cases):
         """
 
         # Speichere kombinierten HTML-String mit dynamisch generiertem Dateinamen
-        with open(r"web_Front_end\templates\ODM_metadata_tables.html", 'w', encoding='utf-8') as html_file:
+        MetaFilePath= rf"web_Front_end\generated_files\{ODMFileName}_metadata.html"
+        with open(MetaFilePath, 'w', encoding='utf-8') as html_file:
             html_file.write(html_content)
 
     
         num_test_cases = num_test_cases  # Anzahl der gewünschten Testfälle
-        test_cases = generate_test_cases(item_defs, code_lists, method_defs, condition_defs, num_test_cases)
+        generate_test_cases(item_defs, code_lists, method_defs, condition_defs, num_test_cases)
 
     
         # Identifizieren Sie den Handler
@@ -427,6 +430,7 @@ def extract_metadata(xml_file, num_test_cases):
             file_handler.close()
             root_logger.removeHandler(file_handler)
    
+        return ODMFileName
     except Exception as e:
         # Fehlerbehandlung und Protokollierung von Fehlern
         logging.error(f"Fehler beim Ausfuehren des Programms: {e}", exc_info=True)
@@ -937,8 +941,7 @@ def logical_calc_expression(left_operand, right_operand, operator):
 def save_test_cases_to_html(test_cases):
 
     try:
-
-        with open(r"web_Front_end\templates\test_cases.html", "w", encoding='utf-8' ) as file:
+        with open(r"web_Front_end\generated_files\test_cases.html", "w", encoding='utf-8' ) as file:
             file.write("""
                 <html>
                 <head>
