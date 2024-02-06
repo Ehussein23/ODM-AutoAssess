@@ -799,22 +799,18 @@ def calculate_method_value(Condition_method_def, test_case):
                 return result
 
         #result = evaluate_expression(expression_string)
-
-        if '!' in expression_string:
-            python_expression = expression_string.replace("!", "not")
-           # python_expression = convert_conditional_expression(expression_string)
-
-        elif '?' or ':' in expression_string:
-            python_expression = convert_conditional_expression(expression_string)
-
-        
+      
+      
+        python_expression = convert_conditional_expression(expression_string)
         result1 = eval(python_expression)
 
 
-        result = int (result1) if result1 is bool or result1 is int else float (result1)
+        result = int (result1) if isinstance(result1, bool) else result1 
         print(f"py_result:{result}")
+        
         # Here we return the math_calc_expressionulated value
         logging.info(f"expression_result: {result}")
+       
         return result
     
     except Exception as e:
@@ -824,27 +820,62 @@ def calculate_method_value(Condition_method_def, test_case):
 
 def convert_conditional_expression(expression):
     # Entfernen von Leerzeichen aus dem Ausdruck
-    ''' 
-    if 'in'in expression or 'not in' in expression:
-        index = expression.find("in") + 3  # Findet den Index des "in" und fügt 3 hinzu, um nach dem Leerzeichen zu beginnen
-        end_index = expression.find("?") + 1  # Findet den Index des "?"
-        operands_part = expression[index:end_index].replace(" ", ", ")  # Trennt die Operanden mit Kommas
-        expression = expression.replace("in", f"in [{operands_part}]").replace("?", "] if ").replace(":", " else ")
 
-        #expression = expression.replace ("in", "in [" ).replace("?", "] if ").replace(":", " else ")
-        if 'not in' in expression:
-            expression = expression.replace ("not in", "not in [" ).replace("?", "] if ").replace(":", "\" else \"")
-    '''
-    if  any(char.isalpha() for char in expression):
-        expression = expression.replace(" ", "")
-        expression = expression.replace("?", " if \"").replace(":", "\" else \"")
-        return f"{expression}\""
-    
-    else:
-        expression = expression.replace(" ", "")
-        expression = expression.replace("?", " if ").replace(":", " else ")
-   
+    if ' in ' in expression or ' not in ' in expression:
+        # Finden der Indizes von "in", "?", und ":"
+        index_in = expression.find(" in ")
+        index_not_in = expression.find(" not in ")
+        index_question_mark = expression.find("?")
+        index_colon = expression.find(":")
+
+        # Festlegen des Index des Operators (in oder not in)
+        if index_in != -1:
+            index_operator = index_in
+        else:
+            index_operator = index_not_in
+
+        # Teilstrings zwischen den gefundenen Indizes
+        before_operator = expression[:index_operator].strip()
+        operands_part = expression[index_operator + 3:index_question_mark].replace(" ", ", ")  # Operanden mit Kommas trennen
+        true_part = expression[index_question_mark + 1:index_colon].strip()  # Wahrheitswert-Teil
+        false_part = expression[index_colon + 1:].strip()  # Falscher Teil
+
+        # Zusammenfügen der Teile
+        expression = f"{before_operator} {'not ' if index_not_in != -1 else ''}in [{operands_part}] if {true_part} else {false_part}"
+
+    if '!' in expression:
+        expression = expression.replace("!", " not ")
+    if '?' in expression:
+        expression = expression.replace("?", " if ")
+    if ':' in expression:
+        expression = expression.replace(":", " else ")
+    if 'AND' in expression or '&&' in expression :
+        expression = expression.replace("AND", "and")
+    if '&&' in expression :
+        expression = expression.replace("&&", "and")
+    if 'OR' in expression or '||' in expression :
+        expression = expression.replace("OR", "or")
+    if '||' in expression :
+        expression = expression.replace("||", "or")
+    if '^' in expression :
+        expression = expression.replace("^", "**")
+
+    #if  any(char.isalpha() for char in expression):
+    #    expression = expression.replace("?", " if \"").replace(":", "\" else \"")
+    #    expression += '"'
+
+    #expression = expression.replace(" ", "")
+    expression = check_and_quote(expression)
     return expression
+
+def check_and_quote(expression):
+    # Definiere eine reguläre Ausdrucksmuster, um Zahlen, Operatoren und Schlüsselwörter zu erkennen
+    pattern = re.compile(r'\d+|[-+*/>=<()]|and|or|in|not\sin')
+
+    # Ersetze alle Zeichen, die nicht in das Muster passen, durch doppelte Anführungszeichen
+    result = pattern.sub(lambda x: x.group() if x.group().isdigit() else f'"{x.group()}"', expression)
+
+    return result
    
 def evaluate_expression(expr):
     try:
