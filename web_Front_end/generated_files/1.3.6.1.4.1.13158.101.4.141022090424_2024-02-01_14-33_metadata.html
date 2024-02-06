@@ -1,0 +1,279 @@
+
+            <html>
+            <head>
+                <style>
+                    table {
+                        width: 100%;
+                        max-width: 100%;
+                        border-collapse: collapse;
+                    }
+
+                    th, td {
+                        border: 1px solid #ddd;
+                        padding: 8px;
+                        text-align: left;
+                    }
+
+                    .table-title {
+                        font-size: 1.5em;
+                        margin-top: 20px;
+                    }
+                </style>
+                <title>ODM Metadata Tables</title>
+            </head>
+            <body>
+
+                <h1 class="table-title">ODM Information</h1>
+                <table>
+                    <tr>
+                        <th>Attribute</th>
+                        <th>Value</th>
+                    </tr>
+                    <tr><td>Description</td><td>WHO (Five) Well-Being Index</td></tr><tr><td>FileOID</td><td>1.3.6.1.4.1.13158.101.4.141022090424</td></tr><tr><td>CreationDateTime</td><td>2021-09-09T08:59:25+01:00</td></tr><tr><td>ODMVersion</td><td>1.3</td></tr><tr><td>MetaDataVersionOID</td><td>MD.0000</td></tr>
+                </table>
+
+                <h1 class="table-title">Study Events (Ereignisse)</h1>
+                <table>
+    <tr>
+        <th>OID</th>
+        <th>Name</th>
+        <th>Repeating</th>
+        <th>Type</th>
+        <th>Forms</th>
+    </tr>
+    <tr>
+        <td>SE.0000</td>
+        <td>ODM-Test</td>
+        <td>No</td>
+        <td>Unscheduled</td>
+        <td>OrderNumber: 1, Mandatory: No, FormOID: F.0000</td>
+    </tr>
+</table>
+
+                <h1 class="table-title">Forms (Formulare)</h1>
+                <table>
+    <tr>
+        <th>OID</th>
+        <th>Name</th>
+        <th>Repeating</th>
+        <th>ItemGroupRefs</th>
+    </tr>
+    <tr>
+        <td>F.0000</td>
+        <td>WHO (Five) Well-Being Index</td>
+        <td>No</td>
+        <td>ItemGroupOID: IG.0001, Mandatory: Yes</td>
+    </tr>
+</table>
+
+                <h1 class="table-title">Item Group Definitions (Itemgruppen)</h1>
+                <table>
+    <tr>
+        <th>OID</th>
+        <th>Name</th>
+        <th>Repeating</th>
+        <th>SASDatasetName</th>
+        <th>Comment</th>
+        <th>Description</th>
+        <th>FormsOID</th>
+        <th>ItemRefs</th>
+        <th>Aliases</th>
+    </tr>
+    <tr>
+        <td>IG.0001</td>
+        <td>Over the last two weeks</td>
+        <td>No</td>
+        <td>None</td>
+        <td>WHO-5 Well-being Index</td>
+        <td>Over the last two weeks</td>
+        <td>F.0000</td>
+        <td>{ItemOID: I.1001, OrderNumber: 1, Mandatory: Yes, MethodOID: None, CollectionExceptionConditionOID: None}<br>{ItemOID: I.1, OrderNumber: 2, Mandatory: Yes, MethodOID: None, CollectionExceptionConditionOID: None}<br>{ItemOID: I.2, OrderNumber: 3, Mandatory: Yes, MethodOID: None, CollectionExceptionConditionOID: None}<br>{ItemOID: I.3, OrderNumber: 4, Mandatory: Yes, MethodOID: None, CollectionExceptionConditionOID: None}<br>{ItemOID: I.4, OrderNumber: 5, Mandatory: Yes, MethodOID: None, CollectionExceptionConditionOID: None}</td>
+        <td>Context: UMLS CUI-1, Name: C1442457</td>
+    </tr>
+</table>
+
+                <h1 class="table-title">Item Definitions (Items/Fragen)</h1>
+                <table>
+    <tr>
+        <th>OID</th>
+        <th>Name</th>
+        <th>DataType</th>
+        <th>SASFieldName</th>
+        <th>Comment</th>
+        <th>Question</th>
+        <th>MeasurementUnitRef</th>
+        <th>RangeChecks</th>
+        <th>ItemFormsOID</th>
+        <th>ItemGroupOID</th>
+        <th>ItemGroupOrderNumber</th>
+        <th>ItemGroupMandatory</th>
+        <th>CodeListRef</th>
+        <th>ItemMethodOID</th>
+        <th>ItemConditionOID</th>
+    </tr>
+    <tr>
+        <td>I.1001</td>
+        <td>Lately cheerful</td>
+        <td>integer</td>
+        <td>None</td>
+        <td>None</td>
+        <td>I have felt cheerful and in good spirits</td>
+        <td>-</td>
+        <td>-</td>
+        <td>F.0000</td>
+        <td>IG.0001</td>
+        <td>1</td>
+        <td>Yes</td>
+        <td>CL.1</td>
+        <td>None</td>
+        <td>None</td>
+    </tr>
+    <tr>
+        <td>I.1</td>
+        <td>Lately relaxed</td>
+        <td>integer</td>
+        <td>None</td>
+        <td>None</td>
+        <td>I have felt calm and relaxed</td>
+        <td>-</td>
+        <td>-</td>
+        <td>F.0000</td>
+        <td>IG.0001</td>
+        <td>2</td>
+        <td>Yes</td>
+        <td>CL.2</td>
+        <td>None</td>
+        <td>None</td>
+    </tr>
+    <tr>
+        <td>I.2</td>
+        <td>Lately active and vigorous</td>
+        <td>integer</td>
+        <td>None</td>
+        <td>None</td>
+        <td>I have felt active and vigorous</td>
+        <td>-</td>
+        <td>-</td>
+        <td>F.0000</td>
+        <td>IG.0001</td>
+        <td>3</td>
+        <td>Yes</td>
+        <td>CL.3</td>
+        <td>None</td>
+        <td>None</td>
+    </tr>
+    <tr>
+        <td>I.3</td>
+        <td>Lately slept well</td>
+        <td>integer</td>
+        <td>None</td>
+        <td>None</td>
+        <td>I woke up feeling fresh and rested</td>
+        <td>-</td>
+        <td>-</td>
+        <td>F.0000</td>
+        <td>IG.0001</td>
+        <td>4</td>
+        <td>Yes</td>
+        <td>CL.4</td>
+        <td>None</td>
+        <td>None</td>
+    </tr>
+    <tr>
+        <td>I.4</td>
+        <td>Lately daily life interesting</td>
+        <td>integer</td>
+        <td>None</td>
+        <td>None</td>
+        <td>My daily life has been filled with things that interest me</td>
+        <td>-</td>
+        <td>-</td>
+        <td>F.0000</td>
+        <td>IG.0001</td>
+        <td>5</td>
+        <td>Yes</td>
+        <td>CL.5</td>
+        <td>None</td>
+        <td>None</td>
+    </tr>
+</table>
+
+                <h1 class="table-title">Code Lists (Antwortmöglichkeiten)</h1>
+                <table>
+    <tr>
+        <th>OID</th>
+        <th>Name</th>
+        <th>DataType</th>
+        <th>SASFormatName</th>
+        <th>CodeListItems</th>
+    </tr>
+    <tr>
+        <td>CL.1</td>
+        <td>Lately I felt cheerful</td>
+        <td>integer</td>
+        <td>None</td>
+        <td>[{&#x27;CodedValue&#x27;: &#x27;5&#x27;, &#x27;Decode&#x27;: &#x27;All of the time&#x27;}, {&#x27;CodedValue&#x27;: &#x27;4&#x27;, &#x27;Decode&#x27;: &#x27;Most of the time&#x27;}, {&#x27;CodedValue&#x27;: &#x27;3&#x27;, &#x27;Decode&#x27;: &#x27;More than half of the time&#x27;}, {&#x27;CodedValue&#x27;: &#x27;2&#x27;, &#x27;Decode&#x27;: &#x27;Less than half of the time&#x27;}, {&#x27;CodedValue&#x27;: &#x27;1&#x27;, &#x27;Decode&#x27;: &#x27;Some of the time&#x27;}, {&#x27;CodedValue&#x27;: &#x27;0&#x27;, &#x27;Decode&#x27;: &#x27;At no time&#x27;}]</td>
+    </tr>
+    <tr>
+        <td>CL.2</td>
+        <td>Lately I was able to be at ease and feel relaxed</td>
+        <td>integer</td>
+        <td>None</td>
+        <td>[{&#x27;CodedValue&#x27;: &#x27;5&#x27;, &#x27;Decode&#x27;: &#x27;All of the time&#x27;}, {&#x27;CodedValue&#x27;: &#x27;4&#x27;, &#x27;Decode&#x27;: &#x27;Most of the time&#x27;}, {&#x27;CodedValue&#x27;: &#x27;3&#x27;, &#x27;Decode&#x27;: &#x27;More than half of the time&#x27;}, {&#x27;CodedValue&#x27;: &#x27;2&#x27;, &#x27;Decode&#x27;: &#x27;Less than half of the time&#x27;}, {&#x27;CodedValue&#x27;: &#x27;1&#x27;, &#x27;Decode&#x27;: &#x27;Some of the time&#x27;}, {&#x27;CodedValue&#x27;: &#x27;0&#x27;, &#x27;Decode&#x27;: &#x27;At no time&#x27;}]</td>
+    </tr>
+    <tr>
+        <td>CL.3</td>
+        <td>Lately active and vigorous</td>
+        <td>integer</td>
+        <td>None</td>
+        <td>[{&#x27;CodedValue&#x27;: &#x27;5&#x27;, &#x27;Decode&#x27;: &#x27;All of the time&#x27;}, {&#x27;CodedValue&#x27;: &#x27;4&#x27;, &#x27;Decode&#x27;: &#x27;Most of the time&#x27;}, {&#x27;CodedValue&#x27;: &#x27;3&#x27;, &#x27;Decode&#x27;: &#x27;More than half of the time&#x27;}, {&#x27;CodedValue&#x27;: &#x27;2&#x27;, &#x27;Decode&#x27;: &#x27;Less than half of the time&#x27;}, {&#x27;CodedValue&#x27;: &#x27;1&#x27;, &#x27;Decode&#x27;: &#x27;Some of the time&#x27;}, {&#x27;CodedValue&#x27;: &#x27;0&#x27;, &#x27;Decode&#x27;: &#x27;At no time&#x27;}]</td>
+    </tr>
+    <tr>
+        <td>CL.4</td>
+        <td>Lately slept well</td>
+        <td>integer</td>
+        <td>None</td>
+        <td>[{&#x27;CodedValue&#x27;: &#x27;5&#x27;, &#x27;Decode&#x27;: &#x27;All of the time&#x27;}, {&#x27;CodedValue&#x27;: &#x27;4&#x27;, &#x27;Decode&#x27;: &#x27;Most of the time&#x27;}, {&#x27;CodedValue&#x27;: &#x27;3&#x27;, &#x27;Decode&#x27;: &#x27;More than half of the time&#x27;}, {&#x27;CodedValue&#x27;: &#x27;2&#x27;, &#x27;Decode&#x27;: &#x27;Less than half of the time&#x27;}, {&#x27;CodedValue&#x27;: &#x27;1&#x27;, &#x27;Decode&#x27;: &#x27;Some of the time&#x27;}, {&#x27;CodedValue&#x27;: &#x27;0&#x27;, &#x27;Decode&#x27;: &#x27;At no time&#x27;}]</td>
+    </tr>
+    <tr>
+        <td>CL.5</td>
+        <td>Lately daily life interesting</td>
+        <td>integer</td>
+        <td>None</td>
+        <td>[{&#x27;CodedValue&#x27;: &#x27;5&#x27;, &#x27;Decode&#x27;: &#x27;All of the time&#x27;}, {&#x27;CodedValue&#x27;: &#x27;4&#x27;, &#x27;Decode&#x27;: &#x27;Most of the time&#x27;}, {&#x27;CodedValue&#x27;: &#x27;3&#x27;, &#x27;Decode&#x27;: &#x27;More than half of the time&#x27;}, {&#x27;CodedValue&#x27;: &#x27;2&#x27;, &#x27;Decode&#x27;: &#x27;Less than half of the time&#x27;}, {&#x27;CodedValue&#x27;: &#x27;1&#x27;, &#x27;Decode&#x27;: &#x27;Some of the time&#x27;}, {&#x27;CodedValue&#x27;: &#x27;0&#x27;, &#x27;Decode&#x27;: &#x27;At no time&#x27;}]</td>
+    </tr>
+</table>
+
+                <h1 class="table-title">Condition Definitions (Konditionen)</h1>
+                <table>
+    <tr>
+        <th>OID</th>
+        <th>Name</th>
+        <th>Description</th>
+        <th>FormalExpression</th>
+    </tr>
+</table>
+
+                <h1 class="table-title">Method Definitions (Berechnungsmethoden)</h1>
+                <table>
+    <tr>
+        <th>OID</th>
+        <th>Name</th>
+        <th>Type</th>
+        <th>Description</th>
+        <th>FormalExpression</th>
+    </tr>
+</table>
+
+                <h1 class="table-title">Measurement Units (Messeinheiten)</h1>
+                <table>
+    <tr>
+        <th>OID</th>
+        <th>Name</th>
+        <th>Symbols</th>
+    </tr>
+</table>
+
+            </body>
+            </html>
+        

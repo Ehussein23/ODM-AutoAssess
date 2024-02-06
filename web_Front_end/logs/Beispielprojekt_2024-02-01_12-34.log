@@ -1,0 +1,330 @@
+2024-02-01 12:34:21,214 - INFO - C.1 Formal expression: ['!', '(', 'CountryOfBirth', '==', 'Other', ')']
+2024-02-01 12:34:21,214 - INFO - expression_value: ! ( Spain == Other )
+2024-02-01 12:34:21,215 - INFO - expression_result: True
+2024-02-01 12:34:21,215 - INFO - C.2 Formal expression: ['!', '(', 'Gender', '==', 'Female', ')']
+2024-02-01 12:34:21,216 - INFO - expression_value: ! ( Male == Female )
+2024-02-01 12:34:21,216 - INFO - expression_result: True
+2024-02-01 12:34:21,217 - INFO - C.3 Formal expression: ['!', '(', 'CardiovascularDiseases', '==', '1', ')']
+2024-02-01 12:34:21,218 - INFO - expression_value: ! ( 0 == 1 )
+2024-02-01 12:34:21,219 - INFO - expression_result: True
+2024-02-01 12:34:21,219 - INFO - C.3 Formal expression: ['!', '(', 'CardiovascularDiseases', '==', '1', ')']
+2024-02-01 12:34:21,220 - INFO - expression_value: ! ( 0 == 1 )
+2024-02-01 12:34:21,220 - INFO - expression_result: True
+2024-02-01 12:34:21,221 - INFO - C.4 Formal expression: ['!', '(', 'TumorDiseases', '==', '1', ')']
+2024-02-01 12:34:21,222 - INFO - expression_value: ! ( 0 == 1 )
+2024-02-01 12:34:21,222 - INFO - expression_result: True
+2024-02-01 12:34:21,222 - INFO - C.4 Formal expression: ['!', '(', 'TumorDiseases', '==', '1', ')']
+2024-02-01 12:34:21,223 - INFO - expression_value: ! ( 0 == 1 )
+2024-02-01 12:34:21,223 - INFO - expression_result: True
+2024-02-01 12:34:21,224 - INFO - C.5 Formal expression: ['!', '(', 'Pregnant', '==', '1', ')']
+2024-02-01 12:34:21,224 - INFO - expression_value: ! ( - == 1 )
+2024-02-01 12:34:21,225 - INFO - expression_result: True
+2024-02-01 12:34:21,225 - INFO - C.6 Formal expression: ['!', '(', 'SideEffect', '==', '1', ')']
+2024-02-01 12:34:21,225 - INFO - expression_value: ! ( 1 == 1 )
+2024-02-01 12:34:21,226 - INFO - expression_result: False
+2024-02-01 12:34:21,226 - INFO - C.7 Formal expression: ['!', '(', 'SymptomsChanged', '==', '1', ')']
+2024-02-01 12:34:21,227 - INFO - expression_value: ! ( 0 == 1 )
+2024-02-01 12:34:21,227 - INFO - expression_result: True
+2024-02-01 12:34:21,227 - INFO - M.1 Formal expression: ['Weight', '/', 'Height', '^', '2']
+2024-02-01 12:34:21,228 - INFO - expression_value: 44.91 / 2.1 ^ 2
+2024-02-01 12:34:21,228 - INFO - expression_result: 457.35
+2024-02-01 12:34:21,228 - INFO - M.2 Formal expression: ['(', 'WHO.Q-WHO.1', '+', 'WHO.Q-WHO.2', '+', 'WHO.Q-WHO.3', '+', 'WHO.Q-WHO.4', '+', 'WHO.Q-WHO.5', ')', '*', '4']
+2024-02-01 12:34:21,229 - INFO - expression_value: ( 5 + 5 + 1 + 3 + 0 ) * 4
+2024-02-01 12:34:21,229 - INFO - expression_result: 56.0
+2024-02-01 12:34:21,231 - INFO - C.1 Formal expression: ['!', '(', 'CountryOfBirth', '==', 'Other', ')']
+2024-02-01 12:34:21,231 - INFO - expression_value: ! ( France == Other )
+2024-02-01 12:34:21,231 - INFO - expression_result: True
+2024-02-01 12:34:21,232 - INFO - C.2 Formal expression: ['!', '(', 'Gender', '==', 'Female', ')']
+2024-02-01 12:34:21,232 - INFO - expression_value: ! ( Other == Female )
+2024-02-01 12:34:21,232 - INFO - expression_result: True
+2024-02-01 12:34:21,233 - INFO - C.3 Formal expression: ['!', '(', 'CardiovascularDiseases', '==', '1', ')']
+2024-02-01 12:34:21,233 - INFO - expression_value: ! ( 0 == 1 )
+2024-02-01 12:34:21,233 - INFO - expression_result: True
+2024-02-01 12:34:21,234 - INFO - C.3 Formal expression: ['!', '(', 'CardiovascularDiseases', '==', '1', ')']
+2024-02-01 12:34:21,234 - INFO - expression_value: ! ( 0 == 1 )
+2024-02-01 12:34:21,235 - INFO - expression_result: True
+2024-02-01 12:34:21,235 - INFO - C.4 Formal expression: ['!', '(', 'TumorDiseases', '==', '1', ')']
+2024-02-01 12:34:21,235 - INFO - expression_value: ! ( 1 == 1 )
+2024-02-01 12:34:21,236 - INFO - expression_result: False
+2024-02-01 12:34:21,236 - INFO - C.4 Formal expression: ['!', '(', 'TumorDiseases', '==', '1', ')']
+2024-02-01 12:34:21,237 - INFO - expression_value: ! ( 1 == 1 )
+2024-02-01 12:34:21,238 - INFO - expression_result: False
+2024-02-01 12:34:21,239 - INFO - C.5 Formal expression: ['!', '(', 'Pregnant', '==', '1', ')']
+2024-02-01 12:34:21,239 - INFO - expression_value: ! ( - == 1 )
+2024-02-01 12:34:21,239 - INFO - expression_result: True
+2024-02-01 12:34:21,240 - INFO - C.6 Formal expression: ['!', '(', 'SideEffect', '==', '1', ')']
+2024-02-01 12:34:21,241 - INFO - expression_value: ! ( 0 == 1 )
+2024-02-01 12:34:21,241 - INFO - expression_result: True
+2024-02-01 12:34:21,241 - INFO - C.7 Formal expression: ['!', '(', 'SymptomsChanged', '==', '1', ')']
+2024-02-01 12:34:21,241 - INFO - expression_value: ! ( 0 == 1 )
+2024-02-01 12:34:21,242 - INFO - expression_result: True
+2024-02-01 12:34:21,242 - INFO - M.1 Formal expression: ['Weight', '/', 'Height', '^', '2']
+2024-02-01 12:34:21,242 - INFO - expression_value: 157.71 / 2.73 ^ 2
+2024-02-01 12:34:21,243 - INFO - expression_result: 3337.28
+2024-02-01 12:34:21,243 - INFO - M.2 Formal expression: ['(', 'WHO.Q-WHO.1', '+', 'WHO.Q-WHO.2', '+', 'WHO.Q-WHO.3', '+', 'WHO.Q-WHO.4', '+', 'WHO.Q-WHO.5', ')', '*', '4']
+2024-02-01 12:34:21,243 - INFO - expression_value: ( 2 + 4 + 5 + 1 + 4 ) * 4
+2024-02-01 12:34:21,244 - INFO - expression_result: 64.0
+2024-02-01 12:34:21,244 - INFO - C.1 Formal expression: ['!', '(', 'CountryOfBirth', '==', 'Other', ')']
+2024-02-01 12:34:21,244 - INFO - expression_value: ! ( Italy == Other )
+2024-02-01 12:34:21,244 - INFO - expression_result: True
+2024-02-01 12:34:21,245 - INFO - C.2 Formal expression: ['!', '(', 'Gender', '==', 'Female', ')']
+2024-02-01 12:34:21,245 - INFO - expression_value: ! ( Female == Female )
+2024-02-01 12:34:21,245 - INFO - expression_result: False
+2024-02-01 12:34:21,246 - INFO - C.3 Formal expression: ['!', '(', 'CardiovascularDiseases', '==', '1', ')']
+2024-02-01 12:34:21,246 - INFO - expression_value: ! ( 0 == 1 )
+2024-02-01 12:34:21,246 - INFO - expression_result: True
+2024-02-01 12:34:21,246 - INFO - C.3 Formal expression: ['!', '(', 'CardiovascularDiseases', '==', '1', ')']
+2024-02-01 12:34:21,247 - INFO - expression_value: ! ( 0 == 1 )
+2024-02-01 12:34:21,247 - INFO - expression_result: True
+2024-02-01 12:34:21,247 - INFO - C.4 Formal expression: ['!', '(', 'TumorDiseases', '==', '1', ')']
+2024-02-01 12:34:21,248 - INFO - expression_value: ! ( 0 == 1 )
+2024-02-01 12:34:21,248 - INFO - expression_result: True
+2024-02-01 12:34:21,248 - INFO - C.4 Formal expression: ['!', '(', 'TumorDiseases', '==', '1', ')']
+2024-02-01 12:34:21,248 - INFO - expression_value: ! ( 0 == 1 )
+2024-02-01 12:34:21,249 - INFO - expression_result: True
+2024-02-01 12:34:21,249 - INFO - C.5 Formal expression: ['!', '(', 'Pregnant', '==', '1', ')']
+2024-02-01 12:34:21,249 - INFO - expression_value: ! ( 1 == 1 )
+2024-02-01 12:34:21,250 - INFO - expression_result: False
+2024-02-01 12:34:21,250 - INFO - C.6 Formal expression: ['!', '(', 'SideEffect', '==', '1', ')']
+2024-02-01 12:34:21,250 - INFO - expression_value: ! ( 0 == 1 )
+2024-02-01 12:34:21,251 - INFO - expression_result: True
+2024-02-01 12:34:21,251 - INFO - C.7 Formal expression: ['!', '(', 'SymptomsChanged', '==', '1', ')']
+2024-02-01 12:34:21,251 - INFO - expression_value: ! ( 1 == 1 )
+2024-02-01 12:34:21,251 - INFO - expression_result: False
+2024-02-01 12:34:21,252 - INFO - M.1 Formal expression: ['Weight', '/', 'Height', '^', '2']
+2024-02-01 12:34:21,252 - INFO - expression_value: 88.34 / 2.87 ^ 2
+2024-02-01 12:34:21,252 - INFO - expression_result: 947.44
+2024-02-01 12:34:21,253 - INFO - M.2 Formal expression: ['(', 'WHO.Q-WHO.1', '+', 'WHO.Q-WHO.2', '+', 'WHO.Q-WHO.3', '+', 'WHO.Q-WHO.4', '+', 'WHO.Q-WHO.5', ')', '*', '4']
+2024-02-01 12:34:21,254 - INFO - expression_value: ( 2 + 0 + 2 + 4 + 4 ) * 4
+2024-02-01 12:34:21,254 - INFO - expression_result: 48.0
+2024-02-01 12:34:21,255 - INFO - C.1 Formal expression: ['!', '(', 'CountryOfBirth', '==', 'Other', ')']
+2024-02-01 12:34:21,255 - INFO - expression_value: ! ( Russia == Other )
+2024-02-01 12:34:21,256 - INFO - expression_result: True
+2024-02-01 12:34:21,256 - INFO - C.2 Formal expression: ['!', '(', 'Gender', '==', 'Female', ')']
+2024-02-01 12:34:21,257 - INFO - expression_value: ! ( Female == Female )
+2024-02-01 12:34:21,257 - INFO - expression_result: False
+2024-02-01 12:34:21,258 - INFO - C.3 Formal expression: ['!', '(', 'CardiovascularDiseases', '==', '1', ')']
+2024-02-01 12:34:21,258 - INFO - expression_value: ! ( 1 == 1 )
+2024-02-01 12:34:21,258 - INFO - expression_result: False
+2024-02-01 12:34:21,258 - INFO - C.3 Formal expression: ['!', '(', 'CardiovascularDiseases', '==', '1', ')']
+2024-02-01 12:34:21,259 - INFO - expression_value: ! ( 1 == 1 )
+2024-02-01 12:34:21,259 - INFO - expression_result: False
+2024-02-01 12:34:21,259 - INFO - C.4 Formal expression: ['!', '(', 'TumorDiseases', '==', '1', ')']
+2024-02-01 12:34:21,260 - INFO - expression_value: ! ( 1 == 1 )
+2024-02-01 12:34:21,260 - INFO - expression_result: False
+2024-02-01 12:34:21,260 - INFO - C.4 Formal expression: ['!', '(', 'TumorDiseases', '==', '1', ')']
+2024-02-01 12:34:21,260 - INFO - expression_value: ! ( 1 == 1 )
+2024-02-01 12:34:21,261 - INFO - expression_result: False
+2024-02-01 12:34:21,261 - INFO - C.5 Formal expression: ['!', '(', 'Pregnant', '==', '1', ')']
+2024-02-01 12:34:21,261 - INFO - expression_value: ! ( 0 == 1 )
+2024-02-01 12:34:21,262 - INFO - expression_result: True
+2024-02-01 12:34:21,262 - INFO - C.6 Formal expression: ['!', '(', 'SideEffect', '==', '1', ')']
+2024-02-01 12:34:21,262 - INFO - expression_value: ! ( 0 == 1 )
+2024-02-01 12:34:21,262 - INFO - expression_result: True
+2024-02-01 12:34:21,263 - INFO - C.7 Formal expression: ['!', '(', 'SymptomsChanged', '==', '1', ')']
+2024-02-01 12:34:21,263 - INFO - expression_value: ! ( 0 == 1 )
+2024-02-01 12:34:21,263 - INFO - expression_result: True
+2024-02-01 12:34:21,264 - INFO - M.1 Formal expression: ['Weight', '/', 'Height', '^', '2']
+2024-02-01 12:34:21,264 - INFO - expression_value: 79.14 / 2.16 ^ 2
+2024-02-01 12:34:21,264 - INFO - expression_result: 1342.41
+2024-02-01 12:34:21,265 - INFO - M.2 Formal expression: ['(', 'WHO.Q-WHO.1', '+', 'WHO.Q-WHO.2', '+', 'WHO.Q-WHO.3', '+', 'WHO.Q-WHO.4', '+', 'WHO.Q-WHO.5', ')', '*', '4']
+2024-02-01 12:34:21,265 - INFO - expression_value: ( 2 + 3 + 3 + 2 + 5 ) * 4
+2024-02-01 12:34:21,266 - INFO - expression_result: 60.0
+2024-02-01 12:34:21,266 - INFO - C.1 Formal expression: ['!', '(', 'CountryOfBirth', '==', 'Other', ')']
+2024-02-01 12:34:21,266 - INFO - expression_value: ! ( France == Other )
+2024-02-01 12:34:21,267 - INFO - expression_result: True
+2024-02-01 12:34:21,267 - INFO - C.2 Formal expression: ['!', '(', 'Gender', '==', 'Female', ')']
+2024-02-01 12:34:21,267 - INFO - expression_value: ! ( Male == Female )
+2024-02-01 12:34:21,267 - INFO - expression_result: True
+2024-02-01 12:34:21,268 - INFO - C.3 Formal expression: ['!', '(', 'CardiovascularDiseases', '==', '1', ')']
+2024-02-01 12:34:21,268 - INFO - expression_value: ! ( 1 == 1 )
+2024-02-01 12:34:21,268 - INFO - expression_result: False
+2024-02-01 12:34:21,268 - INFO - C.3 Formal expression: ['!', '(', 'CardiovascularDiseases', '==', '1', ')']
+2024-02-01 12:34:21,269 - INFO - expression_value: ! ( 1 == 1 )
+2024-02-01 12:34:21,269 - INFO - expression_result: False
+2024-02-01 12:34:21,270 - INFO - C.4 Formal expression: ['!', '(', 'TumorDiseases', '==', '1', ')']
+2024-02-01 12:34:21,271 - INFO - expression_value: ! ( 0 == 1 )
+2024-02-01 12:34:21,271 - INFO - expression_result: True
+2024-02-01 12:34:21,272 - INFO - C.4 Formal expression: ['!', '(', 'TumorDiseases', '==', '1', ')']
+2024-02-01 12:34:21,273 - INFO - expression_value: ! ( 0 == 1 )
+2024-02-01 12:34:21,273 - INFO - expression_result: True
+2024-02-01 12:34:21,273 - INFO - C.5 Formal expression: ['!', '(', 'Pregnant', '==', '1', ')']
+2024-02-01 12:34:21,273 - INFO - expression_value: ! ( - == 1 )
+2024-02-01 12:34:21,274 - INFO - expression_result: True
+2024-02-01 12:34:21,274 - INFO - C.6 Formal expression: ['!', '(', 'SideEffect', '==', '1', ')']
+2024-02-01 12:34:21,274 - INFO - expression_value: ! ( 0 == 1 )
+2024-02-01 12:34:21,275 - INFO - expression_result: True
+2024-02-01 12:34:21,275 - INFO - C.7 Formal expression: ['!', '(', 'SymptomsChanged', '==', '1', ')']
+2024-02-01 12:34:21,275 - INFO - expression_value: ! ( 1 == 1 )
+2024-02-01 12:34:21,275 - INFO - expression_result: False
+2024-02-01 12:34:21,276 - INFO - M.1 Formal expression: ['Weight', '/', 'Height', '^', '2']
+2024-02-01 12:34:21,276 - INFO - expression_value: 110.58 / 2.38 ^ 2
+2024-02-01 12:34:21,276 - INFO - expression_result: 2158.73
+2024-02-01 12:34:21,276 - INFO - M.2 Formal expression: ['(', 'WHO.Q-WHO.1', '+', 'WHO.Q-WHO.2', '+', 'WHO.Q-WHO.3', '+', 'WHO.Q-WHO.4', '+', 'WHO.Q-WHO.5', ')', '*', '4']
+2024-02-01 12:34:21,277 - INFO - expression_value: ( 2 + 1 + 3 + 3 + 5 ) * 4
+2024-02-01 12:34:21,277 - INFO - expression_result: 56.0
+2024-02-01 12:34:21,277 - INFO - C.1 Formal expression: ['!', '(', 'CountryOfBirth', '==', 'Other', ')']
+2024-02-01 12:34:21,278 - INFO - expression_value: ! ( Italy == Other )
+2024-02-01 12:34:21,278 - INFO - expression_result: True
+2024-02-01 12:34:21,278 - INFO - C.2 Formal expression: ['!', '(', 'Gender', '==', 'Female', ')']
+2024-02-01 12:34:21,279 - INFO - expression_value: ! ( Female == Female )
+2024-02-01 12:34:21,279 - INFO - expression_result: False
+2024-02-01 12:34:21,279 - INFO - C.3 Formal expression: ['!', '(', 'CardiovascularDiseases', '==', '1', ')']
+2024-02-01 12:34:21,280 - INFO - expression_value: ! ( 1 == 1 )
+2024-02-01 12:34:21,281 - INFO - expression_result: False
+2024-02-01 12:34:21,281 - INFO - C.3 Formal expression: ['!', '(', 'CardiovascularDiseases', '==', '1', ')']
+2024-02-01 12:34:21,281 - INFO - expression_value: ! ( 1 == 1 )
+2024-02-01 12:34:21,281 - INFO - expression_result: False
+2024-02-01 12:34:21,282 - INFO - C.4 Formal expression: ['!', '(', 'TumorDiseases', '==', '1', ')']
+2024-02-01 12:34:21,282 - INFO - expression_value: ! ( 0 == 1 )
+2024-02-01 12:34:21,282 - INFO - expression_result: True
+2024-02-01 12:34:21,282 - INFO - C.4 Formal expression: ['!', '(', 'TumorDiseases', '==', '1', ')']
+2024-02-01 12:34:21,283 - INFO - expression_value: ! ( 0 == 1 )
+2024-02-01 12:34:21,283 - INFO - expression_result: True
+2024-02-01 12:34:21,283 - INFO - C.5 Formal expression: ['!', '(', 'Pregnant', '==', '1', ')']
+2024-02-01 12:34:21,284 - INFO - expression_value: ! ( 1 == 1 )
+2024-02-01 12:34:21,284 - INFO - expression_result: False
+2024-02-01 12:34:21,284 - INFO - C.6 Formal expression: ['!', '(', 'SideEffect', '==', '1', ')']
+2024-02-01 12:34:21,284 - INFO - expression_value: ! ( 0 == 1 )
+2024-02-01 12:34:21,285 - INFO - expression_result: True
+2024-02-01 12:34:21,285 - INFO - C.7 Formal expression: ['!', '(', 'SymptomsChanged', '==', '1', ')']
+2024-02-01 12:34:21,285 - INFO - expression_value: ! ( 0 == 1 )
+2024-02-01 12:34:21,285 - INFO - expression_result: True
+2024-02-01 12:34:21,286 - INFO - M.1 Formal expression: ['Weight', '/', 'Height', '^', '2']
+2024-02-01 12:34:21,286 - INFO - expression_value: 56.7 / 2.87 ^ 2
+2024-02-01 12:34:21,287 - INFO - expression_result: 390.3
+2024-02-01 12:34:21,289 - INFO - M.2 Formal expression: ['(', 'WHO.Q-WHO.1', '+', 'WHO.Q-WHO.2', '+', 'WHO.Q-WHO.3', '+', 'WHO.Q-WHO.4', '+', 'WHO.Q-WHO.5', ')', '*', '4']
+2024-02-01 12:34:21,289 - INFO - expression_value: ( 2 + 5 + 5 + 0 + 1 ) * 4
+2024-02-01 12:34:21,290 - INFO - expression_result: 52.0
+2024-02-01 12:34:21,290 - INFO - C.1 Formal expression: ['!', '(', 'CountryOfBirth', '==', 'Other', ')']
+2024-02-01 12:34:21,291 - INFO - expression_value: ! ( Portugal == Other )
+2024-02-01 12:34:21,291 - INFO - expression_result: True
+2024-02-01 12:34:21,291 - INFO - C.2 Formal expression: ['!', '(', 'Gender', '==', 'Female', ')']
+2024-02-01 12:34:21,292 - INFO - expression_value: ! ( Male == Female )
+2024-02-01 12:34:21,292 - INFO - expression_result: True
+2024-02-01 12:34:21,292 - INFO - C.3 Formal expression: ['!', '(', 'CardiovascularDiseases', '==', '1', ')']
+2024-02-01 12:34:21,293 - INFO - expression_value: ! ( 1 == 1 )
+2024-02-01 12:34:21,293 - INFO - expression_result: False
+2024-02-01 12:34:21,293 - INFO - C.3 Formal expression: ['!', '(', 'CardiovascularDiseases', '==', '1', ')']
+2024-02-01 12:34:21,293 - INFO - expression_value: ! ( 1 == 1 )
+2024-02-01 12:34:21,293 - INFO - expression_result: False
+2024-02-01 12:34:21,294 - INFO - C.4 Formal expression: ['!', '(', 'TumorDiseases', '==', '1', ')']
+2024-02-01 12:34:21,294 - INFO - expression_value: ! ( 1 == 1 )
+2024-02-01 12:34:21,294 - INFO - expression_result: False
+2024-02-01 12:34:21,295 - INFO - C.4 Formal expression: ['!', '(', 'TumorDiseases', '==', '1', ')']
+2024-02-01 12:34:21,295 - INFO - expression_value: ! ( 1 == 1 )
+2024-02-01 12:34:21,295 - INFO - expression_result: False
+2024-02-01 12:34:21,295 - INFO - C.5 Formal expression: ['!', '(', 'Pregnant', '==', '1', ')']
+2024-02-01 12:34:21,295 - INFO - expression_value: ! ( - == 1 )
+2024-02-01 12:34:21,296 - INFO - expression_result: True
+2024-02-01 12:34:21,296 - INFO - C.6 Formal expression: ['!', '(', 'SideEffect', '==', '1', ')']
+2024-02-01 12:34:21,296 - INFO - expression_value: ! ( 1 == 1 )
+2024-02-01 12:34:21,296 - INFO - expression_result: False
+2024-02-01 12:34:21,297 - INFO - C.7 Formal expression: ['!', '(', 'SymptomsChanged', '==', '1', ')']
+2024-02-01 12:34:21,297 - INFO - expression_value: ! ( 1 == 1 )
+2024-02-01 12:34:21,297 - INFO - expression_result: False
+2024-02-01 12:34:21,297 - INFO - M.1 Formal expression: ['Weight', '/', 'Height', '^', '2']
+2024-02-01 12:34:21,298 - INFO - expression_value: 141.81 / 1.8 ^ 2
+2024-02-01 12:34:21,298 - INFO - expression_result: 6206.81
+2024-02-01 12:34:21,298 - INFO - M.2 Formal expression: ['(', 'WHO.Q-WHO.1', '+', 'WHO.Q-WHO.2', '+', 'WHO.Q-WHO.3', '+', 'WHO.Q-WHO.4', '+', 'WHO.Q-WHO.5', ')', '*', '4']
+2024-02-01 12:34:21,299 - INFO - expression_value: ( 4 + 0 + 0 + 4 + 3 ) * 4
+2024-02-01 12:34:21,299 - INFO - expression_result: 44.0
+2024-02-01 12:34:21,299 - INFO - C.1 Formal expression: ['!', '(', 'CountryOfBirth', '==', 'Other', ')']
+2024-02-01 12:34:21,300 - INFO - expression_value: ! ( Portugal == Other )
+2024-02-01 12:34:21,300 - INFO - expression_result: True
+2024-02-01 12:34:21,300 - INFO - C.2 Formal expression: ['!', '(', 'Gender', '==', 'Female', ')']
+2024-02-01 12:34:21,300 - INFO - expression_value: ! ( Female == Female )
+2024-02-01 12:34:21,301 - INFO - expression_result: False
+2024-02-01 12:34:21,301 - INFO - C.3 Formal expression: ['!', '(', 'CardiovascularDiseases', '==', '1', ')']
+2024-02-01 12:34:21,301 - INFO - expression_value: ! ( 1 == 1 )
+2024-02-01 12:34:21,302 - INFO - expression_result: False
+2024-02-01 12:34:21,302 - INFO - C.3 Formal expression: ['!', '(', 'CardiovascularDiseases', '==', '1', ')']
+2024-02-01 12:34:21,302 - INFO - expression_value: ! ( 1 == 1 )
+2024-02-01 12:34:21,304 - INFO - expression_result: False
+2024-02-01 12:34:21,304 - INFO - C.4 Formal expression: ['!', '(', 'TumorDiseases', '==', '1', ')']
+2024-02-01 12:34:21,306 - INFO - expression_value: ! ( 1 == 1 )
+2024-02-01 12:34:21,306 - INFO - expression_result: False
+2024-02-01 12:34:21,306 - INFO - C.4 Formal expression: ['!', '(', 'TumorDiseases', '==', '1', ')']
+2024-02-01 12:34:21,306 - INFO - expression_value: ! ( 1 == 1 )
+2024-02-01 12:34:21,306 - INFO - expression_result: False
+2024-02-01 12:34:21,307 - INFO - C.5 Formal expression: ['!', '(', 'Pregnant', '==', '1', ')']
+2024-02-01 12:34:21,307 - INFO - expression_value: ! ( 0 == 1 )
+2024-02-01 12:34:21,307 - INFO - expression_result: True
+2024-02-01 12:34:21,307 - INFO - C.6 Formal expression: ['!', '(', 'SideEffect', '==', '1', ')']
+2024-02-01 12:34:21,308 - INFO - expression_value: ! ( 0 == 1 )
+2024-02-01 12:34:21,308 - INFO - expression_result: True
+2024-02-01 12:34:21,308 - INFO - C.7 Formal expression: ['!', '(', 'SymptomsChanged', '==', '1', ')']
+2024-02-01 12:34:21,308 - INFO - expression_value: ! ( 0 == 1 )
+2024-02-01 12:34:21,309 - INFO - expression_result: True
+2024-02-01 12:34:21,309 - INFO - M.1 Formal expression: ['Weight', '/', 'Height', '^', '2']
+2024-02-01 12:34:21,309 - INFO - expression_value: 121.17 / 1.08 ^ 2
+2024-02-01 12:34:21,311 - INFO - expression_result: 12587.59
+2024-02-01 12:34:21,311 - INFO - M.2 Formal expression: ['(', 'WHO.Q-WHO.1', '+', 'WHO.Q-WHO.2', '+', 'WHO.Q-WHO.3', '+', 'WHO.Q-WHO.4', '+', 'WHO.Q-WHO.5', ')', '*', '4']
+2024-02-01 12:34:21,311 - INFO - expression_value: ( 4 + 5 + 4 + 5 + 1 ) * 4
+2024-02-01 12:34:21,312 - INFO - expression_result: 76.0
+2024-02-01 12:34:21,312 - INFO - C.1 Formal expression: ['!', '(', 'CountryOfBirth', '==', 'Other', ')']
+2024-02-01 12:34:21,312 - INFO - expression_value: ! ( Portugal == Other )
+2024-02-01 12:34:21,312 - INFO - expression_result: True
+2024-02-01 12:34:21,313 - INFO - C.2 Formal expression: ['!', '(', 'Gender', '==', 'Female', ')']
+2024-02-01 12:34:21,313 - INFO - expression_value: ! ( Other == Female )
+2024-02-01 12:34:21,313 - INFO - expression_result: True
+2024-02-01 12:34:21,313 - INFO - C.3 Formal expression: ['!', '(', 'CardiovascularDiseases', '==', '1', ')']
+2024-02-01 12:34:21,314 - INFO - expression_value: ! ( 0 == 1 )
+2024-02-01 12:34:21,314 - INFO - expression_result: True
+2024-02-01 12:34:21,314 - INFO - C.3 Formal expression: ['!', '(', 'CardiovascularDiseases', '==', '1', ')']
+2024-02-01 12:34:21,314 - INFO - expression_value: ! ( 0 == 1 )
+2024-02-01 12:34:21,315 - INFO - expression_result: True
+2024-02-01 12:34:21,315 - INFO - C.4 Formal expression: ['!', '(', 'TumorDiseases', '==', '1', ')']
+2024-02-01 12:34:21,315 - INFO - expression_value: ! ( 1 == 1 )
+2024-02-01 12:34:21,315 - INFO - expression_result: False
+2024-02-01 12:34:21,316 - INFO - C.4 Formal expression: ['!', '(', 'TumorDiseases', '==', '1', ')']
+2024-02-01 12:34:21,316 - INFO - expression_value: ! ( 1 == 1 )
+2024-02-01 12:34:21,316 - INFO - expression_result: False
+2024-02-01 12:34:21,316 - INFO - C.5 Formal expression: ['!', '(', 'Pregnant', '==', '1', ')']
+2024-02-01 12:34:21,317 - INFO - expression_value: ! ( - == 1 )
+2024-02-01 12:34:21,317 - INFO - expression_result: True
+2024-02-01 12:34:21,317 - INFO - C.6 Formal expression: ['!', '(', 'SideEffect', '==', '1', ')']
+2024-02-01 12:34:21,317 - INFO - expression_value: ! ( 1 == 1 )
+2024-02-01 12:34:21,318 - INFO - expression_result: False
+2024-02-01 12:34:21,318 - INFO - C.7 Formal expression: ['!', '(', 'SymptomsChanged', '==', '1', ')']
+2024-02-01 12:34:21,318 - INFO - expression_value: ! ( 0 == 1 )
+2024-02-01 12:34:21,319 - INFO - expression_result: True
+2024-02-01 12:34:21,319 - INFO - M.1 Formal expression: ['Weight', '/', 'Height', '^', '2']
+2024-02-01 12:34:21,320 - INFO - expression_value: 107.1 / 1.28 ^ 2
+2024-02-01 12:34:21,320 - INFO - expression_result: 7000.98
+2024-02-01 12:34:21,321 - INFO - M.2 Formal expression: ['(', 'WHO.Q-WHO.1', '+', 'WHO.Q-WHO.2', '+', 'WHO.Q-WHO.3', '+', 'WHO.Q-WHO.4', '+', 'WHO.Q-WHO.5', ')', '*', '4']
+2024-02-01 12:34:21,322 - INFO - expression_value: ( 2 + 3 + 4 + 5 + 0 ) * 4
+2024-02-01 12:34:21,322 - INFO - expression_result: 56.0
+2024-02-01 12:34:21,322 - INFO - C.1 Formal expression: ['!', '(', 'CountryOfBirth', '==', 'Other', ')']
+2024-02-01 12:34:21,323 - INFO - expression_value: ! ( Sweden == Other )
+2024-02-01 12:34:21,323 - INFO - expression_result: True
+2024-02-01 12:34:21,323 - INFO - C.2 Formal expression: ['!', '(', 'Gender', '==', 'Female', ')']
+2024-02-01 12:34:21,324 - INFO - expression_value: ! ( Other == Female )
+2024-02-01 12:34:21,324 - INFO - expression_result: True
+2024-02-01 12:34:21,324 - INFO - C.3 Formal expression: ['!', '(', 'CardiovascularDiseases', '==', '1', ')']
+2024-02-01 12:34:21,325 - INFO - expression_value: ! ( 1 == 1 )
+2024-02-01 12:34:21,326 - INFO - expression_result: False
+2024-02-01 12:34:21,326 - INFO - C.3 Formal expression: ['!', '(', 'CardiovascularDiseases', '==', '1', ')']
+2024-02-01 12:34:21,326 - INFO - expression_value: ! ( 1 == 1 )
+2024-02-01 12:34:21,326 - INFO - expression_result: False
+2024-02-01 12:34:21,327 - INFO - C.4 Formal expression: ['!', '(', 'TumorDiseases', '==', '1', ')']
+2024-02-01 12:34:21,327 - INFO - expression_value: ! ( 0 == 1 )
+2024-02-01 12:34:21,327 - INFO - expression_result: True
+2024-02-01 12:34:21,327 - INFO - C.4 Formal expression: ['!', '(', 'TumorDiseases', '==', '1', ')']
+2024-02-01 12:34:21,328 - INFO - expression_value: ! ( 0 == 1 )
+2024-02-01 12:34:21,328 - INFO - expression_result: True
+2024-02-01 12:34:21,328 - INFO - C.5 Formal expression: ['!', '(', 'Pregnant', '==', '1', ')']
+2024-02-01 12:34:21,328 - INFO - expression_value: ! ( - == 1 )
+2024-02-01 12:34:21,329 - INFO - expression_result: True
+2024-02-01 12:34:21,329 - INFO - C.6 Formal expression: ['!', '(', 'SideEffect', '==', '1', ')']
+2024-02-01 12:34:21,329 - INFO - expression_value: ! ( 0 == 1 )
+2024-02-01 12:34:21,329 - INFO - expression_result: True
+2024-02-01 12:34:21,330 - INFO - C.7 Formal expression: ['!', '(', 'SymptomsChanged', '==', '1', ')']
+2024-02-01 12:34:21,330 - INFO - expression_value: ! ( 0 == 1 )
+2024-02-01 12:34:21,330 - INFO - expression_result: True
+2024-02-01 12:34:21,331 - INFO - M.1 Formal expression: ['Weight', '/', 'Height', '^', '2']
+2024-02-01 12:34:21,331 - INFO - expression_value: 84.92 / 1.33 ^ 2
+2024-02-01 12:34:21,331 - INFO - expression_result: 4076.77
+2024-02-01 12:34:21,331 - INFO - M.2 Formal expression: ['(', 'WHO.Q-WHO.1', '+', 'WHO.Q-WHO.2', '+', 'WHO.Q-WHO.3', '+', 'WHO.Q-WHO.4', '+', 'WHO.Q-WHO.5', ')', '*', '4']
+2024-02-01 12:34:21,332 - INFO - expression_value: ( 0 + 0 + 1 + 5 + 1 ) * 4
+2024-02-01 12:34:21,332 - INFO - expression_result: 28.0

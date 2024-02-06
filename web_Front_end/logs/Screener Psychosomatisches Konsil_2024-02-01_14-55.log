@@ -1,0 +1,515 @@
+2024-02-01 14:55:51,257 - INFO - C.14 Formal expression: ['!', '(', 'I.13', '==', '1', ')']
+2024-02-01 14:55:51,260 - INFO - expression_value: ! ( 0 == 1 )
+2024-02-01 14:55:51,261 - INFO - expression_result: True
+2024-02-01 14:55:51,264 - INFO - CD.1 Formal expression: ['!', '(', 'I.66', '==', '1', ')']
+2024-02-01 14:55:51,265 - INFO - expression_value: ! ( 0 == 1 )
+2024-02-01 14:55:51,266 - INFO - expression_result: True
+2024-02-01 14:55:51,268 - INFO - C.15 Formal expression: ['!', '(', 'I.15', '>', '0', ')']
+2024-02-01 14:55:51,271 - INFO - expression_value: ! ( 1 > 0 )
+2024-02-01 14:55:51,273 - INFO - expression_result: False
+2024-02-01 14:55:51,275 - INFO - CD.2 Formal expression: ['!', '(', 'I.68', '>', '0', ')']
+2024-02-01 14:55:51,276 - INFO - expression_value: ! ( 4 > 0 )
+2024-02-01 14:55:51,278 - INFO - expression_result: False
+2024-02-01 14:55:51,278 - INFO - C.15 Formal expression: ['!', '(', 'I.15', '>', '0', ')']
+2024-02-01 14:55:51,281 - INFO - expression_value: ! ( 1 > 0 )
+2024-02-01 14:55:51,282 - INFO - expression_result: False
+2024-02-01 14:55:51,285 - INFO - CD.3 Formal expression: ['!', '(', 'I.68', '>', '0', ')']
+2024-02-01 14:55:51,286 - INFO - expression_value: ! ( 4 > 0 )
+2024-02-01 14:55:51,287 - INFO - expression_result: False
+2024-02-01 14:55:51,288 - ERROR - Fehler beim Ausfuehren des Programms: cannot convert float infinity to integer
+Traceback (most recent call last):
+  File "c:\Users\Elyas Hussein\Documents\VC_Workspace\web_Front_end\Analyze_ODM.py", line 656, in get_range_from_checks
+    return int(min_value), int(max_value)
+                           ^^^^^^^^^^^^^^
+OverflowError: cannot convert float infinity to integer
+2024-02-01 14:55:51,289 - ERROR - Fehler beim Ausfuehren des Programms: cannot unpack non-iterable NoneType object
+Traceback (most recent call last):
+  File "c:\Users\Elyas Hussein\Documents\VC_Workspace\web_Front_end\Analyze_ODM.py", line 678, in generate_random_number
+    min_range, max_range = get_range_from_checks(range_checks, data_type)
+    ^^^^^^^^^^^^^^^^^^^^
+TypeError: cannot unpack non-iterable NoneType object
+2024-02-01 14:55:51,293 - INFO - C.1 Formal expression: ['!', '(', 'F.1-IG.1-I.1', '==', '4', ')']
+2024-02-01 14:55:51,294 - INFO - expression_value: ! ( 3 == 4 )
+2024-02-01 14:55:51,296 - INFO - expression_result: True
+2024-02-01 14:55:51,298 - INFO - CD.15 Formal expression: ['!', '(', 'F.16-IG.16-I.50', '==', '4', ')']
+2024-02-01 14:55:51,299 - INFO - expression_value: ! ( 4 == 4 )
+2024-02-01 14:55:51,300 - INFO - expression_result: False
+2024-02-01 14:55:51,303 - INFO - M.29 Formal expression: ['F.16-IG.16-I.50', '==', '4', '?', 'Ja', ':', 'Nein']
+2024-02-01 14:55:51,305 - INFO - expression_value: 4 == 4 ? Ja : Nein
+2024-02-01 14:55:51,306 - INFO - expression_result: Ja
+2024-02-01 14:55:51,309 - INFO - C.4 Formal expression: ['!', '(', 'F.2-IG.2-I.7', '+', 'F.2-IG.2-I.8', '>=', '3', ')']
+2024-02-01 14:55:51,309 - INFO - expression_value: ! ( 3 + 0 >= 3 )
+2024-02-01 14:55:51,311 - ERROR - Unexpected value for negation: 3.0
+NoneType: None
+2024-02-01 14:55:51,312 - ERROR - Fehler beim Ausfuehren des Programms: Unexpected value for negation: 3.0
+Traceback (most recent call last):
+  File "c:\Users\Elyas Hussein\Documents\VC_Workspace\web_Front_end\Analyze_ODM.py", line 888, in math_calc_expression
+    raise ValueError(f"Unexpected value for negation: {operand_value}")
+ValueError: Unexpected value for negation: 3.0
+2024-02-01 14:55:51,313 - INFO - expression_result: None
+2024-02-01 14:55:51,317 - INFO - M.2 Formal expression: ['(', '(', 'F.2-IG.2-I.7', '+', 'F.2-IG.2-I.8', ')', '>=', '3', '?', '1', ':', '0', ')', '>=', '1', '?', 'Ja', ':', 'Nein']
+2024-02-01 14:55:51,320 - INFO - expression_value: ( ( 3 + 0 ) >= 3 ? 1 : 0 ) >= 1 ? Ja : Nein
+2024-02-01 14:55:51,321 - INFO - expression_result: Ja
+2024-02-01 14:55:51,323 - INFO - CD.7 Formal expression: ['!', '(', 'IG.35-I.96', '==', '1', ')']
+2024-02-01 14:55:51,325 - INFO - expression_value: ! ( IG.35-I.96 == 1 )
+2024-02-01 14:55:51,327 - INFO - expression_result: True
+2024-02-01 14:55:51,329 - INFO - C.3 Formal expression: ['!', '(', 'F.1-IG.1-I.5', '==', '2', 'AND', 'F.1-IG.1-I.6', '==', '1', ')']
+2024-02-01 14:55:51,331 - INFO - expression_value: ! ( 2 == 2 AND 0 == 1 )
+2024-02-01 14:55:51,331 - INFO - expression_result: True
+2024-02-01 14:55:51,333 - INFO - CD.6 Formal expression: ['!', '(', 'IG.35-I.95', '==', '1', ')']
+2024-02-01 14:55:51,335 - INFO - expression_value: ! ( IG.35-I.95 == 1 )
+2024-02-01 14:55:51,336 - INFO - expression_result: True
+2024-02-01 14:55:51,338 - INFO - C.5 Formal expression: ['!', '(', 'F.2-IG.2-I.9', '+', 'F.2-IG.2-I.10', '>=', '3', ')']
+2024-02-01 14:55:51,340 - INFO - expression_value: ! ( 2 + 1 >= 3 )
+2024-02-01 14:55:51,340 - ERROR - Unexpected value for negation: 3.0
+NoneType: None
+2024-02-01 14:55:51,341 - ERROR - Fehler beim Ausfuehren des Programms: Unexpected value for negation: 3.0
+Traceback (most recent call last):
+  File "c:\Users\Elyas Hussein\Documents\VC_Workspace\web_Front_end\Analyze_ODM.py", line 888, in math_calc_expression
+    raise ValueError(f"Unexpected value for negation: {operand_value}")
+ValueError: Unexpected value for negation: 3.0
+2024-02-01 14:55:51,342 - INFO - expression_result: None
+2024-02-01 14:55:51,345 - INFO - M.4 Formal expression: ['(', '(', 'F.2-IG.2-I.9', '+', 'F.2-IG.2-I.10', ')', '>=', '3', '?', '1', ':', '0', ')', '>=', '1', '?', 'Ja', ':', 'Nein']
+2024-02-01 14:55:51,347 - INFO - expression_value: ( ( 2 + 1 ) >= 3 ? 1 : 0 ) >= 1 ? Ja : Nein
+2024-02-01 14:55:51,348 - INFO - expression_result: Ja
+2024-02-01 14:55:51,351 - INFO - CD.8 Formal expression: ['!', '(', 'IG.35-I.97', '==', '1', ')']
+2024-02-01 14:55:51,352 - INFO - expression_value: ! ( IG.35-I.97 == 1 )
+2024-02-01 14:55:51,354 - INFO - expression_result: True
+2024-02-01 14:55:51,355 - INFO - C.6 Formal expression: ['!', '(', 'F.3-IG.3-I.11', '>=', '7', ')']
+2024-02-01 14:55:51,357 - INFO - expression_value: ! ( 956 >= 7 )
+2024-02-01 14:55:51,358 - INFO - expression_result: False
+2024-02-01 14:55:51,360 - INFO - M.5 Formal expression: ['(', 'F.3-IG.3-I.11', '>=', '7', '?', '1', ':', '0', ')', '>=', '1', '?', 'Ja', ':', 'Nein']
+2024-02-01 14:55:51,362 - INFO - expression_value: ( 956 >= 7 ? 1 : 0 ) >= 1 ? Ja : Nein
+2024-02-01 14:55:51,363 - INFO - expression_result: Ja
+2024-02-01 14:55:51,366 - INFO - CD.9 Formal expression: ['!', '(', 'IG.35-I.112', '==', '1', ')']
+2024-02-01 14:55:51,368 - INFO - expression_value: ! ( IG.35-I.112 == 1 )
+2024-02-01 14:55:51,369 - INFO - expression_result: True
+2024-02-01 14:55:51,374 - INFO - C.7 Formal expression: ['!', '(', 'F.1-IG.1-I.30', '==', '1', 'AND', '(', 'F.6-IG.6-I.15', '+', 'F.6-IG.6-I.16', '+', 'F.6-IG.6-I.17', ')', '>=', '3', 'OR', 'F.1-IG.1-I.30', '==', '2', 'AND', '(', 'F.6-IG.6-I.15', '+', 'F.6-IG.6-I.16', '+', 'F.6-IG.6-I.17', ')', '>=', '3', ')']
+2024-02-01 14:55:51,376 - INFO - expression_value: ! ( 2 == 1 AND ( 1 + 1 + 2 ) >= 3 OR 2 == 2 AND ( 1 + 1 + 2 ) >= 3 )
+2024-02-01 14:55:51,377 - ERROR - Unexpected value for negation: 3.0
+NoneType: None
+2024-02-01 14:55:51,377 - ERROR - Fehler beim Ausfuehren des Programms: Unexpected value for negation: 3.0
+Traceback (most recent call last):
+  File "c:\Users\Elyas Hussein\Documents\VC_Workspace\web_Front_end\Analyze_ODM.py", line 888, in math_calc_expression
+    raise ValueError(f"Unexpected value for negation: {operand_value}")
+ValueError: Unexpected value for negation: 3.0
+2024-02-01 14:55:51,380 - INFO - expression_result: None
+2024-02-01 14:55:51,383 - INFO - M.6 Formal expression: ['(', '(', 'F.1-IG.1-I.30', '==', '1', '&&', '(', 'F.6-IG.6-I.15', '+', 'F.6-IG.6-I.16', '+', 'F.6-IG.6-I.17', ')', '>=', '3', ')', '?', '1', ':', '0', ')', '>=', '1', '?', 'Ja', ':', 'Nein']
+2024-02-01 14:55:51,385 - INFO - expression_value: ( ( 2 == 1 && ( 1 + 1 + 2 ) >= 3 ) ? 1 : 0 ) >= 1 ? Ja : Nein
+2024-02-01 14:55:51,387 - INFO - expression_result: Ja
+2024-02-01 14:55:51,389 - INFO - CD.10 Formal expression: ['!', '(', 'IG.35-I.113', '==', '1', ')']
+2024-02-01 14:55:51,390 - INFO - expression_value: ! ( IG.35-I.113 == 1 )
+2024-02-01 14:55:51,391 - INFO - expression_result: True
+2024-02-01 14:55:51,393 - INFO - C.8 Formal expression: ['!', '(', 'F.1-IG.1-I.30', '==', '2', 'AND', '(', 'F.6-IG.6-I.15', '+', 'F.6-IG.6-I.16', '+', 'F.6-IG.6-I.17', ')', '>=', '4', ')']
+2024-02-01 14:55:51,397 - INFO - expression_value: ! ( 2 == 2 AND ( 1 + 1 + 2 ) >= 4 )
+2024-02-01 14:55:51,398 - ERROR - Unexpected value for negation: 4.0
+NoneType: None
+2024-02-01 14:55:51,398 - ERROR - Fehler beim Ausfuehren des Programms: Unexpected value for negation: 4.0
+Traceback (most recent call last):
+  File "c:\Users\Elyas Hussein\Documents\VC_Workspace\web_Front_end\Analyze_ODM.py", line 888, in math_calc_expression
+    raise ValueError(f"Unexpected value for negation: {operand_value}")
+ValueError: Unexpected value for negation: 4.0
+2024-02-01 14:55:51,401 - INFO - expression_result: None
+2024-02-01 14:55:51,404 - INFO - M.7 Formal expression: ['(', '(', 'F.1-IG.1-I.30', '==', '2', '&&', '(', 'F.6-IG.6-I.15', '+', 'F.6-IG.6-I.16', '+', 'F.6-IG.6-I.17', ')', '>=', '4', ')', '?', '1', ':', '0', ')', '>=', '1', '?', 'Ja', ':', 'Nein']
+2024-02-01 14:55:51,406 - INFO - expression_value: ( ( 2 == 2 && ( 1 + 1 + 2 ) >= 4 ) ? 1 : 0 ) >= 1 ? Ja : Nein
+2024-02-01 14:55:51,407 - INFO - expression_result: Ja
+2024-02-01 14:55:51,409 - INFO - C.9 Formal expression: ['!', '(', 'F.7-IG.7-I.18', '>=', '5', ')']
+2024-02-01 14:55:51,411 - INFO - expression_value: ! ( 5 >= 5 )
+2024-02-01 14:55:51,411 - INFO - expression_result: False
+2024-02-01 14:55:51,414 - INFO - M.8 Formal expression: ['(', 'F.7-IG.7-I.18', '>=', '5', '?', '1', ':', '0', ')', '>=', '1', '?', 'Ja', ':', 'Nein']
+2024-02-01 14:55:51,417 - INFO - expression_value: ( 5 >= 5 ? 1 : 0 ) >= 1 ? Ja : Nein
+2024-02-01 14:55:51,419 - INFO - expression_result: Ja
+2024-02-01 14:55:51,421 - INFO - CD.12 Formal expression: ['!', '(', 'IG.35-I.114', '==', '1', ')']
+2024-02-01 14:55:51,423 - INFO - expression_value: ! ( IG.35-I.114 == 1 )
+2024-02-01 14:55:51,424 - INFO - expression_result: True
+2024-02-01 14:55:51,427 - INFO - C.10 Formal expression: ['!', '(', '(', 'F.8-IG.8-I.19', '+', 'F.8-IG.8-I.22', '+', 'F.8-IG.8-I.23', '+', 'F.8-IG.8-I.24', '+', 'F.8-IG.8-I.25', '+', 'F.8-IG.8-I.26', '+', 'F.8-IG.8-I.27', ')', '<=', '3', ')']
+2024-02-01 14:55:51,429 - INFO - expression_value: ! ( ( 0 + 1 + 0 + 0 + 0 + 0 + 0 ) <= 3 )
+2024-02-01 14:55:51,431 - INFO - expression_result: False
+2024-02-01 14:55:51,435 - INFO - M.9 Formal expression: ['(', '(', 'F.8-IG.8-I.19', '+', 'F.8-IG.8-I.22', '+', 'F.8-IG.8-I.23', '+', 'F.8-IG.8-I.24', '+', 'F.8-IG.8-I.25', '+', 'F.8-IG.8-I.26', '+', 'F.8-IG.8-I.27', ')', '>=', '4', '?', '1:0', ')', '<', '1', '?', 'Ja', ':', 'Nein']
+2024-02-01 14:55:51,439 - INFO - expression_value: ( ( 0 + 1 + 0 + 0 + 0 + 0 + 0 ) >= 4 ? 1:0 ) < 1 ? Ja : Nein
+2024-02-01 14:55:51,440 - INFO - expression_result: Ja
+2024-02-01 14:55:51,441 - INFO - CD.13 Formal expression: ['!', '(', 'IG.35-I.115', '==', '1', ')']
+2024-02-01 14:55:51,443 - INFO - expression_value: ! ( IG.35-I.115 == 1 )
+2024-02-01 14:55:51,444 - INFO - expression_result: True
+2024-02-01 14:55:51,444 - INFO - C.11 Formal expression: ['!', '(', 'F.9-IG.9-I.20', '>=', '5', ')']
+2024-02-01 14:55:51,446 - INFO - expression_value: ! ( 300 >= 5 )
+2024-02-01 14:55:51,448 - INFO - expression_result: False
+2024-02-01 14:55:51,450 - INFO - M.10 Formal expression: ['(', 'F.9-IG.9-I.20', '>=', '5', '?', '1', ':', '0', ')', '>=', '1', '?', 'Ja', ':', 'Nein']
+2024-02-01 14:55:51,452 - INFO - expression_value: ( 300 >= 5 ? 1 : 0 ) >= 1 ? Ja : Nein
+2024-02-01 14:55:51,453 - INFO - expression_result: Ja
+2024-02-01 14:55:51,455 - INFO - C.12 Formal expression: ['!', '(', 'I.33', '==', '0', ')']
+2024-02-01 14:55:51,456 - INFO - expression_value: ! ( 0 == 0 )
+2024-02-01 14:55:51,457 - INFO - expression_result: False
+2024-02-01 14:55:51,459 - INFO - C.13 Formal expression: ['!', '(', 'I.34', '==', '1', ')']
+2024-02-01 14:55:51,461 - INFO - expression_value: ! ( 1 == 1 )
+2024-02-01 14:55:51,462 - INFO - expression_result: False
+2024-02-01 14:55:51,464 - INFO - M.11 Formal expression: ['F.10-IG.10-I.21', '==', 'Ja', '?', 'Ja', ':', 'Nein']
+2024-02-01 14:55:51,466 - INFO - expression_value: 1 == Ja ? Ja : Nein
+2024-02-01 14:55:51,467 - INFO - expression_result: Nein
+2024-02-01 14:55:51,470 - INFO - M.15 Formal expression: ['F.15-IG.15-I.34', '>=', '1', '?', 'Ja', ':', 'Nein']
+2024-02-01 14:55:51,471 - INFO - expression_value: 1 >= 1 ? Ja : Nein
+2024-02-01 14:55:51,472 - INFO - expression_result: Ja
+2024-02-01 14:55:51,486 - INFO - M.13 Formal expression: ['(', '(', '(', '(', '(', 'F.1-IG.1-I.5', '+', 'F.1-IG.1-I.6', ')', '>=', '3', '?', '1', ':', '0', ')', '+', '(', '(', 'F.2-IG.2-I.7', '+', 'F.2-IG.2-I.8', ')', '>=', '3', '?', '1', ':', '0', ')', '+', '(', '(', 'F.2-IG.2-I.9', '+', 'F.2-IG.2-I.10', ')', '>=', '3', '?', '1', ':', '0', ')', '+', '(', 'F.3-IG.3-I.11', '>=', '7', '?', '1', ':', '0', ')', '+', '(', 'F.1-IG.1-I.30', '==', '1', '?', '(', '(', 'F.6-IG.6-I.15', '==', '0', '?', 'F.6-IG.6-I.15', ':', '(', 'F.6-IG.6-I.15', '+', 'F.6-IG.6-I.16', '+', 'F.6-IG.6-I.17', ')', ')', '>=', '3', '?', '1', ':', '0', ')', ':', '(', '(', 'F.6-IG.6-I.15', '==', '0', '?', 'F.6-IG.6-I.15', ':', '(', 'F.6-IG.6-I.15', '+', 'F.6-IG.6-I.16', '+', 'F.6-IG.6-I.17', ')', ')', '>=', '4', '?', '1', ':', '0', ')', ')', '+', '(', 'F.7-IG.7-I.18', '>=', '5', '?', '1', ':', '0', ')', '+', '(', '(', 'F.8-IG.8-I.19', '+', 'F.8-IG.8-I.22', '+', 'F.8-IG.8-I.23', '+', 'F.8-IG.8-I.24', '+', 'F.8-IG.8-I.25', '+', 'F.8-IG.8-I.26', '+', 'F.8-IG.8-I.27', ')', '<', '5', '?', '1', ':', '0', ')', '+', '(', 'F.9-IG.9-I.20', '>=', '5', '?', '1', ':', '0', ')', ')', '>=', '1', '?', '1', ':', '0', ')', '+', 'I.21', ')', '>=', '2', '?', 'Bitte', 'melden', 'Sie', 'ein', 'Psychosomatisches', 'Konsil', 'an', ':', 'Aktuell', 'besteht', 'kein', 'Bedarf', 'für', 'ein', 'Psychosomatisches', 'Konsil', 'OR', '(', 'I.34', '+', 'I.21', ')', '>=', '2', '?', 'Bitte', 'melden', 'Sie', 'ein', 'Psychosomatisches', 'Konsil', 'an', ':', 'Aktuell', 'besteht', 'kein', 'Bedarf', 'für', 'ein', 'Psychosomatisches', 'Konsil']
+2024-02-01 14:55:51,500 - INFO - expression_value: ( ( ( ( ( 2 + 0 ) >= 3 ? 1 : 0 ) + ( ( 3 + 0 ) >= 3 ? 1 : 0 ) + ( ( 2 + 1 ) >= 3 ? 1 : 0 ) + ( 956 >= 7 ? 1 : 0 ) + ( 2 == 1 ? ( ( 1 == 0 ? 1 : ( 1 + 1 + 2 ) ) >= 3 ? 1 : 0 ) : ( ( 1 == 0 ? 1 : ( 1 + 1 + 2 ) ) >= 4 ? 1 : 0 ) ) + ( 5 >= 5 ? 1 : 0 ) + ( ( 0 + 1 + 0 + 0 + 0 + 0 + 0 ) < 5 ? 1 : 0 ) + ( 300 >= 5 ? 1 : 0 ) ) >= 1 ? 1 : 0 ) + 1 ) >= 2 ? Bitte melden Sie ein Psychosomatisches Konsil an : Aktuell besteht kein Bedarf für ein Psychosomatisches Konsil OR ( 1 + 1 ) >= 2 ? Bitte melden Sie ein Psychosomatisches Konsil an : Aktuell besteht kein Bedarf für ein Psychosomatisches Konsil
+2024-02-01 14:55:51,503 - INFO - expression_result: Bitte
+2024-02-01 14:55:51,515 - INFO - M.14 Formal expression: ['(', '(', '(', 'F.1-IG.1-I.5', '+', 'F.1-IG.1-I.6', ')', '>=', '3', '?', '1', ':', '0', ')', '+', '(', '(', 'F.2-IG.2-I.7', '+', 'F.2-IG.2-I.8', ')', '>=', '3', '?', '1', ':', '0', ')', '+', '(', '(', 'F.2-IG.2-I.9', '+', 'F.2-IG.2-I.10', ')', '>=', '3', '?', '1', ':', '0', ')', '+', '(', 'F.3-IG.3-I.11', '>=', '7', '?', '1', ':', '0', ')', '+', '(', 'F.1-IG.1-I.30', '==', '1', '?', '(', '(', 'F.6-IG.6-I.15', '==', '0', '?', 'F.6-IG.6-I.15', ':', '(', 'F.6-IG.6-I.15', '+', 'F.6-IG.6-I.16', '+', 'F.6-IG.6-I.17', ')', ')', '>=', '3', '?', '1', ':', '0', ')', ':', '(', '(', 'F.6-IG.6-I.15', '==', '0', '?', 'F.6-IG.6-I.15', ':', '(', 'F.6-IG.6-I.15', '+', 'F.6-IG.6-I.16', '+', 'F.6-IG.6-I.17', ')', ')', '>=', '4', '?', '1', ':', '0', ')', ')', '+', '(', 'F.7-IG.7-I.18', '>=', '5', '?', '1', ':', '0', ')', '+', '(', '(', 'F.8-IG.8-I.19', '+', 'F.8-IG.8-I.22', '+', 'F.8-IG.8-I.23', '+', 'F.8-IG.8-I.24', '+', 'F.8-IG.8-I.25', '+', 'F.8-IG.8-I.26', '+', 'F.8-IG.8-I.27', ')', '<', '5', '?', '1', ':', '0', ')', '+', '(', 'F.9-IG.9-I.20', '>=', '5', '?', '1', ':', '0', ')', ')', '>=', '1', '?', 'auffällig', ':', 'nicht', 'auffällig']
+2024-02-01 14:55:51,525 - INFO - expression_value: ( ( ( 2 + 0 ) >= 3 ? 1 : 0 ) + ( ( 3 + 0 ) >= 3 ? 1 : 0 ) + ( ( 2 + 1 ) >= 3 ? 1 : 0 ) + ( 956 >= 7 ? 1 : 0 ) + ( 2 == 1 ? ( ( 1 == 0 ? 1 : ( 1 + 1 + 2 ) ) >= 3 ? 1 : 0 ) : ( ( 1 == 0 ? 1 : ( 1 + 1 + 2 ) ) >= 4 ? 1 : 0 ) ) + ( 5 >= 5 ? 1 : 0 ) + ( ( 0 + 1 + 0 + 0 + 0 + 0 + 0 ) < 5 ? 1 : 0 ) + ( 300 >= 5 ? 1 : 0 ) ) >= 1 ? auffällig : nicht auffällig
+2024-02-01 14:55:51,527 - INFO - expression_result: auffällig
+2024-02-01 14:55:51,529 - INFO - M.25 Formal expression: ['IG.35-I.90', '>=', '1', '?', 'auffällig', ':', 'nicht', 'auffällig']
+2024-02-01 14:55:51,532 - INFO - expression_value: IG.35-I.90 >= 1 ? auffällig : nicht auffällig
+2024-02-01 14:55:51,532 - ERROR - Fehler beim Ausfuehren des Programms: '>=' not supported between instances of 'str' and 'float'
+Traceback (most recent call last):
+  File "c:\Users\Elyas Hussein\Documents\VC_Workspace\web_Front_end\Analyze_ODM.py", line 924, in logical_calc_expression
+    stack.append(left_operand_float >= right_operand_float)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: '>=' not supported between instances of 'str' and 'float'
+2024-02-01 14:55:51,535 - INFO - expression_result: nicht
+2024-02-01 14:55:51,536 - INFO - C.16 Formal expression: ['!', '(', 'IG.35-I.90', '==', '1', ')']
+2024-02-01 14:55:51,538 - INFO - expression_value: ! ( IG.35-I.90 == 1 )
+2024-02-01 14:55:51,539 - INFO - expression_result: True
+2024-02-01 14:55:51,542 - INFO - M.28 Formal expression: ['IG.35-I.90', '<', '1', 'OR', 'IG.32-I.100', '<', '1', '?', 'Aktuell', 'besteht', 'kein', 'Bedarf', 'für', 'ein', 'Psychosomatisches', 'Konsil.', ':', 'Bitte', 'melden', 'Sie', 'ein', 'Psychosomatisches', 'Konsil', 'an.']
+2024-02-01 14:55:51,546 - INFO - expression_value: IG.35-I.90 < 1 OR - < 1 ? Aktuell besteht kein Bedarf für ein Psychosomatisches Konsil. : Bitte melden Sie ein Psychosomatisches Konsil an.
+2024-02-01 14:55:51,547 - ERROR - Fehler beim Ausfuehren des Programms: could not convert string to float: 'IG.35-I.90'
+Traceback (most recent call last):
+  File "c:\Users\Elyas Hussein\Documents\VC_Workspace\web_Front_end\Analyze_ODM.py", line 853, in math_calc_expression
+    result = float(result) - float(operand)
+             ^^^^^^^^^^^^^
+ValueError: could not convert string to float: 'IG.35-I.90'
+2024-02-01 14:55:51,549 - INFO - expression_result: None
+2024-02-01 14:55:51,551 - INFO - M.48 Formal expression: ['IG.36-I.117', '>=', '1', '?', 'auffällig', ':', 'nicht', 'auffällig']
+2024-02-01 14:55:51,553 - INFO - expression_value: IG.36-I.117 >= 1 ? auffällig : nicht auffällig
+2024-02-01 14:55:51,554 - ERROR - Fehler beim Ausfuehren des Programms: '>=' not supported between instances of 'str' and 'float'
+Traceback (most recent call last):
+  File "c:\Users\Elyas Hussein\Documents\VC_Workspace\web_Front_end\Analyze_ODM.py", line 924, in logical_calc_expression
+    stack.append(left_operand_float >= right_operand_float)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: '>=' not supported between instances of 'str' and 'float'
+2024-02-01 14:55:51,555 - INFO - expression_result: nicht
+2024-02-01 14:55:51,557 - INFO - C.17 Formal expression: ['!', '(', 'F.27-IG.34-I.80', '==', '1', ')']
+2024-02-01 14:55:51,559 - INFO - expression_value: ! ( 0 == 1 )
+2024-02-01 14:55:51,560 - INFO - expression_result: True
+2024-02-01 14:55:51,562 - INFO - C.18 Formal expression: ['!', '(', 'F.27-IG.34-I.81', '==', '1', ')']
+2024-02-01 14:55:51,564 - INFO - expression_value: ! ( 1 == 1 )
+2024-02-01 14:55:51,564 - INFO - expression_result: False
+2024-02-01 14:55:51,569 - INFO - M.31 Formal expression: ['F.27-IG.34-I.81', '>=', '1', '?', 'Ja', ':', 'Nein']
+2024-02-01 14:55:51,570 - INFO - expression_value: 1 >= 1 ? Ja : Nein
+2024-02-01 14:55:51,570 - INFO - expression_result: Ja
+2024-02-01 14:55:51,572 - INFO - C.19 Formal expression: ['!', '(', 'F.27-IG.34-I.82', '==', '1', ')']
+2024-02-01 14:55:51,575 - INFO - expression_value: ! ( 1 == 1 )
+2024-02-01 14:55:51,575 - INFO - expression_result: False
+2024-02-01 14:55:51,576 - INFO - M.32 Formal expression: ['F.27-IG.34-I.82', '>=', '1', '?', 'Ja', ':', 'Nein']
+2024-02-01 14:55:51,578 - INFO - expression_value: 1 >= 1 ? Ja : Nein
+2024-02-01 14:55:51,578 - INFO - expression_result: Ja
+2024-02-01 14:55:51,580 - INFO - C.20 Formal expression: ['!', '(', 'F.27-IG.34-I.83', '==', '1', ')']
+2024-02-01 14:55:51,581 - INFO - expression_value: ! ( 0 == 1 )
+2024-02-01 14:55:51,583 - INFO - expression_result: True
+2024-02-01 14:55:51,584 - INFO - C.21 Formal expression: ['!', '(', 'F.27-IG.34-I.84', '==', '1', ')']
+2024-02-01 14:55:51,585 - INFO - expression_value: ! ( 1 == 1 )
+2024-02-01 14:55:51,587 - INFO - expression_result: False
+2024-02-01 14:55:51,588 - INFO - M.34 Formal expression: ['F.27-IG.34-I.84', '>=', '1', '?', 'Ja', ':', 'Nein']
+2024-02-01 14:55:51,589 - INFO - expression_value: 1 >= 1 ? Ja : Nein
+2024-02-01 14:55:51,591 - INFO - expression_result: Ja
+2024-02-01 14:55:51,592 - INFO - C.22 Formal expression: ['!', '(', 'F.27-IG.34-I.102', '==', '1', ')']
+2024-02-01 14:55:51,592 - INFO - expression_value: ! ( 0 == 1 )
+2024-02-01 14:55:51,593 - INFO - expression_result: True
+2024-02-01 14:55:51,596 - INFO - C.23 Formal expression: ['!', '(', 'F.27-IG.34-I.103', '==', '1', ')']
+2024-02-01 14:55:51,598 - INFO - expression_value: ! ( 0 == 1 )
+2024-02-01 14:55:51,600 - INFO - expression_result: True
+2024-02-01 14:55:51,602 - INFO - C.24 Formal expression: ['!', '(', 'F.16-IG.16-I.50', '==', '3', ')']
+2024-02-01 14:55:51,604 - INFO - expression_value: ! ( 4 == 3 )
+2024-02-01 14:55:51,604 - INFO - expression_result: True
+2024-02-01 14:55:51,606 - INFO - M.40 Formal expression: ['(', 'F.16-IG.16-I.54', '+', 'F.16-IG.16-I.55', ')', '>=', '3', '?', '1', ':', '0']
+2024-02-01 14:55:51,608 - INFO - expression_value: ( 2 + 0 ) >= 3 ? 1 : 0
+2024-02-01 14:55:51,609 - INFO - expression_result: 0.0
+2024-02-01 14:55:51,611 - INFO - M.41 Formal expression: ['(', 'F.17-IG.17-I.58', '+', 'F.17-IG.17-I.59', ')', '>=', '3', '?', '1', ':', '0']
+2024-02-01 14:55:51,614 - INFO - expression_value: ( 1 + 3 ) >= 3 ? 1 : 0
+2024-02-01 14:55:51,615 - INFO - expression_result: 1.0
+2024-02-01 14:55:51,618 - INFO - M.42 Formal expression: ['(', 'F.17-IG.17-I.60', '+', 'F.17-IG.17-I.61', ')', '>=', '3', '?', '1', ':', '0']
+2024-02-01 14:55:51,620 - INFO - expression_value: ( 0 + 3 ) >= 3 ? 1 : 0
+2024-02-01 14:55:51,621 - INFO - expression_result: 1.0
+2024-02-01 14:55:51,624 - INFO - M.43 Formal expression: ['F.18-IG.18-I.62', '>=', '7', '?', '1', ':', '0']
+2024-02-01 14:55:51,625 - INFO - expression_value: 8 >= 7 ? 1 : 0
+2024-02-01 14:55:51,626 - INFO - expression_result: 1.0
+2024-02-01 14:55:51,633 - INFO - M.47 Formal expression: ['F.16-IG.16-I.56', '==', '1', '?', '(', '(', 'F.23-IG.23-I.68', '==', '0', '?', 'F.23-IG.23-I.68', ':', '(', 'F.23-IG.23-I.68', '+', 'F.23-IG.23-I.69', '+', 'F.23-IG.23-I.70', ')', ')', '>=', '4', '?', '1', ':', '0', ')', ':', '(', '(', 'F.23-IG.23-I.68', '==', '0', '?', 'F.23-IG.23-I.68', ':', '(', 'F.23-IG.23-I.68', '+', 'F.23-IG.23-I.69', '+', 'F.23-IG.23-I.70', ')', ')', '>=', '3', '?', '1', ':', '0', ')']
+2024-02-01 14:55:51,637 - INFO - expression_value: 3 == 1 ? ( ( 4 == 0 ? 4 : ( 4 + 3 + 4 ) ) >= 4 ? 1 : 0 ) : ( ( 4 == 0 ? 4 : ( 4 + 3 + 4 ) ) >= 3 ? 1 : 0 )
+2024-02-01 14:55:51,640 - INFO - expression_result: 1.0
+2024-02-01 14:55:51,641 - INFO - M.44 Formal expression: ['F.24-IG.24-I.71', '>=', '5', '?', '1', ':', '0']
+2024-02-01 14:55:51,642 - INFO - expression_value: 8 >= 5 ? 1 : 0
+2024-02-01 14:55:51,644 - INFO - expression_result: 1.0
+2024-02-01 14:55:51,647 - INFO - M.45 Formal expression: ['F.16-IG.16-I.57', '<', '70', '?', '0', ':', '(', 'F.25-IG.25-I.72', '+', 'F.25-IG.25-I.73', '+', 'F.25-IG.25-I.74', '+', 'F.25-IG.25-I.75', '+', 'F.25-IG.25-I.76', '+', 'F.25-IG.25-I.77', '+', 'F.25-IG.25-I.78', ')', '>=', '5', '?', '0', ':', '1']
+2024-02-01 14:55:51,651 - INFO - expression_value: 888 < 70 ? 0 : ( 0 + 0 + 1 + 0 + 0 + 1 + 0 ) >= 5 ? 0 : 1
+2024-02-01 14:55:51,654 - INFO - expression_result: 2.0
+2024-02-01 14:55:51,656 - INFO - M.39 Formal expression: ['1', 'in', 'I.95', 'I.96', 'I.97', 'I.112', 'I.113', 'I.114', 'I.115', '?', '1', ':', '0']
+2024-02-01 14:55:51,659 - INFO - expression_value: 1 in 1.0 1.0 1.0 1.0 1.0 2.0 I.115 ? 1 : 0
+2024-02-01 14:55:51,660 - INFO - expression_result: in
+2024-02-01 14:55:51,665 - INFO - M.37 Formal expression: ['1', 'in', 'I.119', 'F.27-IG.34-I.80', 'F.27-IG.34-I.81', 'F.27-IG.34-I.82', 'F.27-IG.34-I.83', 'F.27-IG.34-I.84', 'F.27-IG.34-I.102', 'F.27-IG.34-I.103', '?', '1', ':', '0']
+2024-02-01 14:55:51,666 - INFO - expression_value: 1 in I.119 0 1 1 0 1 0 0 ? 1 : 0
+2024-02-01 14:55:51,669 - INFO - expression_result: in
+2024-02-01 14:55:51,672 - INFO - M.49 Formal expression: ['IG.36-I.117', '>=', '1', '?', 'Bitte', 'den', 'Sozialdienst', 'kontaktieren.', ':', 'Eine', 'Kontaktaufnahme', 'mit', 'dem', 'Sozialdienst', 'ist', 'nicht', 'notwendig.']
+2024-02-01 14:55:51,675 - INFO - expression_value: IG.36-I.117 >= 1 ? Bitte den Sozialdienst kontaktieren. : Eine Kontaktaufnahme mit dem Sozialdienst ist nicht notwendig.
+2024-02-01 14:55:51,675 - ERROR - Fehler beim Ausfuehren des Programms: '>=' not supported between instances of 'str' and 'float'
+Traceback (most recent call last):
+  File "c:\Users\Elyas Hussein\Documents\VC_Workspace\web_Front_end\Analyze_ODM.py", line 924, in logical_calc_expression
+    stack.append(left_operand_float >= right_operand_float)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: '>=' not supported between instances of 'str' and 'float'
+2024-02-01 14:55:51,677 - INFO - expression_result: den
+2024-02-01 14:55:51,681 - INFO - M.50 Formal expression: ['F.16-IG.16-I.50', '>=', '3', '?', '1', ':', '0']
+2024-02-01 14:55:51,683 - INFO - expression_value: 4 >= 3 ? 1 : 0
+2024-02-01 14:55:51,684 - INFO - expression_result: 1.0
+2024-02-01 14:55:51,686 - INFO - C.14 Formal expression: ['!', '(', 'I.13', '==', '1', ')']
+2024-02-01 14:55:51,688 - INFO - expression_value: ! ( 1 == 1 )
+2024-02-01 14:55:51,689 - INFO - expression_result: False
+2024-02-01 14:55:51,691 - INFO - CD.1 Formal expression: ['!', '(', 'I.66', '==', '1', ')']
+2024-02-01 14:55:51,692 - INFO - expression_value: ! ( 1 == 1 )
+2024-02-01 14:55:51,693 - INFO - expression_result: False
+2024-02-01 14:55:51,695 - INFO - C.15 Formal expression: ['!', '(', 'I.15', '>', '0', ')']
+2024-02-01 14:55:51,698 - INFO - expression_value: ! ( 2 > 0 )
+2024-02-01 14:55:51,699 - INFO - expression_result: False
+2024-02-01 14:55:51,702 - INFO - CD.2 Formal expression: ['!', '(', 'I.68', '>', '0', ')']
+2024-02-01 14:55:51,703 - INFO - expression_value: ! ( 4 > 0 )
+2024-02-01 14:55:51,704 - INFO - expression_result: False
+2024-02-01 14:55:51,706 - INFO - C.15 Formal expression: ['!', '(', 'I.15', '>', '0', ')']
+2024-02-01 14:55:51,707 - INFO - expression_value: ! ( 2 > 0 )
+2024-02-01 14:55:51,708 - INFO - expression_result: False
+2024-02-01 14:55:51,709 - INFO - CD.3 Formal expression: ['!', '(', 'I.68', '>', '0', ')']
+2024-02-01 14:55:51,711 - INFO - expression_value: ! ( 4 > 0 )
+2024-02-01 14:55:51,713 - INFO - expression_result: False
+2024-02-01 14:55:51,713 - ERROR - Fehler beim Ausfuehren des Programms: cannot convert float infinity to integer
+Traceback (most recent call last):
+  File "c:\Users\Elyas Hussein\Documents\VC_Workspace\web_Front_end\Analyze_ODM.py", line 656, in get_range_from_checks
+    return int(min_value), int(max_value)
+                           ^^^^^^^^^^^^^^
+OverflowError: cannot convert float infinity to integer
+2024-02-01 14:55:51,715 - ERROR - Fehler beim Ausfuehren des Programms: cannot unpack non-iterable NoneType object
+Traceback (most recent call last):
+  File "c:\Users\Elyas Hussein\Documents\VC_Workspace\web_Front_end\Analyze_ODM.py", line 678, in generate_random_number
+    min_range, max_range = get_range_from_checks(range_checks, data_type)
+    ^^^^^^^^^^^^^^^^^^^^
+TypeError: cannot unpack non-iterable NoneType object
+2024-02-01 14:55:51,718 - INFO - C.1 Formal expression: ['!', '(', 'F.1-IG.1-I.1', '==', '4', ')']
+2024-02-01 14:55:51,720 - INFO - expression_value: ! ( 3 == 4 )
+2024-02-01 14:55:51,721 - INFO - expression_result: True
+2024-02-01 14:55:51,722 - INFO - CD.15 Formal expression: ['!', '(', 'F.16-IG.16-I.50', '==', '4', ')']
+2024-02-01 14:55:51,724 - INFO - expression_value: ! ( 2 == 4 )
+2024-02-01 14:55:51,725 - INFO - expression_result: True
+2024-02-01 14:55:51,727 - INFO - C.4 Formal expression: ['!', '(', 'F.2-IG.2-I.7', '+', 'F.2-IG.2-I.8', '>=', '3', ')']
+2024-02-01 14:55:51,729 - INFO - expression_value: ! ( 1 + 3 >= 3 )
+2024-02-01 14:55:51,731 - ERROR - Unexpected value for negation: 4.0
+NoneType: None
+2024-02-01 14:55:51,731 - ERROR - Fehler beim Ausfuehren des Programms: Unexpected value for negation: 4.0
+Traceback (most recent call last):
+  File "c:\Users\Elyas Hussein\Documents\VC_Workspace\web_Front_end\Analyze_ODM.py", line 888, in math_calc_expression
+    raise ValueError(f"Unexpected value for negation: {operand_value}")
+ValueError: Unexpected value for negation: 4.0
+2024-02-01 14:55:51,734 - INFO - expression_result: None
+2024-02-01 14:55:51,736 - INFO - M.2 Formal expression: ['(', '(', 'F.2-IG.2-I.7', '+', 'F.2-IG.2-I.8', ')', '>=', '3', '?', '1', ':', '0', ')', '>=', '1', '?', 'Ja', ':', 'Nein']
+2024-02-01 14:55:51,739 - INFO - expression_value: ( ( 1 + 3 ) >= 3 ? 1 : 0 ) >= 1 ? Ja : Nein
+2024-02-01 14:55:51,740 - INFO - expression_result: Ja
+2024-02-01 14:55:51,742 - INFO - CD.7 Formal expression: ['!', '(', 'IG.35-I.96', '==', '1', ')']
+2024-02-01 14:55:51,744 - INFO - expression_value: ! ( IG.35-I.96 == 1 )
+2024-02-01 14:55:51,744 - INFO - expression_result: True
+2024-02-01 14:55:51,747 - INFO - C.3 Formal expression: ['!', '(', 'F.1-IG.1-I.5', '==', '2', 'AND', 'F.1-IG.1-I.6', '==', '1', ')']
+2024-02-01 14:55:51,748 - INFO - expression_value: ! ( 0 == 2 AND 1 == 1 )
+2024-02-01 14:55:51,750 - INFO - expression_result: False
+2024-02-01 14:55:51,752 - INFO - M.3 Formal expression: ['(', '(', 'F.1-IG.1-I.5', '+', 'F.1-IG.1-I.6', ')', '>=', '3', '?', '1:', '0', ')', '>=', '1', '?', 'Ja', ':', 'Nein']
+2024-02-01 14:55:51,754 - INFO - expression_value: ( ( 0 + 1 ) >= 3 ? 1: 0 ) >= 1 ? Ja : Nein
+2024-02-01 14:55:51,755 - INFO - expression_result: Nein
+2024-02-01 14:55:51,756 - INFO - CD.6 Formal expression: ['!', '(', 'IG.35-I.95', '==', '1', ')']
+2024-02-01 14:55:51,758 - INFO - expression_value: ! ( IG.35-I.95 == 1 )
+2024-02-01 14:55:51,759 - INFO - expression_result: True
+2024-02-01 14:55:51,761 - INFO - C.5 Formal expression: ['!', '(', 'F.2-IG.2-I.9', '+', 'F.2-IG.2-I.10', '>=', '3', ')']
+2024-02-01 14:55:51,764 - INFO - expression_value: ! ( 0 + 2 >= 3 )
+2024-02-01 14:55:51,765 - ERROR - Unexpected value for negation: 2.0
+NoneType: None
+2024-02-01 14:55:51,766 - ERROR - Fehler beim Ausfuehren des Programms: Unexpected value for negation: 2.0
+Traceback (most recent call last):
+  File "c:\Users\Elyas Hussein\Documents\VC_Workspace\web_Front_end\Analyze_ODM.py", line 888, in math_calc_expression
+    raise ValueError(f"Unexpected value for negation: {operand_value}")
+ValueError: Unexpected value for negation: 2.0
+2024-02-01 14:55:51,767 - INFO - expression_result: None
+2024-02-01 14:55:51,771 - INFO - M.4 Formal expression: ['(', '(', 'F.2-IG.2-I.9', '+', 'F.2-IG.2-I.10', ')', '>=', '3', '?', '1', ':', '0', ')', '>=', '1', '?', 'Ja', ':', 'Nein']
+2024-02-01 14:55:51,773 - INFO - expression_value: ( ( 0 + 2 ) >= 3 ? 1 : 0 ) >= 1 ? Ja : Nein
+2024-02-01 14:55:51,775 - INFO - expression_result: Nein
+2024-02-01 14:55:51,776 - INFO - CD.8 Formal expression: ['!', '(', 'IG.35-I.97', '==', '1', ')']
+2024-02-01 14:55:51,779 - INFO - expression_value: ! ( IG.35-I.97 == 1 )
+2024-02-01 14:55:51,780 - INFO - expression_result: True
+2024-02-01 14:55:51,782 - INFO - C.6 Formal expression: ['!', '(', 'F.3-IG.3-I.11', '>=', '7', ')']
+2024-02-01 14:55:51,783 - INFO - expression_value: ! ( 462 >= 7 )
+2024-02-01 14:55:51,784 - INFO - expression_result: False
+2024-02-01 14:55:51,787 - INFO - M.5 Formal expression: ['(', 'F.3-IG.3-I.11', '>=', '7', '?', '1', ':', '0', ')', '>=', '1', '?', 'Ja', ':', 'Nein']
+2024-02-01 14:55:51,789 - INFO - expression_value: ( 462 >= 7 ? 1 : 0 ) >= 1 ? Ja : Nein
+2024-02-01 14:55:51,790 - INFO - expression_result: Ja
+2024-02-01 14:55:51,792 - INFO - CD.9 Formal expression: ['!', '(', 'IG.35-I.112', '==', '1', ')']
+2024-02-01 14:55:51,793 - INFO - expression_value: ! ( IG.35-I.112 == 1 )
+2024-02-01 14:55:51,794 - INFO - expression_result: True
+2024-02-01 14:55:51,798 - INFO - C.7 Formal expression: ['!', '(', 'F.1-IG.1-I.30', '==', '1', 'AND', '(', 'F.6-IG.6-I.15', '+', 'F.6-IG.6-I.16', '+', 'F.6-IG.6-I.17', ')', '>=', '3', 'OR', 'F.1-IG.1-I.30', '==', '2', 'AND', '(', 'F.6-IG.6-I.15', '+', 'F.6-IG.6-I.16', '+', 'F.6-IG.6-I.17', ')', '>=', '3', ')']
+2024-02-01 14:55:51,802 - INFO - expression_value: ! ( 1 == 1 AND ( 2 + 0 + 4 ) >= 3 OR 1 == 2 AND ( 2 + 0 + 4 ) >= 3 )
+2024-02-01 14:55:51,804 - ERROR - Unexpected value for negation: 6.0
+NoneType: None
+2024-02-01 14:55:51,805 - ERROR - Fehler beim Ausfuehren des Programms: Unexpected value for negation: 6.0
+Traceback (most recent call last):
+  File "c:\Users\Elyas Hussein\Documents\VC_Workspace\web_Front_end\Analyze_ODM.py", line 888, in math_calc_expression
+    raise ValueError(f"Unexpected value for negation: {operand_value}")
+ValueError: Unexpected value for negation: 6.0
+2024-02-01 14:55:51,807 - INFO - expression_result: None
+2024-02-01 14:55:51,811 - INFO - M.6 Formal expression: ['(', '(', 'F.1-IG.1-I.30', '==', '1', '&&', '(', 'F.6-IG.6-I.15', '+', 'F.6-IG.6-I.16', '+', 'F.6-IG.6-I.17', ')', '>=', '3', ')', '?', '1', ':', '0', ')', '>=', '1', '?', 'Ja', ':', 'Nein']
+2024-02-01 14:55:51,813 - INFO - expression_value: ( ( 1 == 1 && ( 2 + 0 + 4 ) >= 3 ) ? 1 : 0 ) >= 1 ? Ja : Nein
+2024-02-01 14:55:51,815 - INFO - expression_result: Ja
+2024-02-01 14:55:51,816 - INFO - CD.10 Formal expression: ['!', '(', 'IG.35-I.113', '==', '1', ')']
+2024-02-01 14:55:51,818 - INFO - expression_value: ! ( IG.35-I.113 == 1 )
+2024-02-01 14:55:51,819 - INFO - expression_result: True
+2024-02-01 14:55:51,821 - INFO - C.8 Formal expression: ['!', '(', 'F.1-IG.1-I.30', '==', '2', 'AND', '(', 'F.6-IG.6-I.15', '+', 'F.6-IG.6-I.16', '+', 'F.6-IG.6-I.17', ')', '>=', '4', ')']
+2024-02-01 14:55:51,824 - INFO - expression_value: ! ( 1 == 2 AND ( 2 + 0 + 4 ) >= 4 )
+2024-02-01 14:55:51,824 - ERROR - Unexpected value for negation: 4.0
+NoneType: None
+2024-02-01 14:55:51,825 - ERROR - Fehler beim Ausfuehren des Programms: Unexpected value for negation: 4.0
+Traceback (most recent call last):
+  File "c:\Users\Elyas Hussein\Documents\VC_Workspace\web_Front_end\Analyze_ODM.py", line 888, in math_calc_expression
+    raise ValueError(f"Unexpected value for negation: {operand_value}")
+ValueError: Unexpected value for negation: 4.0
+2024-02-01 14:55:51,826 - INFO - expression_result: None
+2024-02-01 14:55:51,828 - INFO - M.7 Formal expression: ['(', '(', 'F.1-IG.1-I.30', '==', '2', '&&', '(', 'F.6-IG.6-I.15', '+', 'F.6-IG.6-I.16', '+', 'F.6-IG.6-I.17', ')', '>=', '4', ')', '?', '1', ':', '0', ')', '>=', '1', '?', 'Ja', ':', 'Nein']
+2024-02-01 14:55:51,831 - INFO - expression_value: ( ( 1 == 2 && ( 2 + 0 + 4 ) >= 4 ) ? 1 : 0 ) >= 1 ? Ja : Nein
+2024-02-01 14:55:51,833 - INFO - expression_result: Ja
+2024-02-01 14:55:51,833 - INFO - C.9 Formal expression: ['!', '(', 'F.7-IG.7-I.18', '>=', '5', ')']
+2024-02-01 14:55:51,835 - INFO - expression_value: ! ( 1 >= 5 )
+2024-02-01 14:55:51,836 - INFO - expression_result: True
+2024-02-01 14:55:51,837 - INFO - CD.12 Formal expression: ['!', '(', 'IG.35-I.114', '==', '1', ')']
+2024-02-01 14:55:51,839 - INFO - expression_value: ! ( IG.35-I.114 == 1 )
+2024-02-01 14:55:51,840 - INFO - expression_result: True
+2024-02-01 14:55:51,843 - INFO - C.10 Formal expression: ['!', '(', '(', 'F.8-IG.8-I.19', '+', 'F.8-IG.8-I.22', '+', 'F.8-IG.8-I.23', '+', 'F.8-IG.8-I.24', '+', 'F.8-IG.8-I.25', '+', 'F.8-IG.8-I.26', '+', 'F.8-IG.8-I.27', ')', '<=', '3', ')']
+2024-02-01 14:55:51,845 - INFO - expression_value: ! ( ( 0 + 0 + 0 + 1 + 1 + 1 + 1 ) <= 3 )
+2024-02-01 14:55:51,847 - INFO - expression_result: True
+2024-02-01 14:55:51,848 - INFO - CD.13 Formal expression: ['!', '(', 'IG.35-I.115', '==', '1', ')']
+2024-02-01 14:55:51,850 - INFO - expression_value: ! ( IG.35-I.115 == 1 )
+2024-02-01 14:55:51,851 - INFO - expression_result: True
+2024-02-01 14:55:51,852 - INFO - C.11 Formal expression: ['!', '(', 'F.9-IG.9-I.20', '>=', '5', ')']
+2024-02-01 14:55:51,853 - INFO - expression_value: ! ( 140 >= 5 )
+2024-02-01 14:55:51,854 - INFO - expression_result: False
+2024-02-01 14:55:51,856 - INFO - M.10 Formal expression: ['(', 'F.9-IG.9-I.20', '>=', '5', '?', '1', ':', '0', ')', '>=', '1', '?', 'Ja', ':', 'Nein']
+2024-02-01 14:55:51,857 - INFO - expression_value: ( 140 >= 5 ? 1 : 0 ) >= 1 ? Ja : Nein
+2024-02-01 14:55:51,858 - INFO - expression_result: Ja
+2024-02-01 14:55:51,859 - INFO - C.12 Formal expression: ['!', '(', 'I.33', '==', '0', ')']
+2024-02-01 14:55:51,861 - INFO - expression_value: ! ( 0 == 0 )
+2024-02-01 14:55:51,862 - INFO - expression_result: False
+2024-02-01 14:55:51,863 - INFO - C.13 Formal expression: ['!', '(', 'I.34', '==', '1', ')']
+2024-02-01 14:55:51,864 - INFO - expression_value: ! ( 1 == 1 )
+2024-02-01 14:55:51,866 - INFO - expression_result: False
+2024-02-01 14:55:51,867 - INFO - M.11 Formal expression: ['F.10-IG.10-I.21', '==', 'Ja', '?', 'Ja', ':', 'Nein']
+2024-02-01 14:55:51,869 - INFO - expression_value: 0 == Ja ? Ja : Nein
+2024-02-01 14:55:51,870 - INFO - expression_result: Nein
+2024-02-01 14:55:51,871 - INFO - M.15 Formal expression: ['F.15-IG.15-I.34', '>=', '1', '?', 'Ja', ':', 'Nein']
+2024-02-01 14:55:51,873 - INFO - expression_value: 1 >= 1 ? Ja : Nein
+2024-02-01 14:55:51,873 - INFO - expression_result: Ja
+2024-02-01 14:55:51,887 - INFO - M.13 Formal expression: ['(', '(', '(', '(', '(', 'F.1-IG.1-I.5', '+', 'F.1-IG.1-I.6', ')', '>=', '3', '?', '1', ':', '0', ')', '+', '(', '(', 'F.2-IG.2-I.7', '+', 'F.2-IG.2-I.8', ')', '>=', '3', '?', '1', ':', '0', ')', '+', '(', '(', 'F.2-IG.2-I.9', '+', 'F.2-IG.2-I.10', ')', '>=', '3', '?', '1', ':', '0', ')', '+', '(', 'F.3-IG.3-I.11', '>=', '7', '?', '1', ':', '0', ')', '+', '(', 'F.1-IG.1-I.30', '==', '1', '?', '(', '(', 'F.6-IG.6-I.15', '==', '0', '?', 'F.6-IG.6-I.15', ':', '(', 'F.6-IG.6-I.15', '+', 'F.6-IG.6-I.16', '+', 'F.6-IG.6-I.17', ')', ')', '>=', '3', '?', '1', ':', '0', ')', ':', '(', '(', 'F.6-IG.6-I.15', '==', '0', '?', 'F.6-IG.6-I.15', ':', '(', 'F.6-IG.6-I.15', '+', 'F.6-IG.6-I.16', '+', 'F.6-IG.6-I.17', ')', ')', '>=', '4', '?', '1', ':', '0', ')', ')', '+', '(', 'F.7-IG.7-I.18', '>=', '5', '?', '1', ':', '0', ')', '+', '(', '(', 'F.8-IG.8-I.19', '+', 'F.8-IG.8-I.22', '+', 'F.8-IG.8-I.23', '+', 'F.8-IG.8-I.24', '+', 'F.8-IG.8-I.25', '+', 'F.8-IG.8-I.26', '+', 'F.8-IG.8-I.27', ')', '<', '5', '?', '1', ':', '0', ')', '+', '(', 'F.9-IG.9-I.20', '>=', '5', '?', '1', ':', '0', ')', ')', '>=', '1', '?', '1', ':', '0', ')', '+', 'I.21', ')', '>=', '2', '?', 'Bitte', 'melden', 'Sie', 'ein', 'Psychosomatisches', 'Konsil', 'an', ':', 'Aktuell', 'besteht', 'kein', 'Bedarf', 'für', 'ein', 'Psychosomatisches', 'Konsil', 'OR', '(', 'I.34', '+', 'I.21', ')', '>=', '2', '?', 'Bitte', 'melden', 'Sie', 'ein', 'Psychosomatisches', 'Konsil', 'an', ':', 'Aktuell', 'besteht', 'kein', 'Bedarf', 'für', 'ein', 'Psychosomatisches', 'Konsil']
+2024-02-01 14:55:51,898 - INFO - expression_value: ( ( ( ( ( 0 + 1 ) >= 3 ? 1 : 0 ) + ( ( 1 + 3 ) >= 3 ? 1 : 0 ) + ( ( 0 + 2 ) >= 3 ? 1 : 0 ) + ( 462 >= 7 ? 1 : 0 ) + ( 1 == 1 ? ( ( 2 == 0 ? 2 : ( 2 + 0 + 4 ) ) >= 3 ? 1 : 0 ) : ( ( 2 == 0 ? 2 : ( 2 + 0 + 4 ) ) >= 4 ? 1 : 0 ) ) + ( 1 >= 5 ? 1 : 0 ) + ( ( 0 + 0 + 0 + 1 + 1 + 1 + 1 ) < 5 ? 1 : 0 ) + ( 140 >= 5 ? 1 : 0 ) ) >= 1 ? 1 : 0 ) + 0 ) >= 2 ? Bitte melden Sie ein Psychosomatisches Konsil an : Aktuell besteht kein Bedarf für ein Psychosomatisches Konsil OR ( 1 + 0 ) >= 2 ? Bitte melden Sie ein Psychosomatisches Konsil an : Aktuell besteht kein Bedarf für ein Psychosomatisches Konsil
+2024-02-01 14:55:51,900 - INFO - expression_result: melden
+2024-02-01 14:55:51,913 - INFO - M.14 Formal expression: ['(', '(', '(', 'F.1-IG.1-I.5', '+', 'F.1-IG.1-I.6', ')', '>=', '3', '?', '1', ':', '0', ')', '+', '(', '(', 'F.2-IG.2-I.7', '+', 'F.2-IG.2-I.8', ')', '>=', '3', '?', '1', ':', '0', ')', '+', '(', '(', 'F.2-IG.2-I.9', '+', 'F.2-IG.2-I.10', ')', '>=', '3', '?', '1', ':', '0', ')', '+', '(', 'F.3-IG.3-I.11', '>=', '7', '?', '1', ':', '0', ')', '+', '(', 'F.1-IG.1-I.30', '==', '1', '?', '(', '(', 'F.6-IG.6-I.15', '==', '0', '?', 'F.6-IG.6-I.15', ':', '(', 'F.6-IG.6-I.15', '+', 'F.6-IG.6-I.16', '+', 'F.6-IG.6-I.17', ')', ')', '>=', '3', '?', '1', ':', '0', ')', ':', '(', '(', 'F.6-IG.6-I.15', '==', '0', '?', 'F.6-IG.6-I.15', ':', '(', 'F.6-IG.6-I.15', '+', 'F.6-IG.6-I.16', '+', 'F.6-IG.6-I.17', ')', ')', '>=', '4', '?', '1', ':', '0', ')', ')', '+', '(', 'F.7-IG.7-I.18', '>=', '5', '?', '1', ':', '0', ')', '+', '(', '(', 'F.8-IG.8-I.19', '+', 'F.8-IG.8-I.22', '+', 'F.8-IG.8-I.23', '+', 'F.8-IG.8-I.24', '+', 'F.8-IG.8-I.25', '+', 'F.8-IG.8-I.26', '+', 'F.8-IG.8-I.27', ')', '<', '5', '?', '1', ':', '0', ')', '+', '(', 'F.9-IG.9-I.20', '>=', '5', '?', '1', ':', '0', ')', ')', '>=', '1', '?', 'auffällig', ':', 'nicht', 'auffällig']
+2024-02-01 14:55:51,924 - INFO - expression_value: ( ( ( 0 + 1 ) >= 3 ? 1 : 0 ) + ( ( 1 + 3 ) >= 3 ? 1 : 0 ) + ( ( 0 + 2 ) >= 3 ? 1 : 0 ) + ( 462 >= 7 ? 1 : 0 ) + ( 1 == 1 ? ( ( 2 == 0 ? 2 : ( 2 + 0 + 4 ) ) >= 3 ? 1 : 0 ) : ( ( 2 == 0 ? 2 : ( 2 + 0 + 4 ) ) >= 4 ? 1 : 0 ) ) + ( 1 >= 5 ? 1 : 0 ) + ( ( 0 + 0 + 0 + 1 + 1 + 1 + 1 ) < 5 ? 1 : 0 ) + ( 140 >= 5 ? 1 : 0 ) ) >= 1 ? auffällig : nicht auffällig
+2024-02-01 14:55:51,927 - INFO - expression_result: auffällig
+2024-02-01 14:55:51,930 - INFO - M.25 Formal expression: ['IG.35-I.90', '>=', '1', '?', 'auffällig', ':', 'nicht', 'auffällig']
+2024-02-01 14:55:51,931 - INFO - expression_value: IG.35-I.90 >= 1 ? auffällig : nicht auffällig
+2024-02-01 14:55:51,933 - ERROR - Fehler beim Ausfuehren des Programms: '>=' not supported between instances of 'str' and 'float'
+Traceback (most recent call last):
+  File "c:\Users\Elyas Hussein\Documents\VC_Workspace\web_Front_end\Analyze_ODM.py", line 924, in logical_calc_expression
+    stack.append(left_operand_float >= right_operand_float)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: '>=' not supported between instances of 'str' and 'float'
+2024-02-01 14:55:51,936 - INFO - expression_result: nicht
+2024-02-01 14:55:51,937 - INFO - C.16 Formal expression: ['!', '(', 'IG.35-I.90', '==', '1', ')']
+2024-02-01 14:55:51,940 - INFO - expression_value: ! ( IG.35-I.90 == 1 )
+2024-02-01 14:55:51,942 - INFO - expression_result: True
+2024-02-01 14:55:51,945 - INFO - M.28 Formal expression: ['IG.35-I.90', '<', '1', 'OR', 'IG.32-I.100', '<', '1', '?', 'Aktuell', 'besteht', 'kein', 'Bedarf', 'für', 'ein', 'Psychosomatisches', 'Konsil.', ':', 'Bitte', 'melden', 'Sie', 'ein', 'Psychosomatisches', 'Konsil', 'an.']
+2024-02-01 14:55:51,949 - INFO - expression_value: IG.35-I.90 < 1 OR - < 1 ? Aktuell besteht kein Bedarf für ein Psychosomatisches Konsil. : Bitte melden Sie ein Psychosomatisches Konsil an.
+2024-02-01 14:55:51,950 - ERROR - Fehler beim Ausfuehren des Programms: could not convert string to float: 'IG.35-I.90'
+Traceback (most recent call last):
+  File "c:\Users\Elyas Hussein\Documents\VC_Workspace\web_Front_end\Analyze_ODM.py", line 853, in math_calc_expression
+    result = float(result) - float(operand)
+             ^^^^^^^^^^^^^
+ValueError: could not convert string to float: 'IG.35-I.90'
+2024-02-01 14:55:51,951 - INFO - expression_result: None
+2024-02-01 14:55:51,953 - INFO - M.48 Formal expression: ['IG.36-I.117', '>=', '1', '?', 'auffällig', ':', 'nicht', 'auffällig']
+2024-02-01 14:55:51,956 - INFO - expression_value: IG.36-I.117 >= 1 ? auffällig : nicht auffällig
+2024-02-01 14:55:51,956 - ERROR - Fehler beim Ausfuehren des Programms: '>=' not supported between instances of 'str' and 'float'
+Traceback (most recent call last):
+  File "c:\Users\Elyas Hussein\Documents\VC_Workspace\web_Front_end\Analyze_ODM.py", line 924, in logical_calc_expression
+    stack.append(left_operand_float >= right_operand_float)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: '>=' not supported between instances of 'str' and 'float'
+2024-02-01 14:55:51,958 - INFO - expression_result: nicht
+2024-02-01 14:55:51,960 - INFO - C.17 Formal expression: ['!', '(', 'F.27-IG.34-I.80', '==', '1', ')']
+2024-02-01 14:55:51,963 - INFO - expression_value: ! ( 0 == 1 )
+2024-02-01 14:55:51,964 - INFO - expression_result: True
+2024-02-01 14:55:51,968 - INFO - C.18 Formal expression: ['!', '(', 'F.27-IG.34-I.81', '==', '1', ')']
+2024-02-01 14:55:51,969 - INFO - expression_value: ! ( 1 == 1 )
+2024-02-01 14:55:51,970 - INFO - expression_result: False
+2024-02-01 14:55:51,972 - INFO - M.31 Formal expression: ['F.27-IG.34-I.81', '>=', '1', '?', 'Ja', ':', 'Nein']
+2024-02-01 14:55:51,974 - INFO - expression_value: 1 >= 1 ? Ja : Nein
+2024-02-01 14:55:51,975 - INFO - expression_result: Ja
+2024-02-01 14:55:51,977 - INFO - C.19 Formal expression: ['!', '(', 'F.27-IG.34-I.82', '==', '1', ')']
+2024-02-01 14:55:51,981 - INFO - expression_value: ! ( 1 == 1 )
+2024-02-01 14:55:51,982 - INFO - expression_result: False
+2024-02-01 14:55:51,984 - INFO - M.32 Formal expression: ['F.27-IG.34-I.82', '>=', '1', '?', 'Ja', ':', 'Nein']
+2024-02-01 14:55:51,986 - INFO - expression_value: 1 >= 1 ? Ja : Nein
+2024-02-01 14:55:51,987 - INFO - expression_result: Ja
+2024-02-01 14:55:51,989 - INFO - C.20 Formal expression: ['!', '(', 'F.27-IG.34-I.83', '==', '1', ')']
+2024-02-01 14:55:51,991 - INFO - expression_value: ! ( 1 == 1 )
+2024-02-01 14:55:51,992 - INFO - expression_result: False
+2024-02-01 14:55:51,994 - INFO - M.33 Formal expression: ['F.27-IG.34-I.83', '>=', '1', '?', 'Ja', ':', 'Nein']
+2024-02-01 14:55:51,998 - INFO - expression_value: 1 >= 1 ? Ja : Nein
+2024-02-01 14:55:51,999 - INFO - expression_result: Ja
+2024-02-01 14:55:52,000 - INFO - C.21 Formal expression: ['!', '(', 'F.27-IG.34-I.84', '==', '1', ')']
+2024-02-01 14:55:52,003 - INFO - expression_value: ! ( 0 == 1 )
+2024-02-01 14:55:52,004 - INFO - expression_result: True
+2024-02-01 14:55:52,005 - INFO - C.22 Formal expression: ['!', '(', 'F.27-IG.34-I.102', '==', '1', ')']
+2024-02-01 14:55:52,007 - INFO - expression_value: ! ( 0 == 1 )
+2024-02-01 14:55:52,008 - INFO - expression_result: True
+2024-02-01 14:55:52,009 - INFO - C.23 Formal expression: ['!', '(', 'F.27-IG.34-I.103', '==', '1', ')']
+2024-02-01 14:55:52,013 - INFO - expression_value: ! ( 1 == 1 )
+2024-02-01 14:55:52,014 - INFO - expression_result: False
+2024-02-01 14:55:52,015 - INFO - M.36 Formal expression: ['F.27-IG.34-I.103', '>=', '1', '?', 'Ja', ':', 'Nein']
+2024-02-01 14:55:52,017 - INFO - expression_value: 1 >= 1 ? Ja : Nein
+2024-02-01 14:55:52,018 - INFO - expression_result: Ja
+2024-02-01 14:55:52,019 - INFO - C.24 Formal expression: ['!', '(', 'F.16-IG.16-I.50', '==', '3', ')']
+2024-02-01 14:55:52,021 - INFO - expression_value: ! ( 2 == 3 )
+2024-02-01 14:55:52,022 - INFO - expression_result: True
+2024-02-01 14:55:52,024 - INFO - M.40 Formal expression: ['(', 'F.16-IG.16-I.54', '+', 'F.16-IG.16-I.55', ')', '>=', '3', '?', '1', ':', '0']
+2024-02-01 14:55:52,024 - INFO - expression_value: ( 2 + 0 ) >= 3 ? 1 : 0
+2024-02-01 14:55:52,024 - INFO - expression_result: 0.0
+2024-02-01 14:55:52,031 - INFO - M.41 Formal expression: ['(', 'F.17-IG.17-I.58', '+', 'F.17-IG.17-I.59', ')', '>=', '3', '?', '1', ':', '0']
+2024-02-01 14:55:52,032 - INFO - expression_value: ( 0 + 2 ) >= 3 ? 1 : 0
+2024-02-01 14:55:52,033 - INFO - expression_result: 0.0
+2024-02-01 14:55:52,034 - INFO - M.42 Formal expression: ['(', 'F.17-IG.17-I.60', '+', 'F.17-IG.17-I.61', ')', '>=', '3', '?', '1', ':', '0']
+2024-02-01 14:55:52,036 - INFO - expression_value: ( 2 + 3 ) >= 3 ? 1 : 0
+2024-02-01 14:55:52,037 - INFO - expression_result: 1.0
+2024-02-01 14:55:52,039 - INFO - M.43 Formal expression: ['F.18-IG.18-I.62', '>=', '7', '?', '1', ':', '0']
+2024-02-01 14:55:52,041 - INFO - expression_value: 3 >= 7 ? 1 : 0
+2024-02-01 14:55:52,042 - INFO - expression_result: 0.0
+2024-02-01 14:55:52,046 - INFO - M.47 Formal expression: ['F.16-IG.16-I.56', '==', '1', '?', '(', '(', 'F.23-IG.23-I.68', '==', '0', '?', 'F.23-IG.23-I.68', ':', '(', 'F.23-IG.23-I.68', '+', 'F.23-IG.23-I.69', '+', 'F.23-IG.23-I.70', ')', ')', '>=', '4', '?', '1', ':', '0', ')', ':', '(', '(', 'F.23-IG.23-I.68', '==', '0', '?', 'F.23-IG.23-I.68', ':', '(', 'F.23-IG.23-I.68', '+', 'F.23-IG.23-I.69', '+', 'F.23-IG.23-I.70', ')', ')', '>=', '3', '?', '1', ':', '0', ')']
+2024-02-01 14:55:52,051 - INFO - expression_value: 3 == 1 ? ( ( 4 == 0 ? 4 : ( 4 + 2 + 3 ) ) >= 4 ? 1 : 0 ) : ( ( 4 == 0 ? 4 : ( 4 + 2 + 3 ) ) >= 3 ? 1 : 0 )
+2024-02-01 14:55:52,053 - INFO - expression_result: 1.0
+2024-02-01 14:55:52,055 - INFO - M.44 Formal expression: ['F.24-IG.24-I.71', '>=', '5', '?', '1', ':', '0']
+2024-02-01 14:55:52,056 - INFO - expression_value: 4 >= 5 ? 1 : 0
+2024-02-01 14:55:52,057 - INFO - expression_result: 0.0
+2024-02-01 14:55:52,062 - INFO - M.45 Formal expression: ['F.16-IG.16-I.57', '<', '70', '?', '0', ':', '(', 'F.25-IG.25-I.72', '+', 'F.25-IG.25-I.73', '+', 'F.25-IG.25-I.74', '+', 'F.25-IG.25-I.75', '+', 'F.25-IG.25-I.76', '+', 'F.25-IG.25-I.77', '+', 'F.25-IG.25-I.78', ')', '>=', '5', '?', '0', ':', '1']
+2024-02-01 14:55:52,067 - INFO - expression_value: 986 < 70 ? 0 : ( 1 + 1 + 0 + 0 + 1 + 1 + 0 ) >= 5 ? 0 : 1
+2024-02-01 14:55:52,069 - INFO - expression_result: 4.0
+2024-02-01 14:55:52,071 - INFO - M.39 Formal expression: ['1', 'in', 'I.95', 'I.96', 'I.97', 'I.112', 'I.113', 'I.114', 'I.115', '?', '1', ':', '0']
+2024-02-01 14:55:52,074 - INFO - expression_value: 1 in 1.0 1.0 4.0 I.112 I.113 I.114 I.115 ? 1 : 0
+2024-02-01 14:55:52,075 - INFO - expression_result: in
+2024-02-01 14:55:52,077 - INFO - M.37 Formal expression: ['1', 'in', 'I.119', 'F.27-IG.34-I.80', 'F.27-IG.34-I.81', 'F.27-IG.34-I.82', 'F.27-IG.34-I.83', 'F.27-IG.34-I.84', 'F.27-IG.34-I.102', 'F.27-IG.34-I.103', '?', '1', ':', '0']
+2024-02-01 14:55:52,081 - INFO - expression_value: 1 in I.119 0 1 1 1 0 0 1 ? 1 : 0
+2024-02-01 14:55:52,082 - INFO - expression_result: in
+2024-02-01 14:55:52,085 - INFO - M.49 Formal expression: ['IG.36-I.117', '>=', '1', '?', 'Bitte', 'den', 'Sozialdienst', 'kontaktieren.', ':', 'Eine', 'Kontaktaufnahme', 'mit', 'dem', 'Sozialdienst', 'ist', 'nicht', 'notwendig.']
+2024-02-01 14:55:52,089 - INFO - expression_value: IG.36-I.117 >= 1 ? Bitte den Sozialdienst kontaktieren. : Eine Kontaktaufnahme mit dem Sozialdienst ist nicht notwendig.
+2024-02-01 14:55:52,089 - ERROR - Fehler beim Ausfuehren des Programms: '>=' not supported between instances of 'str' and 'float'
+Traceback (most recent call last):
+  File "c:\Users\Elyas Hussein\Documents\VC_Workspace\web_Front_end\Analyze_ODM.py", line 924, in logical_calc_expression
+    stack.append(left_operand_float >= right_operand_float)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: '>=' not supported between instances of 'str' and 'float'
+2024-02-01 14:55:52,091 - INFO - expression_result: den
+2024-02-01 14:55:52,092 - INFO - M.50 Formal expression: ['F.16-IG.16-I.50', '>=', '3', '?', '1', ':', '0']
+2024-02-01 14:55:52,094 - INFO - expression_value: 2 >= 3 ? 1 : 0
+2024-02-01 14:55:52,096 - INFO - expression_result: 0.0
