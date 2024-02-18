@@ -10,6 +10,8 @@ import string
 import re
 import logging
 
+from sympy import false
+
 
 def initialize_logging(FileName):
     # Definiere den Dateipfad zum Ordner, in dem das Protokoll gespeichert werden soll
@@ -18,23 +20,28 @@ def initialize_logging(FileName):
     # Erstelle den Ordner, wenn er nicht existiert
     os.makedirs(log_folder, exist_ok=True)
 
-    # Generiere einen eindeutigen Dateinamen für das Protokoll basierend auf dem aktuellen Zeitstempel
+    # Generiere einen eindeutigen Dateinamen fuer das Protokoll basierend auf dem aktuellen Zeitstempel
     logfile = os.path.join(log_folder, f"{FileName}.log")
 
-    # Überprüfe, ob bereits ein Handler für das Root-Logger-Objekt vorhanden ist
+    # Ueberpruefe, ob bereits ein Handler fuer das Root-Logger-Objekt vorhanden ist
     if not any(isinstance(handler, logging.FileHandler) for handler in logging.getLogger().handlers):
         # Konfiguriere das Logging mit dem neuen Dateinamen
         logging.basicConfig(filename=logfile, level=logging.INFO, format='%(asctime)s - %(levelname)s - %(message)s')
         print(logfile) 
 
     
-# Funktion zum Erstellen von PrettyTable mit CSS-Klasse
+# Funktion zum Erstellen einer PrettyTable
 def create_pretty_table(fields, class_name):
     table = PrettyTable()
-    table.field_names = fields
-    #table.add_autoindex ("Index")
-    table.max_table_width = 90
+    table.field_names = [''] + fields
+    table.max_table_width = 100  # Setzen Sie die maximale Breite auf 100
     return table
+
+# Funktion zum Hinzufuegen von Daten zu einer PrettyTable
+def add_data_to_table(table, fields, data):
+    for idx, row_data in enumerate(data, start=1):
+        row = [idx] + [row_data.get(field, '-') for field in fields]
+        table.add_row(row)
 
 def extract_metadata(xml_file, num_test_cases):
     try:
@@ -74,10 +81,20 @@ def extract_metadata(xml_file, num_test_cases):
                 'OID': measurement_unit.get('OID'),
                 'Name': measurement_unit.get('Name'),
                 'Symbols': symbol_translations
-                # Fügen Sie weitere relevante Informationen hinzu
+                # Fuegen Sie weitere relevante Informationen hinzu
             }
             measurement_units.append(measurement_info)
         
+        protocol_info = []
+        for protocol in root.findall('.//odm:Protocol', ns):
+            study_event_ref_info = []
+            for study_event_ref in protocol.findall('./odm:StudyEventRef', ns):
+                study_event_ref_info.append({
+                    'StudyEventOID': study_event_ref.get('StudyEventOID'),
+                    'Mandatory': study_event_ref.get('Mandatory')
+                })
+            protocol_info.append({'study_event_ref_info': study_event_ref_info})
+
         # Extrahiere StudyEvents
         study_events = []
         for study_event_def in root.findall('.//odm:StudyEventDef', ns):
@@ -96,6 +113,13 @@ def extract_metadata(xml_file, num_test_cases):
                 ]
             }
             study_events.append(study_event_info)
+
+        # Extrahiere alle StudyEventOIDs aus protocol_info
+        protocol_study_oid_order = [study_event['StudyEventOID'] for study_event_info in protocol_info 
+                                    for study_event in study_event_info['study_event_ref_info']]
+
+        # Sortiere study_events basierend auf der Reihenfolge der StudyEventOIDs in protocol_study_oid_order
+        study_events = sorted(study_events, key=lambda x: protocol_study_oid_order.index(x['OID']))
 
         # Extrahiere Forms
         forms = []
@@ -117,7 +141,7 @@ def extract_metadata(xml_file, num_test_cases):
         all_form_refs = [form_ref for study_event_info in study_events for form_ref in study_event_info['Forms']]
         Forms_oid_order = [form_ref['FormOID'] for form_ref in all_form_refs]
 
-        # Sortiere die ItemDefs basierend auf der Reihenfolge der ItemOIDs in item_oid_order
+        # Sortiere die FormsDefs basierend auf der Reihenfolge der ItemOIDs in item_oid_order
         forms = sorted(forms, key=lambda x: Forms_oid_order.index(x['OID']))
 
         # Extrahiere ItemGroupDef
@@ -149,7 +173,7 @@ def extract_metadata(xml_file, num_test_cases):
                 ],
                 'Aliases': [{'Context': alias.get('Context'), 'Name': alias.get('Name')} 
                             for alias in item_group_def.findall('./odm:Alias', ns)]
-                # Fügen Sie weitere relevante Informationen hinzu
+                # Fuegen Sie weitere relevante Informationen hinzu
             }
 
             item_group_defs.append(item_group_info)
@@ -168,19 +192,19 @@ def extract_metadata(xml_file, num_test_cases):
                 'OID': item_def.get('OID'),
                 'Name': item_def.get('Name'),
                 'DataType': item_def.get('DataType'),
-                'SASFieldName': item_def.get('SASFieldName'),
+                #'SASFieldName': item_def.get('SASFieldName'),
                 'Comment': item_def.get('Comment'),
                 'Question': item_def.find('./odm:Question/odm:TranslatedText', ns).text,
                 'Aliases': [{'Context': alias.get('Context'), 'Name': alias.get('Name')} for alias in item_def.findall('./odm:Alias', ns)],
-                'ItemFormsOID': '-',
-                'ItemGroupOID': '-',
-                'ItemGroupOrderNumber': '-',
-                'ItemGroupMandatory': '-',            
+                'FormsOID': '-',
+                'GroupOID': '-',
+                'GroupOrderNumber': '-',
+                'Mandatory': '-',            
                 'CodeListRef': '-',
-                'ItemMethodOID': '-',
-                'ItemConditionOID': '-'
+                'MethodOID': '-',
+                'ConditionOID': '-'
 
-            # Fügen Sie weitere relevante Informationen hinzu
+            # Fuegen Sie weitere relevante Informationen hinzu
             }
 
             # Extrahiere CodeListRef, wenn vorhanden
@@ -214,12 +238,12 @@ def extract_metadata(xml_file, num_test_cases):
             for item_def in item_defs:
                 for item_group_ref in item_group_info.get('ItemRefs', []):
                     if item_group_ref.get('ItemOID') == item_def.get('OID'):
-                        item_def['ItemGroupOrderNumber'] = item_group_ref.get('OrderNumber', '-')
-                        item_def['ItemGroupMandatory'] = item_group_ref.get('Mandatory', '-')
-                        item_def['ItemFormsOID'] = item_group_info.get('FormsOID', '-')
-                        item_def['ItemGroupOID'] = item_group_info.get('OID', '-')
-                        item_def['ItemMethodOID'] = item_group_ref.get('MethodOID', '-')
-                        item_def['ItemConditionOID'] = item_group_ref.get('CollectionExceptionConditionOID', '-')
+                        item_def['GroupOrderNumber'] = item_group_ref.get('OrderNumber', '-')
+                        item_def['Mandatory'] = item_group_ref.get('Mandatory', '-')
+                        item_def['FormsOID'] = item_group_info.get('FormsOID', '-')
+                        item_def['GroupOID'] = item_group_info.get('OID', '-')
+                        item_def['MethodOID'] = item_group_ref.get('MethodOID', '-')
+                        item_def['ConditionOID'] = item_group_ref.get('CollectionExceptionConditionOID', '-')
         
         # Extrahiere alle ItemOIDs aus allen ItemRefs in allen Gruppen
         all_item_refs = [item_ref for group_info in item_group_defs for item_ref in group_info['ItemRefs']]
@@ -254,7 +278,7 @@ def extract_metadata(xml_file, num_test_cases):
                 'Name': condition_def.get('Name'),
                 'Description': condition_def.find('./odm:Description/odm:TranslatedText', ns).text if condition_def.find('./odm:Description/odm:TranslatedText', ns) is not None else '-',
                 'FormalExpression': condition_def.find('./odm:FormalExpression', ns).text if condition_def.find('./odm:FormalExpression', ns) is not None else '-'
-                # Fügen Sie weitere relevante Informationen hinzu
+                # Fuegen Sie weitere relevante Informationen hinzu
             }
             condition_defs.append(condition_info)
 
@@ -267,107 +291,46 @@ def extract_metadata(xml_file, num_test_cases):
                 'Type': method_def.get('Type'),
                 'Description': method_def.find('./odm:Description/odm:TranslatedText', ns).text if method_def.find('./odm:Description/odm:TranslatedText', ns) is not None else '-',
                 'FormalExpression': method_def.find('./odm:FormalExpression', ns).text if method_def.find('./odm:FormalExpression', ns) is not None else '-'
-                # Fügen Sie weitere relevante Informationen hinzu
+                # Fuegen Sie weitere relevante Informationen hinzu
             }
             method_defs.append(method_info)
 
-        # Erstelle PrettyTable für Item Definitions mit CSS-Klasse
-
         # ........ Erstellen von PrettyTablen ................................... 
         
-        # Erstelle PrettyTable für Item Definitions mit CSS-Klasse
-        table_item_defs = create_pretty_table(
-        ['OID', 'Name', 'DataType', 'SASFieldName', 'Comment', 'Question', 'MeasurementUnitRef', 'RangeChecks', 'ItemFormsOID', 'ItemGroupOID', 'ItemGroupOrderNumber', 'ItemGroupMandatory', 'CodeListRef', 'ItemMethodOID', 'ItemConditionOID'],
-        'item-defs-table'
-        ) 
+        # Erstellen Sie PrettyTables fuer jede Datenkategorie
+        fields_item_defs = ['OID', 'Name', 'DataType', 'Comment', 'Question', 'MeasurementUnitRef', 'RangeChecks', 'FormsOID', 'GroupOID', 'GroupOrderNumber', 'Mandatory', 'CodeListRef', 'MethodOID', 'ConditionOID']
+        table_item_defs = create_pretty_table(fields_item_defs, 'item-defs-table')
+        add_data_to_table(table_item_defs, fields_item_defs, item_defs)
 
-        for item_def in item_defs:
-            row = [item_def.get(field, '-') for field in table_item_defs.field_names]
-            table_item_defs.add_row(row)
+        fields_method_defs = ['OID', 'Name', 'Type', 'Description', 'FormalExpression']
+        table_method_defs = create_pretty_table(fields_method_defs, 'method-defs-table')
+        add_data_to_table(table_method_defs, fields_method_defs, method_defs)
 
-        # Erstelle PrettyTable für MethodDefs mit CSS-Klasse
-        table_method_defs = create_pretty_table(
-            ['OID', 'Name', 'Type', 'Description', 'FormalExpression'],
-            'method-defs-table'
-        )
+        fields_study_events = ['OID', 'Name', 'Repeating', 'Type', 'Forms']
+        table_study_events = create_pretty_table(fields_study_events, 'study-events-table')
+        add_data_to_table(table_study_events, fields_study_events, study_events)
 
-        for method_def in method_defs:
-            row = [method_def.get(field, '-') for field in table_method_defs.field_names]
-            table_method_defs.add_row(row)
+        fields_forms = ['OID', 'Name', 'Repeating', 'ItemGroupRefs']
+        table_forms = create_pretty_table(fields_forms, 'forms-table')
+        add_data_to_table(table_forms, fields_forms, forms)
 
-        # Erstelle PrettyTable für Study Events mit CSS-Klasse
-        table_study_events = create_pretty_table(
-            ['OID', 'Name', 'Repeating', 'Type', 'Forms'],
-            'study-events-table'
-        )
+        fields_item_group_defs = ['OID', 'Name', 'Repeating', 'SASDatasetName', 'Comment', 'Description', 'FormsOID', 'ItemRefs', 'Aliases']
+        table_item_group_defs = create_pretty_table(fields_item_group_defs, 'item-group-defs-table')
+        add_data_to_table(table_item_group_defs, fields_item_group_defs, item_group_defs)
 
-        for study_event_info in study_events:
-            # Extrahiere Forms-Informationen in lesbare Zeichenfolge
-            forms_str = "\n".join([f"OrderNumber: {form['OrderNumber']}, Mandatory: {form['Mandatory']}, FormOID: {form['FormOID']}" for form in study_event_info.get('Forms', [])])
-            
-            row = [study_event_info.get(field, '-') for field in table_study_events.field_names[:-1]] + [forms_str]
-            table_study_events.add_row(row)
+        fields_code_lists = ['OID', 'Name', 'DataType', 'SASFormatName', 'CodeListItems']
+        table_code_lists = create_pretty_table(fields_code_lists, 'code-lists-table')
+        add_data_to_table(table_code_lists, fields_code_lists, code_lists.values())
 
-        # Erstelle PrettyTable für Forms mit CSS-Klasse
-        table_forms = create_pretty_table(
-            ['OID', 'Name', 'Repeating', 'ItemGroupRefs'],
-            'forms-table'
-        )
+        fields_condition_defs = ['OID', 'Name', 'Description', 'FormalExpression']
+        table_condition_defs = create_pretty_table(fields_condition_defs, 'condition-defs-table')
+        add_data_to_table(table_condition_defs, fields_condition_defs, condition_defs)
 
-        for form_info in forms:
-            # Extrahiere ItemGroupRefs-Informationen in lesbare Zeichenfolge
-            item_group_refs_str = "\n".join([f"ItemGroupOID: {item_group_ref['ItemGroupOID']}, Mandatory: {item_group_ref['Mandatory']}" for item_group_ref in form_info.get('ItemGroupRefs', [])])
+        fields_measurement_units = ['OID', 'Name', 'Symbols']
+        table_measurement_units = create_pretty_table(fields_measurement_units, 'measurement-units-table')
+        add_data_to_table(table_measurement_units, fields_measurement_units, measurement_units)
 
-            row = [form_info.get(field, '-') for field in table_forms.field_names[:-1]] + [item_group_refs_str]
-            table_forms.add_row(row)
-
-        # Erstelle PrettyTable für Item Group Definitions mit CSS-Klasse
-        table_item_group_defs = create_pretty_table(
-            ['OID', 'Name', 'Repeating', 'SASDatasetName', 'Comment', 'Description', 'FormsOID', 'ItemRefs', 'Aliases'],
-            'item-group-defs-table'
-        )
-
-        for item_group_info in item_group_defs:
-            # Extrahiere ItemRefs-Informationen in lesbare Zeichenfolge
-            item_refs_str = "\n".join([f"{{ItemOID: {item_ref['ItemOID']}, OrderNumber: {item_ref['OrderNumber']}, Mandatory: {item_ref['Mandatory']}, MethodOID: {item_ref['MethodOID']}, CollectionExceptionConditionOID: {item_ref['CollectionExceptionConditionOID']}}}" for item_ref in item_group_info.get('ItemRefs', [])])
-
-            # Extrahiere Aliases-Informationen in lesbare Zeichenfolge
-            aliases_str = "\n".join([f"Context: {alias['Context']}, Name: {alias['Name']}" for alias in item_group_info.get('Aliases', [])])
-
-            row = [item_group_info.get(field, '-') for field in table_item_group_defs.field_names[:-2]] + [item_refs_str, aliases_str]
-            table_item_group_defs.add_row(row)
-
-        # Erstelle PrettyTable für Code Lists mit CSS-Klasse
-        table_code_lists = create_pretty_table(
-            ['OID', 'Name', 'DataType', 'SASFormatName', 'CodeListItems'],
-            'code-lists-table'
-        )
-
-        for code_list in code_lists.values():
-            row = [code_list.get(field, '-') for field in table_code_lists.field_names]
-            table_code_lists.add_row(row)
-
-        # Erstelle PrettyTable für Condition Definitions mit CSS-Klasse
-        table_condition_defs = create_pretty_table(
-            ['OID', 'Name', 'Description', 'FormalExpression'],
-            'condition-defs-table'
-        )
-
-        for condition_def in condition_defs:
-            row = [condition_def.get(field, '-') for field in table_condition_defs.field_names]
-            table_condition_defs.add_row(row)
-
-        # Erstelle PrettyTable für Condition Definitions mit CSS-Klasse
-        table_measurementUnits = create_pretty_table(
-            ['OID', 'Name', 'Symbols'],
-            'measurementUnits-table'
-        )
-
-        for measurement_unit in measurement_units:
-            row = [measurement_unit.get(field, '-') for field in table_measurementUnits.field_names]
-            table_measurementUnits.add_row(row)
-
-        # Kombiniere HTML-Strings der Tabellen
+        # Kombinieren Sie HTML-Strings der Tabellen
         html_content = f"""
             <html>
             <head>
@@ -383,7 +346,6 @@ def extract_metadata(xml_file, num_test_cases):
                     table {{
                         max-width: 100%;
                         border-collapse: collapse;
-                        
                     }}
 
                     th, td {{
@@ -394,7 +356,7 @@ def extract_metadata(xml_file, num_test_cases):
                     }}
 
                     th {{
-                        font-weight: bold; /* Fettschrift für Tabellenüberschriften */
+                        font-weight: bold; /* Fettschrift fuer Tabellenueberschriften */
                     }}
 
                     tr {{
@@ -440,7 +402,7 @@ def extract_metadata(xml_file, num_test_cases):
                 {table_method_defs.get_html_string()}
 
                 <h1 class="table-title">Measurement Units (Messeinheiten)</h1>
-                {table_measurementUnits.get_html_string()}
+                {table_measurement_units.get_html_string()}
 
             </body>
             </html>
@@ -452,7 +414,7 @@ def extract_metadata(xml_file, num_test_cases):
             html_file.write(html_content)
 
     
-        num_test_cases = num_test_cases  # Anzahl der gewünschten Testfälle
+        num_test_cases = num_test_cases  # Anzahl der gewuenschten Testfaelle
         generate_test_cases(item_defs, code_lists, method_defs, condition_defs, num_test_cases)
         #generate_test_cases(item_defs, num_test_cases)
 
@@ -481,87 +443,109 @@ def generate_test_cases(item_defs, code_lists, method_defs, condition_defs, num_
         test_cases = []
 
         for _ in range(num_test_cases):
-            test_case = {
-                'ItemGroupOID': [],
-                'ItemOID': [],
-                'QuestionText': [],
-                'Answers-Text': [],
-                'DataType': [],
-                'CodedValue': [],
-                'ItemMethodOID': [],
-                'FormalExpressionOID': [],
-                'ItemConditionOID': []
-            }
+            test_case = []
 
-            for item_def in item_defs:                                     
-                test_case['ItemGroupOID'].append(item_def.get('ItemGroupOID', '-'))
-                test_case['DataType'].append(item_def.get('DataType', '-'))
-                test_case['ItemOID'].append(item_def.get('OID', '-'))
-                test_case['QuestionText'].append(item_def.get('Question', '-'))
-                test_case['ItemMethodOID'].append(item_def.get('ItemMethodOID', '-'))
-                item_group_oid = item_def.get('ItemGroupOID', '-')
-                item_oid = item_def.get('OID', '-')
-                test_case['FormalExpressionOID'].append(f"{item_def.get('ItemFormsOID', '-')}-{item_group_oid}-{item_oid}")
-            
-                if item_def['ItemConditionOID'] is None: 
-                    test_case['ItemConditionOID'].append(item_def.get('ItemConditionOID', '-'))
+            # Initialisiere eine leere Liste fuer die Reihenfolge der Item-Definitionen
+            item_oid_order = []
+            # Liste fuer Items, bei denen ConditionOID None ist
+            items_with_none_condition_oid = []
+            # Liste fuer Items, bei denen ConditionOID nicht None ist
+            items_with_not_none_condition_oid = []
 
-                    if item_def['CodeListRef'] != '-':
-                        code_list_oid = item_def.get('CodeListRef')
-                        if code_list_oid:
-                            code_list_items = code_lists.get(code_list_oid, {}).get('CodeListItems', [])
-                            if code_list_items:
-                                random_answer = random.choice(code_list_items)
-                            else:
-                                random_answer = {'Decode': '-', 'CodedValue': '-'}
+            for item_def in item_defs:
+                # Kopiere die urspruengliche Reihenfolge der Item-Definitionen
+                item_oid_order.append(item_def.get('OID'))
+
+                if item_def.get('ConditionOID') is None and item_def.get('MethodOID') is None:
+                    items_with_none_condition_oid.append(item_def)
+                else:
+                    items_with_not_none_condition_oid.append(item_def)
+
+            for item_def in items_with_none_condition_oid:                                     
+                test_item = {
+                    'GroupOID': item_def.get('GroupOID', '-'),    
+                    'ItemOID': item_def.get('OID', '-'),        
+                    'QuestionText': item_def.get('Question', '-'),
+                    'Answers-Text': '',
+                    'CodedValue': '',
+                    'DataType': item_def.get('DataType', '-'),  
+                    'MethodOID': item_def.get('MethodOID', '-'),    
+                    'FormalExpressionOID': f"{item_def.get('FormsOID', '-')}-{item_def.get('GroupOID', '-')}-{item_def.get('OID', '-')}",
+                    'ConditionOID': item_def.get('ConditionOID', '-')
+                }
+
+                if item_def['CodeListRef'] != '-':
+                    code_list_oid = item_def.get('CodeListRef')
+                    if code_list_oid:
+                        code_list_items = code_lists.get(code_list_oid, {}).get('CodeListItems', [])
+                        if code_list_items:
+                            random_answer = random.choice(code_list_items)
                         else:
                             random_answer = {'Decode': '-', 'CodedValue': '-'}
+                    else:
+                        random_answer = {'Decode': '-', 'CodedValue': '-'}
 
-                        test_case['Answers-Text'].append(random_answer.get('Decode', '-'))
-                        test_case['CodedValue'].append(random_answer.get('CodedValue', '-'))
+                    test_item['Answers-Text'] = (random_answer.get('Decode', '-'))
+                    test_item['CodedValue'] = (random_answer.get('CodedValue', '-'))
 
-                    elif item_def['CodeListRef'] == '-':
-                        if item_def['ItemMethodOID'] is None :                    
-                            if item_def['DataType'] == 'integer':
-                                range_checks = item_def.get('RangeChecks', [])
-                                random_answer = generate_random_number(item_def['DataType'],range_checks)
-                            elif item_def['DataType'] == 'float':
-                                range_checks = item_def.get('RangeChecks', [])
-                                random_answer = generate_random_number(item_def['DataType'],range_checks)
-                            elif item_def['DataType'] == 'text':
-                                random_answer = ''.join(random.choice(string.ascii_letters) for _ in range(10))
-                            elif item_def['DataType'] == 'date':
-                                start_date = datetime.date(1900, 1, 1)
-                                end_date = datetime.date.today()
-                                random_answer = (start_date + datetime.timedelta(days=random.randint(0, (end_date - start_date).days))).isoformat()
-                            elif item_def['DataType'] == 'boolean':
-                                random_answer = random.choice([True, False])
-                                # Set CodedValue and Answers-Text based on the boolean value
-                                test_case['Answers-Text'].append(str(random_answer))
-                                test_case['CodedValue'].append('1' if bool (random_answer) else '0')                   
+                elif item_def['CodeListRef'] == '-':
+                    if item_def.get('MethodOID') is None :
+                        random_answer = None                
+                        if item_def['DataType'] == 'integer':
+                            range_checks = item_def.get('RangeChecks', [])
+                            random_answer = generate_random_number(item_def['DataType'],range_checks)
+                        elif item_def['DataType'] == 'float':
+                            range_checks = item_def.get('RangeChecks', [])
+                            random_answer = generate_random_number(item_def['DataType'],range_checks)
+                        elif item_def['DataType'] == 'text':
+                            random_answer = ''.join(random.choice(string.ascii_letters) for _ in range(10))
+                        elif item_def['DataType'] == 'date':
+                            start_date = datetime.date(1900, 1, 1)
+                            end_date = datetime.date.today()
+                            random_answer = (start_date + datetime.timedelta(days=random.randint(0, (end_date - start_date).days))).isoformat()
+                        elif item_def['DataType'] == 'boolean':
+                            random_answer = random.choice([True, False])
+                            # Set CodedValue and Answers-Text based on the boolean value
+                            test_item['Answers-Text'] = (str(random_answer))
+                            test_item['CodedValue'] = ('1' if bool (random_answer) else '0')                   
 
-                            if item_def['DataType'] != 'boolean':
-                                test_case['Answers-Text'].append(random_answer)
-                                test_case['CodedValue'].append(random_answer)
-                        
-                        elif item_def['ItemMethodOID'] is not None :
+                        if item_def['DataType'] != 'boolean':
+                            test_item['Answers-Text'] = (random_answer)
+                            test_item['CodedValue'] = (random_answer)
+                         
+                test_case.append(test_item)
+            
+            for item_def in items_with_not_none_condition_oid:                                     
+                test_item = {
+                    'GroupOID': item_def.get('GroupOID', '-'),    
+                    'ItemOID': item_def.get('OID', '-'),        
+                    'QuestionText': item_def.get('Question', '-'),
+                    'Answers-Text': '',
+                    'CodedValue': '',
+                    'DataType': item_def.get('DataType', '-'),  
+                    'MethodOID': item_def.get('MethodOID', '-'),    
+                    'FormalExpressionOID': f"{item_def.get('FormsOID', '-')}-{item_def.get('GroupOID', '-')}-{item_def.get('OID', '-')}",
+                    'ConditionOID': item_def.get('ConditionOID', '-')
+                }
+
+                if item_def.get('ConditionOID') is None and item_def['MethodOID'] is not None :
                             for method_def in method_defs:
-                                if method_def ['OID'] == item_def ['ItemMethodOID'] :
+                                if method_def ['OID'] == item_def ['MethodOID'] :
                                     result = calculate_method_value(method_def, test_case)
                                     if result is not None:
-                                        test_case['Answers-Text'].append(result)
-                                        test_case['CodedValue'].append(result)
+                                        test_item['Answers-Text'] = (result)
+                                        test_item['CodedValue'] = (result)
                                     elif result is None:
-                                        test_case['Answers-Text'].append('Insufficient calculation !..Please check your definition..!')
-                                        test_case['CodedValue'].append('Insufficient calculation !..Please check your definition..!')
-                    
-                elif item_def['ItemConditionOID'] is not None:
+                                        test_item['Answers-Text'] = ('Insufficient calculation !..Please check your definition..!')
+                                        test_item['CodedValue'] = ('Insufficient calculation !..Please check your definition..!')
+            
+                elif item_def.get('ConditionOID') is not None:
                     for condition_def in condition_defs:
-                        if condition_def ['OID'] == item_def ['ItemConditionOID']:
+                        if condition_def ['OID'] == item_def ['ConditionOID']:
                             result = calculate_method_value(condition_def, test_case)
                             # Condition is met 
-                            if not result:
-                                test_case['ItemConditionOID'].append(f"{item_def['ItemConditionOID']} Condition is met")
+                            if not result and result is not None:
+                                test_item['ConditionOID'] = (f"{item_def['ConditionOID']} Condition is met")
                                 if item_def['CodeListRef'] != '-':
                                     code_list_oid = item_def.get('CodeListRef')
                                     if code_list_oid:
@@ -573,11 +557,11 @@ def generate_test_cases(item_defs, code_lists, method_defs, condition_defs, num_
                                     else:
                                         random_answer = {'Decode': '-', 'CodedValue': '-'}
 
-                                    test_case['Answers-Text'].append(random_answer.get('Decode', '-'))
-                                    test_case['CodedValue'].append(random_answer.get('CodedValue', '-'))
+                                    test_item['Answers-Text'] = (random_answer.get('Decode', '-'))
+                                    test_item['CodedValue'] = (random_answer.get('CodedValue', '-'))
 
                                 elif item_def['CodeListRef'] == '-':
-                                    if item_def['ItemMethodOID'] is None :                    
+                                    if item_def.get('MethodOID') is None :                    
                                         if item_def['DataType'] == 'integer':
                                             range_checks = item_def.get('RangeChecks', [])
                                             random_answer = generate_random_number(item_def['DataType'],range_checks)
@@ -593,58 +577,44 @@ def generate_test_cases(item_defs, code_lists, method_defs, condition_defs, num_
                                         elif item_def['DataType'] == 'boolean':
                                             random_answer = random.choice([True, False])
                                             # Set CodedValue and Answers-Text based on the boolean value
-                                            test_case['Answers-Text'].append(str(random_answer))
-                                            test_case['CodedValue'].append('1' if bool (random_answer) else '0')                   
+                                            test_item['Answers-Text'] = (str(random_answer))
+                                            test_item['CodedValue'] = ('1' if bool (random_answer) else '0')                   
 
                                         if item_def['DataType'] != 'boolean':
-                                            test_case['Answers-Text'].append(random_answer)
-                                            test_case['CodedValue'].append(random_answer)
+                                            test_item['Answers-Text'] = (random_answer)
+                                            test_item['CodedValue'] = (random_answer)
                                     
-                                    elif item_def['ItemMethodOID'] is not None :
+                                    elif item_def.get('MethodOID') is not None :
                                         for method_def in method_defs:
-                                            if method_def ['OID'] == item_def ['ItemMethodOID'] :
+                                            if method_def ['OID'] == item_def ['MethodOID'] :
                                                 result = calculate_method_value(method_def, test_case)
                                                 if result is not None:
-                                                    test_case['Answers-Text'].append(result)
-                                                    test_case['CodedValue'].append(result)
+                                                    test_item['Answers-Text'] = (result)
+                                                    test_item['CodedValue'] = (result)
                                                 elif result is None:
-                                                    test_case['Answers-Text'].append('Insufficient calculation !..Please check your definition..!')
-                                                    test_case['CodedValue'].append('Insufficient calculation !..Please check your definition..!')
+                                                    test_item['Answers-Text'] = ('Insufficient calculation !..Please check your definition..!')
+                                                    test_item['CodedValue'] = ('Insufficient calculation !..Please check your definition..!')
                                 else:
-                                    test_case['Answers-Text'].append('-')
-                                    test_case['CodedValue'].append('-')
+                                    test_item['Answers-Text'] = ('-')
+                                    test_item['CodedValue'] = ('-')
                             # Condition is not met 
-                            elif result:
-                                test_case['ItemConditionOID'].append(f"{item_def['ItemConditionOID']} Condition is not met")
+                            elif result and result is not None:
+                                test_item['ConditionOID'] = (f"{item_def['ConditionOID']} Condition is not met")
                                 
-                                test_case['Answers-Text'].append('-')
-                                test_case['CodedValue'].append('-')
+                                test_item['Answers-Text'] = ('Condition is not met!')
+                                test_item['CodedValue'] = ('Condition is not met!')
                             
                             elif result is None:
-                                test_case['ItemConditionOID'].append(f"{item_def['ItemConditionOID']} Condition is calculated incorrectly !..Please check your definition..!")
+                                test_item['ConditionOID'] = (f"{item_def['ConditionOID']} Condition can not be calculated (!..Please check your definition..!)")
                                 
-                                test_case['Answers-Text'].append('-')
-                                test_case['CodedValue'].append('-')
-    
-            test_cases.append(test_case)
-    
-        for i, test_case in enumerate(test_cases, start=1):
-            print(f"Testfall {i}:")
-            print("ItemGroupOID\tItemOID\tQuestionText\tAnswers-Text\tDataType\tCodedValue\tFormalExpressionOID")
-            
-            for item_group_oid, item_oid, question, answers_text, coded_value, data_type, formal_Expression_OID in zip(
-                test_case['ItemGroupOID'],
-                test_case['ItemOID'],
-                test_case['QuestionText'],
-                test_case['Answers-Text'],
-                test_case['CodedValue'],
-                test_case['DataType'],
-                test_case['FormalExpressionOID']
-                
-            ):
-                print(f"{item_group_oid}\t{item_oid}\t{question}\t{answers_text}\t{coded_value}\t{data_type}\t{formal_Expression_OID}")
+                                test_item['Answers-Text'] = ('Condition can not be calculated !')
+                                test_item['CodedValue'] = ('-')
+                test_case.append(test_item)
 
-            print("\n")
+            # Sortiere test_cases entsprechend der originalen Reihenfolge der Item-Definitionen
+            test_case = sorted(test_case, key=lambda x: item_oid_order.index(x['ItemOID']))
+            
+            test_cases.append(test_case)
 
         save_test_cases_to_html(test_cases)
 
@@ -731,6 +701,10 @@ def calculate_method_value(Condition_method_def, test_case):
         # Here we split the FormalExpression into parts
         expression_parts = re.findall(r'[\w.]+|[ - ]|[+\-*/^()<>=:?!&|]', Condition_method_def.get('FormalExpression', ''))
         
+        if not expression_parts:
+            print(f"Error: {'keine mathematische Operation'}")
+            logging.info(f"Error: {'Leerer Berechnugsausdruck!!'}")
+            return None
         print (expression_parts)
         
         # Hier wird das Minuszeichen mit dem vorherigen und nachfolgenden Teil verbunden
@@ -748,23 +722,24 @@ def calculate_method_value(Condition_method_def, test_case):
                     merged_parts.append(part)
                     current_part = ''
             elif part == '-':
-                # Minuszeichen wird dem vorherigen und nachfolgenden Teil zugefügt
+                # Minuszeichen wird dem vorherigen und nachfolgenden Teil zugefuegt
                 current_part += part
             elif part.isspace():
-                # Wenn ein Leerzeichen gefunden wird, füge das aktuelle Teil zu den zusammengefügten Teilen hinzu und setze es zurück
+                # Wenn ein Leerzeichen gefunden wird, fuege das aktuelle Teil zu den zusammengefuegten Teilen hinzu und setze es zurueck
                 if current_part:
                     merged_parts.append(current_part)
                     current_part = ''
             else:
-                # Füge den aktuellen Teil zu den zusammengefügten Teilen hinzu
+                # Fuege den aktuellen Teil zu den zusammengefuegten Teilen hinzu
                 current_part += part
 
-        # Füge das letzte aktuelle Teil hinzu
+        # Fuege das letzte aktuelle Teil hinzu
         if current_part:
             merged_parts.append(current_part)
 
-        # Nun enthält merged_parts die Teile mit korrekter Zusammenführung
+        # Nun enthaelt merged_parts die Teile mit korrekter Zusammenfuehrung
         print(merged_parts)
+        logging.info(f"{Condition_method_def.get('OID')}_expression: {merged_parts}")
 
         # Here we set the values of the operands with the corresponding values from the test case
         operand_values = []
@@ -772,115 +747,107 @@ def calculate_method_value(Condition_method_def, test_case):
         for part in merged_parts:
             matching_value = part
             found = False
-            if 'F.' in part or 'IG.' in part or 'I.' in part:
-                # Iterate over ItemOID and CodedValue in parallel
-                for item_oid, coded_value in zip(test_case.get('ItemOID', []), test_case.get('CodedValue', [])):
-                    if part.endswith(item_oid):
-                        matching_value = (coded_value)
-                        found = True
-                        break  # No need to continue searching once a match is found
+            # Iterate over ItemOID and CodedValue in parallel
+            for item in test_case:
+                item_oid = item.get('ItemOID', [])
+                coded_value = item.get('CodedValue', [])
+                if isinstance(item_oid, str) and part.endswith(item_oid):
+                    matching_value = coded_value
+                    found = True
+                    break  # No need to continue searching once a match is found
             # Convert the value to float (if not already) and append to operand_values
             operand_values.append(matching_value)
 
         print (operand_values)
+        if "Condition is not met!" in operand_values or 'Insufficient calculation !' in operand_values:
+            logging.error(f"Fehler! Unbeantwortete Frage aufgrund einer nicht erfuellten Bedingung verwendet {e}", exc_info=True)
+            return None
         
         expression_string = ' '.join(map(str, operand_values))
         print(expression_string)
+        logging.info(f"expression_Value: {expression_string}")
 
         if ('isSet' in expression_string):
             numbers = [int(match.group(1)) for match in re.finditer(r'\b(\d+)\b', expression_string)]
 
-            # Überprüfe, ob alle Zahlen nicht None sind
+            # Ueberpruefe, ob alle Zahlen nicht None sind
             if all(x is not None for x in numbers):
                 result = False
                 return result
             else:
                 result = True
                 return result
-
-        #result = evaluate_expression(expression_string)
+   
+        expression_string = convert_conditional_expression(expression_string)
+        result = evaluate_expression(expression_string)
       
-      
-        python_expression = convert_conditional_expression(expression_string)
-        result1 = eval(python_expression)
-
-
-        result = int (result1) if isinstance(result1, bool) else result1 
-        print(f"py_result:{result}")
-        
-        # Here we return the math_calc_expressionulated value
-        logging.info(f"expression_result: {result}")
-       
         return result
     
     except Exception as e:
     # Handle exceptions here, you can print an error message or log the exception
-        logging.error(f"Fehler beim Ausfuehren des Programms: {e}", exc_info=True)
+        logging.error(f"Fehler bei der Berechnung des Methoden- oder Konditionalwerts: {e}", exc_info=True)
         return None
 
 def convert_conditional_expression(expression):
     # Entfernen von Leerzeichen aus dem Ausdruck
+    try:
+        if ' in ' in expression or ' not in ' in expression:
+            # Finden der Indizes von "in", "?", und ":"
+            index_in = expression.find(' in ')
+            index_not_in = expression.find(' not in ')
 
-    if ' in ' in expression or ' not in ' in expression:
-        # Finden der Indizes von "in", "?", und ":"
-        index_in = expression.find(" in ")
-        index_not_in = expression.find(" not in ")
-        index_question_mark = expression.find("?")
-        index_colon = expression.find(":")
+            if index_in != -1:
+                index_operator = index_in + 1
+                operator = 'in'
+            elif index_not_in != -1:
+                index_operator = index_not_in + 1 
+                operator = 'not in'
+            else:
+                return None, None
 
-        # Festlegen des Index des Operators (in oder not in)
-        if index_in != -1:
-            index_operator = index_in
-        else:
-            index_operator = index_not_in
+            index_question_mark = expression.find('?')
+            index_colon = expression.find(':')
 
-        # Teilstrings zwischen den gefundenen Indizes
-        before_operator = expression[:index_operator].strip()
-        operands_part = expression[index_operator + 3:index_question_mark].replace(" ", ", ")  # Operanden mit Kommas trennen
-        true_part = expression[index_question_mark + 1:index_colon].strip()  # Wahrheitswert-Teil
-        false_part = expression[index_colon + 1:].strip()  # Falscher Teil
+            before_operator = expression[:index_operator].strip()
+            operands_part = expression[index_operator + len(operator):index_question_mark].strip()
+            operands_list= [f'{operand.strip()}' for operand in operands_part if operand.strip()]
+            true_part = expression[index_question_mark + 1:index_colon].strip()
+            false_part = expression[index_colon + 1:].strip()
 
-        # Zusammenfügen der Teile
-        expression = f"{before_operator} {'not ' if index_not_in != -1 else ''}in [{operands_part}] if {true_part} else {false_part}"
+            expression =f"{before_operator} in {operands_list} ? {true_part} : {false_part}"
 
-    if '!' in expression:
-        expression = expression.replace("!", " not ")
-    if '?' in expression:
-        expression = expression.replace("?", " if ")
-    if ':' in expression:
-        expression = expression.replace(":", " else ")
-    if 'AND' in expression or '&&' in expression :
-        expression = expression.replace("AND", "and")
-    if '&&' in expression :
-        expression = expression.replace("&&", "and")
-    if 'OR' in expression or '||' in expression :
-        expression = expression.replace("OR", "or")
-    if '||' in expression :
-        expression = expression.replace("||", "or")
-    if '^' in expression :
-        expression = expression.replace("^", "**")
+        if '! (' in expression or '!(' in expression:
+            # Suche nach '!' innerhalb von Klammern und ersetze es durch 'not'
+            expression = expression.replace('! (', 'not (') 
+        #if '?' in expression:
+        #    expression = expression.replace("?", " if ")
+        #if ':' in expression:
+        #    expression = expression.replace(":", " else ")
+        if 'AND' in expression or '&&' in expression :
+            expression = expression.replace("AND", "and")
+        if '&&' in expression :
+            expression = expression.replace("&&", "and")
+        if 'OR' in expression or '||' in expression :
+            expression = expression.replace("OR", "or")
+        if '||' in expression :
+            expression = expression.replace("||", "or")
+        if '^' in expression :
+            expression = expression.replace("^", "**")
 
-    #if  any(char.isalpha() for char in expression):
-    #    expression = expression.replace("?", " if \"").replace(":", "\" else \"")
-    #    expression += '"'
+        return expression
+    except Exception as e:
+            # Fehlerbehandlung und Protokollierung von Fehlern
+            logging.error(f"Fehler bei der Konvertierung des Berechnungsausdrucks: {e}", exc_info=True)
 
-    #expression = expression.replace(" ", "")
-    expression = check_and_quote(expression)
-    return expression
-
-def check_and_quote(expression):
-    # Definiere eine reguläre Ausdrucksmuster, um Zahlen, Operatoren und Schlüsselwörter zu erkennen
-    pattern = re.compile(r'\d+|[-+*/>=<()]|and|or|in|not\sin')
-
-    # Ersetze alle Zeichen, die nicht in das Muster passen, durch doppelte Anführungszeichen
-    result = pattern.sub(lambda x: x.group() if x.group().isdigit() else f'"{x.group()}"', expression)
-
-    return result
-   
 def evaluate_expression(expr):
     try:
-        # Basisfall: Wenn der Ausdruck nur aus Zahlen oder Buchstaben besteht, geben Sie ihn einfach zurück
-        
+        # Basisfall: Wenn der Ausdruck nur aus Zahlen oder Buchstaben besteht, geben Sie ihn einfach zurueck
+        keywords_and_operators = {"if", "else", "or", "not", "not in", "in", "and", '(', ')', '=', 
+                              '!', '!=', '>=', '<=', '>', '<', '&&', '||', '+', '-', '*', '/', '**',
+                                '%', '<<', '>>', '&', '|', '^', '~', '==', '!=', '<>', '?','in', 'not in', 'is', 'is not'}
+        print (expr)
+        logging.info(f"evaluate expression: {expr}")
+
         if expr.isdigit() or expr.isalpha():
             return expr
         
@@ -890,20 +857,139 @@ def evaluate_expression(expr):
         
         if start != -1 and end != -1:  # Wenn Klammern gefunden wurden
             inner_expr = expr[start + 1:end]  # Extrahiere den Inhalt zwischen den Klammern
-            result_inner = math_calc_expression(inner_expr)  # Rekursiver Aufruf für den inneren Ausdruck
+            #result_inner = math_calc_expression(inner_expr)  # Rekursiver Aufruf fuer den inneren Ausdruck
+            result_inner = eval(inner_expr)  # Rekursiver Aufruf fuer den inneren Ausdruck
+            
+            if '?' in  inner_expr and ':'in  inner_expr:
+                #expression_string = str( erweitere_nicht_numerische_substrings (expression_string))
+                index_if = inner_expr.find('?')
+                index_else = inner_expr.find(':')
+
+                if index_if == -1 or index_else == -1:
+                    return None, None
+
+                answer1 = inner_expr[index_if + 1:index_else].strip()
+                answer2 = inner_expr[index_else + 1:].strip()
+                if answer1.isalpha():
+                    answer1 = f'"{answer1}"'
+                if answer2.isalpha():
+                    answer2 = f'"{answer2}"'
+                if result_inner:
+                    result_inner = answer1
+                else:
+                    result_inner = answer2
+
+            result_inner = int (result_inner) if isinstance(result_inner, bool) else result_inner 
             expr = expr[:start] + str(result_inner) + expr[end + 1:]  # Ersetze den inneren Ausdruck durch das Ergebnis
 
         elif start == -1 and end == -1:
-            result = math_calc_expression(expr)
+            #result = math_calc_expression(expr)
+            try:
+                answer1 = None
+                answer2 = None
+                if_condition = False
+
+                if '?' in expr and ':' in expr:
+                    if_condition = True
+                    index_if = expr.find('?')
+                    index_else = expr.find(':')
+
+                    if index_if == -1 or index_else == -1:
+                        return None, None
+
+                    answer1 = expr[index_if + 1:index_else].strip()
+                    answer2 = expr[index_else + 1:].strip()
+                    expr = expr[:index_if].strip()
+
+                    if answer1.isalpha() and answer1 not in keywords_and_operators:
+                        answer1 = f'"{answer1}"'
+                    if answer2.isalpha() and answer2 not in keywords_and_operators:
+                        answer2 = f'"{answer2}"'
+
+                result1 = eval(expr)  
+
+                if if_condition is True:
+                    if result1 is True:
+                        result1 = answer1
+                    elif result1 is False:
+                        result1 = answer2
+
+            except NameError as e:
+                undefined_variable_name = str(e).split("'")[1]
+                result1 = undefined_variable_name
+
+            result = int(result1) if isinstance(result1, bool) else (round(result1, 2) if isinstance(result1, float) else result1)
+
             print(result)
+            logging.info(f"expression_result: {result}")
             return result
 
-        # Rekursiver Aufruf für den restlichen Ausdruck
+        # Rekursiver Aufruf fuer den restlichen Ausdruck
         return evaluate_expression(expr)
     except Exception as e:
     # Handle exceptions here, you can print an error message or log the exception
-        logging.error(f"Fehler beim Ausfuehren des Programms: {e}", exc_info=True)
+        logging.error(f"Fehler bei der Auswertung von Berechnungsausdruecken: {e}", exc_info=True)
         return None
+
+def save_test_cases_to_html(test_cases):
+    fields_test_case = ['FormalExpressionOID', 'QuestionText', 'Answers-Text', 'DataType', 'CodedValue', 'MethodOID', 'ConditionOID']
+    try:
+        with open(r"web_Front_end\generated_files\test_cases.html", "w", encoding='utf-8' ) as file:
+            file.write("""
+                <html>
+                <head>
+                    <style>
+                        table {
+                            width: 100%;
+                            max-width: 100%;
+                            border-collapse: collapse;
+                        }
+
+                        th, td {
+                            border: 1px solid #ddd;
+                            padding: 8px;
+                            text-align: left;
+                        }
+
+                        .table-title {
+                            font-size: 1.5em;
+                            margin-top: 20px;
+                        }
+                    </style>
+                    <title>ODM test cases</title>
+                </head>
+                <body>
+            """)
+            
+            # Schreiben Sie den HTML-Code fuer jede Tabelle
+            for i, test_case in enumerate(test_cases, start=1):
+                table_name = f'Test Case {i}'
+                table_test_case = create_pretty_table(fields_test_case, table_name)
+                add_data_to_table(table_test_case, fields_test_case, test_case)
+
+                file.write(f"<h2 class='table-title'>{table_name}</h2>")
+                file.write(table_test_case.get_html_string())
+                file.write("<br>")
+
+            file.write("""
+                </body>
+                </html>
+            """)
+    except Exception as e:
+        # Fehlerbehandlung und Protokollierung von Fehlern
+        logging.error(f"Fehler beim Speichern der Testfalltabellen: {e}", exc_info=True)
+
+
+'''
+def erweitere_nicht_numerische_substrings(string):
+    keywords_and_operators = {"if", "else", "or", "not", "not in", "in", "and", '(', ')', '=', 
+                              '!', '!=', '>=', '<=', '>', '<', '&&', '||', '+', '-', '*', '/', '**',
+                                '%', '<<', '>>', '&', '|', '^', '~', '==', '!=', '<>', '?','in', 'not in', 'is', 'is not'}
+    substrings = string.split()
+    for i, substring in enumerate(substrings):
+        if not (substring.isdigit() or (substring.startswith('-') and substring[1:].isdigit())) and substring not in keywords_and_operators:
+            substrings[i] = f'"{substring}"'
+    return ' '.join(substrings)
 
 def math_calc_expression(expr):
     try:
@@ -1035,66 +1121,7 @@ def logical_calc_expression(left_operand, right_operand, operator):
     # Handle exceptions here, you can print an error message or log the exception
         logging.error(f"Fehler beim Ausfuehren des Programms: {e}", exc_info=True)
         return None
-
-def save_test_cases_to_html(test_cases):
-    try:
-        with open(r"web_Front_end\generated_files\test_cases.html", "w", encoding='utf-8' ) as file:
-            file.write("""
-                <html>
-                <head>
-                    <style>
-                        table {
-                            width: 100%;
-                            max-width: 100%;
-                            border-collapse: collapse;
-                        }
-
-                        th, td {
-                            border: 1px solid #ddd;
-                            padding: 8px;
-                            text-align: left;
-                        }
-
-                        .table-title {
-                            font-size: 1.5em;
-                            margin-top: 20px;
-                        }
-                    </style>
-                    <title>ODM test cases</title>
-                </head>
-                <body>
-            """)
-
-            for i, test_case in enumerate(test_cases, start=1):
-                counter = 1
-                file.write(f"<h2 class='table-title'>Testfall {i}</h2>")
-                file.write("<table>")
-                file.write("<tr><th> </th><th>ItemGroupOID</th><th>ItemOID</th><th>QuestionText</th><th>Answers-Text</th><th>CodedValue</th><th>DataType</th><th>FormalExpressionOID</th><th>ItemConditionOID</th></tr>")
-
-                for item_group_oid, item_oid, question, answers_text, coded_value, data_type, formal_expression_oid, item_condition_oid in zip(
-                    test_case['ItemGroupOID'],
-                    test_case['ItemOID'],
-                    test_case['QuestionText'],
-                    test_case['Answers-Text'],
-                    test_case['CodedValue'],
-                    test_case['DataType'],
-                    test_case['FormalExpressionOID'],
-                    test_case['ItemConditionOID']
-                ):
-                    file.write(f"<tr><td style='color: #999;'>{counter}</td><td>{item_group_oid}</td><td>{item_oid}</td><td>{question}</td><td>{answers_text}</td><td>{coded_value}</td><td>{data_type}</td><td>{formal_expression_oid}</td><td>{item_condition_oid}</td></tr>")
-                    counter += 1
-                file.write("</table>")
-                file.write("<br>")
-
-            file.write("""
-                </body>
-                </html>
-            """)
-    except Exception as e:
-        # Fehlerbehandlung und Protokollierung von Fehlern
-        logging.error(f"Fehler beim Ausfuehren des Programms: {e}", exc_info=True)
-
-
+'''
 
 # Beispielaufruf
 #xml_file_path = r"C:\Users\elyas\OneDrive - bwstaff\Apps\Downloads\20291_Admission M012 Patient Admission and Nutrition MaAN NCT02962726 .xml"
@@ -1102,15 +1129,15 @@ def save_test_cases_to_html(test_cases):
 #xml_file_path = r"C:\Users\elyas\Downloads\Beispielprojekt_metadata (1).xml"
 #xml_file_path = r"C:\Users\elyas\Downloads\Autologe_TPL_metadata_2023-02-07.xml"
 #xml_file_path = r"C:\Users\elyas\Downloads\WHO-5_metadata.xml" #41590_Eligibility Subclinical Hypothyroidism NCT01853579 
-#xml_file_path = r"C:\Users\Elyas Hussein\OneDrive - Universität Heidelberg\Elyas_Phd\Doku\ODM\WHO-5_metadata.xml" #Myelom_metadata_2023-01-09_cleaned
-#xml_file_path = r"C:\Users\Elyas Hussein\OneDrive - Universität Heidelberg\Elyas_Phd\Doku\ODM\Myelom_metadata_2023-01-09_cleaned.xml" 
-#xml_file_path = r"C:\Users\Elyas Hussein\OneDrive - Universität Heidelberg\Elyas_Phd\Doku\ODM\Psychosomatik Konsil Screener_metadata.xml" #
+#xml_file_path = r"C:\Users\Elyas Hussein\OneDrive - Universitaet Heidelberg\Elyas_Phd\Doku\ODM\WHO-5_metadata.xml" #Myelom_metadata_2023-01-09_cleaned
+#xml_file_path = r"C:\Users\Elyas Hussein\OneDrive - Universitaet Heidelberg\Elyas_Phd\Doku\ODM\Myelom_metadata_2023-01-09_cleaned.xml" 
+#xml_file_path = r"C:\Users\Elyas Hussein\OneDrive - Universitaet Heidelberg\Elyas_Phd\Doku\ODM\Psychosomatik Konsil Screener_metadata.xml" #
 #xml_file_path = r"C:\Users\Elyas Hussein\Downloads\41590_Eligibility Subclinical Hypothyroidism NCT01853579.xml"
 #xml_file_path = r"C:\Users\Elyas Hussein\Downloads\Psychosomatik_metadata.xml"
 #xml_file_path = r"C:\Users\elyas\OneDrive - bwstaff\Apps\Downloads\Psychosomatik Konsil Screener_metadata.xml"
 
 #PC-Links 
-#xml_file_path = r"C:\Users\Elyas\OneDrive - Universität Heidelberg\Elyas_Phd\Doku\ODM\Psychosomatik Konsil Screener_metadata.xml" #
+#xml_file_path = r"C:\Users\Elyas\OneDrive - Universitaet Heidelberg\Elyas_Phd\Doku\ODM\Psychosomatik Konsil Screener_metadata.xml" #
 
 #extract_metadata(xml_file_path, 1 )
 # Beispielaufru

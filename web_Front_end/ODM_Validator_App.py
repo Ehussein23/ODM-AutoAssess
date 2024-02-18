@@ -1,5 +1,9 @@
 from flask import Flask, render_template, request, send_file
 from Analyze_ODM import extract_metadata
+from docx import Document
+from docx.shared import Pt
+from docx.enum.table import WD_TABLE_ALIGNMENT
+from bs4 import BeautifulSoup
 import pdfkit
 
 global_ODMFileName = None
@@ -81,6 +85,21 @@ def download_log():
         # Fehler behandeln
         return str(e)
 
+@app.route('/download_word', methods=['POST'])
+def download_word():
+    global global_ODMFileName
+    try:
+        # Word-Datei speichern
+        word_name = rf"web_Front_end\generated_files\{global_ODMFileName}.docx"
+        save_to_word(rf"web_Front_end\generated_files\{global_ODMFileName}.html", word_name)
+
+        # Word-Datei als Anhang zurücksenden
+        return send_file(rf"generated_files\{global_ODMFileName}.docx", as_attachment=True)
+
+    except Exception as e:
+        # Fehler behandeln
+        return str(e)
+
 def save_to_pdf(html_content, pdf_name):
     options = {
         "enable-local-file-access": "",
@@ -88,6 +107,54 @@ def save_to_pdf(html_content, pdf_name):
     }
     # Verwende pdfkit ohne manuelle Konfiguration
     pdfkit.from_file(html_content, pdf_name, options=options)
+
+def save_to_word(html_file, word_file):
+    # Öffnen und lesen Sie den HTML-Dateiinhalt
+    with open(html_file, 'r', encoding='utf-8') as f:
+        html_content = f.read()
+
+    # Analysieren Sie den HTML-Inhalt mit BeautifulSoup
+    soup = BeautifulSoup(html_content, 'html.parser')
+
+    # Erstellen Sie ein neues Word-Dokument
+    doc = Document()
+
+    # Durchlaufen Sie jedes HTML-Element und konvertieren Sie es entsprechend
+    for element in soup.find_all():
+        if element.name == 'p':
+            # Fügen Sie Textabsätze hinzu
+            doc.add_paragraph(element.text)
+        elif element.name == 'h1':
+            # Fügen Sie Überschriften der ersten Ebene hinzu
+            doc.add_heading(element.text, level=1)
+        elif element.name == 'h2':
+            # Fügen Sie Überschriften der zweiten Ebene hinzu
+            doc.add_heading(element.text, level=2)
+        elif element.name == 'ul' or element.name == 'ol':
+            # Fügen Sie Listen hinzu
+            for li in element.find_all('li'):
+                doc.add_paragraph(f'• {li.text}')
+        elif element.name == 'table':
+            # Fügen Sie Tabellen hinzu
+            table = doc.add_table(rows=1, cols=1)  # Erstellen Sie eine leere Tabelle
+            for i, tr in enumerate(element.find_all('tr')):
+                cells = tr.find_all(['td', 'th'])
+                if i == 0:
+                    # Fügen Sie Tabellenüberschriften hinzu
+                    table = doc.add_table(rows=1, cols=len(cells))
+                    table.style = 'Table Grid'  # Ändern Sie den Stil der Tabelle
+                    hdr_cells = table.rows[0].cells
+                    for j, cell in enumerate(cells):
+                        hdr_cells[j].text = cell.text.strip()
+                else:
+                    # Fügen Sie Zeilen zur Tabelle hinzu
+                    row = table.add_row().cells
+                    for j, cell in enumerate(cells):
+                        row[j].text = cell.text.strip()
+
+    # Speichern Sie das Word-Dokument
+    doc.save(word_file)
+
 
 def read_content_from_file(file_path):
     with open(file_path, 'r', encoding='utf-8') as file:
