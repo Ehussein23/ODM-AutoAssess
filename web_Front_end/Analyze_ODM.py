@@ -601,8 +601,8 @@ def generate_test_cases(item_defs, code_lists, method_defs, condition_defs, num_
                             elif result and result is not None:
                                 test_item['ConditionOID'] = (f"{item_def['ConditionOID']} Condition is not met")
                                 
-                                test_item['Answers-Text'] = ('Condition is not met!')
-                                test_item['CodedValue'] = ('Condition is not met!')
+                                test_item['Answers-Text'] = ('undefined')
+                                test_item['CodedValue'] = ('undefined')
                             
                             elif result is None:
                                 test_item['ConditionOID'] = (f"{item_def['ConditionOID']} Condition can not be calculated (!..Please check your definition..!)")
@@ -759,7 +759,7 @@ def calculate_method_value(Condition_method_def, test_case):
             operand_values.append(matching_value)
 
         print (operand_values)
-        if "Condition is not met!" in operand_values or 'Insufficient calculation !' in operand_values:
+        if "undefined" in operand_values or "Insufficient calculation !..Please check your definition..!" in operand_values:
             logging.error(f"Fehler! Unbeantwortete Frage aufgrund einer nicht erfuellten Bedingung verwendet {e}", exc_info=True)
             return None
         
@@ -841,10 +841,6 @@ def convert_conditional_expression(expression):
 
 def evaluate_expression(expr):
     try:
-        # Basisfall: Wenn der Ausdruck nur aus Zahlen oder Buchstaben besteht, geben Sie ihn einfach zurueck
-        keywords_and_operators = {"if", "else", "or", "not", "not in", "in", "and", '(', ')', '=', 
-                              '!', '!=', '>=', '<=', '>', '<', '&&', '||', '+', '-', '*', '/', '**',
-                                '%', '<<', '>>', '&', '|', '^', '~', '==', '!=', '<>', '?','in', 'not in', 'is', 'is not'}
         print (expr)
         logging.info(f"evaluate expression: {expr}")
 
@@ -857,68 +853,13 @@ def evaluate_expression(expr):
         
         if start != -1 and end != -1:  # Wenn Klammern gefunden wurden
             inner_expr = expr[start + 1:end]  # Extrahiere den Inhalt zwischen den Klammern
-            #result_inner = math_calc_expression(inner_expr)  # Rekursiver Aufruf fuer den inneren Ausdruck
-            result_inner = eval(inner_expr)  # Rekursiver Aufruf fuer den inneren Ausdruck
-            
-            if '?' in  inner_expr and ':'in  inner_expr:
-                #expression_string = str( erweitere_nicht_numerische_substrings (expression_string))
-                index_if = inner_expr.find('?')
-                index_else = inner_expr.find(':')
-
-                if index_if == -1 or index_else == -1:
-                    return None, None
-
-                answer1 = inner_expr[index_if + 1:index_else].strip()
-                answer2 = inner_expr[index_else + 1:].strip()
-                if answer1.isalpha():
-                    answer1 = f'"{answer1}"'
-                if answer2.isalpha():
-                    answer2 = f'"{answer2}"'
-                if result_inner:
-                    result_inner = answer1
-                else:
-                    result_inner = answer2
-
+            result_inner = math_eval(inner_expr)  # Rekursiver Aufruf fuer den inneren Ausdruck
             result_inner = int (result_inner) if isinstance(result_inner, bool) else result_inner 
             expr = expr[:start] + str(result_inner) + expr[end + 1:]  # Ersetze den inneren Ausdruck durch das Ergebnis
 
         elif start == -1 and end == -1:
-            #result = math_calc_expression(expr)
-            try:
-                answer1 = None
-                answer2 = None
-                if_condition = False
-
-                if '?' in expr and ':' in expr:
-                    if_condition = True
-                    index_if = expr.find('?')
-                    index_else = expr.find(':')
-
-                    if index_if == -1 or index_else == -1:
-                        return None, None
-
-                    answer1 = expr[index_if + 1:index_else].strip()
-                    answer2 = expr[index_else + 1:].strip()
-                    expr = expr[:index_if].strip()
-
-                    if answer1.isalpha() and answer1 not in keywords_and_operators:
-                        answer1 = f'"{answer1}"'
-                    if answer2.isalpha() and answer2 not in keywords_and_operators:
-                        answer2 = f'"{answer2}"'
-
-                result1 = eval(expr)  
-
-                if if_condition is True:
-                    if result1 is True:
-                        result1 = answer1
-                    elif result1 is False:
-                        result1 = answer2
-
-            except NameError as e:
-                undefined_variable_name = str(e).split("'")[1]
-                result1 = undefined_variable_name
-
-            result = int(result1) if isinstance(result1, bool) else (round(result1, 2) if isinstance(result1, float) else result1)
+            result = math_eval(expr)
+            result = int(result) if isinstance(result, bool) else (round(result, 2) if isinstance(result, float) else result)
 
             print(result)
             logging.info(f"expression_result: {result}")
@@ -930,6 +871,50 @@ def evaluate_expression(expr):
     # Handle exceptions here, you can print an error message or log the exception
         logging.error(f"Fehler bei der Auswertung von Berechnungsausdruecken: {e}", exc_info=True)
         return None
+
+def math_eval (expr):
+    
+    # Basisfall: Wenn der Ausdruck nur aus Zahlen oder Buchstaben besteht, geben Sie ihn einfach zurueck
+    keywords_and_operators = {"if", "else", "or", "not", "not in", "in", "and", '(', ')', '=', 
+                            '!', '!=', '>=', '<=', '>', '<', '&&', '||', '+', '-', '*', '/', '**',
+                            '%', '<<', '>>', '&', '|', '^', '~', '==', '!=', '<>', '?','in', 'not in', 'is', 'is not'}
+    try:
+        answer1 = None
+        answer2 = None
+        if_condition = False
+
+        if '?' in expr and ':' in expr:
+            if_condition = True
+            index_if = expr.find('?')
+            index_else = expr.find(':')
+
+            if index_if == -1 or index_else == -1:
+                return None, None
+
+            answer1 = expr[index_if + 1:index_else].strip()
+            answer2 = expr[index_else + 1:].strip()
+            expr = expr[:index_if].strip()
+
+            if answer1.isalpha() and answer1 not in keywords_and_operators:
+                answer1 = f'"{answer1}"'
+            if answer2.isalpha() and answer2 not in keywords_and_operators:
+                answer2 = f'"{answer2}"'
+
+        result = eval(expr)  
+
+        if if_condition is True:
+            if result is True:
+                result = answer1
+            elif result is False:
+                result = answer2
+        
+        return result
+
+    except Exception as e:
+        # Handle exceptions here, you can print an error message or log the exception
+            logging.error(f"Fehler bei der mathematischen Auswertung von Berechnung: {e}", exc_info=True)
+            return None
+
 
 def save_test_cases_to_html(test_cases):
     fields_test_case = ['FormalExpressionOID', 'QuestionText', 'Answers-Text', 'DataType', 'CodedValue', 'MethodOID', 'ConditionOID']
