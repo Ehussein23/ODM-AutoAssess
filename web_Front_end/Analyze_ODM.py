@@ -10,8 +10,6 @@ import string
 import re
 import logging
 
-from sympy import false
-
 
 def initialize_logging(FileName):
     # Definiere den Dateipfad zum Ordner, in dem das Protokoll gespeichert werden soll
@@ -28,8 +26,7 @@ def initialize_logging(FileName):
         # Konfiguriere das Logging mit dem neuen Dateinamen
         logging.basicConfig(filename=logfile, level=logging.INFO, format='%(asctime)s - %(levelname)s - %(message)s')
         print(logfile) 
-
-    
+ 
 # Funktion zum Erstellen einer PrettyTable
 def create_pretty_table(fields, class_name):
     table = PrettyTable()
@@ -600,15 +597,14 @@ def generate_test_cases(item_defs, code_lists, method_defs, condition_defs, num_
                             # Condition is not met 
                             elif result and result is not None:
                                 test_item['ConditionOID'] = (f"{item_def['ConditionOID']} Condition is not met")
-                                
-                                test_item['Answers-Text'] = ('undefined')
-                                test_item['CodedValue'] = ('undefined')
+                                test_item['Answers-Text'] = ('Condition is not met')
+                                test_item['CodedValue'] = (0)
                             
                             elif result is None:
                                 test_item['ConditionOID'] = (f"{item_def['ConditionOID']} Condition can not be calculated (!..Please check your definition..!)")
                                 
                                 test_item['Answers-Text'] = ('Condition can not be calculated !')
-                                test_item['CodedValue'] = ('-')
+                                test_item['CodedValue'] = (result)
                 test_case.append(test_item)
 
             # Sortiere test_cases entsprechend der originalen Reihenfolge der Item-Definitionen
@@ -759,7 +755,8 @@ def calculate_method_value(Condition_method_def, test_case):
             operand_values.append(matching_value)
 
         print (operand_values)
-        if "undefined" in operand_values or "Insufficient calculation !..Please check your definition..!" in operand_values:
+        if "Condition is not met" in operand_values or "Insufficient calculation !..Please check your definition..!" in operand_values:
+            logging.info(f"ungueltige operand values: {operand_values}")
             logging.error(f"Fehler! Unbeantwortete Frage aufgrund einer nicht erfuellten Bedingung verwendet {e}", exc_info=True)
             return None
         
@@ -810,11 +807,20 @@ def convert_conditional_expression(expression):
 
             before_operator = expression[:index_operator].strip()
             operands_part = expression[index_operator + len(operator):index_question_mark].strip()
-            operands_list= [f'{operand.strip()}' for operand in operands_part if operand.strip()]
+            operands_list= [operand.strip() for operand in operands_part if operand.strip()]
+            converted_operands = []
+            for operand in operands_list:
+                try:
+                    converted_operands.append(int(operand))
+                except ValueError:
+                    try:
+                        converted_operands.append(float(operand))
+                    except ValueError:
+                        converted_operands.append(operand)
             true_part = expression[index_question_mark + 1:index_colon].strip()
             false_part = expression[index_colon + 1:].strip()
 
-            expression =f"{before_operator} in {operands_list} ? {true_part} : {false_part}"
+            expression =f"{before_operator} in {converted_operands} ? {true_part} : {false_part}"
 
         if '! (' in expression or '!(' in expression:
             # Suche nach '!' innerhalb von Klammern und ersetze es durch 'not'
@@ -854,12 +860,10 @@ def evaluate_expression(expr):
         if start != -1 and end != -1:  # Wenn Klammern gefunden wurden
             inner_expr = expr[start + 1:end]  # Extrahiere den Inhalt zwischen den Klammern
             result_inner = math_eval(inner_expr)  # Rekursiver Aufruf fuer den inneren Ausdruck
-            result_inner = int (result_inner) if isinstance(result_inner, bool) else result_inner 
             expr = expr[:start] + str(result_inner) + expr[end + 1:]  # Ersetze den inneren Ausdruck durch das Ergebnis
 
         elif start == -1 and end == -1:
             result = math_eval(expr)
-            result = int(result) if isinstance(result, bool) else (round(result, 2) if isinstance(result, float) else result)
 
             print(result)
             logging.info(f"expression_result: {result}")
@@ -879,9 +883,21 @@ def math_eval (expr):
                             '!', '!=', '>=', '<=', '>', '<', '&&', '||', '+', '-', '*', '/', '**',
                             '%', '<<', '>>', '&', '|', '^', '~', '==', '!=', '<>', '?','in', 'not in', 'is', 'is not'}
     try:
+
+        # Überprüfen, ob der Ausdruck Zahlen enthält
+        contains_numbers = any(char.isdigit() for char in expr)
+
+        if not contains_numbers:
+            # Wenn der Ausdruck keine Zahlen enthält, behandeln Sie die Operanden als Zeichenketten
+            operands = expr.split("==")
+            operands = [operand.strip() for operand in operands]
+            operands = [f"'{operand}'" if operand.strip() != "and" else operand.strip() for operand in operands]
+            expr = " == ".join(operands)
+        
         answer1 = None
         answer2 = None
         if_condition = False
+        
 
         if '?' in expr and ':' in expr:
             if_condition = True
@@ -908,13 +924,18 @@ def math_eval (expr):
             elif result is False:
                 result = answer2
         
-        return result
+        result = int(result) if isinstance(result, bool) else (round(result, 2) if isinstance(result, float) else result)
+
+        if '?' in str(result) and ':' in str(result):
+            return math_eval (result)
+        
+        else:
+            return result
 
     except Exception as e:
         # Handle exceptions here, you can print an error message or log the exception
             logging.error(f"Fehler bei der mathematischen Auswertung von Berechnung: {e}", exc_info=True)
             return None
-
 
 def save_test_cases_to_html(test_cases):
     fields_test_case = ['FormalExpressionOID', 'QuestionText', 'Answers-Text', 'DataType', 'CodedValue', 'MethodOID', 'ConditionOID']
@@ -964,149 +985,6 @@ def save_test_cases_to_html(test_cases):
         # Fehlerbehandlung und Protokollierung von Fehlern
         logging.error(f"Fehler beim Speichern der Testfalltabellen: {e}", exc_info=True)
 
-
-'''
-def erweitere_nicht_numerische_substrings(string):
-    keywords_and_operators = {"if", "else", "or", "not", "not in", "in", "and", '(', ')', '=', 
-                              '!', '!=', '>=', '<=', '>', '<', '&&', '||', '+', '-', '*', '/', '**',
-                                '%', '<<', '>>', '&', '|', '^', '~', '==', '!=', '<>', '?','in', 'not in', 'is', 'is not'}
-    substrings = string.split()
-    for i, substring in enumerate(substrings):
-        if not (substring.isdigit() or (substring.startswith('-') and substring[1:].isdigit())) and substring not in keywords_and_operators:
-            substrings[i] = f'"{substring}"'
-    return ' '.join(substrings)
-
-def math_calc_expression(expr):
-    try:
-        expr = re.findall(r'\S+', expr)
-
-        operands = []
-        operators = []
-
-        for part in expr:
-            if part in ['=', '!', '!=', '>=', '<=', '>', '<', '&&', '||', '+', '-', '*', '/', '**', '%', '<<', '>>', '&', '|', '^', '~', '==', '!=', '<>', '?','in', 'not in', 'is', 'is not', 'OR', 'AND']:
-                operators.append(part)
-            elif part not in ['(', ')', ' ']:
-                if part.isdigit():
-                    operands.append(float(part))
-                else:
-                    operands.append(part)
-        
-        result = operands[0]
-
-        if not operators:
-            print(f"Error: {'keine mathematische Operation'}")
-            logging.info(f"Error: {'keine mathematische Operation'}")
-            return None
-        
-        elif all(operator == 'OR' for operator in operators):
-            # Verodern Sie alle Operanden mit dem OR-Operator
-            bool_operands = [float(operand) != 0.0  for operand in operands]
-            # Verodern Sie alle Operanden mit dem OR-Operator
-            result = any(bool_operands)
-            return int(result)
-        
-        elif all(operator == 'AND' for operator in operators):
-            bool_operands = [float(operand) != 0.0  for operand in operands]
-            # Verodern Sie alle Operanden mit dem OR-Operator
-            result = all(bool_operands)
-            return int(result)
-
-        elif len(operands) <= 1 and len(operators) >= 2:
-            result = 0
-
-        elif any(operator in ['+', '-', '*', '/', '^'] for operator in operators):
-            for operator, operand in zip(operators, operands[1:]):
-                if operator == '+':
-                    result = float(result) + float(operand)
-                elif operator == '-':
-                    result = float(result) - float(operand)
-                elif operator == '*':
-                    result = float(result) * float(operand)
-                elif operator == '/':
-                    # Handle division by zero
-                    result = float(result) / float(operand) if float(operand) != 0 else float('inf')
-                elif operator == '^':
-                    result = float(result) ** float(operand)
-
-        elif any(operator in ['>=', '?', ':', '==', '&&', '||', '>=', '<=', '>', '<', '!=', '!'] for operator in operators):
-            if any(operator in ['>=', '==', '&&', '||', '>=', '<=', '>', '<', '!='] for operator in operators):
-                check = logical_calc_expression(result, operands[1], operators[0])
-                if len(operands) >= 4 and operands[2] is not None and operands[3] is not None:
-                    if check:
-                        result = operands[2]
-                    else:
-                        result = operands[3]
-                else:
-                    result = float(check)
-
-            elif any(operator in ['?', ':'] for operator in operators):
-                if operands[0]:
-                    result = operands[1]
-                else:
-                    result = operands[2]
-
-            elif len(operands) <= 1 and operators[0] == '!':
-                operand_value = float(operands[0])
-                if operand_value == 1:
-                    result = False
-                elif operand_value == 0:
-                    result = True
-                else:
-                    # Handle other cases or raise an exception based on your requirements
-                    logging.error(f"Unexpected value for negation: {operand_value}", exc_info=True)
-                    raise ValueError(f"Unexpected value for negation: {operand_value}")
-                    
-                
-
-        if isinstance(result, float):
-            result = round(result, 2)
-
-        return result
-
-    except Exception as e:
-        # Handle exceptions here, you can print an error message or log the exception
-        logging.error(f"Fehler beim Ausfuehren des Programms: {e}", exc_info=True)
-        return None
-
-def logical_calc_expression(left_operand, right_operand, operator):
-    # Attempt to convert to float, if it fails, handle as strings
-    try: 
-        try:
-            left_operand_float = float(left_operand)
-            right_operand_float = float(right_operand)
-        except ValueError:
-            left_operand_float = left_operand
-            right_operand_float = right_operand
-
-        stack = []
-        if left_operand_float != '-' and right_operand_float != '-':
-            if operator == '==':
-                stack.append(left_operand_float == right_operand_float)
-            elif operator == '!=':
-                stack.append(left_operand_float != right_operand_float)
-            elif operator == '&&' or operator == 'AND':
-                stack.append(bool(left_operand_float) and bool(right_operand_float))
-            elif operator == '||' or operator == 'OR':
-                stack.append(bool(left_operand_float) or bool(right_operand_float))
-            elif operator == '>=':
-                stack.append(left_operand_float >= right_operand_float)
-            elif operator == '<=':
-                stack.append(left_operand_float <= right_operand_float)
-            elif operator == '>':
-                stack.append(left_operand_float > right_operand_float)
-            elif operator == '<':
-                stack.append(left_operand_float < right_operand_float)
-        else:
-            stack[0] = None
-
-        return stack[0]
-    
-    except Exception as e:
-    # Handle exceptions here, you can print an error message or log the exception
-        logging.error(f"Fehler beim Ausfuehren des Programms: {e}", exc_info=True)
-        return None
-'''
 
 # Beispielaufruf
 #xml_file_path = r"C:\Users\elyas\OneDrive - bwstaff\Apps\Downloads\20291_Admission M012 Patient Admission and Nutrition MaAN NCT02962726 .xml"
