@@ -3,6 +3,7 @@ import xml.etree.ElementTree as ET
 from numpy import number
 from prettytable import PrettyTable
 from functools import reduce
+from colorama import Fore, Style
 import os
 import random
 import datetime
