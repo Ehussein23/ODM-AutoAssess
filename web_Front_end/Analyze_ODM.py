@@ -295,7 +295,7 @@ def extract_metadata(xml_file, num_test_cases):
         # ........ Erstellen von PrettyTablen ................................... 
         
         # Erstellen Sie PrettyTables fuer jede Datenkategorie
-        fields_item_defs = ['OID', 'Name', 'DataType', 'Comment', 'Question', 'MeasurementUnitRef', 'RangeChecks', 'FormsOID', 'GroupOID', 'GroupOrderNumber', 'Mandatory', 'CodeListRef', 'MethodOID', 'ConditionOID']
+        fields_item_defs = ['OID', 'Name', 'DataType', 'Question', 'MeasurementUnitRef', 'RangeChecks', 'FormsOID', 'GroupOID', 'Mandatory', 'CodeListRef', 'MethodOID', 'ConditionOID']
         table_item_defs = create_pretty_table(fields_item_defs, 'item-defs-table')
         add_data_to_table(table_item_defs, fields_item_defs, item_defs)
 
@@ -971,6 +971,8 @@ def save_test_cases_to_html(test_cases):
             for i, test_case in enumerate(test_cases, start=1):
                 table_name = f'Test Case {i}'
                 table_test_case = create_pretty_table(fields_test_case, table_name)
+                table_test_case.field_names[table_test_case.field_names.index('FormalExpressionOID')] = 'ItemRoot-OID'
+                table_test_case.field_names[table_test_case.field_names.index('QuestionText')] = 'Question-Text'
                 add_data_to_table(table_test_case, fields_test_case, test_case)
 
                 file.write(f"<h2 class='table-title'>{table_name}</h2>")
