@@ -5,5 +5,5 @@ beforeAll(async () => {
 });
 
 afterAll(async () => {
-  await global.driver.quit();
+  //await global.driver.quit();
 });
