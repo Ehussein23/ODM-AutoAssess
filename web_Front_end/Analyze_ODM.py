@@ -103,9 +103,11 @@ def extract_metadata(xml_file, num_test_cases):
                 'Type': study_event_def.get('Type'),
                 'Forms': [
                     {
+                        'FormOID': form_ref.get('FormOID'),
                         'OrderNumber': form_ref.get('OrderNumber'),
                         'Mandatory': form_ref.get('Mandatory'),
-                        'FormOID': form_ref.get('FormOID')
+                        'CollectionExceptionConditionOID' : form_ref.get('CollectionExceptionConditionOID')
+                        
                     }
                     for form_ref in study_event_def.findall('./odm:FormRef', ns)
                 ]
@@ -243,6 +245,12 @@ def extract_metadata(xml_file, num_test_cases):
                         item_def['MethodOID'] = item_group_ref.get('MethodOID', '-')
                         item_def['ConditionOID'] = item_group_ref.get('CollectionExceptionConditionOID', '-')
         
+        for study_event_info in study_events:
+            for item_def in item_defs:
+                for forms_ref in study_event_info.get('Forms', []):
+                    if forms_ref.get('FormOID') == item_def.get('FormsOID') and forms_ref.get('CollectionExceptionConditionOID') is not None:
+                        item_def['ConditionOID'] = forms_ref.get('CollectionExceptionConditionOID')
+
         # Extrahiere alle ItemOIDs aus allen ItemRefs in allen Gruppen
         all_item_refs = [item_ref for group_info in item_group_defs for item_ref in group_info['ItemRefs']]
         item_oid_order = [item_ref['ItemOID'] for item_ref in all_item_refs]
@@ -275,10 +283,26 @@ def extract_metadata(xml_file, num_test_cases):
                 'OID': condition_def.get('OID'),
                 'Name': condition_def.get('Name'),
                 'Description': condition_def.find('./odm:Description/odm:TranslatedText', ns).text if condition_def.find('./odm:Description/odm:TranslatedText', ns) is not None else '-',
-                'FormalExpression': condition_def.find('./odm:FormalExpression', ns).text if condition_def.find('./odm:FormalExpression', ns) is not None else '-'
+                'FormalExpression': condition_def.find('./odm:FormalExpression', ns).text if condition_def.find('./odm:FormalExpression', ns) is not None else '-',
                 # Fuegen Sie weitere relevante Informationen hinzu
+                'UsedStatus': '-'
             }
             condition_defs.append(condition_info)
+
+        condition_oids = []
+        for item_def in item_defs:
+            condition_oids.append(item_def.get('ConditionOID'))
+
+        for condition_info in condition_defs:
+            if condition_info['OID'] in condition_oids:
+                condition_info['UsedStatus'] = 'Used'
+            elif condition_info['OID'] not in condition_oids:
+                condition_info['UsedStatus'] = 'Unused.!!'
+
+
+
+        # Entfernen Sie mögliche Duplikate und leere Einträge
+        condition_oids = list(filter(None, set(condition_oids)))
 
         # Extrahiere MethodDefs
         method_defs = []
@@ -288,10 +312,21 @@ def extract_metadata(xml_file, num_test_cases):
                 'Name': method_def.get('Name'),
                 'Type': method_def.get('Type'),
                 'Description': method_def.find('./odm:Description/odm:TranslatedText', ns).text if method_def.find('./odm:Description/odm:TranslatedText', ns) is not None else '-',
-                'FormalExpression': method_def.find('./odm:FormalExpression', ns).text if method_def.find('./odm:FormalExpression', ns) is not None else '-'
+                'FormalExpression': method_def.find('./odm:FormalExpression', ns).text if method_def.find('./odm:FormalExpression', ns) is not None else '-',
+                'UsedStatus': '-'
                 # Fuegen Sie weitere relevante Informationen hinzu
             }
             method_defs.append(method_info)
+
+        method_oids = []
+        for item_def in item_defs:
+            method_oids.append(item_def.get('MethodOID'))
+
+        for method_info in method_defs:
+            if method_info['OID'] in method_oids:
+                method_info['UsedStatus'] = 'Used'
+            elif method_info['OID'] not in method_oids:
+                method_info['UsedStatus'] = 'Unused.!!'
 
         # ........ Erstellen von PrettyTablen ................................... 
         
@@ -300,7 +335,7 @@ def extract_metadata(xml_file, num_test_cases):
         table_item_defs = create_pretty_table(fields_item_defs, 'item-defs-table')
         add_data_to_table(table_item_defs, fields_item_defs, item_defs)
 
-        fields_method_defs = ['OID', 'Name', 'Type', 'Description', 'FormalExpression']
+        fields_method_defs = ['OID', 'Name', 'Type', 'Description', 'FormalExpression', 'UsedStatus']
         table_method_defs = create_pretty_table(fields_method_defs, 'method-defs-table')
         add_data_to_table(table_method_defs, fields_method_defs, method_defs)
 
@@ -320,7 +355,7 @@ def extract_metadata(xml_file, num_test_cases):
         table_code_lists = create_pretty_table(fields_code_lists, 'code-lists-table')
         add_data_to_table(table_code_lists, fields_code_lists, code_lists.values())
 
-        fields_condition_defs = ['OID', 'Name', 'Description', 'FormalExpression']
+        fields_condition_defs = ['OID', 'Name', 'Description', 'FormalExpression', 'UsedStatus']
         table_condition_defs = create_pretty_table(fields_condition_defs, 'condition-defs-table')
         add_data_to_table(table_condition_defs, fields_condition_defs, condition_defs)
 
@@ -972,8 +1007,10 @@ def save_test_cases_to_html(test_cases):
             for i, test_case in enumerate(test_cases, start=1):
                 table_name = f'Test Case {i}'
                 table_test_case = create_pretty_table(fields_test_case, table_name)
-                table_test_case.field_names[table_test_case.field_names.index('FormalExpressionOID')] = 'ItemRoot-OID'
+                table_test_case.field_names[table_test_case.field_names.index('FormalExpressionOID')] = 'Item Root-OID'
                 table_test_case.field_names[table_test_case.field_names.index('QuestionText')] = 'Question-Text'
+                table_test_case.field_names[table_test_case.field_names.index('MethodOID')] = 'Method-OID'
+                table_test_case.field_names[table_test_case.field_names.index('ConditionOID')] = 'Condition-OID'
                 add_data_to_table(table_test_case, fields_test_case, test_case)
 
                 file.write(f"<h2 class='table-title'>{table_name}</h2>")
