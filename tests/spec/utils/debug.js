@@ -1,7 +1,7 @@
 const SeleniumTestGenerator = require('./seleniumTestGenerator.js');
 
 const testGenerator = new SeleniumTestGenerator();
-const testCases = testGenerator.extractTestCasesFromHTML('./ODM_testCases_Screener.html');
+const testCases = testGenerator.extractTestCasesFromHTML('./ODM_testCases_Screener_3.html');
 
 /*testCases.forEach(item => {
     item.testItems.forEach(testItem => {

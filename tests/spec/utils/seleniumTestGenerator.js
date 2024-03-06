@@ -106,7 +106,7 @@ class SeleniumTestGenerator {
                 testCaseID: previousTitle.text().trim(),
                 testItems: []
             };
-            
+
             $(table).find('tr').each((index, row) => {
                 const columns = $(row).find('td');
 
@@ -120,8 +120,9 @@ class SeleniumTestGenerator {
                         answersText: $(columns[3]).text(),
                         dataType: $(columns[4]).text(),
                         codedValue: $(columns[5]).text(),
-                        methodOID: $(columns[6]).text(),
-                        conditionOID: $(columns[7]).text()
+                        CodeList: $(columns[6]).text(),
+                        methodOID: $(columns[7]).text(),
+                        conditionOID: $(columns[8]).text()
                     };
         
                     testCase.testItems.push(testItem);
