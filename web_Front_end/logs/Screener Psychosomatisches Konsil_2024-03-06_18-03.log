@@ -1,0 +1,2328 @@
+2024-03-06 18:03:09,807 - INFO - CD.1_expression: ['!', '(', 'I.66', '==', '1', ')']
+2024-03-06 18:03:09,807 - INFO - expression_Value: ! ( 1 == 1 )
+2024-03-06 18:03:09,807 - INFO - evaluate expression: not ( 1 == 1 )
+2024-03-06 18:03:09,808 - INFO - evaluate expression: not 1
+2024-03-06 18:03:09,808 - INFO - expression_result: 0
+2024-03-06 18:03:09,808 - INFO - CD.2_expression: ['!', '(', 'I.68', '>', '0', ')']
+2024-03-06 18:03:09,808 - INFO - expression_Value: ! ( 0 > 0 )
+2024-03-06 18:03:09,808 - INFO - evaluate expression: not ( 0 > 0 )
+2024-03-06 18:03:09,809 - INFO - evaluate expression: not 0
+2024-03-06 18:03:09,809 - INFO - expression_result: 1
+2024-03-06 18:03:09,819 - INFO - CD.3_expression: ['!', '(', 'I.68', '>', '0', ')']
+2024-03-06 18:03:09,819 - INFO - expression_Value: ! ( 0 > 0 )
+2024-03-06 18:03:09,819 - INFO - evaluate expression: not ( 0 > 0 )
+2024-03-06 18:03:09,819 - INFO - evaluate expression: not 0
+2024-03-06 18:03:09,819 - INFO - expression_result: 1
+2024-03-06 18:03:09,819 - INFO - C.26_expression: ['!', '(', 'F.16-IG.16-I.57', '>=', '70', ')']
+2024-03-06 18:03:09,820 - INFO - expression_Value: ! ( 53 >= 70 )
+2024-03-06 18:03:09,820 - INFO - evaluate expression: not ( 53 >= 70 )
+2024-03-06 18:03:09,820 - INFO - evaluate expression: not 0
+2024-03-06 18:03:09,820 - INFO - expression_result: 1
+2024-03-06 18:03:09,820 - INFO - C.26_expression: ['!', '(', 'F.16-IG.16-I.57', '>=', '70', ')']
+2024-03-06 18:03:09,820 - INFO - expression_Value: ! ( 53 >= 70 )
+2024-03-06 18:03:09,820 - INFO - evaluate expression: not ( 53 >= 70 )
+2024-03-06 18:03:09,821 - INFO - evaluate expression: not 0
+2024-03-06 18:03:09,821 - INFO - expression_result: 1
+2024-03-06 18:03:09,821 - INFO - C.26_expression: ['!', '(', 'F.16-IG.16-I.57', '>=', '70', ')']
+2024-03-06 18:03:09,821 - INFO - expression_Value: ! ( 53 >= 70 )
+2024-03-06 18:03:09,821 - INFO - evaluate expression: not ( 53 >= 70 )
+2024-03-06 18:03:09,821 - INFO - evaluate expression: not 0
+2024-03-06 18:03:09,821 - INFO - expression_result: 1
+2024-03-06 18:03:09,822 - INFO - C.26_expression: ['!', '(', 'F.16-IG.16-I.57', '>=', '70', ')']
+2024-03-06 18:03:09,822 - INFO - expression_Value: ! ( 53 >= 70 )
+2024-03-06 18:03:09,822 - INFO - evaluate expression: not ( 53 >= 70 )
+2024-03-06 18:03:09,822 - INFO - evaluate expression: not 0
+2024-03-06 18:03:09,822 - INFO - expression_result: 1
+2024-03-06 18:03:09,822 - INFO - C.26_expression: ['!', '(', 'F.16-IG.16-I.57', '>=', '70', ')']
+2024-03-06 18:03:09,822 - INFO - expression_Value: ! ( 53 >= 70 )
+2024-03-06 18:03:09,822 - INFO - evaluate expression: not ( 53 >= 70 )
+2024-03-06 18:03:09,823 - INFO - evaluate expression: not 0
+2024-03-06 18:03:09,823 - INFO - expression_result: 1
+2024-03-06 18:03:09,823 - INFO - C.26_expression: ['!', '(', 'F.16-IG.16-I.57', '>=', '70', ')']
+2024-03-06 18:03:09,823 - INFO - expression_Value: ! ( 53 >= 70 )
+2024-03-06 18:03:09,823 - INFO - evaluate expression: not ( 53 >= 70 )
+2024-03-06 18:03:09,823 - INFO - evaluate expression: not 0
+2024-03-06 18:03:09,823 - INFO - expression_result: 1
+2024-03-06 18:03:09,823 - INFO - C.26_expression: ['!', '(', 'F.16-IG.16-I.57', '>=', '70', ')']
+2024-03-06 18:03:09,824 - INFO - expression_Value: ! ( 53 >= 70 )
+2024-03-06 18:03:09,824 - INFO - evaluate expression: not ( 53 >= 70 )
+2024-03-06 18:03:09,824 - INFO - evaluate expression: not 0
+2024-03-06 18:03:09,824 - INFO - expression_result: 1
+2024-03-06 18:03:09,824 - INFO - C.26_expression: ['!', '(', 'F.16-IG.16-I.57', '>=', '70', ')']
+2024-03-06 18:03:09,824 - INFO - expression_Value: ! ( 53 >= 70 )
+2024-03-06 18:03:09,824 - INFO - evaluate expression: not ( 53 >= 70 )
+2024-03-06 18:03:09,824 - INFO - evaluate expression: not 0
+2024-03-06 18:03:09,824 - INFO - expression_result: 1
+2024-03-06 18:03:09,824 - INFO - M.40_expression: ['(', 'F.16-IG.16-I.54', '+', 'F.16-IG.16-I.55', ')', '>=', '3', '?', '1', ':', '0']
+2024-03-06 18:03:09,824 - INFO - expression_Value: ( 2 + 1 ) >= 3 ? 1 : 0
+2024-03-06 18:03:09,825 - INFO - evaluate expression: ( 2 + 1 ) >= 3 ? 1 : 0
+2024-03-06 18:03:09,825 - INFO - evaluate expression: 3 >= 3 ? 1 : 0
+2024-03-06 18:03:09,825 - INFO - expression_result: 1
+2024-03-06 18:03:09,826 - INFO - M.41_expression: ['(', 'F.17-IG.17-I.58', '+', 'F.17-IG.17-I.59', ')', '>=', '3', '?', '1', ':', '0']
+2024-03-06 18:03:09,826 - INFO - expression_Value: ( 0 + 0 ) >= 3 ? 1 : 0
+2024-03-06 18:03:09,826 - INFO - evaluate expression: ( 0 + 0 ) >= 3 ? 1 : 0
+2024-03-06 18:03:09,826 - INFO - evaluate expression: 0 >= 3 ? 1 : 0
+2024-03-06 18:03:09,826 - INFO - expression_result: 0
+2024-03-06 18:03:09,826 - INFO - M.42_expression: ['(', 'F.17-IG.17-I.60', '+', 'F.17-IG.17-I.61', ')', '>=', '3', '?', '1', ':', '0']
+2024-03-06 18:03:09,827 - INFO - expression_Value: ( 0 + 1 ) >= 3 ? 1 : 0
+2024-03-06 18:03:09,827 - INFO - evaluate expression: ( 0 + 1 ) >= 3 ? 1 : 0
+2024-03-06 18:03:09,827 - INFO - evaluate expression: 1 >= 3 ? 1 : 0
+2024-03-06 18:03:09,827 - INFO - expression_result: 0
+2024-03-06 18:03:09,827 - INFO - M.43_expression: ['F.18-IG.18-I.62', '>=', '7', '?', '1', ':', '0']
+2024-03-06 18:03:09,827 - INFO - expression_Value: 0 >= 7 ? 1 : 0
+2024-03-06 18:03:09,827 - INFO - evaluate expression: 0 >= 7 ? 1 : 0
+2024-03-06 18:03:09,828 - INFO - expression_result: 0
+2024-03-06 18:03:09,828 - INFO - M.47_expression: ['F.16-IG.16-I.56', '==', '1', '?', '(', '(', 'F.23-IG.23-I.68', '==', '0', '?', 'F.23-IG.23-I.68', ':', '(', 'F.23-IG.23-I.68', '+', 'F.23-IG.23-I.69', '+', 'F.23-IG.23-I.70', ')', ')', '>=', '4', '?', '1', ':', '0', ')', ':', '(', '(', 'F.23-IG.23-I.68', '==', '0', '?', 'F.23-IG.23-I.68', ':', '(', 'F.23-IG.23-I.68', '+', 'F.23-IG.23-I.69', '+', 'F.23-IG.23-I.70', ')', ')', '>=', '3', '?', '1', ':', '0', ')']
+2024-03-06 18:03:09,828 - INFO - expression_Value: 1 == 1 ? ( ( 0 == 0 ? 0 : ( 0 + 0 + 0 ) ) >= 4 ? 1 : 0 ) : ( ( 0 == 0 ? 0 : ( 0 + 0 + 0 ) ) >= 3 ? 1 : 0 )
+2024-03-06 18:03:09,828 - INFO - evaluate expression: 1 == 1 ? ( ( 0 == 0 ? 0 : ( 0 + 0 + 0 ) ) >= 4 ? 1 : 0 ) : ( ( 0 == 0 ? 0 : ( 0 + 0 + 0 ) ) >= 3 ? 1 : 0 )
+2024-03-06 18:03:09,829 - INFO - evaluate expression: 1 == 1 ? ( ( 0 == 0 ? 0 : ( 0 + 0 + 0 ) ) >= 4 ? 1 : 0 ) : ( ( 0 == 0 ? 0 : 0 ) >= 3 ? 1 : 0 )
+2024-03-06 18:03:09,829 - INFO - evaluate expression: 1 == 1 ? ( ( 0 == 0 ? 0 : ( 0 + 0 + 0 ) ) >= 4 ? 1 : 0 ) : ( 0 >= 3 ? 1 : 0 )
+2024-03-06 18:03:09,829 - INFO - evaluate expression: 1 == 1 ? ( ( 0 == 0 ? 0 : ( 0 + 0 + 0 ) ) >= 4 ? 1 : 0 ) : 0
+2024-03-06 18:03:09,829 - INFO - evaluate expression: 1 == 1 ? ( ( 0 == 0 ? 0 : 0 ) >= 4 ? 1 : 0 ) : 0
+2024-03-06 18:03:09,829 - INFO - evaluate expression: 1 == 1 ? ( 0 >= 4 ? 1 : 0 ) : 0
+2024-03-06 18:03:09,830 - INFO - evaluate expression: 1 == 1 ? 0 : 0
+2024-03-06 18:03:09,830 - INFO - expression_result: 0
+2024-03-06 18:03:09,830 - INFO - M.44_expression: ['F.24-IG.24-I.71', '>=', '5', '?', '1', ':', '0']
+2024-03-06 18:03:09,830 - INFO - expression_Value: 0 >= 5 ? 1 : 0
+2024-03-06 18:03:09,830 - INFO - evaluate expression: 0 >= 5 ? 1 : 0
+2024-03-06 18:03:09,830 - INFO - expression_result: 0
+2024-03-06 18:03:09,831 - INFO - M.45_expression: ['F.16-IG.16-I.57', '<', '70', '?', '0', ':', '(', 'F.25-IG.25-I.72', '+', 'F.25-IG.25-I.73', '+', 'F.25-IG.25-I.74', '+', 'F.25-IG.25-I.75', '+', 'F.25-IG.25-I.76', '+', 'F.25-IG.25-I.77', '+', 'F.25-IG.25-I.78', ')', '>=', '5', '?', '0', ':', '1']
+2024-03-06 18:03:09,831 - INFO - expression_Value: 53 < 70 ? 0 : ( 0 + 0 + 0 + 0 + 0 + 0 + 0 ) >= 5 ? 0 : 1
+2024-03-06 18:03:09,831 - INFO - evaluate expression: 53 < 70 ? 0 : ( 0 + 0 + 0 + 0 + 0 + 0 + 0 ) >= 5 ? 0 : 1
+2024-03-06 18:03:09,831 - INFO - evaluate expression: 53 < 70 ? 0 : 0 >= 5 ? 0 : 1
+2024-03-06 18:03:09,831 - INFO - expression_result: 0
+2024-03-06 18:03:09,831 - INFO - M.39_expression: ['1', 'in', 'I.95', 'I.96', 'I.97', 'I.112', 'I.113', 'I.114', 'I.115', '?', '1', ':', '0']
+2024-03-06 18:03:09,831 - INFO - expression_Value: 1 in 1 0 0 0 0 0 0 ? 1 : 0
+2024-03-06 18:03:09,832 - INFO - evaluate expression: 1 in [1, 0, 0, 0, 0, 0, 0] ? 1 : 0
+2024-03-06 18:03:09,832 - INFO - expression_result: 1
+2024-03-06 18:03:09,832 - INFO - M.25_expression: ['IG.35-I.90', '>=', '1', '?', 'auffällig', ':', 'nicht', 'auffällig']
+2024-03-06 18:03:09,832 - INFO - expression_Value: 1 >= 1 ? auffällig : nicht auffällig
+2024-03-06 18:03:09,832 - INFO - evaluate expression: 1 >= 1 ? auffällig : nicht auffällig
+2024-03-06 18:03:09,832 - INFO - expression_result: "auffällig"
+2024-03-06 18:03:09,833 - INFO - CD.6_expression: ['!', '(', 'IG.35-I.95', '==', '1', ')']
+2024-03-06 18:03:09,833 - INFO - expression_Value: ! ( 1 == 1 )
+2024-03-06 18:03:09,833 - INFO - evaluate expression: not ( 1 == 1 )
+2024-03-06 18:03:09,833 - INFO - evaluate expression: not 1
+2024-03-06 18:03:09,833 - INFO - expression_result: 0
+2024-03-06 18:03:09,833 - INFO - M.16_expression: ['IG.35-I.95', '>=', '1', '?', 'Ja', ':', 'Nein']
+2024-03-06 18:03:09,833 - INFO - expression_Value: 1 >= 1 ? Ja : Nein
+2024-03-06 18:03:09,833 - INFO - evaluate expression: 1 >= 1 ? Ja : Nein
+2024-03-06 18:03:09,834 - INFO - expression_result: "Ja"
+2024-03-06 18:03:09,834 - INFO - CD.7_expression: ['!', '(', 'IG.35-I.96', '==', '1', ')']
+2024-03-06 18:03:09,834 - INFO - expression_Value: ! ( 0 == 1 )
+2024-03-06 18:03:09,834 - INFO - evaluate expression: not ( 0 == 1 )
+2024-03-06 18:03:09,834 - INFO - evaluate expression: not 0
+2024-03-06 18:03:09,834 - INFO - expression_result: 1
+2024-03-06 18:03:09,834 - INFO - CD.8_expression: ['!', '(', 'IG.35-I.97', '==', '1', ')']
+2024-03-06 18:03:09,835 - INFO - expression_Value: ! ( 0 == 1 )
+2024-03-06 18:03:09,835 - INFO - evaluate expression: not ( 0 == 1 )
+2024-03-06 18:03:09,835 - INFO - evaluate expression: not 0
+2024-03-06 18:03:09,835 - INFO - expression_result: 1
+2024-03-06 18:03:09,835 - INFO - CD.9_expression: ['!', '(', 'IG.35-I.112', '==', '1', ')']
+2024-03-06 18:03:09,835 - INFO - expression_Value: ! ( 0 == 1 )
+2024-03-06 18:03:09,835 - INFO - evaluate expression: not ( 0 == 1 )
+2024-03-06 18:03:09,836 - INFO - evaluate expression: not 0
+2024-03-06 18:03:09,836 - INFO - expression_result: 1
+2024-03-06 18:03:09,836 - INFO - CD.10_expression: ['!', '(', 'IG.35-I.113', '==', '1', ')']
+2024-03-06 18:03:09,836 - INFO - expression_Value: ! ( 0 == 1 )
+2024-03-06 18:03:09,836 - INFO - evaluate expression: not ( 0 == 1 )
+2024-03-06 18:03:09,836 - INFO - evaluate expression: not 0
+2024-03-06 18:03:09,836 - INFO - expression_result: 1
+2024-03-06 18:03:09,836 - INFO - CD.12_expression: ['!', '(', 'IG.35-I.114', '==', '1', ')']
+2024-03-06 18:03:09,836 - INFO - expression_Value: ! ( 0 == 1 )
+2024-03-06 18:03:09,837 - INFO - evaluate expression: not ( 0 == 1 )
+2024-03-06 18:03:09,837 - INFO - evaluate expression: not 0
+2024-03-06 18:03:09,837 - INFO - expression_result: 1
+2024-03-06 18:03:09,837 - INFO - CD.13_expression: ['!', '(', 'IG.35-I.115', '==', '1', ')']
+2024-03-06 18:03:09,837 - INFO - expression_Value: ! ( 0 == 1 )
+2024-03-06 18:03:09,837 - INFO - evaluate expression: not ( 0 == 1 )
+2024-03-06 18:03:09,837 - INFO - evaluate expression: not 0
+2024-03-06 18:03:09,837 - INFO - expression_result: 1
+2024-03-06 18:03:09,838 - INFO - C.16_expression: ['!', '(', 'IG.35-I.90', '==', '1', ')']
+2024-03-06 18:03:09,838 - INFO - expression_Value: ! ( 1 == 1 )
+2024-03-06 18:03:09,838 - INFO - evaluate expression: not ( 1 == 1 )
+2024-03-06 18:03:09,838 - INFO - evaluate expression: not 1
+2024-03-06 18:03:09,838 - INFO - expression_result: 0
+2024-03-06 18:03:09,838 - INFO - M.28_expression: ['IG.35-I.90', '<', '1', 'OR', 'IG.32-I.100', '<', '1', '?', 'Aktuell', 'besteht', 'kein', 'Bedarf', 'für', 'ein', 'Psychosomatisches', 'Konsil.', ':', 'Bitte', 'melden', 'Sie', 'ein', 'Psychosomatisches', 'Konsil', 'an.']
+2024-03-06 18:03:09,839 - INFO - expression_Value: 1 < 1 OR 0 < 1 ? Aktuell besteht kein Bedarf für ein Psychosomatisches Konsil. : Bitte melden Sie ein Psychosomatisches Konsil an.
+2024-03-06 18:03:09,839 - INFO - evaluate expression: 1 < 1 or 0 < 1 ? Aktuell besteht kein Bedarf für ein Psychosomatisches Konsil. : Bitte melden Sie ein Psychosomatisches Konsil an.
+2024-03-06 18:03:09,839 - INFO - expression_result: Aktuell besteht kein Bedarf für ein Psychosomatisches Konsil.
+2024-03-06 18:03:09,839 - INFO - M.50_expression: ['F.16-IG.16-I.50', '>=', '3', '?', '1', ':', '0']
+2024-03-06 18:03:09,839 - INFO - expression_Value: 1 >= 3 ? 1 : 0
+2024-03-06 18:03:09,840 - INFO - evaluate expression: 1 >= 3 ? 1 : 0
+2024-03-06 18:03:09,840 - INFO - expression_result: 0
+2024-03-06 18:03:09,840 - INFO - M.37_expression: ['1', 'in', 'I.119', 'F.27-IG.34-I.80', 'F.27-IG.34-I.81', 'F.27-IG.34-I.82', 'F.27-IG.34-I.83', 'F.27-IG.34-I.84', 'F.27-IG.34-I.102', 'F.27-IG.34-I.103', '?', '1', ':', '0']
+2024-03-06 18:03:09,840 - INFO - expression_Value: 1 in 0 1 0 0 0 1 1 0 ? 1 : 0
+2024-03-06 18:03:09,840 - INFO - evaluate expression: 1 in [0, 1, 0, 0, 0, 1, 1, 0] ? 1 : 0
+2024-03-06 18:03:09,840 - INFO - expression_result: 1
+2024-03-06 18:03:09,840 - INFO - M.48_expression: ['IG.36-I.117', '>=', '1', '?', 'auffällig', ':', 'nicht', 'auffällig']
+2024-03-06 18:03:09,841 - INFO - expression_Value: 1 >= 1 ? auffällig : nicht auffällig
+2024-03-06 18:03:09,841 - INFO - evaluate expression: 1 >= 1 ? auffällig : nicht auffällig
+2024-03-06 18:03:09,841 - INFO - expression_result: "auffällig"
+2024-03-06 18:03:09,841 - INFO - C.24_expression: ['!', '(', 'F.16-IG.16-I.50', '==', '3', ')']
+2024-03-06 18:03:09,841 - INFO - expression_Value: ! ( 1 == 3 )
+2024-03-06 18:03:09,841 - INFO - evaluate expression: not ( 1 == 3 )
+2024-03-06 18:03:09,841 - INFO - evaluate expression: not 0
+2024-03-06 18:03:09,842 - INFO - expression_result: 1
+2024-03-06 18:03:09,842 - INFO - CD.15_expression: ['!', '(', 'F.16-IG.16-I.50', '==', '4', ')']
+2024-03-06 18:03:09,842 - INFO - expression_Value: ! ( 1 == 4 )
+2024-03-06 18:03:09,842 - INFO - evaluate expression: not ( 1 == 4 )
+2024-03-06 18:03:09,842 - INFO - evaluate expression: not 0
+2024-03-06 18:03:09,843 - INFO - expression_result: 1
+2024-03-06 18:03:09,843 - INFO - C.17_expression: ['!', '(', 'F.27-IG.34-I.80', '==', '1', ')']
+2024-03-06 18:03:09,843 - INFO - expression_Value: ! ( 1 == 1 )
+2024-03-06 18:03:09,843 - INFO - evaluate expression: not ( 1 == 1 )
+2024-03-06 18:03:09,843 - INFO - evaluate expression: not 1
+2024-03-06 18:03:09,843 - INFO - expression_result: 0
+2024-03-06 18:03:09,844 - INFO - M.30_expression: ['F.27-IG.34-I.80', '>=', '1', '?', 'Ja', ':', 'Nein']
+2024-03-06 18:03:09,844 - INFO - expression_Value: 1 >= 1 ? Ja : Nein
+2024-03-06 18:03:09,844 - INFO - evaluate expression: 1 >= 1 ? Ja : Nein
+2024-03-06 18:03:09,844 - INFO - expression_result: "Ja"
+2024-03-06 18:03:09,844 - INFO - C.18_expression: ['!', '(', 'F.27-IG.34-I.81', '==', '1', ')']
+2024-03-06 18:03:09,844 - INFO - expression_Value: ! ( 0 == 1 )
+2024-03-06 18:03:09,845 - INFO - evaluate expression: not ( 0 == 1 )
+2024-03-06 18:03:09,845 - INFO - evaluate expression: not 0
+2024-03-06 18:03:09,845 - INFO - expression_result: 1
+2024-03-06 18:03:09,845 - INFO - C.19_expression: ['!', '(', 'F.27-IG.34-I.82', '==', '1', ')']
+2024-03-06 18:03:09,845 - INFO - expression_Value: ! ( 0 == 1 )
+2024-03-06 18:03:09,845 - INFO - evaluate expression: not ( 0 == 1 )
+2024-03-06 18:03:09,846 - INFO - evaluate expression: not 0
+2024-03-06 18:03:09,846 - INFO - expression_result: 1
+2024-03-06 18:03:09,846 - INFO - C.20_expression: ['!', '(', 'F.27-IG.34-I.83', '==', '1', ')']
+2024-03-06 18:03:09,846 - INFO - expression_Value: ! ( 0 == 1 )
+2024-03-06 18:03:09,846 - INFO - evaluate expression: not ( 0 == 1 )
+2024-03-06 18:03:09,846 - INFO - evaluate expression: not 0
+2024-03-06 18:03:09,846 - INFO - expression_result: 1
+2024-03-06 18:03:09,846 - INFO - C.21_expression: ['!', '(', 'F.27-IG.34-I.84', '==', '1', ')']
+2024-03-06 18:03:09,847 - INFO - expression_Value: ! ( 1 == 1 )
+2024-03-06 18:03:09,847 - INFO - evaluate expression: not ( 1 == 1 )
+2024-03-06 18:03:09,847 - INFO - evaluate expression: not 1
+2024-03-06 18:03:09,847 - INFO - expression_result: 0
+2024-03-06 18:03:09,847 - INFO - M.34_expression: ['F.27-IG.34-I.84', '>=', '1', '?', 'Ja', ':', 'Nein']
+2024-03-06 18:03:09,847 - INFO - expression_Value: 1 >= 1 ? Ja : Nein
+2024-03-06 18:03:09,847 - INFO - evaluate expression: 1 >= 1 ? Ja : Nein
+2024-03-06 18:03:09,848 - INFO - expression_result: "Ja"
+2024-03-06 18:03:09,848 - INFO - C.22_expression: ['!', '(', 'F.27-IG.34-I.102', '==', '1', ')']
+2024-03-06 18:03:09,848 - INFO - expression_Value: ! ( 1 == 1 )
+2024-03-06 18:03:09,848 - INFO - evaluate expression: not ( 1 == 1 )
+2024-03-06 18:03:09,848 - INFO - evaluate expression: not 1
+2024-03-06 18:03:09,848 - INFO - expression_result: 0
+2024-03-06 18:03:09,848 - INFO - M.35_expression: ['F.27-IG.34-I.102', '>=', '1', '?', 'Ja', ':', 'Nein']
+2024-03-06 18:03:09,849 - INFO - expression_Value: 1 >= 1 ? Ja : Nein
+2024-03-06 18:03:09,849 - INFO - evaluate expression: 1 >= 1 ? Ja : Nein
+2024-03-06 18:03:09,849 - INFO - expression_result: "Ja"
+2024-03-06 18:03:09,849 - INFO - C.23_expression: ['!', '(', 'F.27-IG.34-I.103', '==', '1', ')']
+2024-03-06 18:03:09,849 - INFO - expression_Value: ! ( 0 == 1 )
+2024-03-06 18:03:09,849 - INFO - evaluate expression: not ( 0 == 1 )
+2024-03-06 18:03:09,849 - INFO - evaluate expression: not 0
+2024-03-06 18:03:09,850 - INFO - expression_result: 1
+2024-03-06 18:03:09,850 - INFO - M.49_expression: ['IG.36-I.117', '>=', '1', '?', 'Bitte', 'den', 'Sozialdienst', 'kontaktieren.', ':', 'Eine', 'Kontaktaufnahme', 'mit', 'dem', 'Sozialdienst', 'ist', 'nicht', 'notwendig.']
+2024-03-06 18:03:09,850 - INFO - expression_Value: 1 >= 1 ? Bitte den Sozialdienst kontaktieren. : Eine Kontaktaufnahme mit dem Sozialdienst ist nicht notwendig.
+2024-03-06 18:03:09,850 - INFO - evaluate expression: 1 >= 1 ? Bitte den Sozialdienst kontaktieren. : Eine Kontaktaufnahme mit dem Sozialdienst ist nicht notwendig.
+2024-03-06 18:03:09,850 - INFO - expression_result: Bitte den Sozialdienst kontaktieren.
+2024-03-06 18:03:09,851 - INFO - CD.1_expression: ['!', '(', 'I.66', '==', '1', ')']
+2024-03-06 18:03:09,851 - INFO - expression_Value: ! ( 1 == 1 )
+2024-03-06 18:03:09,851 - INFO - evaluate expression: not ( 1 == 1 )
+2024-03-06 18:03:09,851 - INFO - evaluate expression: not 1
+2024-03-06 18:03:09,851 - INFO - expression_result: 0
+2024-03-06 18:03:09,851 - INFO - CD.2_expression: ['!', '(', 'I.68', '>', '0', ')']
+2024-03-06 18:03:09,851 - INFO - expression_Value: ! ( 0 > 0 )
+2024-03-06 18:03:09,851 - INFO - evaluate expression: not ( 0 > 0 )
+2024-03-06 18:03:09,852 - INFO - evaluate expression: not 0
+2024-03-06 18:03:09,852 - INFO - expression_result: 1
+2024-03-06 18:03:09,852 - INFO - CD.3_expression: ['!', '(', 'I.68', '>', '0', ')']
+2024-03-06 18:03:09,852 - INFO - expression_Value: ! ( 0 > 0 )
+2024-03-06 18:03:09,852 - INFO - evaluate expression: not ( 0 > 0 )
+2024-03-06 18:03:09,852 - INFO - evaluate expression: not 0
+2024-03-06 18:03:09,852 - INFO - expression_result: 1
+2024-03-06 18:03:09,852 - INFO - C.26_expression: ['!', '(', 'F.16-IG.16-I.57', '>=', '70', ')']
+2024-03-06 18:03:09,852 - INFO - expression_Value: ! ( 75 >= 70 )
+2024-03-06 18:03:09,852 - INFO - evaluate expression: not ( 75 >= 70 )
+2024-03-06 18:03:09,852 - INFO - evaluate expression: not 1
+2024-03-06 18:03:09,852 - INFO - expression_result: 0
+2024-03-06 18:03:09,853 - INFO - C.26_expression: ['!', '(', 'F.16-IG.16-I.57', '>=', '70', ')']
+2024-03-06 18:03:09,853 - INFO - expression_Value: ! ( 75 >= 70 )
+2024-03-06 18:03:09,853 - INFO - evaluate expression: not ( 75 >= 70 )
+2024-03-06 18:03:09,853 - INFO - evaluate expression: not 1
+2024-03-06 18:03:09,853 - INFO - expression_result: 0
+2024-03-06 18:03:09,853 - INFO - C.26_expression: ['!', '(', 'F.16-IG.16-I.57', '>=', '70', ')']
+2024-03-06 18:03:09,853 - INFO - expression_Value: ! ( 75 >= 70 )
+2024-03-06 18:03:09,854 - INFO - evaluate expression: not ( 75 >= 70 )
+2024-03-06 18:03:09,854 - INFO - evaluate expression: not 1
+2024-03-06 18:03:09,854 - INFO - expression_result: 0
+2024-03-06 18:03:09,854 - INFO - C.26_expression: ['!', '(', 'F.16-IG.16-I.57', '>=', '70', ')']
+2024-03-06 18:03:09,854 - INFO - expression_Value: ! ( 75 >= 70 )
+2024-03-06 18:03:09,854 - INFO - evaluate expression: not ( 75 >= 70 )
+2024-03-06 18:03:09,854 - INFO - evaluate expression: not 1
+2024-03-06 18:03:09,854 - INFO - expression_result: 0
+2024-03-06 18:03:09,855 - INFO - C.26_expression: ['!', '(', 'F.16-IG.16-I.57', '>=', '70', ')']
+2024-03-06 18:03:09,855 - INFO - expression_Value: ! ( 75 >= 70 )
+2024-03-06 18:03:09,855 - INFO - evaluate expression: not ( 75 >= 70 )
+2024-03-06 18:03:09,855 - INFO - evaluate expression: not 1
+2024-03-06 18:03:09,856 - INFO - expression_result: 0
+2024-03-06 18:03:09,856 - INFO - C.26_expression: ['!', '(', 'F.16-IG.16-I.57', '>=', '70', ')']
+2024-03-06 18:03:09,856 - INFO - expression_Value: ! ( 75 >= 70 )
+2024-03-06 18:03:09,856 - INFO - evaluate expression: not ( 75 >= 70 )
+2024-03-06 18:03:09,856 - INFO - evaluate expression: not 1
+2024-03-06 18:03:09,856 - INFO - expression_result: 0
+2024-03-06 18:03:09,856 - INFO - C.26_expression: ['!', '(', 'F.16-IG.16-I.57', '>=', '70', ')']
+2024-03-06 18:03:09,856 - INFO - expression_Value: ! ( 75 >= 70 )
+2024-03-06 18:03:09,857 - INFO - evaluate expression: not ( 75 >= 70 )
+2024-03-06 18:03:09,857 - INFO - evaluate expression: not 1
+2024-03-06 18:03:09,857 - INFO - expression_result: 0
+2024-03-06 18:03:09,857 - INFO - C.26_expression: ['!', '(', 'F.16-IG.16-I.57', '>=', '70', ')']
+2024-03-06 18:03:09,857 - INFO - expression_Value: ! ( 75 >= 70 )
+2024-03-06 18:03:09,857 - INFO - evaluate expression: not ( 75 >= 70 )
+2024-03-06 18:03:09,857 - INFO - evaluate expression: not 1
+2024-03-06 18:03:09,857 - INFO - expression_result: 0
+2024-03-06 18:03:09,858 - INFO - M.40_expression: ['(', 'F.16-IG.16-I.54', '+', 'F.16-IG.16-I.55', ')', '>=', '3', '?', '1', ':', '0']
+2024-03-06 18:03:09,858 - INFO - expression_Value: ( 1 + 0 ) >= 3 ? 1 : 0
+2024-03-06 18:03:09,858 - INFO - evaluate expression: ( 1 + 0 ) >= 3 ? 1 : 0
+2024-03-06 18:03:09,858 - INFO - evaluate expression: 1 >= 3 ? 1 : 0
+2024-03-06 18:03:09,858 - INFO - expression_result: 0
+2024-03-06 18:03:09,858 - INFO - M.41_expression: ['(', 'F.17-IG.17-I.58', '+', 'F.17-IG.17-I.59', ')', '>=', '3', '?', '1', ':', '0']
+2024-03-06 18:03:09,859 - INFO - expression_Value: ( 3 + 0 ) >= 3 ? 1 : 0
+2024-03-06 18:03:09,859 - INFO - evaluate expression: ( 3 + 0 ) >= 3 ? 1 : 0
+2024-03-06 18:03:09,859 - INFO - evaluate expression: 3 >= 3 ? 1 : 0
+2024-03-06 18:03:09,859 - INFO - expression_result: 1
+2024-03-06 18:03:09,859 - INFO - M.42_expression: ['(', 'F.17-IG.17-I.60', '+', 'F.17-IG.17-I.61', ')', '>=', '3', '?', '1', ':', '0']
+2024-03-06 18:03:09,860 - INFO - expression_Value: ( 2 + 1 ) >= 3 ? 1 : 0
+2024-03-06 18:03:09,860 - INFO - evaluate expression: ( 2 + 1 ) >= 3 ? 1 : 0
+2024-03-06 18:03:09,860 - INFO - evaluate expression: 3 >= 3 ? 1 : 0
+2024-03-06 18:03:09,860 - INFO - expression_result: 1
+2024-03-06 18:03:09,860 - INFO - M.43_expression: ['F.18-IG.18-I.62', '>=', '7', '?', '1', ':', '0']
+2024-03-06 18:03:09,860 - INFO - expression_Value: 1 >= 7 ? 1 : 0
+2024-03-06 18:03:09,861 - INFO - evaluate expression: 1 >= 7 ? 1 : 0
+2024-03-06 18:03:09,861 - INFO - expression_result: 0
+2024-03-06 18:03:09,861 - INFO - M.47_expression: ['F.16-IG.16-I.56', '==', '1', '?', '(', '(', 'F.23-IG.23-I.68', '==', '0', '?', 'F.23-IG.23-I.68', ':', '(', 'F.23-IG.23-I.68', '+', 'F.23-IG.23-I.69', '+', 'F.23-IG.23-I.70', ')', ')', '>=', '4', '?', '1', ':', '0', ')', ':', '(', '(', 'F.23-IG.23-I.68', '==', '0', '?', 'F.23-IG.23-I.68', ':', '(', 'F.23-IG.23-I.68', '+', 'F.23-IG.23-I.69', '+', 'F.23-IG.23-I.70', ')', ')', '>=', '3', '?', '1', ':', '0', ')']
+2024-03-06 18:03:09,862 - INFO - expression_Value: 2 == 1 ? ( ( 0 == 0 ? 0 : ( 0 + 0 + 0 ) ) >= 4 ? 1 : 0 ) : ( ( 0 == 0 ? 0 : ( 0 + 0 + 0 ) ) >= 3 ? 1 : 0 )
+2024-03-06 18:03:09,862 - INFO - evaluate expression: 2 == 1 ? ( ( 0 == 0 ? 0 : ( 0 + 0 + 0 ) ) >= 4 ? 1 : 0 ) : ( ( 0 == 0 ? 0 : ( 0 + 0 + 0 ) ) >= 3 ? 1 : 0 )
+2024-03-06 18:03:09,862 - INFO - evaluate expression: 2 == 1 ? ( ( 0 == 0 ? 0 : ( 0 + 0 + 0 ) ) >= 4 ? 1 : 0 ) : ( ( 0 == 0 ? 0 : 0 ) >= 3 ? 1 : 0 )
+2024-03-06 18:03:09,862 - INFO - evaluate expression: 2 == 1 ? ( ( 0 == 0 ? 0 : ( 0 + 0 + 0 ) ) >= 4 ? 1 : 0 ) : ( 0 >= 3 ? 1 : 0 )
+2024-03-06 18:03:09,862 - INFO - evaluate expression: 2 == 1 ? ( ( 0 == 0 ? 0 : ( 0 + 0 + 0 ) ) >= 4 ? 1 : 0 ) : 0
+2024-03-06 18:03:09,862 - INFO - evaluate expression: 2 == 1 ? ( ( 0 == 0 ? 0 : 0 ) >= 4 ? 1 : 0 ) : 0
+2024-03-06 18:03:09,862 - INFO - evaluate expression: 2 == 1 ? ( 0 >= 4 ? 1 : 0 ) : 0
+2024-03-06 18:03:09,862 - INFO - evaluate expression: 2 == 1 ? 0 : 0
+2024-03-06 18:03:09,862 - INFO - expression_result: 0
+2024-03-06 18:03:09,863 - INFO - M.44_expression: ['F.24-IG.24-I.71', '>=', '5', '?', '1', ':', '0']
+2024-03-06 18:03:09,863 - INFO - expression_Value: 4 >= 5 ? 1 : 0
+2024-03-06 18:03:09,863 - INFO - evaluate expression: 4 >= 5 ? 1 : 0
+2024-03-06 18:03:09,863 - INFO - expression_result: 0
+2024-03-06 18:03:09,863 - INFO - M.45_expression: ['F.16-IG.16-I.57', '<', '70', '?', '0', ':', '(', 'F.25-IG.25-I.72', '+', 'F.25-IG.25-I.73', '+', 'F.25-IG.25-I.74', '+', 'F.25-IG.25-I.75', '+', 'F.25-IG.25-I.76', '+', 'F.25-IG.25-I.77', '+', 'F.25-IG.25-I.78', ')', '>=', '5', '?', '0', ':', '1']
+2024-03-06 18:03:09,864 - INFO - expression_Value: 75 < 70 ? 0 : ( 1 + 1 + 1 + 0 + 0 + 0 + 0 ) >= 5 ? 0 : 1
+2024-03-06 18:03:09,864 - INFO - evaluate expression: 75 < 70 ? 0 : ( 1 + 1 + 1 + 0 + 0 + 0 + 0 ) >= 5 ? 0 : 1
+2024-03-06 18:03:09,864 - INFO - evaluate expression: 75 < 70 ? 0 : 3 >= 5 ? 0 : 1
+2024-03-06 18:03:09,864 - INFO - expression_result: 1
+2024-03-06 18:03:09,864 - INFO - M.39_expression: ['1', 'in', 'I.95', 'I.96', 'I.97', 'I.112', 'I.113', 'I.114', 'I.115', '?', '1', ':', '0']
+2024-03-06 18:03:09,864 - INFO - expression_Value: 1 in 0 1 1 0 0 0 1 ? 1 : 0
+2024-03-06 18:03:09,865 - INFO - evaluate expression: 1 in [0, 1, 1, 0, 0, 0, 1] ? 1 : 0
+2024-03-06 18:03:09,865 - INFO - expression_result: 1
+2024-03-06 18:03:09,865 - INFO - M.25_expression: ['IG.35-I.90', '>=', '1', '?', 'auffällig', ':', 'nicht', 'auffällig']
+2024-03-06 18:03:09,865 - INFO - expression_Value: 1 >= 1 ? auffällig : nicht auffällig
+2024-03-06 18:03:09,865 - INFO - evaluate expression: 1 >= 1 ? auffällig : nicht auffällig
+2024-03-06 18:03:09,865 - INFO - expression_result: "auffällig"
+2024-03-06 18:03:09,865 - INFO - CD.6_expression: ['!', '(', 'IG.35-I.95', '==', '1', ')']
+2024-03-06 18:03:09,866 - INFO - expression_Value: ! ( 0 == 1 )
+2024-03-06 18:03:09,866 - INFO - evaluate expression: not ( 0 == 1 )
+2024-03-06 18:03:09,866 - INFO - evaluate expression: not 0
+2024-03-06 18:03:09,866 - INFO - expression_result: 1
+2024-03-06 18:03:09,866 - INFO - CD.7_expression: ['!', '(', 'IG.35-I.96', '==', '1', ')']
+2024-03-06 18:03:09,866 - INFO - expression_Value: ! ( 1 == 1 )
+2024-03-06 18:03:09,866 - INFO - evaluate expression: not ( 1 == 1 )
+2024-03-06 18:03:09,867 - INFO - evaluate expression: not 1
+2024-03-06 18:03:09,867 - INFO - expression_result: 0
+2024-03-06 18:03:09,867 - INFO - M.17_expression: ['IG.35-I.96', '>=', '1', '?', 'Ja', ':', 'Nein']
+2024-03-06 18:03:09,867 - INFO - expression_Value: 1 >= 1 ? Ja : Nein
+2024-03-06 18:03:09,867 - INFO - evaluate expression: 1 >= 1 ? Ja : Nein
+2024-03-06 18:03:09,867 - INFO - expression_result: "Ja"
+2024-03-06 18:03:09,867 - INFO - CD.8_expression: ['!', '(', 'IG.35-I.97', '==', '1', ')']
+2024-03-06 18:03:09,868 - INFO - expression_Value: ! ( 1 == 1 )
+2024-03-06 18:03:09,868 - INFO - evaluate expression: not ( 1 == 1 )
+2024-03-06 18:03:09,868 - INFO - evaluate expression: not 1
+2024-03-06 18:03:09,868 - INFO - expression_result: 0
+2024-03-06 18:03:09,868 - INFO - M.18_expression: ['IG.35-I.97', '>=', '1', '?', 'Ja', ':', 'Nein']
+2024-03-06 18:03:09,868 - INFO - expression_Value: 1 >= 1 ? Ja : Nein
+2024-03-06 18:03:09,868 - INFO - evaluate expression: 1 >= 1 ? Ja : Nein
+2024-03-06 18:03:09,868 - INFO - expression_result: "Ja"
+2024-03-06 18:03:09,869 - INFO - CD.9_expression: ['!', '(', 'IG.35-I.112', '==', '1', ')']
+2024-03-06 18:03:09,869 - INFO - expression_Value: ! ( 0 == 1 )
+2024-03-06 18:03:09,869 - INFO - evaluate expression: not ( 0 == 1 )
+2024-03-06 18:03:09,869 - INFO - evaluate expression: not 0
+2024-03-06 18:03:09,869 - INFO - expression_result: 1
+2024-03-06 18:03:09,869 - INFO - CD.10_expression: ['!', '(', 'IG.35-I.113', '==', '1', ')']
+2024-03-06 18:03:09,869 - INFO - expression_Value: ! ( 0 == 1 )
+2024-03-06 18:03:09,870 - INFO - evaluate expression: not ( 0 == 1 )
+2024-03-06 18:03:09,870 - INFO - evaluate expression: not 0
+2024-03-06 18:03:09,870 - INFO - expression_result: 1
+2024-03-06 18:03:09,870 - INFO - CD.12_expression: ['!', '(', 'IG.35-I.114', '==', '1', ')']
+2024-03-06 18:03:09,870 - INFO - expression_Value: ! ( 0 == 1 )
+2024-03-06 18:03:09,870 - INFO - evaluate expression: not ( 0 == 1 )
+2024-03-06 18:03:09,870 - INFO - evaluate expression: not 0
+2024-03-06 18:03:09,870 - INFO - expression_result: 1
+2024-03-06 18:03:09,871 - INFO - CD.13_expression: ['!', '(', 'IG.35-I.115', '==', '1', ')']
+2024-03-06 18:03:09,871 - INFO - expression_Value: ! ( 1 == 1 )
+2024-03-06 18:03:09,871 - INFO - evaluate expression: not ( 1 == 1 )
+2024-03-06 18:03:09,871 - INFO - evaluate expression: not 1
+2024-03-06 18:03:09,871 - INFO - expression_result: 0
+2024-03-06 18:03:09,871 - INFO - M.23_expression: ['IG.35-I.115', '>=', '1', '?', 'Ja', ':', 'Nein']
+2024-03-06 18:03:09,872 - INFO - expression_Value: 1 >= 1 ? Ja : Nein
+2024-03-06 18:03:09,872 - INFO - evaluate expression: 1 >= 1 ? Ja : Nein
+2024-03-06 18:03:09,872 - INFO - expression_result: "Ja"
+2024-03-06 18:03:09,872 - INFO - C.16_expression: ['!', '(', 'IG.35-I.90', '==', '1', ')']
+2024-03-06 18:03:09,872 - INFO - expression_Value: ! ( 1 == 1 )
+2024-03-06 18:03:09,872 - INFO - evaluate expression: not ( 1 == 1 )
+2024-03-06 18:03:09,872 - INFO - evaluate expression: not 1
+2024-03-06 18:03:09,872 - INFO - expression_result: 0
+2024-03-06 18:03:09,873 - INFO - M.28_expression: ['IG.35-I.90', '<', '1', 'OR', 'IG.32-I.100', '<', '1', '?', 'Aktuell', 'besteht', 'kein', 'Bedarf', 'für', 'ein', 'Psychosomatisches', 'Konsil.', ':', 'Bitte', 'melden', 'Sie', 'ein', 'Psychosomatisches', 'Konsil', 'an.']
+2024-03-06 18:03:09,873 - INFO - expression_Value: 1 < 1 OR 1 < 1 ? Aktuell besteht kein Bedarf für ein Psychosomatisches Konsil. : Bitte melden Sie ein Psychosomatisches Konsil an.
+2024-03-06 18:03:09,873 - INFO - evaluate expression: 1 < 1 or 1 < 1 ? Aktuell besteht kein Bedarf für ein Psychosomatisches Konsil. : Bitte melden Sie ein Psychosomatisches Konsil an.
+2024-03-06 18:03:09,873 - INFO - expression_result: Bitte melden Sie ein Psychosomatisches Konsil an.
+2024-03-06 18:03:09,873 - INFO - M.50_expression: ['F.16-IG.16-I.50', '>=', '3', '?', '1', ':', '0']
+2024-03-06 18:03:09,874 - INFO - expression_Value: 3 >= 3 ? 1 : 0
+2024-03-06 18:03:09,874 - INFO - evaluate expression: 3 >= 3 ? 1 : 0
+2024-03-06 18:03:09,874 - INFO - expression_result: 1
+2024-03-06 18:03:09,874 - INFO - M.37_expression: ['1', 'in', 'I.119', 'F.27-IG.34-I.80', 'F.27-IG.34-I.81', 'F.27-IG.34-I.82', 'F.27-IG.34-I.83', 'F.27-IG.34-I.84', 'F.27-IG.34-I.102', 'F.27-IG.34-I.103', '?', '1', ':', '0']
+2024-03-06 18:03:09,874 - INFO - expression_Value: 1 in 1 0 1 1 1 0 0 0 ? 1 : 0
+2024-03-06 18:03:09,874 - INFO - evaluate expression: 1 in [1, 0, 1, 1, 1, 0, 0, 0] ? 1 : 0
+2024-03-06 18:03:09,875 - INFO - expression_result: 1
+2024-03-06 18:03:09,875 - INFO - M.48_expression: ['IG.36-I.117', '>=', '1', '?', 'auffällig', ':', 'nicht', 'auffällig']
+2024-03-06 18:03:09,875 - INFO - expression_Value: 1 >= 1 ? auffällig : nicht auffällig
+2024-03-06 18:03:09,875 - INFO - evaluate expression: 1 >= 1 ? auffällig : nicht auffällig
+2024-03-06 18:03:09,875 - INFO - expression_result: "auffällig"
+2024-03-06 18:03:09,876 - INFO - C.24_expression: ['!', '(', 'F.16-IG.16-I.50', '==', '3', ')']
+2024-03-06 18:03:09,876 - INFO - expression_Value: ! ( 3 == 3 )
+2024-03-06 18:03:09,876 - INFO - evaluate expression: not ( 3 == 3 )
+2024-03-06 18:03:09,876 - INFO - evaluate expression: not 1
+2024-03-06 18:03:09,876 - INFO - expression_result: 0
+2024-03-06 18:03:09,877 - INFO - M.38_expression: ['F.16-IG.16-I.50', '==', '3', '?', 'Ja', ':', 'Nein']
+2024-03-06 18:03:09,877 - INFO - expression_Value: 3 == 3 ? Ja : Nein
+2024-03-06 18:03:09,877 - INFO - evaluate expression: 3 == 3 ? Ja : Nein
+2024-03-06 18:03:09,877 - INFO - expression_result: "Ja"
+2024-03-06 18:03:09,877 - INFO - CD.15_expression: ['!', '(', 'F.16-IG.16-I.50', '==', '4', ')']
+2024-03-06 18:03:09,877 - INFO - expression_Value: ! ( 3 == 4 )
+2024-03-06 18:03:09,877 - INFO - evaluate expression: not ( 3 == 4 )
+2024-03-06 18:03:09,878 - INFO - evaluate expression: not 0
+2024-03-06 18:03:09,878 - INFO - expression_result: 1
+2024-03-06 18:03:09,878 - INFO - C.17_expression: ['!', '(', 'F.27-IG.34-I.80', '==', '1', ')']
+2024-03-06 18:03:09,878 - INFO - expression_Value: ! ( 0 == 1 )
+2024-03-06 18:03:09,878 - INFO - evaluate expression: not ( 0 == 1 )
+2024-03-06 18:03:09,878 - INFO - evaluate expression: not 0
+2024-03-06 18:03:09,878 - INFO - expression_result: 1
+2024-03-06 18:03:09,879 - INFO - C.18_expression: ['!', '(', 'F.27-IG.34-I.81', '==', '1', ')']
+2024-03-06 18:03:09,879 - INFO - expression_Value: ! ( 1 == 1 )
+2024-03-06 18:03:09,879 - INFO - evaluate expression: not ( 1 == 1 )
+2024-03-06 18:03:09,879 - INFO - evaluate expression: not 1
+2024-03-06 18:03:09,879 - INFO - expression_result: 0
+2024-03-06 18:03:09,879 - INFO - M.31_expression: ['F.27-IG.34-I.81', '>=', '1', '?', 'Ja', ':', 'Nein']
+2024-03-06 18:03:09,880 - INFO - expression_Value: 1 >= 1 ? Ja : Nein
+2024-03-06 18:03:09,880 - INFO - evaluate expression: 1 >= 1 ? Ja : Nein
+2024-03-06 18:03:09,880 - INFO - expression_result: "Ja"
+2024-03-06 18:03:09,880 - INFO - C.19_expression: ['!', '(', 'F.27-IG.34-I.82', '==', '1', ')']
+2024-03-06 18:03:09,880 - INFO - expression_Value: ! ( 1 == 1 )
+2024-03-06 18:03:09,880 - INFO - evaluate expression: not ( 1 == 1 )
+2024-03-06 18:03:09,880 - INFO - evaluate expression: not 1
+2024-03-06 18:03:09,880 - INFO - expression_result: 0
+2024-03-06 18:03:09,881 - INFO - M.32_expression: ['F.27-IG.34-I.82', '>=', '1', '?', 'Ja', ':', 'Nein']
+2024-03-06 18:03:09,881 - INFO - expression_Value: 1 >= 1 ? Ja : Nein
+2024-03-06 18:03:09,881 - INFO - evaluate expression: 1 >= 1 ? Ja : Nein
+2024-03-06 18:03:09,881 - INFO - expression_result: "Ja"
+2024-03-06 18:03:09,881 - INFO - C.20_expression: ['!', '(', 'F.27-IG.34-I.83', '==', '1', ')']
+2024-03-06 18:03:09,881 - INFO - expression_Value: ! ( 1 == 1 )
+2024-03-06 18:03:09,881 - INFO - evaluate expression: not ( 1 == 1 )
+2024-03-06 18:03:09,882 - INFO - evaluate expression: not 1
+2024-03-06 18:03:09,882 - INFO - expression_result: 0
+2024-03-06 18:03:09,882 - INFO - M.33_expression: ['F.27-IG.34-I.83', '>=', '1', '?', 'Ja', ':', 'Nein']
+2024-03-06 18:03:09,882 - INFO - expression_Value: 1 >= 1 ? Ja : Nein
+2024-03-06 18:03:09,882 - INFO - evaluate expression: 1 >= 1 ? Ja : Nein
+2024-03-06 18:03:09,882 - INFO - expression_result: "Ja"
+2024-03-06 18:03:09,882 - INFO - C.21_expression: ['!', '(', 'F.27-IG.34-I.84', '==', '1', ')']
+2024-03-06 18:03:09,883 - INFO - expression_Value: ! ( 0 == 1 )
+2024-03-06 18:03:09,883 - INFO - evaluate expression: not ( 0 == 1 )
+2024-03-06 18:03:09,883 - INFO - evaluate expression: not 0
+2024-03-06 18:03:09,883 - INFO - expression_result: 1
+2024-03-06 18:03:09,883 - INFO - C.22_expression: ['!', '(', 'F.27-IG.34-I.102', '==', '1', ')']
+2024-03-06 18:03:09,883 - INFO - expression_Value: ! ( 0 == 1 )
+2024-03-06 18:03:09,883 - INFO - evaluate expression: not ( 0 == 1 )
+2024-03-06 18:03:09,884 - INFO - evaluate expression: not 0
+2024-03-06 18:03:09,884 - INFO - expression_result: 1
+2024-03-06 18:03:09,884 - INFO - C.23_expression: ['!', '(', 'F.27-IG.34-I.103', '==', '1', ')']
+2024-03-06 18:03:09,884 - INFO - expression_Value: ! ( 0 == 1 )
+2024-03-06 18:03:09,884 - INFO - evaluate expression: not ( 0 == 1 )
+2024-03-06 18:03:09,884 - INFO - evaluate expression: not 0
+2024-03-06 18:03:09,884 - INFO - expression_result: 1
+2024-03-06 18:03:09,885 - INFO - M.49_expression: ['IG.36-I.117', '>=', '1', '?', 'Bitte', 'den', 'Sozialdienst', 'kontaktieren.', ':', 'Eine', 'Kontaktaufnahme', 'mit', 'dem', 'Sozialdienst', 'ist', 'nicht', 'notwendig.']
+2024-03-06 18:03:09,885 - INFO - expression_Value: 1 >= 1 ? Bitte den Sozialdienst kontaktieren. : Eine Kontaktaufnahme mit dem Sozialdienst ist nicht notwendig.
+2024-03-06 18:03:09,885 - INFO - evaluate expression: 1 >= 1 ? Bitte den Sozialdienst kontaktieren. : Eine Kontaktaufnahme mit dem Sozialdienst ist nicht notwendig.
+2024-03-06 18:03:09,886 - INFO - expression_result: Bitte den Sozialdienst kontaktieren.
+2024-03-06 18:03:09,886 - INFO - CD.1_expression: ['!', '(', 'I.66', '==', '1', ')']
+2024-03-06 18:03:09,886 - INFO - expression_Value: ! ( 0 == 1 )
+2024-03-06 18:03:09,886 - INFO - evaluate expression: not ( 0 == 1 )
+2024-03-06 18:03:09,886 - INFO - evaluate expression: not 0
+2024-03-06 18:03:09,886 - INFO - expression_result: 1
+2024-03-06 18:03:09,886 - INFO - CD.2_expression: ['!', '(', 'I.68', '>', '0', ')']
+2024-03-06 18:03:09,887 - INFO - expression_Value: ! ( 3 > 0 )
+2024-03-06 18:03:09,887 - INFO - evaluate expression: not ( 3 > 0 )
+2024-03-06 18:03:09,887 - INFO - evaluate expression: not 1
+2024-03-06 18:03:09,887 - INFO - expression_result: 0
+2024-03-06 18:03:09,887 - INFO - CD.3_expression: ['!', '(', 'I.68', '>', '0', ')']
+2024-03-06 18:03:09,887 - INFO - expression_Value: ! ( 3 > 0 )
+2024-03-06 18:03:09,887 - INFO - evaluate expression: not ( 3 > 0 )
+2024-03-06 18:03:09,887 - INFO - evaluate expression: not 1
+2024-03-06 18:03:09,888 - INFO - expression_result: 0
+2024-03-06 18:03:09,888 - INFO - C.26_expression: ['!', '(', 'F.16-IG.16-I.57', '>=', '70', ')']
+2024-03-06 18:03:09,888 - INFO - expression_Value: ! ( 97 >= 70 )
+2024-03-06 18:03:09,888 - INFO - evaluate expression: not ( 97 >= 70 )
+2024-03-06 18:03:09,888 - INFO - evaluate expression: not 1
+2024-03-06 18:03:09,888 - INFO - expression_result: 0
+2024-03-06 18:03:09,888 - INFO - C.26_expression: ['!', '(', 'F.16-IG.16-I.57', '>=', '70', ')']
+2024-03-06 18:03:09,889 - INFO - expression_Value: ! ( 97 >= 70 )
+2024-03-06 18:03:09,889 - INFO - evaluate expression: not ( 97 >= 70 )
+2024-03-06 18:03:09,889 - INFO - evaluate expression: not 1
+2024-03-06 18:03:09,889 - INFO - expression_result: 0
+2024-03-06 18:03:09,889 - INFO - C.26_expression: ['!', '(', 'F.16-IG.16-I.57', '>=', '70', ')']
+2024-03-06 18:03:09,889 - INFO - expression_Value: ! ( 97 >= 70 )
+2024-03-06 18:03:09,889 - INFO - evaluate expression: not ( 97 >= 70 )
+2024-03-06 18:03:09,890 - INFO - evaluate expression: not 1
+2024-03-06 18:03:09,890 - INFO - expression_result: 0
+2024-03-06 18:03:09,890 - INFO - C.26_expression: ['!', '(', 'F.16-IG.16-I.57', '>=', '70', ')']
+2024-03-06 18:03:09,890 - INFO - expression_Value: ! ( 97 >= 70 )
+2024-03-06 18:03:09,890 - INFO - evaluate expression: not ( 97 >= 70 )
+2024-03-06 18:03:09,890 - INFO - evaluate expression: not 1
+2024-03-06 18:03:09,890 - INFO - expression_result: 0
+2024-03-06 18:03:09,890 - INFO - C.26_expression: ['!', '(', 'F.16-IG.16-I.57', '>=', '70', ')']
+2024-03-06 18:03:09,891 - INFO - expression_Value: ! ( 97 >= 70 )
+2024-03-06 18:03:09,891 - INFO - evaluate expression: not ( 97 >= 70 )
+2024-03-06 18:03:09,891 - INFO - evaluate expression: not 1
+2024-03-06 18:03:09,891 - INFO - expression_result: 0
+2024-03-06 18:03:09,891 - INFO - C.26_expression: ['!', '(', 'F.16-IG.16-I.57', '>=', '70', ')']
+2024-03-06 18:03:09,891 - INFO - expression_Value: ! ( 97 >= 70 )
+2024-03-06 18:03:09,892 - INFO - evaluate expression: not ( 97 >= 70 )
+2024-03-06 18:03:09,892 - INFO - evaluate expression: not 1
+2024-03-06 18:03:09,892 - INFO - expression_result: 0
+2024-03-06 18:03:09,892 - INFO - C.26_expression: ['!', '(', 'F.16-IG.16-I.57', '>=', '70', ')']
+2024-03-06 18:03:09,892 - INFO - expression_Value: ! ( 97 >= 70 )
+2024-03-06 18:03:09,892 - INFO - evaluate expression: not ( 97 >= 70 )
+2024-03-06 18:03:09,893 - INFO - evaluate expression: not 1
+2024-03-06 18:03:09,893 - INFO - expression_result: 0
+2024-03-06 18:03:09,893 - INFO - C.26_expression: ['!', '(', 'F.16-IG.16-I.57', '>=', '70', ')']
+2024-03-06 18:03:09,893 - INFO - expression_Value: ! ( 97 >= 70 )
+2024-03-06 18:03:09,893 - INFO - evaluate expression: not ( 97 >= 70 )
+2024-03-06 18:03:09,893 - INFO - evaluate expression: not 1
+2024-03-06 18:03:09,893 - INFO - expression_result: 0
+2024-03-06 18:03:09,894 - INFO - M.40_expression: ['(', 'F.16-IG.16-I.54', '+', 'F.16-IG.16-I.55', ')', '>=', '3', '?', '1', ':', '0']
+2024-03-06 18:03:09,894 - INFO - expression_Value: ( 1 + 0 ) >= 3 ? 1 : 0
+2024-03-06 18:03:09,894 - INFO - evaluate expression: ( 1 + 0 ) >= 3 ? 1 : 0
+2024-03-06 18:03:09,894 - INFO - evaluate expression: 1 >= 3 ? 1 : 0
+2024-03-06 18:03:09,894 - INFO - expression_result: 0
+2024-03-06 18:03:09,894 - INFO - M.41_expression: ['(', 'F.17-IG.17-I.58', '+', 'F.17-IG.17-I.59', ')', '>=', '3', '?', '1', ':', '0']
+2024-03-06 18:03:09,895 - INFO - expression_Value: ( 3 + 3 ) >= 3 ? 1 : 0
+2024-03-06 18:03:09,895 - INFO - evaluate expression: ( 3 + 3 ) >= 3 ? 1 : 0
+2024-03-06 18:03:09,895 - INFO - evaluate expression: 6 >= 3 ? 1 : 0
+2024-03-06 18:03:09,895 - INFO - expression_result: 1
+2024-03-06 18:03:09,895 - INFO - M.42_expression: ['(', 'F.17-IG.17-I.60', '+', 'F.17-IG.17-I.61', ')', '>=', '3', '?', '1', ':', '0']
+2024-03-06 18:03:09,895 - INFO - expression_Value: ( 0 + 0 ) >= 3 ? 1 : 0
+2024-03-06 18:03:09,895 - INFO - evaluate expression: ( 0 + 0 ) >= 3 ? 1 : 0
+2024-03-06 18:03:09,895 - INFO - evaluate expression: 0 >= 3 ? 1 : 0
+2024-03-06 18:03:09,896 - INFO - expression_result: 0
+2024-03-06 18:03:09,896 - INFO - M.43_expression: ['F.18-IG.18-I.62', '>=', '7', '?', '1', ':', '0']
+2024-03-06 18:03:09,896 - INFO - expression_Value: 1 >= 7 ? 1 : 0
+2024-03-06 18:03:09,896 - INFO - evaluate expression: 1 >= 7 ? 1 : 0
+2024-03-06 18:03:09,896 - INFO - expression_result: 0
+2024-03-06 18:03:09,897 - INFO - M.47_expression: ['F.16-IG.16-I.56', '==', '1', '?', '(', '(', 'F.23-IG.23-I.68', '==', '0', '?', 'F.23-IG.23-I.68', ':', '(', 'F.23-IG.23-I.68', '+', 'F.23-IG.23-I.69', '+', 'F.23-IG.23-I.70', ')', ')', '>=', '4', '?', '1', ':', '0', ')', ':', '(', '(', 'F.23-IG.23-I.68', '==', '0', '?', 'F.23-IG.23-I.68', ':', '(', 'F.23-IG.23-I.68', '+', 'F.23-IG.23-I.69', '+', 'F.23-IG.23-I.70', ')', ')', '>=', '3', '?', '1', ':', '0', ')']
+2024-03-06 18:03:09,897 - INFO - expression_Value: 1 == 1 ? ( ( 3 == 0 ? 3 : ( 3 + 0 + 2 ) ) >= 4 ? 1 : 0 ) : ( ( 3 == 0 ? 3 : ( 3 + 0 + 2 ) ) >= 3 ? 1 : 0 )
+2024-03-06 18:03:09,897 - INFO - evaluate expression: 1 == 1 ? ( ( 3 == 0 ? 3 : ( 3 + 0 + 2 ) ) >= 4 ? 1 : 0 ) : ( ( 3 == 0 ? 3 : ( 3 + 0 + 2 ) ) >= 3 ? 1 : 0 )
+2024-03-06 18:03:09,897 - INFO - evaluate expression: 1 == 1 ? ( ( 3 == 0 ? 3 : ( 3 + 0 + 2 ) ) >= 4 ? 1 : 0 ) : ( ( 3 == 0 ? 3 : 5 ) >= 3 ? 1 : 0 )
+2024-03-06 18:03:09,897 - INFO - evaluate expression: 1 == 1 ? ( ( 3 == 0 ? 3 : ( 3 + 0 + 2 ) ) >= 4 ? 1 : 0 ) : ( 5 >= 3 ? 1 : 0 )
+2024-03-06 18:03:09,897 - INFO - evaluate expression: 1 == 1 ? ( ( 3 == 0 ? 3 : ( 3 + 0 + 2 ) ) >= 4 ? 1 : 0 ) : 1
+2024-03-06 18:03:09,898 - INFO - evaluate expression: 1 == 1 ? ( ( 3 == 0 ? 3 : 5 ) >= 4 ? 1 : 0 ) : 1
+2024-03-06 18:03:09,898 - INFO - evaluate expression: 1 == 1 ? ( 5 >= 4 ? 1 : 0 ) : 1
+2024-03-06 18:03:09,898 - INFO - evaluate expression: 1 == 1 ? 1 : 1
+2024-03-06 18:03:09,898 - INFO - expression_result: 1
+2024-03-06 18:03:09,898 - INFO - M.44_expression: ['F.24-IG.24-I.71', '>=', '5', '?', '1', ':', '0']
+2024-03-06 18:03:09,898 - INFO - expression_Value: 5 >= 5 ? 1 : 0
+2024-03-06 18:03:09,898 - INFO - evaluate expression: 5 >= 5 ? 1 : 0
+2024-03-06 18:03:09,898 - INFO - expression_result: 1
+2024-03-06 18:03:09,899 - INFO - M.45_expression: ['F.16-IG.16-I.57', '<', '70', '?', '0', ':', '(', 'F.25-IG.25-I.72', '+', 'F.25-IG.25-I.73', '+', 'F.25-IG.25-I.74', '+', 'F.25-IG.25-I.75', '+', 'F.25-IG.25-I.76', '+', 'F.25-IG.25-I.77', '+', 'F.25-IG.25-I.78', ')', '>=', '5', '?', '0', ':', '1']
+2024-03-06 18:03:09,899 - INFO - expression_Value: 97 < 70 ? 0 : ( 1 + 0 + 1 + 0 + 1 + 1 + 0 ) >= 5 ? 0 : 1
+2024-03-06 18:03:09,899 - INFO - evaluate expression: 97 < 70 ? 0 : ( 1 + 0 + 1 + 0 + 1 + 1 + 0 ) >= 5 ? 0 : 1
+2024-03-06 18:03:09,899 - INFO - evaluate expression: 97 < 70 ? 0 : 4 >= 5 ? 0 : 1
+2024-03-06 18:03:09,899 - INFO - expression_result: 1
+2024-03-06 18:03:09,900 - INFO - M.39_expression: ['1', 'in', 'I.95', 'I.96', 'I.97', 'I.112', 'I.113', 'I.114', 'I.115', '?', '1', ':', '0']
+2024-03-06 18:03:09,900 - INFO - expression_Value: 1 in 0 1 0 0 1 1 1 ? 1 : 0
+2024-03-06 18:03:09,900 - INFO - evaluate expression: 1 in [0, 1, 0, 0, 1, 1, 1] ? 1 : 0
+2024-03-06 18:03:09,900 - INFO - expression_result: 1
+2024-03-06 18:03:09,900 - INFO - M.25_expression: ['IG.35-I.90', '>=', '1', '?', 'auffällig', ':', 'nicht', 'auffällig']
+2024-03-06 18:03:09,900 - INFO - expression_Value: 1 >= 1 ? auffällig : nicht auffällig
+2024-03-06 18:03:09,901 - INFO - evaluate expression: 1 >= 1 ? auffällig : nicht auffällig
+2024-03-06 18:03:09,901 - INFO - expression_result: "auffällig"
+2024-03-06 18:03:09,901 - INFO - CD.6_expression: ['!', '(', 'IG.35-I.95', '==', '1', ')']
+2024-03-06 18:03:09,901 - INFO - expression_Value: ! ( 0 == 1 )
+2024-03-06 18:03:09,901 - INFO - evaluate expression: not ( 0 == 1 )
+2024-03-06 18:03:09,901 - INFO - evaluate expression: not 0
+2024-03-06 18:03:09,901 - INFO - expression_result: 1
+2024-03-06 18:03:09,901 - INFO - CD.7_expression: ['!', '(', 'IG.35-I.96', '==', '1', ')']
+2024-03-06 18:03:09,902 - INFO - expression_Value: ! ( 1 == 1 )
+2024-03-06 18:03:09,902 - INFO - evaluate expression: not ( 1 == 1 )
+2024-03-06 18:03:09,902 - INFO - evaluate expression: not 1
+2024-03-06 18:03:09,902 - INFO - expression_result: 0
+2024-03-06 18:03:09,902 - INFO - M.17_expression: ['IG.35-I.96', '>=', '1', '?', 'Ja', ':', 'Nein']
+2024-03-06 18:03:09,902 - INFO - expression_Value: 1 >= 1 ? Ja : Nein
+2024-03-06 18:03:09,902 - INFO - evaluate expression: 1 >= 1 ? Ja : Nein
+2024-03-06 18:03:09,902 - INFO - expression_result: "Ja"
+2024-03-06 18:03:09,903 - INFO - CD.8_expression: ['!', '(', 'IG.35-I.97', '==', '1', ')']
+2024-03-06 18:03:09,903 - INFO - expression_Value: ! ( 0 == 1 )
+2024-03-06 18:03:09,903 - INFO - evaluate expression: not ( 0 == 1 )
+2024-03-06 18:03:09,903 - INFO - evaluate expression: not 0
+2024-03-06 18:03:09,903 - INFO - expression_result: 1
+2024-03-06 18:03:09,903 - INFO - CD.9_expression: ['!', '(', 'IG.35-I.112', '==', '1', ')']
+2024-03-06 18:03:09,904 - INFO - expression_Value: ! ( 0 == 1 )
+2024-03-06 18:03:09,904 - INFO - evaluate expression: not ( 0 == 1 )
+2024-03-06 18:03:09,904 - INFO - evaluate expression: not 0
+2024-03-06 18:03:09,904 - INFO - expression_result: 1
+2024-03-06 18:03:09,904 - INFO - CD.10_expression: ['!', '(', 'IG.35-I.113', '==', '1', ')']
+2024-03-06 18:03:09,904 - INFO - expression_Value: ! ( 1 == 1 )
+2024-03-06 18:03:09,904 - INFO - evaluate expression: not ( 1 == 1 )
+2024-03-06 18:03:09,904 - INFO - evaluate expression: not 1
+2024-03-06 18:03:09,905 - INFO - expression_result: 0
+2024-03-06 18:03:09,905 - INFO - M.20_expression: ['IG.35-I.113', '>=', '1', '?', 'Ja', ':', 'Nein']
+2024-03-06 18:03:09,905 - INFO - expression_Value: 1 >= 1 ? Ja : Nein
+2024-03-06 18:03:09,905 - INFO - evaluate expression: 1 >= 1 ? Ja : Nein
+2024-03-06 18:03:09,905 - INFO - expression_result: "Ja"
+2024-03-06 18:03:09,905 - INFO - CD.12_expression: ['!', '(', 'IG.35-I.114', '==', '1', ')']
+2024-03-06 18:03:09,906 - INFO - expression_Value: ! ( 1 == 1 )
+2024-03-06 18:03:09,906 - INFO - evaluate expression: not ( 1 == 1 )
+2024-03-06 18:03:09,906 - INFO - evaluate expression: not 1
+2024-03-06 18:03:09,906 - INFO - expression_result: 0
+2024-03-06 18:03:09,906 - INFO - M.22_expression: ['IG.35-I.114', '>=', '1', '?', 'Ja', ':', 'Nein']
+2024-03-06 18:03:09,906 - INFO - expression_Value: 1 >= 1 ? Ja : Nein
+2024-03-06 18:03:09,906 - INFO - evaluate expression: 1 >= 1 ? Ja : Nein
+2024-03-06 18:03:09,906 - INFO - expression_result: "Ja"
+2024-03-06 18:03:09,906 - INFO - CD.13_expression: ['!', '(', 'IG.35-I.115', '==', '1', ')']
+2024-03-06 18:03:09,907 - INFO - expression_Value: ! ( 1 == 1 )
+2024-03-06 18:03:09,907 - INFO - evaluate expression: not ( 1 == 1 )
+2024-03-06 18:03:09,907 - INFO - evaluate expression: not 1
+2024-03-06 18:03:09,907 - INFO - expression_result: 0
+2024-03-06 18:03:09,907 - INFO - M.23_expression: ['IG.35-I.115', '>=', '1', '?', 'Ja', ':', 'Nein']
+2024-03-06 18:03:09,907 - INFO - expression_Value: 1 >= 1 ? Ja : Nein
+2024-03-06 18:03:09,907 - INFO - evaluate expression: 1 >= 1 ? Ja : Nein
+2024-03-06 18:03:09,907 - INFO - expression_result: "Ja"
+2024-03-06 18:03:09,908 - INFO - C.16_expression: ['!', '(', 'IG.35-I.90', '==', '1', ')']
+2024-03-06 18:03:09,908 - INFO - expression_Value: ! ( 1 == 1 )
+2024-03-06 18:03:09,908 - INFO - evaluate expression: not ( 1 == 1 )
+2024-03-06 18:03:09,908 - INFO - evaluate expression: not 1
+2024-03-06 18:03:09,908 - INFO - expression_result: 0
+2024-03-06 18:03:09,909 - INFO - M.28_expression: ['IG.35-I.90', '<', '1', 'OR', 'IG.32-I.100', '<', '1', '?', 'Aktuell', 'besteht', 'kein', 'Bedarf', 'für', 'ein', 'Psychosomatisches', 'Konsil.', ':', 'Bitte', 'melden', 'Sie', 'ein', 'Psychosomatisches', 'Konsil', 'an.']
+2024-03-06 18:03:09,909 - INFO - expression_Value: 1 < 1 OR 1 < 1 ? Aktuell besteht kein Bedarf für ein Psychosomatisches Konsil. : Bitte melden Sie ein Psychosomatisches Konsil an.
+2024-03-06 18:03:09,909 - INFO - evaluate expression: 1 < 1 or 1 < 1 ? Aktuell besteht kein Bedarf für ein Psychosomatisches Konsil. : Bitte melden Sie ein Psychosomatisches Konsil an.
+2024-03-06 18:03:09,909 - INFO - expression_result: Bitte melden Sie ein Psychosomatisches Konsil an.
+2024-03-06 18:03:09,909 - INFO - M.50_expression: ['F.16-IG.16-I.50', '>=', '3', '?', '1', ':', '0']
+2024-03-06 18:03:09,910 - INFO - expression_Value: 1 >= 3 ? 1 : 0
+2024-03-06 18:03:09,910 - INFO - evaluate expression: 1 >= 3 ? 1 : 0
+2024-03-06 18:03:09,910 - INFO - expression_result: 0
+2024-03-06 18:03:09,910 - INFO - M.37_expression: ['1', 'in', 'I.119', 'F.27-IG.34-I.80', 'F.27-IG.34-I.81', 'F.27-IG.34-I.82', 'F.27-IG.34-I.83', 'F.27-IG.34-I.84', 'F.27-IG.34-I.102', 'F.27-IG.34-I.103', '?', '1', ':', '0']
+2024-03-06 18:03:09,910 - INFO - expression_Value: 1 in 0 1 1 0 1 1 1 0 ? 1 : 0
+2024-03-06 18:03:09,911 - INFO - evaluate expression: 1 in [0, 1, 1, 0, 1, 1, 1, 0] ? 1 : 0
+2024-03-06 18:03:09,911 - INFO - expression_result: 1
+2024-03-06 18:03:09,911 - INFO - M.48_expression: ['IG.36-I.117', '>=', '1', '?', 'auffällig', ':', 'nicht', 'auffällig']
+2024-03-06 18:03:09,911 - INFO - expression_Value: 1 >= 1 ? auffällig : nicht auffällig
+2024-03-06 18:03:09,911 - INFO - evaluate expression: 1 >= 1 ? auffällig : nicht auffällig
+2024-03-06 18:03:09,911 - INFO - expression_result: "auffällig"
+2024-03-06 18:03:09,911 - INFO - C.24_expression: ['!', '(', 'F.16-IG.16-I.50', '==', '3', ')']
+2024-03-06 18:03:09,912 - INFO - expression_Value: ! ( 1 == 3 )
+2024-03-06 18:03:09,912 - INFO - evaluate expression: not ( 1 == 3 )
+2024-03-06 18:03:09,912 - INFO - evaluate expression: not 0
+2024-03-06 18:03:09,912 - INFO - expression_result: 1
+2024-03-06 18:03:09,912 - INFO - CD.15_expression: ['!', '(', 'F.16-IG.16-I.50', '==', '4', ')']
+2024-03-06 18:03:09,912 - INFO - expression_Value: ! ( 1 == 4 )
+2024-03-06 18:03:09,912 - INFO - evaluate expression: not ( 1 == 4 )
+2024-03-06 18:03:09,913 - INFO - evaluate expression: not 0
+2024-03-06 18:03:09,913 - INFO - expression_result: 1
+2024-03-06 18:03:09,913 - INFO - C.17_expression: ['!', '(', 'F.27-IG.34-I.80', '==', '1', ')']
+2024-03-06 18:03:09,913 - INFO - expression_Value: ! ( 1 == 1 )
+2024-03-06 18:03:09,913 - INFO - evaluate expression: not ( 1 == 1 )
+2024-03-06 18:03:09,913 - INFO - evaluate expression: not 1
+2024-03-06 18:03:09,913 - INFO - expression_result: 0
+2024-03-06 18:03:09,913 - INFO - M.30_expression: ['F.27-IG.34-I.80', '>=', '1', '?', 'Ja', ':', 'Nein']
+2024-03-06 18:03:09,914 - INFO - expression_Value: 1 >= 1 ? Ja : Nein
+2024-03-06 18:03:09,914 - INFO - evaluate expression: 1 >= 1 ? Ja : Nein
+2024-03-06 18:03:09,914 - INFO - expression_result: "Ja"
+2024-03-06 18:03:09,914 - INFO - C.18_expression: ['!', '(', 'F.27-IG.34-I.81', '==', '1', ')']
+2024-03-06 18:03:09,914 - INFO - expression_Value: ! ( 1 == 1 )
+2024-03-06 18:03:09,914 - INFO - evaluate expression: not ( 1 == 1 )
+2024-03-06 18:03:09,914 - INFO - evaluate expression: not 1
+2024-03-06 18:03:09,915 - INFO - expression_result: 0
+2024-03-06 18:03:09,915 - INFO - M.31_expression: ['F.27-IG.34-I.81', '>=', '1', '?', 'Ja', ':', 'Nein']
+2024-03-06 18:03:09,915 - INFO - expression_Value: 1 >= 1 ? Ja : Nein
+2024-03-06 18:03:09,915 - INFO - evaluate expression: 1 >= 1 ? Ja : Nein
+2024-03-06 18:03:09,916 - INFO - expression_result: "Ja"
+2024-03-06 18:03:09,916 - INFO - C.19_expression: ['!', '(', 'F.27-IG.34-I.82', '==', '1', ')']
+2024-03-06 18:03:09,916 - INFO - expression_Value: ! ( 0 == 1 )
+2024-03-06 18:03:09,916 - INFO - evaluate expression: not ( 0 == 1 )
+2024-03-06 18:03:09,916 - INFO - evaluate expression: not 0
+2024-03-06 18:03:09,916 - INFO - expression_result: 1
+2024-03-06 18:03:09,916 - INFO - C.20_expression: ['!', '(', 'F.27-IG.34-I.83', '==', '1', ')']
+2024-03-06 18:03:09,916 - INFO - expression_Value: ! ( 1 == 1 )
+2024-03-06 18:03:09,916 - INFO - evaluate expression: not ( 1 == 1 )
+2024-03-06 18:03:09,916 - INFO - evaluate expression: not 1
+2024-03-06 18:03:09,916 - INFO - expression_result: 0
+2024-03-06 18:03:09,917 - INFO - M.33_expression: ['F.27-IG.34-I.83', '>=', '1', '?', 'Ja', ':', 'Nein']
+2024-03-06 18:03:09,917 - INFO - expression_Value: 1 >= 1 ? Ja : Nein
+2024-03-06 18:03:09,917 - INFO - evaluate expression: 1 >= 1 ? Ja : Nein
+2024-03-06 18:03:09,917 - INFO - expression_result: "Ja"
+2024-03-06 18:03:09,917 - INFO - C.21_expression: ['!', '(', 'F.27-IG.34-I.84', '==', '1', ')']
+2024-03-06 18:03:09,917 - INFO - expression_Value: ! ( 1 == 1 )
+2024-03-06 18:03:09,917 - INFO - evaluate expression: not ( 1 == 1 )
+2024-03-06 18:03:09,918 - INFO - evaluate expression: not 1
+2024-03-06 18:03:09,918 - INFO - expression_result: 0
+2024-03-06 18:03:09,918 - INFO - M.34_expression: ['F.27-IG.34-I.84', '>=', '1', '?', 'Ja', ':', 'Nein']
+2024-03-06 18:03:09,918 - INFO - expression_Value: 1 >= 1 ? Ja : Nein
+2024-03-06 18:03:09,918 - INFO - evaluate expression: 1 >= 1 ? Ja : Nein
+2024-03-06 18:03:09,918 - INFO - expression_result: "Ja"
+2024-03-06 18:03:09,918 - INFO - C.22_expression: ['!', '(', 'F.27-IG.34-I.102', '==', '1', ')']
+2024-03-06 18:03:09,919 - INFO - expression_Value: ! ( 1 == 1 )
+2024-03-06 18:03:09,919 - INFO - evaluate expression: not ( 1 == 1 )
+2024-03-06 18:03:09,919 - INFO - evaluate expression: not 1
+2024-03-06 18:03:09,919 - INFO - expression_result: 0
+2024-03-06 18:03:09,919 - INFO - M.35_expression: ['F.27-IG.34-I.102', '>=', '1', '?', 'Ja', ':', 'Nein']
+2024-03-06 18:03:09,919 - INFO - expression_Value: 1 >= 1 ? Ja : Nein
+2024-03-06 18:03:09,919 - INFO - evaluate expression: 1 >= 1 ? Ja : Nein
+2024-03-06 18:03:09,920 - INFO - expression_result: "Ja"
+2024-03-06 18:03:09,920 - INFO - C.23_expression: ['!', '(', 'F.27-IG.34-I.103', '==', '1', ')']
+2024-03-06 18:03:09,920 - INFO - expression_Value: ! ( 0 == 1 )
+2024-03-06 18:03:09,920 - INFO - evaluate expression: not ( 0 == 1 )
+2024-03-06 18:03:09,920 - INFO - evaluate expression: not 0
+2024-03-06 18:03:09,920 - INFO - expression_result: 1
+2024-03-06 18:03:09,920 - INFO - M.49_expression: ['IG.36-I.117', '>=', '1', '?', 'Bitte', 'den', 'Sozialdienst', 'kontaktieren.', ':', 'Eine', 'Kontaktaufnahme', 'mit', 'dem', 'Sozialdienst', 'ist', 'nicht', 'notwendig.']
+2024-03-06 18:03:09,921 - INFO - expression_Value: 1 >= 1 ? Bitte den Sozialdienst kontaktieren. : Eine Kontaktaufnahme mit dem Sozialdienst ist nicht notwendig.
+2024-03-06 18:03:09,921 - INFO - evaluate expression: 1 >= 1 ? Bitte den Sozialdienst kontaktieren. : Eine Kontaktaufnahme mit dem Sozialdienst ist nicht notwendig.
+2024-03-06 18:03:09,921 - INFO - expression_result: Bitte den Sozialdienst kontaktieren.
+2024-03-06 18:03:09,921 - INFO - CD.1_expression: ['!', '(', 'I.66', '==', '1', ')']
+2024-03-06 18:03:09,921 - INFO - expression_Value: ! ( 0 == 1 )
+2024-03-06 18:03:09,922 - INFO - evaluate expression: not ( 0 == 1 )
+2024-03-06 18:03:09,922 - INFO - evaluate expression: not 0
+2024-03-06 18:03:09,922 - INFO - expression_result: 1
+2024-03-06 18:03:09,922 - INFO - CD.2_expression: ['!', '(', 'I.68', '>', '0', ')']
+2024-03-06 18:03:09,922 - INFO - expression_Value: ! ( 0 > 0 )
+2024-03-06 18:03:09,922 - INFO - evaluate expression: not ( 0 > 0 )
+2024-03-06 18:03:09,922 - INFO - evaluate expression: not 0
+2024-03-06 18:03:09,922 - INFO - expression_result: 1
+2024-03-06 18:03:09,923 - INFO - CD.3_expression: ['!', '(', 'I.68', '>', '0', ')']
+2024-03-06 18:03:09,923 - INFO - expression_Value: ! ( 0 > 0 )
+2024-03-06 18:03:09,923 - INFO - evaluate expression: not ( 0 > 0 )
+2024-03-06 18:03:09,923 - INFO - evaluate expression: not 0
+2024-03-06 18:03:09,923 - INFO - expression_result: 1
+2024-03-06 18:03:09,923 - INFO - C.26_expression: ['!', '(', 'F.16-IG.16-I.57', '>=', '70', ')']
+2024-03-06 18:03:09,923 - INFO - expression_Value: ! ( 92 >= 70 )
+2024-03-06 18:03:09,924 - INFO - evaluate expression: not ( 92 >= 70 )
+2024-03-06 18:03:09,924 - INFO - evaluate expression: not 1
+2024-03-06 18:03:09,924 - INFO - expression_result: 0
+2024-03-06 18:03:09,924 - INFO - C.26_expression: ['!', '(', 'F.16-IG.16-I.57', '>=', '70', ')']
+2024-03-06 18:03:09,924 - INFO - expression_Value: ! ( 92 >= 70 )
+2024-03-06 18:03:09,924 - INFO - evaluate expression: not ( 92 >= 70 )
+2024-03-06 18:03:09,924 - INFO - evaluate expression: not 1
+2024-03-06 18:03:09,924 - INFO - expression_result: 0
+2024-03-06 18:03:09,925 - INFO - C.26_expression: ['!', '(', 'F.16-IG.16-I.57', '>=', '70', ')']
+2024-03-06 18:03:09,925 - INFO - expression_Value: ! ( 92 >= 70 )
+2024-03-06 18:03:09,925 - INFO - evaluate expression: not ( 92 >= 70 )
+2024-03-06 18:03:09,925 - INFO - evaluate expression: not 1
+2024-03-06 18:03:09,925 - INFO - expression_result: 0
+2024-03-06 18:03:09,926 - INFO - C.26_expression: ['!', '(', 'F.16-IG.16-I.57', '>=', '70', ')']
+2024-03-06 18:03:09,926 - INFO - expression_Value: ! ( 92 >= 70 )
+2024-03-06 18:03:09,926 - INFO - evaluate expression: not ( 92 >= 70 )
+2024-03-06 18:03:09,926 - INFO - evaluate expression: not 1
+2024-03-06 18:03:09,926 - INFO - expression_result: 0
+2024-03-06 18:03:09,926 - INFO - C.26_expression: ['!', '(', 'F.16-IG.16-I.57', '>=', '70', ')']
+2024-03-06 18:03:09,926 - INFO - expression_Value: ! ( 92 >= 70 )
+2024-03-06 18:03:09,927 - INFO - evaluate expression: not ( 92 >= 70 )
+2024-03-06 18:03:09,927 - INFO - evaluate expression: not 1
+2024-03-06 18:03:09,927 - INFO - expression_result: 0
+2024-03-06 18:03:09,927 - INFO - C.26_expression: ['!', '(', 'F.16-IG.16-I.57', '>=', '70', ')']
+2024-03-06 18:03:09,927 - INFO - expression_Value: ! ( 92 >= 70 )
+2024-03-06 18:03:09,927 - INFO - evaluate expression: not ( 92 >= 70 )
+2024-03-06 18:03:09,927 - INFO - evaluate expression: not 1
+2024-03-06 18:03:09,928 - INFO - expression_result: 0
+2024-03-06 18:03:09,928 - INFO - C.26_expression: ['!', '(', 'F.16-IG.16-I.57', '>=', '70', ')']
+2024-03-06 18:03:09,928 - INFO - expression_Value: ! ( 92 >= 70 )
+2024-03-06 18:03:09,928 - INFO - evaluate expression: not ( 92 >= 70 )
+2024-03-06 18:03:09,928 - INFO - evaluate expression: not 1
+2024-03-06 18:03:09,928 - INFO - expression_result: 0
+2024-03-06 18:03:09,928 - INFO - C.26_expression: ['!', '(', 'F.16-IG.16-I.57', '>=', '70', ')']
+2024-03-06 18:03:09,929 - INFO - expression_Value: ! ( 92 >= 70 )
+2024-03-06 18:03:09,929 - INFO - evaluate expression: not ( 92 >= 70 )
+2024-03-06 18:03:09,929 - INFO - evaluate expression: not 1
+2024-03-06 18:03:09,929 - INFO - expression_result: 0
+2024-03-06 18:03:09,929 - INFO - M.40_expression: ['(', 'F.16-IG.16-I.54', '+', 'F.16-IG.16-I.55', ')', '>=', '3', '?', '1', ':', '0']
+2024-03-06 18:03:09,929 - INFO - expression_Value: ( 2 + 0 ) >= 3 ? 1 : 0
+2024-03-06 18:03:09,929 - INFO - evaluate expression: ( 2 + 0 ) >= 3 ? 1 : 0
+2024-03-06 18:03:09,929 - INFO - evaluate expression: 2 >= 3 ? 1 : 0
+2024-03-06 18:03:09,930 - INFO - expression_result: 0
+2024-03-06 18:03:09,930 - INFO - M.41_expression: ['(', 'F.17-IG.17-I.58', '+', 'F.17-IG.17-I.59', ')', '>=', '3', '?', '1', ':', '0']
+2024-03-06 18:03:09,930 - INFO - expression_Value: ( 0 + 3 ) >= 3 ? 1 : 0
+2024-03-06 18:03:09,930 - INFO - evaluate expression: ( 0 + 3 ) >= 3 ? 1 : 0
+2024-03-06 18:03:09,930 - INFO - evaluate expression: 3 >= 3 ? 1 : 0
+2024-03-06 18:03:09,930 - INFO - expression_result: 1
+2024-03-06 18:03:09,930 - INFO - M.42_expression: ['(', 'F.17-IG.17-I.60', '+', 'F.17-IG.17-I.61', ')', '>=', '3', '?', '1', ':', '0']
+2024-03-06 18:03:09,931 - INFO - expression_Value: ( 0 + 1 ) >= 3 ? 1 : 0
+2024-03-06 18:03:09,931 - INFO - evaluate expression: ( 0 + 1 ) >= 3 ? 1 : 0
+2024-03-06 18:03:09,931 - INFO - evaluate expression: 1 >= 3 ? 1 : 0
+2024-03-06 18:03:09,931 - INFO - expression_result: 0
+2024-03-06 18:03:09,931 - INFO - M.43_expression: ['F.18-IG.18-I.62', '>=', '7', '?', '1', ':', '0']
+2024-03-06 18:03:09,931 - INFO - expression_Value: 1 >= 7 ? 1 : 0
+2024-03-06 18:03:09,931 - INFO - evaluate expression: 1 >= 7 ? 1 : 0
+2024-03-06 18:03:09,932 - INFO - expression_result: 0
+2024-03-06 18:03:09,932 - INFO - M.47_expression: ['F.16-IG.16-I.56', '==', '1', '?', '(', '(', 'F.23-IG.23-I.68', '==', '0', '?', 'F.23-IG.23-I.68', ':', '(', 'F.23-IG.23-I.68', '+', 'F.23-IG.23-I.69', '+', 'F.23-IG.23-I.70', ')', ')', '>=', '4', '?', '1', ':', '0', ')', ':', '(', '(', 'F.23-IG.23-I.68', '==', '0', '?', 'F.23-IG.23-I.68', ':', '(', 'F.23-IG.23-I.68', '+', 'F.23-IG.23-I.69', '+', 'F.23-IG.23-I.70', ')', ')', '>=', '3', '?', '1', ':', '0', ')']
+2024-03-06 18:03:09,932 - INFO - expression_Value: 1 == 1 ? ( ( 0 == 0 ? 0 : ( 0 + 0 + 0 ) ) >= 4 ? 1 : 0 ) : ( ( 0 == 0 ? 0 : ( 0 + 0 + 0 ) ) >= 3 ? 1 : 0 )
+2024-03-06 18:03:09,932 - INFO - evaluate expression: 1 == 1 ? ( ( 0 == 0 ? 0 : ( 0 + 0 + 0 ) ) >= 4 ? 1 : 0 ) : ( ( 0 == 0 ? 0 : ( 0 + 0 + 0 ) ) >= 3 ? 1 : 0 )
+2024-03-06 18:03:09,933 - INFO - evaluate expression: 1 == 1 ? ( ( 0 == 0 ? 0 : ( 0 + 0 + 0 ) ) >= 4 ? 1 : 0 ) : ( ( 0 == 0 ? 0 : 0 ) >= 3 ? 1 : 0 )
+2024-03-06 18:03:09,933 - INFO - evaluate expression: 1 == 1 ? ( ( 0 == 0 ? 0 : ( 0 + 0 + 0 ) ) >= 4 ? 1 : 0 ) : ( 0 >= 3 ? 1 : 0 )
+2024-03-06 18:03:09,933 - INFO - evaluate expression: 1 == 1 ? ( ( 0 == 0 ? 0 : ( 0 + 0 + 0 ) ) >= 4 ? 1 : 0 ) : 0
+2024-03-06 18:03:09,933 - INFO - evaluate expression: 1 == 1 ? ( ( 0 == 0 ? 0 : 0 ) >= 4 ? 1 : 0 ) : 0
+2024-03-06 18:03:09,933 - INFO - evaluate expression: 1 == 1 ? ( 0 >= 4 ? 1 : 0 ) : 0
+2024-03-06 18:03:09,933 - INFO - evaluate expression: 1 == 1 ? 0 : 0
+2024-03-06 18:03:09,933 - INFO - expression_result: 0
+2024-03-06 18:03:09,933 - INFO - M.44_expression: ['F.24-IG.24-I.71', '>=', '5', '?', '1', ':', '0']
+2024-03-06 18:03:09,934 - INFO - expression_Value: 3 >= 5 ? 1 : 0
+2024-03-06 18:03:09,934 - INFO - evaluate expression: 3 >= 5 ? 1 : 0
+2024-03-06 18:03:09,934 - INFO - expression_result: 0
+2024-03-06 18:03:09,934 - INFO - M.45_expression: ['F.16-IG.16-I.57', '<', '70', '?', '0', ':', '(', 'F.25-IG.25-I.72', '+', 'F.25-IG.25-I.73', '+', 'F.25-IG.25-I.74', '+', 'F.25-IG.25-I.75', '+', 'F.25-IG.25-I.76', '+', 'F.25-IG.25-I.77', '+', 'F.25-IG.25-I.78', ')', '>=', '5', '?', '0', ':', '1']
+2024-03-06 18:03:09,934 - INFO - expression_Value: 92 < 70 ? 0 : ( 0 + 1 + 0 + 1 + 1 + 1 + 0 ) >= 5 ? 0 : 1
+2024-03-06 18:03:09,934 - INFO - evaluate expression: 92 < 70 ? 0 : ( 0 + 1 + 0 + 1 + 1 + 1 + 0 ) >= 5 ? 0 : 1
+2024-03-06 18:03:09,935 - INFO - evaluate expression: 92 < 70 ? 0 : 4 >= 5 ? 0 : 1
+2024-03-06 18:03:09,935 - INFO - expression_result: 1
+2024-03-06 18:03:09,935 - INFO - M.39_expression: ['1', 'in', 'I.95', 'I.96', 'I.97', 'I.112', 'I.113', 'I.114', 'I.115', '?', '1', ':', '0']
+2024-03-06 18:03:09,935 - INFO - expression_Value: 1 in 0 1 0 0 0 0 1 ? 1 : 0
+2024-03-06 18:03:09,935 - INFO - evaluate expression: 1 in [0, 1, 0, 0, 0, 0, 1] ? 1 : 0
+2024-03-06 18:03:09,935 - INFO - expression_result: 1
+2024-03-06 18:03:09,936 - INFO - M.25_expression: ['IG.35-I.90', '>=', '1', '?', 'auffällig', ':', 'nicht', 'auffällig']
+2024-03-06 18:03:09,936 - INFO - expression_Value: 1 >= 1 ? auffällig : nicht auffällig
+2024-03-06 18:03:09,936 - INFO - evaluate expression: 1 >= 1 ? auffällig : nicht auffällig
+2024-03-06 18:03:09,936 - INFO - expression_result: "auffällig"
+2024-03-06 18:03:09,936 - INFO - CD.6_expression: ['!', '(', 'IG.35-I.95', '==', '1', ')']
+2024-03-06 18:03:09,936 - INFO - expression_Value: ! ( 0 == 1 )
+2024-03-06 18:03:09,936 - INFO - evaluate expression: not ( 0 == 1 )
+2024-03-06 18:03:09,936 - INFO - evaluate expression: not 0
+2024-03-06 18:03:09,937 - INFO - expression_result: 1
+2024-03-06 18:03:09,937 - INFO - CD.7_expression: ['!', '(', 'IG.35-I.96', '==', '1', ')']
+2024-03-06 18:03:09,937 - INFO - expression_Value: ! ( 1 == 1 )
+2024-03-06 18:03:09,937 - INFO - evaluate expression: not ( 1 == 1 )
+2024-03-06 18:03:09,937 - INFO - evaluate expression: not 1
+2024-03-06 18:03:09,937 - INFO - expression_result: 0
+2024-03-06 18:03:09,938 - INFO - M.17_expression: ['IG.35-I.96', '>=', '1', '?', 'Ja', ':', 'Nein']
+2024-03-06 18:03:09,938 - INFO - expression_Value: 1 >= 1 ? Ja : Nein
+2024-03-06 18:03:09,938 - INFO - evaluate expression: 1 >= 1 ? Ja : Nein
+2024-03-06 18:03:09,938 - INFO - expression_result: "Ja"
+2024-03-06 18:03:09,938 - INFO - CD.8_expression: ['!', '(', 'IG.35-I.97', '==', '1', ')']
+2024-03-06 18:03:09,938 - INFO - expression_Value: ! ( 0 == 1 )
+2024-03-06 18:03:09,939 - INFO - evaluate expression: not ( 0 == 1 )
+2024-03-06 18:03:09,939 - INFO - evaluate expression: not 0
+2024-03-06 18:03:09,939 - INFO - expression_result: 1
+2024-03-06 18:03:09,939 - INFO - CD.9_expression: ['!', '(', 'IG.35-I.112', '==', '1', ')']
+2024-03-06 18:03:09,939 - INFO - expression_Value: ! ( 0 == 1 )
+2024-03-06 18:03:09,939 - INFO - evaluate expression: not ( 0 == 1 )
+2024-03-06 18:03:09,939 - INFO - evaluate expression: not 0
+2024-03-06 18:03:09,939 - INFO - expression_result: 1
+2024-03-06 18:03:09,940 - INFO - CD.10_expression: ['!', '(', 'IG.35-I.113', '==', '1', ')']
+2024-03-06 18:03:09,940 - INFO - expression_Value: ! ( 0 == 1 )
+2024-03-06 18:03:09,940 - INFO - evaluate expression: not ( 0 == 1 )
+2024-03-06 18:03:09,940 - INFO - evaluate expression: not 0
+2024-03-06 18:03:09,940 - INFO - expression_result: 1
+2024-03-06 18:03:09,940 - INFO - CD.12_expression: ['!', '(', 'IG.35-I.114', '==', '1', ')']
+2024-03-06 18:03:09,940 - INFO - expression_Value: ! ( 0 == 1 )
+2024-03-06 18:03:09,941 - INFO - evaluate expression: not ( 0 == 1 )
+2024-03-06 18:03:09,941 - INFO - evaluate expression: not 0
+2024-03-06 18:03:09,941 - INFO - expression_result: 1
+2024-03-06 18:03:09,941 - INFO - CD.13_expression: ['!', '(', 'IG.35-I.115', '==', '1', ')']
+2024-03-06 18:03:09,941 - INFO - expression_Value: ! ( 1 == 1 )
+2024-03-06 18:03:09,941 - INFO - evaluate expression: not ( 1 == 1 )
+2024-03-06 18:03:09,941 - INFO - evaluate expression: not 1
+2024-03-06 18:03:09,941 - INFO - expression_result: 0
+2024-03-06 18:03:09,942 - INFO - M.23_expression: ['IG.35-I.115', '>=', '1', '?', 'Ja', ':', 'Nein']
+2024-03-06 18:03:09,942 - INFO - expression_Value: 1 >= 1 ? Ja : Nein
+2024-03-06 18:03:09,942 - INFO - evaluate expression: 1 >= 1 ? Ja : Nein
+2024-03-06 18:03:09,942 - INFO - expression_result: "Ja"
+2024-03-06 18:03:09,942 - INFO - C.16_expression: ['!', '(', 'IG.35-I.90', '==', '1', ')']
+2024-03-06 18:03:09,943 - INFO - expression_Value: ! ( 1 == 1 )
+2024-03-06 18:03:09,943 - INFO - evaluate expression: not ( 1 == 1 )
+2024-03-06 18:03:09,943 - INFO - evaluate expression: not 1
+2024-03-06 18:03:09,943 - INFO - expression_result: 0
+2024-03-06 18:03:09,943 - INFO - M.28_expression: ['IG.35-I.90', '<', '1', 'OR', 'IG.32-I.100', '<', '1', '?', 'Aktuell', 'besteht', 'kein', 'Bedarf', 'für', 'ein', 'Psychosomatisches', 'Konsil.', ':', 'Bitte', 'melden', 'Sie', 'ein', 'Psychosomatisches', 'Konsil', 'an.']
+2024-03-06 18:03:09,944 - INFO - expression_Value: 1 < 1 OR 0 < 1 ? Aktuell besteht kein Bedarf für ein Psychosomatisches Konsil. : Bitte melden Sie ein Psychosomatisches Konsil an.
+2024-03-06 18:03:09,944 - INFO - evaluate expression: 1 < 1 or 0 < 1 ? Aktuell besteht kein Bedarf für ein Psychosomatisches Konsil. : Bitte melden Sie ein Psychosomatisches Konsil an.
+2024-03-06 18:03:09,944 - INFO - expression_result: Aktuell besteht kein Bedarf für ein Psychosomatisches Konsil.
+2024-03-06 18:03:09,944 - INFO - M.50_expression: ['F.16-IG.16-I.50', '>=', '3', '?', '1', ':', '0']
+2024-03-06 18:03:09,944 - INFO - expression_Value: 2 >= 3 ? 1 : 0
+2024-03-06 18:03:09,944 - INFO - evaluate expression: 2 >= 3 ? 1 : 0
+2024-03-06 18:03:09,945 - INFO - expression_result: 0
+2024-03-06 18:03:09,945 - INFO - M.37_expression: ['1', 'in', 'I.119', 'F.27-IG.34-I.80', 'F.27-IG.34-I.81', 'F.27-IG.34-I.82', 'F.27-IG.34-I.83', 'F.27-IG.34-I.84', 'F.27-IG.34-I.102', 'F.27-IG.34-I.103', '?', '1', ':', '0']
+2024-03-06 18:03:09,945 - INFO - expression_Value: 1 in 0 1 1 0 1 1 0 0 ? 1 : 0
+2024-03-06 18:03:09,945 - INFO - evaluate expression: 1 in [0, 1, 1, 0, 1, 1, 0, 0] ? 1 : 0
+2024-03-06 18:03:09,945 - INFO - expression_result: 1
+2024-03-06 18:03:09,945 - INFO - M.48_expression: ['IG.36-I.117', '>=', '1', '?', 'auffällig', ':', 'nicht', 'auffällig']
+2024-03-06 18:03:09,946 - INFO - expression_Value: 1 >= 1 ? auffällig : nicht auffällig
+2024-03-06 18:03:09,946 - INFO - evaluate expression: 1 >= 1 ? auffällig : nicht auffällig
+2024-03-06 18:03:09,946 - INFO - expression_result: "auffällig"
+2024-03-06 18:03:09,946 - INFO - C.24_expression: ['!', '(', 'F.16-IG.16-I.50', '==', '3', ')']
+2024-03-06 18:03:09,946 - INFO - expression_Value: ! ( 2 == 3 )
+2024-03-06 18:03:09,946 - INFO - evaluate expression: not ( 2 == 3 )
+2024-03-06 18:03:09,946 - INFO - evaluate expression: not 0
+2024-03-06 18:03:09,946 - INFO - expression_result: 1
+2024-03-06 18:03:09,947 - INFO - CD.15_expression: ['!', '(', 'F.16-IG.16-I.50', '==', '4', ')']
+2024-03-06 18:03:09,947 - INFO - expression_Value: ! ( 2 == 4 )
+2024-03-06 18:03:09,947 - INFO - evaluate expression: not ( 2 == 4 )
+2024-03-06 18:03:09,947 - INFO - evaluate expression: not 0
+2024-03-06 18:03:09,947 - INFO - expression_result: 1
+2024-03-06 18:03:09,947 - INFO - C.17_expression: ['!', '(', 'F.27-IG.34-I.80', '==', '1', ')']
+2024-03-06 18:03:09,947 - INFO - expression_Value: ! ( 1 == 1 )
+2024-03-06 18:03:09,948 - INFO - evaluate expression: not ( 1 == 1 )
+2024-03-06 18:03:09,948 - INFO - evaluate expression: not 1
+2024-03-06 18:03:09,948 - INFO - expression_result: 0
+2024-03-06 18:03:09,948 - INFO - M.30_expression: ['F.27-IG.34-I.80', '>=', '1', '?', 'Ja', ':', 'Nein']
+2024-03-06 18:03:09,948 - INFO - expression_Value: 1 >= 1 ? Ja : Nein
+2024-03-06 18:03:09,948 - INFO - evaluate expression: 1 >= 1 ? Ja : Nein
+2024-03-06 18:03:09,948 - INFO - expression_result: "Ja"
+2024-03-06 18:03:09,949 - INFO - C.18_expression: ['!', '(', 'F.27-IG.34-I.81', '==', '1', ')']
+2024-03-06 18:03:09,949 - INFO - expression_Value: ! ( 1 == 1 )
+2024-03-06 18:03:09,949 - INFO - evaluate expression: not ( 1 == 1 )
+2024-03-06 18:03:09,949 - INFO - evaluate expression: not 1
+2024-03-06 18:03:09,949 - INFO - expression_result: 0
+2024-03-06 18:03:09,949 - INFO - M.31_expression: ['F.27-IG.34-I.81', '>=', '1', '?', 'Ja', ':', 'Nein']
+2024-03-06 18:03:09,949 - INFO - expression_Value: 1 >= 1 ? Ja : Nein
+2024-03-06 18:03:09,949 - INFO - evaluate expression: 1 >= 1 ? Ja : Nein
+2024-03-06 18:03:09,950 - INFO - expression_result: "Ja"
+2024-03-06 18:03:09,950 - INFO - C.19_expression: ['!', '(', 'F.27-IG.34-I.82', '==', '1', ')']
+2024-03-06 18:03:09,950 - INFO - expression_Value: ! ( 0 == 1 )
+2024-03-06 18:03:09,950 - INFO - evaluate expression: not ( 0 == 1 )
+2024-03-06 18:03:09,950 - INFO - evaluate expression: not 0
+2024-03-06 18:03:09,950 - INFO - expression_result: 1
+2024-03-06 18:03:09,950 - INFO - C.20_expression: ['!', '(', 'F.27-IG.34-I.83', '==', '1', ')']
+2024-03-06 18:03:09,950 - INFO - expression_Value: ! ( 1 == 1 )
+2024-03-06 18:03:09,950 - INFO - evaluate expression: not ( 1 == 1 )
+2024-03-06 18:03:09,950 - INFO - evaluate expression: not 1
+2024-03-06 18:03:09,950 - INFO - expression_result: 0
+2024-03-06 18:03:09,952 - INFO - M.33_expression: ['F.27-IG.34-I.83', '>=', '1', '?', 'Ja', ':', 'Nein']
+2024-03-06 18:03:09,952 - INFO - expression_Value: 1 >= 1 ? Ja : Nein
+2024-03-06 18:03:09,952 - INFO - evaluate expression: 1 >= 1 ? Ja : Nein
+2024-03-06 18:03:09,952 - INFO - expression_result: "Ja"
+2024-03-06 18:03:09,952 - INFO - C.21_expression: ['!', '(', 'F.27-IG.34-I.84', '==', '1', ')']
+2024-03-06 18:03:09,952 - INFO - expression_Value: ! ( 1 == 1 )
+2024-03-06 18:03:09,952 - INFO - evaluate expression: not ( 1 == 1 )
+2024-03-06 18:03:09,953 - INFO - evaluate expression: not 1
+2024-03-06 18:03:09,953 - INFO - expression_result: 0
+2024-03-06 18:03:09,953 - INFO - M.34_expression: ['F.27-IG.34-I.84', '>=', '1', '?', 'Ja', ':', 'Nein']
+2024-03-06 18:03:09,953 - INFO - expression_Value: 1 >= 1 ? Ja : Nein
+2024-03-06 18:03:09,953 - INFO - evaluate expression: 1 >= 1 ? Ja : Nein
+2024-03-06 18:03:09,953 - INFO - expression_result: "Ja"
+2024-03-06 18:03:09,953 - INFO - C.22_expression: ['!', '(', 'F.27-IG.34-I.102', '==', '1', ')']
+2024-03-06 18:03:09,954 - INFO - expression_Value: ! ( 0 == 1 )
+2024-03-06 18:03:09,954 - INFO - evaluate expression: not ( 0 == 1 )
+2024-03-06 18:03:09,954 - INFO - evaluate expression: not 0
+2024-03-06 18:03:09,954 - INFO - expression_result: 1
+2024-03-06 18:03:09,954 - INFO - C.23_expression: ['!', '(', 'F.27-IG.34-I.103', '==', '1', ')']
+2024-03-06 18:03:09,954 - INFO - expression_Value: ! ( 0 == 1 )
+2024-03-06 18:03:09,954 - INFO - evaluate expression: not ( 0 == 1 )
+2024-03-06 18:03:09,955 - INFO - evaluate expression: not 0
+2024-03-06 18:03:09,955 - INFO - expression_result: 1
+2024-03-06 18:03:09,955 - INFO - M.49_expression: ['IG.36-I.117', '>=', '1', '?', 'Bitte', 'den', 'Sozialdienst', 'kontaktieren.', ':', 'Eine', 'Kontaktaufnahme', 'mit', 'dem', 'Sozialdienst', 'ist', 'nicht', 'notwendig.']
+2024-03-06 18:03:09,955 - INFO - expression_Value: 1 >= 1 ? Bitte den Sozialdienst kontaktieren. : Eine Kontaktaufnahme mit dem Sozialdienst ist nicht notwendig.
+2024-03-06 18:03:09,955 - INFO - evaluate expression: 1 >= 1 ? Bitte den Sozialdienst kontaktieren. : Eine Kontaktaufnahme mit dem Sozialdienst ist nicht notwendig.
+2024-03-06 18:03:09,955 - INFO - expression_result: Bitte den Sozialdienst kontaktieren.
+2024-03-06 18:03:09,956 - INFO - CD.1_expression: ['!', '(', 'I.66', '==', '1', ')']
+2024-03-06 18:03:09,956 - INFO - expression_Value: ! ( 1 == 1 )
+2024-03-06 18:03:09,956 - INFO - evaluate expression: not ( 1 == 1 )
+2024-03-06 18:03:09,956 - INFO - evaluate expression: not 1
+2024-03-06 18:03:09,956 - INFO - expression_result: 0
+2024-03-06 18:03:09,956 - INFO - CD.2_expression: ['!', '(', 'I.68', '>', '0', ')']
+2024-03-06 18:03:09,956 - INFO - expression_Value: ! ( 1 > 0 )
+2024-03-06 18:03:09,957 - INFO - evaluate expression: not ( 1 > 0 )
+2024-03-06 18:03:09,957 - INFO - evaluate expression: not 1
+2024-03-06 18:03:09,957 - INFO - expression_result: 0
+2024-03-06 18:03:09,957 - INFO - CD.3_expression: ['!', '(', 'I.68', '>', '0', ')']
+2024-03-06 18:03:09,957 - INFO - expression_Value: ! ( 1 > 0 )
+2024-03-06 18:03:09,957 - INFO - evaluate expression: not ( 1 > 0 )
+2024-03-06 18:03:09,957 - INFO - evaluate expression: not 1
+2024-03-06 18:03:09,957 - INFO - expression_result: 0
+2024-03-06 18:03:09,958 - INFO - C.26_expression: ['!', '(', 'F.16-IG.16-I.57', '>=', '70', ')']
+2024-03-06 18:03:09,958 - INFO - expression_Value: ! ( 45 >= 70 )
+2024-03-06 18:03:09,958 - INFO - evaluate expression: not ( 45 >= 70 )
+2024-03-06 18:03:09,958 - INFO - evaluate expression: not 0
+2024-03-06 18:03:09,958 - INFO - expression_result: 1
+2024-03-06 18:03:09,958 - INFO - C.26_expression: ['!', '(', 'F.16-IG.16-I.57', '>=', '70', ')']
+2024-03-06 18:03:09,958 - INFO - expression_Value: ! ( 45 >= 70 )
+2024-03-06 18:03:09,959 - INFO - evaluate expression: not ( 45 >= 70 )
+2024-03-06 18:03:09,959 - INFO - evaluate expression: not 0
+2024-03-06 18:03:09,959 - INFO - expression_result: 1
+2024-03-06 18:03:09,959 - INFO - C.26_expression: ['!', '(', 'F.16-IG.16-I.57', '>=', '70', ')']
+2024-03-06 18:03:09,959 - INFO - expression_Value: ! ( 45 >= 70 )
+2024-03-06 18:03:09,959 - INFO - evaluate expression: not ( 45 >= 70 )
+2024-03-06 18:03:09,959 - INFO - evaluate expression: not 0
+2024-03-06 18:03:09,960 - INFO - expression_result: 1
+2024-03-06 18:03:09,960 - INFO - C.26_expression: ['!', '(', 'F.16-IG.16-I.57', '>=', '70', ')']
+2024-03-06 18:03:09,960 - INFO - expression_Value: ! ( 45 >= 70 )
+2024-03-06 18:03:09,960 - INFO - evaluate expression: not ( 45 >= 70 )
+2024-03-06 18:03:09,960 - INFO - evaluate expression: not 0
+2024-03-06 18:03:09,960 - INFO - expression_result: 1
+2024-03-06 18:03:09,960 - INFO - C.26_expression: ['!', '(', 'F.16-IG.16-I.57', '>=', '70', ')']
+2024-03-06 18:03:09,961 - INFO - expression_Value: ! ( 45 >= 70 )
+2024-03-06 18:03:09,961 - INFO - evaluate expression: not ( 45 >= 70 )
+2024-03-06 18:03:09,961 - INFO - evaluate expression: not 0
+2024-03-06 18:03:09,961 - INFO - expression_result: 1
+2024-03-06 18:03:09,961 - INFO - C.26_expression: ['!', '(', 'F.16-IG.16-I.57', '>=', '70', ')']
+2024-03-06 18:03:09,961 - INFO - expression_Value: ! ( 45 >= 70 )
+2024-03-06 18:03:09,961 - INFO - evaluate expression: not ( 45 >= 70 )
+2024-03-06 18:03:09,961 - INFO - evaluate expression: not 0
+2024-03-06 18:03:09,962 - INFO - expression_result: 1
+2024-03-06 18:03:09,962 - INFO - C.26_expression: ['!', '(', 'F.16-IG.16-I.57', '>=', '70', ')']
+2024-03-06 18:03:09,962 - INFO - expression_Value: ! ( 45 >= 70 )
+2024-03-06 18:03:09,962 - INFO - evaluate expression: not ( 45 >= 70 )
+2024-03-06 18:03:09,962 - INFO - evaluate expression: not 0
+2024-03-06 18:03:09,962 - INFO - expression_result: 1
+2024-03-06 18:03:09,962 - INFO - C.26_expression: ['!', '(', 'F.16-IG.16-I.57', '>=', '70', ')']
+2024-03-06 18:03:09,963 - INFO - expression_Value: ! ( 45 >= 70 )
+2024-03-06 18:03:09,963 - INFO - evaluate expression: not ( 45 >= 70 )
+2024-03-06 18:03:09,963 - INFO - evaluate expression: not 0
+2024-03-06 18:03:09,963 - INFO - expression_result: 1
+2024-03-06 18:03:09,963 - INFO - M.40_expression: ['(', 'F.16-IG.16-I.54', '+', 'F.16-IG.16-I.55', ')', '>=', '3', '?', '1', ':', '0']
+2024-03-06 18:03:09,963 - INFO - expression_Value: ( 0 + 1 ) >= 3 ? 1 : 0
+2024-03-06 18:03:09,963 - INFO - evaluate expression: ( 0 + 1 ) >= 3 ? 1 : 0
+2024-03-06 18:03:09,963 - INFO - evaluate expression: 1 >= 3 ? 1 : 0
+2024-03-06 18:03:09,964 - INFO - expression_result: 0
+2024-03-06 18:03:09,964 - INFO - M.41_expression: ['(', 'F.17-IG.17-I.58', '+', 'F.17-IG.17-I.59', ')', '>=', '3', '?', '1', ':', '0']
+2024-03-06 18:03:09,964 - INFO - expression_Value: ( 2 + 3 ) >= 3 ? 1 : 0
+2024-03-06 18:03:09,964 - INFO - evaluate expression: ( 2 + 3 ) >= 3 ? 1 : 0
+2024-03-06 18:03:09,964 - INFO - evaluate expression: 5 >= 3 ? 1 : 0
+2024-03-06 18:03:09,964 - INFO - expression_result: 1
+2024-03-06 18:03:09,964 - INFO - M.42_expression: ['(', 'F.17-IG.17-I.60', '+', 'F.17-IG.17-I.61', ')', '>=', '3', '?', '1', ':', '0']
+2024-03-06 18:03:09,965 - INFO - expression_Value: ( 0 + 1 ) >= 3 ? 1 : 0
+2024-03-06 18:03:09,965 - INFO - evaluate expression: ( 0 + 1 ) >= 3 ? 1 : 0
+2024-03-06 18:03:09,965 - INFO - evaluate expression: 1 >= 3 ? 1 : 0
+2024-03-06 18:03:09,965 - INFO - expression_result: 0
+2024-03-06 18:03:09,965 - INFO - M.43_expression: ['F.18-IG.18-I.62', '>=', '7', '?', '1', ':', '0']
+2024-03-06 18:03:09,965 - INFO - expression_Value: 1 >= 7 ? 1 : 0
+2024-03-06 18:03:09,965 - INFO - evaluate expression: 1 >= 7 ? 1 : 0
+2024-03-06 18:03:09,965 - INFO - expression_result: 0
+2024-03-06 18:03:09,966 - INFO - M.47_expression: ['F.16-IG.16-I.56', '==', '1', '?', '(', '(', 'F.23-IG.23-I.68', '==', '0', '?', 'F.23-IG.23-I.68', ':', '(', 'F.23-IG.23-I.68', '+', 'F.23-IG.23-I.69', '+', 'F.23-IG.23-I.70', ')', ')', '>=', '4', '?', '1', ':', '0', ')', ':', '(', '(', 'F.23-IG.23-I.68', '==', '0', '?', 'F.23-IG.23-I.68', ':', '(', 'F.23-IG.23-I.68', '+', 'F.23-IG.23-I.69', '+', 'F.23-IG.23-I.70', ')', ')', '>=', '3', '?', '1', ':', '0', ')']
+2024-03-06 18:03:09,966 - INFO - expression_Value: 2 == 1 ? ( ( 1 == 0 ? 1 : ( 1 + 4 + 1 ) ) >= 4 ? 1 : 0 ) : ( ( 1 == 0 ? 1 : ( 1 + 4 + 1 ) ) >= 3 ? 1 : 0 )
+2024-03-06 18:03:09,966 - INFO - evaluate expression: 2 == 1 ? ( ( 1 == 0 ? 1 : ( 1 + 4 + 1 ) ) >= 4 ? 1 : 0 ) : ( ( 1 == 0 ? 1 : ( 1 + 4 + 1 ) ) >= 3 ? 1 : 0 )
+2024-03-06 18:03:09,966 - INFO - evaluate expression: 2 == 1 ? ( ( 1 == 0 ? 1 : ( 1 + 4 + 1 ) ) >= 4 ? 1 : 0 ) : ( ( 1 == 0 ? 1 : 6 ) >= 3 ? 1 : 0 )
+2024-03-06 18:03:09,966 - INFO - evaluate expression: 2 == 1 ? ( ( 1 == 0 ? 1 : ( 1 + 4 + 1 ) ) >= 4 ? 1 : 0 ) : ( 6 >= 3 ? 1 : 0 )
+2024-03-06 18:03:09,967 - INFO - evaluate expression: 2 == 1 ? ( ( 1 == 0 ? 1 : ( 1 + 4 + 1 ) ) >= 4 ? 1 : 0 ) : 1
+2024-03-06 18:03:09,967 - INFO - evaluate expression: 2 == 1 ? ( ( 1 == 0 ? 1 : 6 ) >= 4 ? 1 : 0 ) : 1
+2024-03-06 18:03:09,967 - INFO - evaluate expression: 2 == 1 ? ( 6 >= 4 ? 1 : 0 ) : 1
+2024-03-06 18:03:09,967 - INFO - evaluate expression: 2 == 1 ? 1 : 1
+2024-03-06 18:03:09,967 - INFO - expression_result: 1
+2024-03-06 18:03:09,967 - INFO - M.44_expression: ['F.24-IG.24-I.71', '>=', '5', '?', '1', ':', '0']
+2024-03-06 18:03:09,967 - INFO - expression_Value: 0 >= 5 ? 1 : 0
+2024-03-06 18:03:09,967 - INFO - evaluate expression: 0 >= 5 ? 1 : 0
+2024-03-06 18:03:09,968 - INFO - expression_result: 0
+2024-03-06 18:03:09,968 - INFO - M.45_expression: ['F.16-IG.16-I.57', '<', '70', '?', '0', ':', '(', 'F.25-IG.25-I.72', '+', 'F.25-IG.25-I.73', '+', 'F.25-IG.25-I.74', '+', 'F.25-IG.25-I.75', '+', 'F.25-IG.25-I.76', '+', 'F.25-IG.25-I.77', '+', 'F.25-IG.25-I.78', ')', '>=', '5', '?', '0', ':', '1']
+2024-03-06 18:03:09,968 - INFO - expression_Value: 45 < 70 ? 0 : ( 0 + 0 + 0 + 0 + 0 + 0 + 0 ) >= 5 ? 0 : 1
+2024-03-06 18:03:09,968 - INFO - evaluate expression: 45 < 70 ? 0 : ( 0 + 0 + 0 + 0 + 0 + 0 + 0 ) >= 5 ? 0 : 1
+2024-03-06 18:03:09,968 - INFO - evaluate expression: 45 < 70 ? 0 : 0 >= 5 ? 0 : 1
+2024-03-06 18:03:09,969 - INFO - expression_result: 0
+2024-03-06 18:03:09,969 - INFO - M.39_expression: ['1', 'in', 'I.95', 'I.96', 'I.97', 'I.112', 'I.113', 'I.114', 'I.115', '?', '1', ':', '0']
+2024-03-06 18:03:09,969 - INFO - expression_Value: 1 in 0 1 0 0 1 0 0 ? 1 : 0
+2024-03-06 18:03:09,969 - INFO - evaluate expression: 1 in [0, 1, 0, 0, 1, 0, 0] ? 1 : 0
+2024-03-06 18:03:09,969 - INFO - expression_result: 1
+2024-03-06 18:03:09,969 - INFO - M.25_expression: ['IG.35-I.90', '>=', '1', '?', 'auffällig', ':', 'nicht', 'auffällig']
+2024-03-06 18:03:09,970 - INFO - expression_Value: 1 >= 1 ? auffällig : nicht auffällig
+2024-03-06 18:03:09,970 - INFO - evaluate expression: 1 >= 1 ? auffällig : nicht auffällig
+2024-03-06 18:03:09,970 - INFO - expression_result: "auffällig"
+2024-03-06 18:03:09,970 - INFO - CD.6_expression: ['!', '(', 'IG.35-I.95', '==', '1', ')']
+2024-03-06 18:03:09,970 - INFO - expression_Value: ! ( 0 == 1 )
+2024-03-06 18:03:09,970 - INFO - evaluate expression: not ( 0 == 1 )
+2024-03-06 18:03:09,970 - INFO - evaluate expression: not 0
+2024-03-06 18:03:09,970 - INFO - expression_result: 1
+2024-03-06 18:03:09,971 - INFO - CD.7_expression: ['!', '(', 'IG.35-I.96', '==', '1', ')']
+2024-03-06 18:03:09,971 - INFO - expression_Value: ! ( 1 == 1 )
+2024-03-06 18:03:09,971 - INFO - evaluate expression: not ( 1 == 1 )
+2024-03-06 18:03:09,971 - INFO - evaluate expression: not 1
+2024-03-06 18:03:09,971 - INFO - expression_result: 0
+2024-03-06 18:03:09,971 - INFO - M.17_expression: ['IG.35-I.96', '>=', '1', '?', 'Ja', ':', 'Nein']
+2024-03-06 18:03:09,971 - INFO - expression_Value: 1 >= 1 ? Ja : Nein
+2024-03-06 18:03:09,972 - INFO - evaluate expression: 1 >= 1 ? Ja : Nein
+2024-03-06 18:03:09,972 - INFO - expression_result: "Ja"
+2024-03-06 18:03:09,972 - INFO - CD.8_expression: ['!', '(', 'IG.35-I.97', '==', '1', ')']
+2024-03-06 18:03:09,972 - INFO - expression_Value: ! ( 0 == 1 )
+2024-03-06 18:03:09,972 - INFO - evaluate expression: not ( 0 == 1 )
+2024-03-06 18:03:09,972 - INFO - evaluate expression: not 0
+2024-03-06 18:03:09,972 - INFO - expression_result: 1
+2024-03-06 18:03:09,973 - INFO - CD.9_expression: ['!', '(', 'IG.35-I.112', '==', '1', ')']
+2024-03-06 18:03:09,973 - INFO - expression_Value: ! ( 0 == 1 )
+2024-03-06 18:03:09,973 - INFO - evaluate expression: not ( 0 == 1 )
+2024-03-06 18:03:09,973 - INFO - evaluate expression: not 0
+2024-03-06 18:03:09,973 - INFO - expression_result: 1
+2024-03-06 18:03:09,973 - INFO - CD.10_expression: ['!', '(', 'IG.35-I.113', '==', '1', ')']
+2024-03-06 18:03:09,973 - INFO - expression_Value: ! ( 1 == 1 )
+2024-03-06 18:03:09,974 - INFO - evaluate expression: not ( 1 == 1 )
+2024-03-06 18:03:09,974 - INFO - evaluate expression: not 1
+2024-03-06 18:03:09,974 - INFO - expression_result: 0
+2024-03-06 18:03:09,974 - INFO - M.20_expression: ['IG.35-I.113', '>=', '1', '?', 'Ja', ':', 'Nein']
+2024-03-06 18:03:09,974 - INFO - expression_Value: 1 >= 1 ? Ja : Nein
+2024-03-06 18:03:09,974 - INFO - evaluate expression: 1 >= 1 ? Ja : Nein
+2024-03-06 18:03:09,974 - INFO - expression_result: "Ja"
+2024-03-06 18:03:09,974 - INFO - CD.12_expression: ['!', '(', 'IG.35-I.114', '==', '1', ')']
+2024-03-06 18:03:09,975 - INFO - expression_Value: ! ( 0 == 1 )
+2024-03-06 18:03:09,975 - INFO - evaluate expression: not ( 0 == 1 )
+2024-03-06 18:03:09,975 - INFO - evaluate expression: not 0
+2024-03-06 18:03:09,975 - INFO - expression_result: 1
+2024-03-06 18:03:09,975 - INFO - CD.13_expression: ['!', '(', 'IG.35-I.115', '==', '1', ')']
+2024-03-06 18:03:09,976 - INFO - expression_Value: ! ( 0 == 1 )
+2024-03-06 18:03:09,976 - INFO - evaluate expression: not ( 0 == 1 )
+2024-03-06 18:03:09,976 - INFO - evaluate expression: not 0
+2024-03-06 18:03:09,976 - INFO - expression_result: 1
+2024-03-06 18:03:09,976 - INFO - C.16_expression: ['!', '(', 'IG.35-I.90', '==', '1', ')']
+2024-03-06 18:03:09,977 - INFO - expression_Value: ! ( 1 == 1 )
+2024-03-06 18:03:09,977 - INFO - evaluate expression: not ( 1 == 1 )
+2024-03-06 18:03:09,977 - INFO - evaluate expression: not 1
+2024-03-06 18:03:09,977 - INFO - expression_result: 0
+2024-03-06 18:03:09,977 - INFO - M.28_expression: ['IG.35-I.90', '<', '1', 'OR', 'IG.32-I.100', '<', '1', '?', 'Aktuell', 'besteht', 'kein', 'Bedarf', 'für', 'ein', 'Psychosomatisches', 'Konsil.', ':', 'Bitte', 'melden', 'Sie', 'ein', 'Psychosomatisches', 'Konsil', 'an.']
+2024-03-06 18:03:09,978 - INFO - expression_Value: 1 < 1 OR 1 < 1 ? Aktuell besteht kein Bedarf für ein Psychosomatisches Konsil. : Bitte melden Sie ein Psychosomatisches Konsil an.
+2024-03-06 18:03:09,978 - INFO - evaluate expression: 1 < 1 or 1 < 1 ? Aktuell besteht kein Bedarf für ein Psychosomatisches Konsil. : Bitte melden Sie ein Psychosomatisches Konsil an.
+2024-03-06 18:03:09,978 - INFO - expression_result: Bitte melden Sie ein Psychosomatisches Konsil an.
+2024-03-06 18:03:09,978 - INFO - M.50_expression: ['F.16-IG.16-I.50', '>=', '3', '?', '1', ':', '0']
+2024-03-06 18:03:09,978 - INFO - expression_Value: 2 >= 3 ? 1 : 0
+2024-03-06 18:03:09,979 - INFO - evaluate expression: 2 >= 3 ? 1 : 0
+2024-03-06 18:03:09,979 - INFO - expression_result: 0
+2024-03-06 18:03:09,979 - INFO - M.37_expression: ['1', 'in', 'I.119', 'F.27-IG.34-I.80', 'F.27-IG.34-I.81', 'F.27-IG.34-I.82', 'F.27-IG.34-I.83', 'F.27-IG.34-I.84', 'F.27-IG.34-I.102', 'F.27-IG.34-I.103', '?', '1', ':', '0']
+2024-03-06 18:03:09,979 - INFO - expression_Value: 1 in 0 0 1 0 0 1 1 0 ? 1 : 0
+2024-03-06 18:03:09,979 - INFO - evaluate expression: 1 in [0, 0, 1, 0, 0, 1, 1, 0] ? 1 : 0
+2024-03-06 18:03:09,979 - INFO - expression_result: 1
+2024-03-06 18:03:09,980 - INFO - M.48_expression: ['IG.36-I.117', '>=', '1', '?', 'auffällig', ':', 'nicht', 'auffällig']
+2024-03-06 18:03:09,980 - INFO - expression_Value: 1 >= 1 ? auffällig : nicht auffällig
+2024-03-06 18:03:09,980 - INFO - evaluate expression: 1 >= 1 ? auffällig : nicht auffällig
+2024-03-06 18:03:09,980 - INFO - expression_result: "auffällig"
+2024-03-06 18:03:09,980 - INFO - C.24_expression: ['!', '(', 'F.16-IG.16-I.50', '==', '3', ')']
+2024-03-06 18:03:09,980 - INFO - expression_Value: ! ( 2 == 3 )
+2024-03-06 18:03:09,980 - INFO - evaluate expression: not ( 2 == 3 )
+2024-03-06 18:03:09,981 - INFO - evaluate expression: not 0
+2024-03-06 18:03:09,981 - INFO - expression_result: 1
+2024-03-06 18:03:09,981 - INFO - CD.15_expression: ['!', '(', 'F.16-IG.16-I.50', '==', '4', ')']
+2024-03-06 18:03:09,981 - INFO - expression_Value: ! ( 2 == 4 )
+2024-03-06 18:03:09,981 - INFO - evaluate expression: not ( 2 == 4 )
+2024-03-06 18:03:09,981 - INFO - evaluate expression: not 0
+2024-03-06 18:03:09,981 - INFO - expression_result: 1
+2024-03-06 18:03:09,981 - INFO - C.17_expression: ['!', '(', 'F.27-IG.34-I.80', '==', '1', ')']
+2024-03-06 18:03:09,982 - INFO - expression_Value: ! ( 0 == 1 )
+2024-03-06 18:03:09,982 - INFO - evaluate expression: not ( 0 == 1 )
+2024-03-06 18:03:09,982 - INFO - evaluate expression: not 0
+2024-03-06 18:03:09,982 - INFO - expression_result: 1
+2024-03-06 18:03:09,982 - INFO - C.18_expression: ['!', '(', 'F.27-IG.34-I.81', '==', '1', ')']
+2024-03-06 18:03:09,982 - INFO - expression_Value: ! ( 1 == 1 )
+2024-03-06 18:03:09,982 - INFO - evaluate expression: not ( 1 == 1 )
+2024-03-06 18:03:09,983 - INFO - evaluate expression: not 1
+2024-03-06 18:03:09,983 - INFO - expression_result: 0
+2024-03-06 18:03:09,983 - INFO - M.31_expression: ['F.27-IG.34-I.81', '>=', '1', '?', 'Ja', ':', 'Nein']
+2024-03-06 18:03:09,983 - INFO - expression_Value: 1 >= 1 ? Ja : Nein
+2024-03-06 18:03:09,983 - INFO - evaluate expression: 1 >= 1 ? Ja : Nein
+2024-03-06 18:03:09,983 - INFO - expression_result: "Ja"
+2024-03-06 18:03:09,983 - INFO - C.19_expression: ['!', '(', 'F.27-IG.34-I.82', '==', '1', ')']
+2024-03-06 18:03:09,984 - INFO - expression_Value: ! ( 0 == 1 )
+2024-03-06 18:03:09,984 - INFO - evaluate expression: not ( 0 == 1 )
+2024-03-06 18:03:09,984 - INFO - evaluate expression: not 0
+2024-03-06 18:03:09,984 - INFO - expression_result: 1
+2024-03-06 18:03:09,984 - INFO - C.20_expression: ['!', '(', 'F.27-IG.34-I.83', '==', '1', ')']
+2024-03-06 18:03:09,984 - INFO - expression_Value: ! ( 0 == 1 )
+2024-03-06 18:03:09,985 - INFO - evaluate expression: not ( 0 == 1 )
+2024-03-06 18:03:09,985 - INFO - evaluate expression: not 0
+2024-03-06 18:03:09,985 - INFO - expression_result: 1
+2024-03-06 18:03:09,985 - INFO - C.21_expression: ['!', '(', 'F.27-IG.34-I.84', '==', '1', ')']
+2024-03-06 18:03:09,985 - INFO - expression_Value: ! ( 1 == 1 )
+2024-03-06 18:03:09,985 - INFO - evaluate expression: not ( 1 == 1 )
+2024-03-06 18:03:09,985 - INFO - evaluate expression: not 1
+2024-03-06 18:03:09,985 - INFO - expression_result: 0
+2024-03-06 18:03:09,986 - INFO - M.34_expression: ['F.27-IG.34-I.84', '>=', '1', '?', 'Ja', ':', 'Nein']
+2024-03-06 18:03:09,986 - INFO - expression_Value: 1 >= 1 ? Ja : Nein
+2024-03-06 18:03:09,986 - INFO - evaluate expression: 1 >= 1 ? Ja : Nein
+2024-03-06 18:03:09,986 - INFO - expression_result: "Ja"
+2024-03-06 18:03:09,986 - INFO - C.22_expression: ['!', '(', 'F.27-IG.34-I.102', '==', '1', ')']
+2024-03-06 18:03:09,986 - INFO - expression_Value: ! ( 1 == 1 )
+2024-03-06 18:03:09,986 - INFO - evaluate expression: not ( 1 == 1 )
+2024-03-06 18:03:09,987 - INFO - evaluate expression: not 1
+2024-03-06 18:03:09,987 - INFO - expression_result: 0
+2024-03-06 18:03:09,987 - INFO - M.35_expression: ['F.27-IG.34-I.102', '>=', '1', '?', 'Ja', ':', 'Nein']
+2024-03-06 18:03:09,987 - INFO - expression_Value: 1 >= 1 ? Ja : Nein
+2024-03-06 18:03:09,987 - INFO - evaluate expression: 1 >= 1 ? Ja : Nein
+2024-03-06 18:03:09,987 - INFO - expression_result: "Ja"
+2024-03-06 18:03:09,987 - INFO - C.23_expression: ['!', '(', 'F.27-IG.34-I.103', '==', '1', ')']
+2024-03-06 18:03:09,988 - INFO - expression_Value: ! ( 0 == 1 )
+2024-03-06 18:03:09,988 - INFO - evaluate expression: not ( 0 == 1 )
+2024-03-06 18:03:09,988 - INFO - evaluate expression: not 0
+2024-03-06 18:03:09,988 - INFO - expression_result: 1
+2024-03-06 18:03:09,988 - INFO - M.49_expression: ['IG.36-I.117', '>=', '1', '?', 'Bitte', 'den', 'Sozialdienst', 'kontaktieren.', ':', 'Eine', 'Kontaktaufnahme', 'mit', 'dem', 'Sozialdienst', 'ist', 'nicht', 'notwendig.']
+2024-03-06 18:03:09,988 - INFO - expression_Value: 1 >= 1 ? Bitte den Sozialdienst kontaktieren. : Eine Kontaktaufnahme mit dem Sozialdienst ist nicht notwendig.
+2024-03-06 18:03:09,989 - INFO - evaluate expression: 1 >= 1 ? Bitte den Sozialdienst kontaktieren. : Eine Kontaktaufnahme mit dem Sozialdienst ist nicht notwendig.
+2024-03-06 18:03:09,989 - INFO - expression_result: Bitte den Sozialdienst kontaktieren.
+2024-03-06 18:03:09,989 - INFO - CD.1_expression: ['!', '(', 'I.66', '==', '1', ')']
+2024-03-06 18:03:09,989 - INFO - expression_Value: ! ( 1 == 1 )
+2024-03-06 18:03:09,989 - INFO - evaluate expression: not ( 1 == 1 )
+2024-03-06 18:03:09,989 - INFO - evaluate expression: not 1
+2024-03-06 18:03:09,989 - INFO - expression_result: 0
+2024-03-06 18:03:09,990 - INFO - CD.2_expression: ['!', '(', 'I.68', '>', '0', ')']
+2024-03-06 18:03:09,990 - INFO - expression_Value: ! ( 4 > 0 )
+2024-03-06 18:03:09,990 - INFO - evaluate expression: not ( 4 > 0 )
+2024-03-06 18:03:09,990 - INFO - evaluate expression: not 1
+2024-03-06 18:03:09,990 - INFO - expression_result: 0
+2024-03-06 18:03:09,990 - INFO - CD.3_expression: ['!', '(', 'I.68', '>', '0', ')']
+2024-03-06 18:03:09,990 - INFO - expression_Value: ! ( 4 > 0 )
+2024-03-06 18:03:09,991 - INFO - evaluate expression: not ( 4 > 0 )
+2024-03-06 18:03:09,991 - INFO - evaluate expression: not 1
+2024-03-06 18:03:09,991 - INFO - expression_result: 0
+2024-03-06 18:03:09,991 - INFO - C.26_expression: ['!', '(', 'F.16-IG.16-I.57', '>=', '70', ')']
+2024-03-06 18:03:09,991 - INFO - expression_Value: ! ( 23 >= 70 )
+2024-03-06 18:03:09,991 - INFO - evaluate expression: not ( 23 >= 70 )
+2024-03-06 18:03:09,991 - INFO - evaluate expression: not 0
+2024-03-06 18:03:09,991 - INFO - expression_result: 1
+2024-03-06 18:03:09,992 - INFO - C.26_expression: ['!', '(', 'F.16-IG.16-I.57', '>=', '70', ')']
+2024-03-06 18:03:09,992 - INFO - expression_Value: ! ( 23 >= 70 )
+2024-03-06 18:03:09,992 - INFO - evaluate expression: not ( 23 >= 70 )
+2024-03-06 18:03:09,992 - INFO - evaluate expression: not 0
+2024-03-06 18:03:09,992 - INFO - expression_result: 1
+2024-03-06 18:03:09,992 - INFO - C.26_expression: ['!', '(', 'F.16-IG.16-I.57', '>=', '70', ')']
+2024-03-06 18:03:09,992 - INFO - expression_Value: ! ( 23 >= 70 )
+2024-03-06 18:03:09,993 - INFO - evaluate expression: not ( 23 >= 70 )
+2024-03-06 18:03:09,993 - INFO - evaluate expression: not 0
+2024-03-06 18:03:09,993 - INFO - expression_result: 1
+2024-03-06 18:03:09,993 - INFO - C.26_expression: ['!', '(', 'F.16-IG.16-I.57', '>=', '70', ')']
+2024-03-06 18:03:09,993 - INFO - expression_Value: ! ( 23 >= 70 )
+2024-03-06 18:03:09,993 - INFO - evaluate expression: not ( 23 >= 70 )
+2024-03-06 18:03:09,993 - INFO - evaluate expression: not 0
+2024-03-06 18:03:09,994 - INFO - expression_result: 1
+2024-03-06 18:03:09,994 - INFO - C.26_expression: ['!', '(', 'F.16-IG.16-I.57', '>=', '70', ')']
+2024-03-06 18:03:09,994 - INFO - expression_Value: ! ( 23 >= 70 )
+2024-03-06 18:03:09,994 - INFO - evaluate expression: not ( 23 >= 70 )
+2024-03-06 18:03:09,994 - INFO - evaluate expression: not 0
+2024-03-06 18:03:09,994 - INFO - expression_result: 1
+2024-03-06 18:03:09,994 - INFO - C.26_expression: ['!', '(', 'F.16-IG.16-I.57', '>=', '70', ')']
+2024-03-06 18:03:09,995 - INFO - expression_Value: ! ( 23 >= 70 )
+2024-03-06 18:03:09,995 - INFO - evaluate expression: not ( 23 >= 70 )
+2024-03-06 18:03:09,995 - INFO - evaluate expression: not 0
+2024-03-06 18:03:09,995 - INFO - expression_result: 1
+2024-03-06 18:03:09,995 - INFO - C.26_expression: ['!', '(', 'F.16-IG.16-I.57', '>=', '70', ')']
+2024-03-06 18:03:09,995 - INFO - expression_Value: ! ( 23 >= 70 )
+2024-03-06 18:03:09,995 - INFO - evaluate expression: not ( 23 >= 70 )
+2024-03-06 18:03:09,995 - INFO - evaluate expression: not 0
+2024-03-06 18:03:09,996 - INFO - expression_result: 1
+2024-03-06 18:03:09,996 - INFO - C.26_expression: ['!', '(', 'F.16-IG.16-I.57', '>=', '70', ')']
+2024-03-06 18:03:09,996 - INFO - expression_Value: ! ( 23 >= 70 )
+2024-03-06 18:03:09,996 - INFO - evaluate expression: not ( 23 >= 70 )
+2024-03-06 18:03:09,996 - INFO - evaluate expression: not 0
+2024-03-06 18:03:09,996 - INFO - expression_result: 1
+2024-03-06 18:03:09,996 - INFO - M.40_expression: ['(', 'F.16-IG.16-I.54', '+', 'F.16-IG.16-I.55', ')', '>=', '3', '?', '1', ':', '0']
+2024-03-06 18:03:09,996 - INFO - expression_Value: ( 2 + 1 ) >= 3 ? 1 : 0
+2024-03-06 18:03:09,997 - INFO - evaluate expression: ( 2 + 1 ) >= 3 ? 1 : 0
+2024-03-06 18:03:09,997 - INFO - evaluate expression: 3 >= 3 ? 1 : 0
+2024-03-06 18:03:09,997 - INFO - expression_result: 1
+2024-03-06 18:03:09,997 - INFO - M.41_expression: ['(', 'F.17-IG.17-I.58', '+', 'F.17-IG.17-I.59', ')', '>=', '3', '?', '1', ':', '0']
+2024-03-06 18:03:09,997 - INFO - expression_Value: ( 3 + 3 ) >= 3 ? 1 : 0
+2024-03-06 18:03:09,997 - INFO - evaluate expression: ( 3 + 3 ) >= 3 ? 1 : 0
+2024-03-06 18:03:09,997 - INFO - evaluate expression: 6 >= 3 ? 1 : 0
+2024-03-06 18:03:09,997 - INFO - expression_result: 1
+2024-03-06 18:03:09,998 - INFO - M.42_expression: ['(', 'F.17-IG.17-I.60', '+', 'F.17-IG.17-I.61', ')', '>=', '3', '?', '1', ':', '0']
+2024-03-06 18:03:09,998 - INFO - expression_Value: ( 3 + 0 ) >= 3 ? 1 : 0
+2024-03-06 18:03:09,998 - INFO - evaluate expression: ( 3 + 0 ) >= 3 ? 1 : 0
+2024-03-06 18:03:09,998 - INFO - evaluate expression: 3 >= 3 ? 1 : 0
+2024-03-06 18:03:09,998 - INFO - expression_result: 1
+2024-03-06 18:03:09,998 - INFO - M.43_expression: ['F.18-IG.18-I.62', '>=', '7', '?', '1', ':', '0']
+2024-03-06 18:03:09,998 - INFO - expression_Value: 1 >= 7 ? 1 : 0
+2024-03-06 18:03:09,999 - INFO - evaluate expression: 1 >= 7 ? 1 : 0
+2024-03-06 18:03:09,999 - INFO - expression_result: 0
+2024-03-06 18:03:09,999 - INFO - M.47_expression: ['F.16-IG.16-I.56', '==', '1', '?', '(', '(', 'F.23-IG.23-I.68', '==', '0', '?', 'F.23-IG.23-I.68', ':', '(', 'F.23-IG.23-I.68', '+', 'F.23-IG.23-I.69', '+', 'F.23-IG.23-I.70', ')', ')', '>=', '4', '?', '1', ':', '0', ')', ':', '(', '(', 'F.23-IG.23-I.68', '==', '0', '?', 'F.23-IG.23-I.68', ':', '(', 'F.23-IG.23-I.68', '+', 'F.23-IG.23-I.69', '+', 'F.23-IG.23-I.70', ')', ')', '>=', '3', '?', '1', ':', '0', ')']
+2024-03-06 18:03:10,000 - INFO - expression_Value: 1 == 1 ? ( ( 4 == 0 ? 4 : ( 4 + 0 + 1 ) ) >= 4 ? 1 : 0 ) : ( ( 4 == 0 ? 4 : ( 4 + 0 + 1 ) ) >= 3 ? 1 : 0 )
+2024-03-06 18:03:10,000 - INFO - evaluate expression: 1 == 1 ? ( ( 4 == 0 ? 4 : ( 4 + 0 + 1 ) ) >= 4 ? 1 : 0 ) : ( ( 4 == 0 ? 4 : ( 4 + 0 + 1 ) ) >= 3 ? 1 : 0 )
+2024-03-06 18:03:10,000 - INFO - evaluate expression: 1 == 1 ? ( ( 4 == 0 ? 4 : ( 4 + 0 + 1 ) ) >= 4 ? 1 : 0 ) : ( ( 4 == 0 ? 4 : 5 ) >= 3 ? 1 : 0 )
+2024-03-06 18:03:10,000 - INFO - evaluate expression: 1 == 1 ? ( ( 4 == 0 ? 4 : ( 4 + 0 + 1 ) ) >= 4 ? 1 : 0 ) : ( 5 >= 3 ? 1 : 0 )
+2024-03-06 18:03:10,000 - INFO - evaluate expression: 1 == 1 ? ( ( 4 == 0 ? 4 : ( 4 + 0 + 1 ) ) >= 4 ? 1 : 0 ) : 1
+2024-03-06 18:03:10,000 - INFO - evaluate expression: 1 == 1 ? ( ( 4 == 0 ? 4 : 5 ) >= 4 ? 1 : 0 ) : 1
+2024-03-06 18:03:10,000 - INFO - evaluate expression: 1 == 1 ? ( 5 >= 4 ? 1 : 0 ) : 1
+2024-03-06 18:03:10,000 - INFO - evaluate expression: 1 == 1 ? 1 : 1
+2024-03-06 18:03:10,001 - INFO - expression_result: 1
+2024-03-06 18:03:10,001 - INFO - M.44_expression: ['F.24-IG.24-I.71', '>=', '5', '?', '1', ':', '0']
+2024-03-06 18:03:10,001 - INFO - expression_Value: 0 >= 5 ? 1 : 0
+2024-03-06 18:03:10,001 - INFO - evaluate expression: 0 >= 5 ? 1 : 0
+2024-03-06 18:03:10,001 - INFO - expression_result: 0
+2024-03-06 18:03:10,001 - INFO - M.45_expression: ['F.16-IG.16-I.57', '<', '70', '?', '0', ':', '(', 'F.25-IG.25-I.72', '+', 'F.25-IG.25-I.73', '+', 'F.25-IG.25-I.74', '+', 'F.25-IG.25-I.75', '+', 'F.25-IG.25-I.76', '+', 'F.25-IG.25-I.77', '+', 'F.25-IG.25-I.78', ')', '>=', '5', '?', '0', ':', '1']
+2024-03-06 18:03:10,002 - INFO - expression_Value: 23 < 70 ? 0 : ( 0 + 0 + 0 + 0 + 0 + 0 + 0 ) >= 5 ? 0 : 1
+2024-03-06 18:03:10,002 - INFO - evaluate expression: 23 < 70 ? 0 : ( 0 + 0 + 0 + 0 + 0 + 0 + 0 ) >= 5 ? 0 : 1
+2024-03-06 18:03:10,002 - INFO - evaluate expression: 23 < 70 ? 0 : 0 >= 5 ? 0 : 1
+2024-03-06 18:03:10,002 - INFO - expression_result: 0
+2024-03-06 18:03:10,002 - INFO - M.39_expression: ['1', 'in', 'I.95', 'I.96', 'I.97', 'I.112', 'I.113', 'I.114', 'I.115', '?', '1', ':', '0']
+2024-03-06 18:03:10,002 - INFO - expression_Value: 1 in 1 1 1 0 1 0 0 ? 1 : 0
+2024-03-06 18:03:10,002 - INFO - evaluate expression: 1 in [1, 1, 1, 0, 1, 0, 0] ? 1 : 0
+2024-03-06 18:03:10,003 - INFO - expression_result: 1
+2024-03-06 18:03:10,003 - INFO - M.25_expression: ['IG.35-I.90', '>=', '1', '?', 'auffällig', ':', 'nicht', 'auffällig']
+2024-03-06 18:03:10,003 - INFO - expression_Value: 1 >= 1 ? auffällig : nicht auffällig
+2024-03-06 18:03:10,003 - INFO - evaluate expression: 1 >= 1 ? auffällig : nicht auffällig
+2024-03-06 18:03:10,003 - INFO - expression_result: "auffällig"
+2024-03-06 18:03:10,003 - INFO - CD.6_expression: ['!', '(', 'IG.35-I.95', '==', '1', ')']
+2024-03-06 18:03:10,004 - INFO - expression_Value: ! ( 1 == 1 )
+2024-03-06 18:03:10,004 - INFO - evaluate expression: not ( 1 == 1 )
+2024-03-06 18:03:10,004 - INFO - evaluate expression: not 1
+2024-03-06 18:03:10,004 - INFO - expression_result: 0
+2024-03-06 18:03:10,004 - INFO - M.16_expression: ['IG.35-I.95', '>=', '1', '?', 'Ja', ':', 'Nein']
+2024-03-06 18:03:10,004 - INFO - expression_Value: 1 >= 1 ? Ja : Nein
+2024-03-06 18:03:10,005 - INFO - evaluate expression: 1 >= 1 ? Ja : Nein
+2024-03-06 18:03:10,005 - INFO - expression_result: "Ja"
+2024-03-06 18:03:10,005 - INFO - CD.7_expression: ['!', '(', 'IG.35-I.96', '==', '1', ')']
+2024-03-06 18:03:10,005 - INFO - expression_Value: ! ( 1 == 1 )
+2024-03-06 18:03:10,005 - INFO - evaluate expression: not ( 1 == 1 )
+2024-03-06 18:03:10,006 - INFO - evaluate expression: not 1
+2024-03-06 18:03:10,006 - INFO - expression_result: 0
+2024-03-06 18:03:10,006 - INFO - M.17_expression: ['IG.35-I.96', '>=', '1', '?', 'Ja', ':', 'Nein']
+2024-03-06 18:03:10,006 - INFO - expression_Value: 1 >= 1 ? Ja : Nein
+2024-03-06 18:03:10,006 - INFO - evaluate expression: 1 >= 1 ? Ja : Nein
+2024-03-06 18:03:10,006 - INFO - expression_result: "Ja"
+2024-03-06 18:03:10,006 - INFO - CD.8_expression: ['!', '(', 'IG.35-I.97', '==', '1', ')']
+2024-03-06 18:03:10,007 - INFO - expression_Value: ! ( 1 == 1 )
+2024-03-06 18:03:10,007 - INFO - evaluate expression: not ( 1 == 1 )
+2024-03-06 18:03:10,007 - INFO - evaluate expression: not 1
+2024-03-06 18:03:10,007 - INFO - expression_result: 0
+2024-03-06 18:03:10,007 - INFO - M.18_expression: ['IG.35-I.97', '>=', '1', '?', 'Ja', ':', 'Nein']
+2024-03-06 18:03:10,007 - INFO - expression_Value: 1 >= 1 ? Ja : Nein
+2024-03-06 18:03:10,007 - INFO - evaluate expression: 1 >= 1 ? Ja : Nein
+2024-03-06 18:03:10,007 - INFO - expression_result: "Ja"
+2024-03-06 18:03:10,008 - INFO - CD.9_expression: ['!', '(', 'IG.35-I.112', '==', '1', ')']
+2024-03-06 18:03:10,008 - INFO - expression_Value: ! ( 0 == 1 )
+2024-03-06 18:03:10,008 - INFO - evaluate expression: not ( 0 == 1 )
+2024-03-06 18:03:10,008 - INFO - evaluate expression: not 0
+2024-03-06 18:03:10,008 - INFO - expression_result: 1
+2024-03-06 18:03:10,008 - INFO - CD.10_expression: ['!', '(', 'IG.35-I.113', '==', '1', ')']
+2024-03-06 18:03:10,008 - INFO - expression_Value: ! ( 1 == 1 )
+2024-03-06 18:03:10,009 - INFO - evaluate expression: not ( 1 == 1 )
+2024-03-06 18:03:10,009 - INFO - evaluate expression: not 1
+2024-03-06 18:03:10,009 - INFO - expression_result: 0
+2024-03-06 18:03:10,009 - INFO - M.20_expression: ['IG.35-I.113', '>=', '1', '?', 'Ja', ':', 'Nein']
+2024-03-06 18:03:10,009 - INFO - expression_Value: 1 >= 1 ? Ja : Nein
+2024-03-06 18:03:10,009 - INFO - evaluate expression: 1 >= 1 ? Ja : Nein
+2024-03-06 18:03:10,010 - INFO - expression_result: "Ja"
+2024-03-06 18:03:10,010 - INFO - CD.12_expression: ['!', '(', 'IG.35-I.114', '==', '1', ')']
+2024-03-06 18:03:10,010 - INFO - expression_Value: ! ( 0 == 1 )
+2024-03-06 18:03:10,010 - INFO - evaluate expression: not ( 0 == 1 )
+2024-03-06 18:03:10,010 - INFO - evaluate expression: not 0
+2024-03-06 18:03:10,010 - INFO - expression_result: 1
+2024-03-06 18:03:10,011 - INFO - CD.13_expression: ['!', '(', 'IG.35-I.115', '==', '1', ')']
+2024-03-06 18:03:10,011 - INFO - expression_Value: ! ( 0 == 1 )
+2024-03-06 18:03:10,011 - INFO - evaluate expression: not ( 0 == 1 )
+2024-03-06 18:03:10,011 - INFO - evaluate expression: not 0
+2024-03-06 18:03:10,011 - INFO - expression_result: 1
+2024-03-06 18:03:10,011 - INFO - C.16_expression: ['!', '(', 'IG.35-I.90', '==', '1', ')']
+2024-03-06 18:03:10,011 - INFO - expression_Value: ! ( 1 == 1 )
+2024-03-06 18:03:10,012 - INFO - evaluate expression: not ( 1 == 1 )
+2024-03-06 18:03:10,012 - INFO - evaluate expression: not 1
+2024-03-06 18:03:10,012 - INFO - expression_result: 0
+2024-03-06 18:03:10,012 - INFO - M.28_expression: ['IG.35-I.90', '<', '1', 'OR', 'IG.32-I.100', '<', '1', '?', 'Aktuell', 'besteht', 'kein', 'Bedarf', 'für', 'ein', 'Psychosomatisches', 'Konsil.', ':', 'Bitte', 'melden', 'Sie', 'ein', 'Psychosomatisches', 'Konsil', 'an.']
+2024-03-06 18:03:10,012 - INFO - expression_Value: 1 < 1 OR 1 < 1 ? Aktuell besteht kein Bedarf für ein Psychosomatisches Konsil. : Bitte melden Sie ein Psychosomatisches Konsil an.
+2024-03-06 18:03:10,012 - INFO - evaluate expression: 1 < 1 or 1 < 1 ? Aktuell besteht kein Bedarf für ein Psychosomatisches Konsil. : Bitte melden Sie ein Psychosomatisches Konsil an.
+2024-03-06 18:03:10,013 - INFO - expression_result: Bitte melden Sie ein Psychosomatisches Konsil an.
+2024-03-06 18:03:10,013 - INFO - M.50_expression: ['F.16-IG.16-I.50', '>=', '3', '?', '1', ':', '0']
+2024-03-06 18:03:10,013 - INFO - expression_Value: 4 >= 3 ? 1 : 0
+2024-03-06 18:03:10,013 - INFO - evaluate expression: 4 >= 3 ? 1 : 0
+2024-03-06 18:03:10,013 - INFO - expression_result: 1
+2024-03-06 18:03:10,013 - INFO - M.37_expression: ['1', 'in', 'I.119', 'F.27-IG.34-I.80', 'F.27-IG.34-I.81', 'F.27-IG.34-I.82', 'F.27-IG.34-I.83', 'F.27-IG.34-I.84', 'F.27-IG.34-I.102', 'F.27-IG.34-I.103', '?', '1', ':', '0']
+2024-03-06 18:03:10,014 - INFO - expression_Value: 1 in 1 0 0 0 1 0 0 1 ? 1 : 0
+2024-03-06 18:03:10,014 - INFO - evaluate expression: 1 in [1, 0, 0, 0, 1, 0, 0, 1] ? 1 : 0
+2024-03-06 18:03:10,014 - INFO - expression_result: 1
+2024-03-06 18:03:10,014 - INFO - M.48_expression: ['IG.36-I.117', '>=', '1', '?', 'auffällig', ':', 'nicht', 'auffällig']
+2024-03-06 18:03:10,014 - INFO - expression_Value: 1 >= 1 ? auffällig : nicht auffällig
+2024-03-06 18:03:10,014 - INFO - evaluate expression: 1 >= 1 ? auffällig : nicht auffällig
+2024-03-06 18:03:10,014 - INFO - expression_result: "auffällig"
+2024-03-06 18:03:10,014 - INFO - C.24_expression: ['!', '(', 'F.16-IG.16-I.50', '==', '3', ')']
+2024-03-06 18:03:10,014 - INFO - expression_Value: ! ( 4 == 3 )
+2024-03-06 18:03:10,014 - INFO - evaluate expression: not ( 4 == 3 )
+2024-03-06 18:03:10,015 - INFO - evaluate expression: not 0
+2024-03-06 18:03:10,015 - INFO - expression_result: 1
+2024-03-06 18:03:10,015 - INFO - CD.15_expression: ['!', '(', 'F.16-IG.16-I.50', '==', '4', ')']
+2024-03-06 18:03:10,016 - INFO - expression_Value: ! ( 4 == 4 )
+2024-03-06 18:03:10,016 - INFO - evaluate expression: not ( 4 == 4 )
+2024-03-06 18:03:10,016 - INFO - evaluate expression: not 1
+2024-03-06 18:03:10,016 - INFO - expression_result: 0
+2024-03-06 18:03:10,016 - INFO - M.29_expression: ['F.16-IG.16-I.50', '==', '4', '?', 'Ja', ':', 'Nein']
+2024-03-06 18:03:10,016 - INFO - expression_Value: 4 == 4 ? Ja : Nein
+2024-03-06 18:03:10,016 - INFO - evaluate expression: 4 == 4 ? Ja : Nein
+2024-03-06 18:03:10,017 - INFO - expression_result: "Ja"
+2024-03-06 18:03:10,017 - INFO - C.17_expression: ['!', '(', 'F.27-IG.34-I.80', '==', '1', ')']
+2024-03-06 18:03:10,017 - INFO - expression_Value: ! ( 0 == 1 )
+2024-03-06 18:03:10,017 - INFO - evaluate expression: not ( 0 == 1 )
+2024-03-06 18:03:10,017 - INFO - evaluate expression: not 0
+2024-03-06 18:03:10,017 - INFO - expression_result: 1
+2024-03-06 18:03:10,017 - INFO - C.18_expression: ['!', '(', 'F.27-IG.34-I.81', '==', '1', ')']
+2024-03-06 18:03:10,018 - INFO - expression_Value: ! ( 0 == 1 )
+2024-03-06 18:03:10,018 - INFO - evaluate expression: not ( 0 == 1 )
+2024-03-06 18:03:10,018 - INFO - evaluate expression: not 0
+2024-03-06 18:03:10,018 - INFO - expression_result: 1
+2024-03-06 18:03:10,018 - INFO - C.19_expression: ['!', '(', 'F.27-IG.34-I.82', '==', '1', ')']
+2024-03-06 18:03:10,018 - INFO - expression_Value: ! ( 0 == 1 )
+2024-03-06 18:03:10,018 - INFO - evaluate expression: not ( 0 == 1 )
+2024-03-06 18:03:10,018 - INFO - evaluate expression: not 0
+2024-03-06 18:03:10,019 - INFO - expression_result: 1
+2024-03-06 18:03:10,019 - INFO - C.20_expression: ['!', '(', 'F.27-IG.34-I.83', '==', '1', ')']
+2024-03-06 18:03:10,019 - INFO - expression_Value: ! ( 1 == 1 )
+2024-03-06 18:03:10,019 - INFO - evaluate expression: not ( 1 == 1 )
+2024-03-06 18:03:10,019 - INFO - evaluate expression: not 1
+2024-03-06 18:03:10,019 - INFO - expression_result: 0
+2024-03-06 18:03:10,019 - INFO - M.33_expression: ['F.27-IG.34-I.83', '>=', '1', '?', 'Ja', ':', 'Nein']
+2024-03-06 18:03:10,020 - INFO - expression_Value: 1 >= 1 ? Ja : Nein
+2024-03-06 18:03:10,020 - INFO - evaluate expression: 1 >= 1 ? Ja : Nein
+2024-03-06 18:03:10,020 - INFO - expression_result: "Ja"
+2024-03-06 18:03:10,020 - INFO - C.21_expression: ['!', '(', 'F.27-IG.34-I.84', '==', '1', ')']
+2024-03-06 18:03:10,020 - INFO - expression_Value: ! ( 0 == 1 )
+2024-03-06 18:03:10,020 - INFO - evaluate expression: not ( 0 == 1 )
+2024-03-06 18:03:10,020 - INFO - evaluate expression: not 0
+2024-03-06 18:03:10,021 - INFO - expression_result: 1
+2024-03-06 18:03:10,021 - INFO - C.22_expression: ['!', '(', 'F.27-IG.34-I.102', '==', '1', ')']
+2024-03-06 18:03:10,021 - INFO - expression_Value: ! ( 0 == 1 )
+2024-03-06 18:03:10,021 - INFO - evaluate expression: not ( 0 == 1 )
+2024-03-06 18:03:10,021 - INFO - evaluate expression: not 0
+2024-03-06 18:03:10,021 - INFO - expression_result: 1
+2024-03-06 18:03:10,021 - INFO - C.23_expression: ['!', '(', 'F.27-IG.34-I.103', '==', '1', ')']
+2024-03-06 18:03:10,022 - INFO - expression_Value: ! ( 1 == 1 )
+2024-03-06 18:03:10,022 - INFO - evaluate expression: not ( 1 == 1 )
+2024-03-06 18:03:10,022 - INFO - evaluate expression: not 1
+2024-03-06 18:03:10,022 - INFO - expression_result: 0
+2024-03-06 18:03:10,022 - INFO - M.36_expression: ['F.27-IG.34-I.103', '>=', '1', '?', 'Ja', ':', 'Nein']
+2024-03-06 18:03:10,022 - INFO - expression_Value: 1 >= 1 ? Ja : Nein
+2024-03-06 18:03:10,022 - INFO - evaluate expression: 1 >= 1 ? Ja : Nein
+2024-03-06 18:03:10,022 - INFO - expression_result: "Ja"
+2024-03-06 18:03:10,023 - INFO - M.49_expression: ['IG.36-I.117', '>=', '1', '?', 'Bitte', 'den', 'Sozialdienst', 'kontaktieren.', ':', 'Eine', 'Kontaktaufnahme', 'mit', 'dem', 'Sozialdienst', 'ist', 'nicht', 'notwendig.']
+2024-03-06 18:03:10,023 - INFO - expression_Value: 1 >= 1 ? Bitte den Sozialdienst kontaktieren. : Eine Kontaktaufnahme mit dem Sozialdienst ist nicht notwendig.
+2024-03-06 18:03:10,023 - INFO - evaluate expression: 1 >= 1 ? Bitte den Sozialdienst kontaktieren. : Eine Kontaktaufnahme mit dem Sozialdienst ist nicht notwendig.
+2024-03-06 18:03:10,023 - INFO - expression_result: Bitte den Sozialdienst kontaktieren.
+2024-03-06 18:03:10,023 - INFO - CD.1_expression: ['!', '(', 'I.66', '==', '1', ')']
+2024-03-06 18:03:10,024 - INFO - expression_Value: ! ( 1 == 1 )
+2024-03-06 18:03:10,024 - INFO - evaluate expression: not ( 1 == 1 )
+2024-03-06 18:03:10,024 - INFO - evaluate expression: not 1
+2024-03-06 18:03:10,024 - INFO - expression_result: 0
+2024-03-06 18:03:10,024 - INFO - CD.2_expression: ['!', '(', 'I.68', '>', '0', ')']
+2024-03-06 18:03:10,024 - INFO - expression_Value: ! ( 0 > 0 )
+2024-03-06 18:03:10,024 - INFO - evaluate expression: not ( 0 > 0 )
+2024-03-06 18:03:10,025 - INFO - evaluate expression: not 0
+2024-03-06 18:03:10,025 - INFO - expression_result: 1
+2024-03-06 18:03:10,025 - INFO - CD.3_expression: ['!', '(', 'I.68', '>', '0', ')']
+2024-03-06 18:03:10,025 - INFO - expression_Value: ! ( 0 > 0 )
+2024-03-06 18:03:10,025 - INFO - evaluate expression: not ( 0 > 0 )
+2024-03-06 18:03:10,025 - INFO - evaluate expression: not 0
+2024-03-06 18:03:10,025 - INFO - expression_result: 1
+2024-03-06 18:03:10,026 - INFO - C.26_expression: ['!', '(', 'F.16-IG.16-I.57', '>=', '70', ')']
+2024-03-06 18:03:10,026 - INFO - expression_Value: ! ( 26 >= 70 )
+2024-03-06 18:03:10,026 - INFO - evaluate expression: not ( 26 >= 70 )
+2024-03-06 18:03:10,026 - INFO - evaluate expression: not 0
+2024-03-06 18:03:10,026 - INFO - expression_result: 1
+2024-03-06 18:03:10,026 - INFO - C.26_expression: ['!', '(', 'F.16-IG.16-I.57', '>=', '70', ')']
+2024-03-06 18:03:10,026 - INFO - expression_Value: ! ( 26 >= 70 )
+2024-03-06 18:03:10,027 - INFO - evaluate expression: not ( 26 >= 70 )
+2024-03-06 18:03:10,027 - INFO - evaluate expression: not 0
+2024-03-06 18:03:10,027 - INFO - expression_result: 1
+2024-03-06 18:03:10,027 - INFO - C.26_expression: ['!', '(', 'F.16-IG.16-I.57', '>=', '70', ')']
+2024-03-06 18:03:10,027 - INFO - expression_Value: ! ( 26 >= 70 )
+2024-03-06 18:03:10,027 - INFO - evaluate expression: not ( 26 >= 70 )
+2024-03-06 18:03:10,028 - INFO - evaluate expression: not 0
+2024-03-06 18:03:10,028 - INFO - expression_result: 1
+2024-03-06 18:03:10,028 - INFO - C.26_expression: ['!', '(', 'F.16-IG.16-I.57', '>=', '70', ')']
+2024-03-06 18:03:10,028 - INFO - expression_Value: ! ( 26 >= 70 )
+2024-03-06 18:03:10,028 - INFO - evaluate expression: not ( 26 >= 70 )
+2024-03-06 18:03:10,028 - INFO - evaluate expression: not 0
+2024-03-06 18:03:10,028 - INFO - expression_result: 1
+2024-03-06 18:03:10,028 - INFO - C.26_expression: ['!', '(', 'F.16-IG.16-I.57', '>=', '70', ')']
+2024-03-06 18:03:10,029 - INFO - expression_Value: ! ( 26 >= 70 )
+2024-03-06 18:03:10,029 - INFO - evaluate expression: not ( 26 >= 70 )
+2024-03-06 18:03:10,029 - INFO - evaluate expression: not 0
+2024-03-06 18:03:10,029 - INFO - expression_result: 1
+2024-03-06 18:03:10,029 - INFO - C.26_expression: ['!', '(', 'F.16-IG.16-I.57', '>=', '70', ')']
+2024-03-06 18:03:10,029 - INFO - expression_Value: ! ( 26 >= 70 )
+2024-03-06 18:03:10,029 - INFO - evaluate expression: not ( 26 >= 70 )
+2024-03-06 18:03:10,030 - INFO - evaluate expression: not 0
+2024-03-06 18:03:10,030 - INFO - expression_result: 1
+2024-03-06 18:03:10,030 - INFO - C.26_expression: ['!', '(', 'F.16-IG.16-I.57', '>=', '70', ')']
+2024-03-06 18:03:10,030 - INFO - expression_Value: ! ( 26 >= 70 )
+2024-03-06 18:03:10,030 - INFO - evaluate expression: not ( 26 >= 70 )
+2024-03-06 18:03:10,030 - INFO - evaluate expression: not 0
+2024-03-06 18:03:10,030 - INFO - expression_result: 1
+2024-03-06 18:03:10,031 - INFO - C.26_expression: ['!', '(', 'F.16-IG.16-I.57', '>=', '70', ')']
+2024-03-06 18:03:10,031 - INFO - expression_Value: ! ( 26 >= 70 )
+2024-03-06 18:03:10,031 - INFO - evaluate expression: not ( 26 >= 70 )
+2024-03-06 18:03:10,031 - INFO - evaluate expression: not 0
+2024-03-06 18:03:10,031 - INFO - expression_result: 1
+2024-03-06 18:03:10,031 - INFO - M.40_expression: ['(', 'F.16-IG.16-I.54', '+', 'F.16-IG.16-I.55', ')', '>=', '3', '?', '1', ':', '0']
+2024-03-06 18:03:10,032 - INFO - expression_Value: ( 0 + 0 ) >= 3 ? 1 : 0
+2024-03-06 18:03:10,032 - INFO - evaluate expression: ( 0 + 0 ) >= 3 ? 1 : 0
+2024-03-06 18:03:10,032 - INFO - evaluate expression: 0 >= 3 ? 1 : 0
+2024-03-06 18:03:10,032 - INFO - expression_result: 0
+2024-03-06 18:03:10,032 - INFO - M.41_expression: ['(', 'F.17-IG.17-I.58', '+', 'F.17-IG.17-I.59', ')', '>=', '3', '?', '1', ':', '0']
+2024-03-06 18:03:10,032 - INFO - expression_Value: ( 3 + 3 ) >= 3 ? 1 : 0
+2024-03-06 18:03:10,032 - INFO - evaluate expression: ( 3 + 3 ) >= 3 ? 1 : 0
+2024-03-06 18:03:10,032 - INFO - evaluate expression: 6 >= 3 ? 1 : 0
+2024-03-06 18:03:10,033 - INFO - expression_result: 1
+2024-03-06 18:03:10,033 - INFO - M.42_expression: ['(', 'F.17-IG.17-I.60', '+', 'F.17-IG.17-I.61', ')', '>=', '3', '?', '1', ':', '0']
+2024-03-06 18:03:10,033 - INFO - expression_Value: ( 2 + 3 ) >= 3 ? 1 : 0
+2024-03-06 18:03:10,033 - INFO - evaluate expression: ( 2 + 3 ) >= 3 ? 1 : 0
+2024-03-06 18:03:10,033 - INFO - evaluate expression: 5 >= 3 ? 1 : 0
+2024-03-06 18:03:10,033 - INFO - expression_result: 1
+2024-03-06 18:03:10,033 - INFO - M.43_expression: ['F.18-IG.18-I.62', '>=', '7', '?', '1', ':', '0']
+2024-03-06 18:03:10,034 - INFO - expression_Value: 9 >= 7 ? 1 : 0
+2024-03-06 18:03:10,034 - INFO - evaluate expression: 9 >= 7 ? 1 : 0
+2024-03-06 18:03:10,034 - INFO - expression_result: 1
+2024-03-06 18:03:10,034 - INFO - M.47_expression: ['F.16-IG.16-I.56', '==', '1', '?', '(', '(', 'F.23-IG.23-I.68', '==', '0', '?', 'F.23-IG.23-I.68', ':', '(', 'F.23-IG.23-I.68', '+', 'F.23-IG.23-I.69', '+', 'F.23-IG.23-I.70', ')', ')', '>=', '4', '?', '1', ':', '0', ')', ':', '(', '(', 'F.23-IG.23-I.68', '==', '0', '?', 'F.23-IG.23-I.68', ':', '(', 'F.23-IG.23-I.68', '+', 'F.23-IG.23-I.69', '+', 'F.23-IG.23-I.70', ')', ')', '>=', '3', '?', '1', ':', '0', ')']
+2024-03-06 18:03:10,035 - INFO - expression_Value: 3 == 1 ? ( ( 0 == 0 ? 0 : ( 0 + 0 + 0 ) ) >= 4 ? 1 : 0 ) : ( ( 0 == 0 ? 0 : ( 0 + 0 + 0 ) ) >= 3 ? 1 : 0 )
+2024-03-06 18:03:10,035 - INFO - evaluate expression: 3 == 1 ? ( ( 0 == 0 ? 0 : ( 0 + 0 + 0 ) ) >= 4 ? 1 : 0 ) : ( ( 0 == 0 ? 0 : ( 0 + 0 + 0 ) ) >= 3 ? 1 : 0 )
+2024-03-06 18:03:10,035 - INFO - evaluate expression: 3 == 1 ? ( ( 0 == 0 ? 0 : ( 0 + 0 + 0 ) ) >= 4 ? 1 : 0 ) : ( ( 0 == 0 ? 0 : 0 ) >= 3 ? 1 : 0 )
+2024-03-06 18:03:10,035 - INFO - evaluate expression: 3 == 1 ? ( ( 0 == 0 ? 0 : ( 0 + 0 + 0 ) ) >= 4 ? 1 : 0 ) : ( 0 >= 3 ? 1 : 0 )
+2024-03-06 18:03:10,035 - INFO - evaluate expression: 3 == 1 ? ( ( 0 == 0 ? 0 : ( 0 + 0 + 0 ) ) >= 4 ? 1 : 0 ) : 0
+2024-03-06 18:03:10,035 - INFO - evaluate expression: 3 == 1 ? ( ( 0 == 0 ? 0 : 0 ) >= 4 ? 1 : 0 ) : 0
+2024-03-06 18:03:10,035 - INFO - evaluate expression: 3 == 1 ? ( 0 >= 4 ? 1 : 0 ) : 0
+2024-03-06 18:03:10,035 - INFO - evaluate expression: 3 == 1 ? 0 : 0
+2024-03-06 18:03:10,036 - INFO - expression_result: 0
+2024-03-06 18:03:10,036 - INFO - M.44_expression: ['F.24-IG.24-I.71', '>=', '5', '?', '1', ':', '0']
+2024-03-06 18:03:10,036 - INFO - expression_Value: 0 >= 5 ? 1 : 0
+2024-03-06 18:03:10,036 - INFO - evaluate expression: 0 >= 5 ? 1 : 0
+2024-03-06 18:03:10,036 - INFO - expression_result: 0
+2024-03-06 18:03:10,036 - INFO - M.45_expression: ['F.16-IG.16-I.57', '<', '70', '?', '0', ':', '(', 'F.25-IG.25-I.72', '+', 'F.25-IG.25-I.73', '+', 'F.25-IG.25-I.74', '+', 'F.25-IG.25-I.75', '+', 'F.25-IG.25-I.76', '+', 'F.25-IG.25-I.77', '+', 'F.25-IG.25-I.78', ')', '>=', '5', '?', '0', ':', '1']
+2024-03-06 18:03:10,037 - INFO - expression_Value: 26 < 70 ? 0 : ( 0 + 0 + 0 + 0 + 0 + 0 + 0 ) >= 5 ? 0 : 1
+2024-03-06 18:03:10,037 - INFO - evaluate expression: 26 < 70 ? 0 : ( 0 + 0 + 0 + 0 + 0 + 0 + 0 ) >= 5 ? 0 : 1
+2024-03-06 18:03:10,037 - INFO - evaluate expression: 26 < 70 ? 0 : 0 >= 5 ? 0 : 1
+2024-03-06 18:03:10,037 - INFO - expression_result: 0
+2024-03-06 18:03:10,037 - INFO - M.39_expression: ['1', 'in', 'I.95', 'I.96', 'I.97', 'I.112', 'I.113', 'I.114', 'I.115', '?', '1', ':', '0']
+2024-03-06 18:03:10,037 - INFO - expression_Value: 1 in 0 1 1 1 0 0 0 ? 1 : 0
+2024-03-06 18:03:10,037 - INFO - evaluate expression: 1 in [0, 1, 1, 1, 0, 0, 0] ? 1 : 0
+2024-03-06 18:03:10,037 - INFO - expression_result: 1
+2024-03-06 18:03:10,038 - INFO - M.25_expression: ['IG.35-I.90', '>=', '1', '?', 'auffällig', ':', 'nicht', 'auffällig']
+2024-03-06 18:03:10,038 - INFO - expression_Value: 1 >= 1 ? auffällig : nicht auffällig
+2024-03-06 18:03:10,038 - INFO - evaluate expression: 1 >= 1 ? auffällig : nicht auffällig
+2024-03-06 18:03:10,038 - INFO - expression_result: "auffällig"
+2024-03-06 18:03:10,038 - INFO - CD.6_expression: ['!', '(', 'IG.35-I.95', '==', '1', ')']
+2024-03-06 18:03:10,038 - INFO - expression_Value: ! ( 0 == 1 )
+2024-03-06 18:03:10,039 - INFO - evaluate expression: not ( 0 == 1 )
+2024-03-06 18:03:10,039 - INFO - evaluate expression: not 0
+2024-03-06 18:03:10,039 - INFO - expression_result: 1
+2024-03-06 18:03:10,039 - INFO - CD.7_expression: ['!', '(', 'IG.35-I.96', '==', '1', ')']
+2024-03-06 18:03:10,039 - INFO - expression_Value: ! ( 1 == 1 )
+2024-03-06 18:03:10,039 - INFO - evaluate expression: not ( 1 == 1 )
+2024-03-06 18:03:10,039 - INFO - evaluate expression: not 1
+2024-03-06 18:03:10,039 - INFO - expression_result: 0
+2024-03-06 18:03:10,040 - INFO - M.17_expression: ['IG.35-I.96', '>=', '1', '?', 'Ja', ':', 'Nein']
+2024-03-06 18:03:10,040 - INFO - expression_Value: 1 >= 1 ? Ja : Nein
+2024-03-06 18:03:10,040 - INFO - evaluate expression: 1 >= 1 ? Ja : Nein
+2024-03-06 18:03:10,040 - INFO - expression_result: "Ja"
+2024-03-06 18:03:10,040 - INFO - CD.8_expression: ['!', '(', 'IG.35-I.97', '==', '1', ')']
+2024-03-06 18:03:10,040 - INFO - expression_Value: ! ( 1 == 1 )
+2024-03-06 18:03:10,040 - INFO - evaluate expression: not ( 1 == 1 )
+2024-03-06 18:03:10,041 - INFO - evaluate expression: not 1
+2024-03-06 18:03:10,041 - INFO - expression_result: 0
+2024-03-06 18:03:10,041 - INFO - M.18_expression: ['IG.35-I.97', '>=', '1', '?', 'Ja', ':', 'Nein']
+2024-03-06 18:03:10,041 - INFO - expression_Value: 1 >= 1 ? Ja : Nein
+2024-03-06 18:03:10,041 - INFO - evaluate expression: 1 >= 1 ? Ja : Nein
+2024-03-06 18:03:10,041 - INFO - expression_result: "Ja"
+2024-03-06 18:03:10,041 - INFO - CD.9_expression: ['!', '(', 'IG.35-I.112', '==', '1', ')']
+2024-03-06 18:03:10,042 - INFO - expression_Value: ! ( 1 == 1 )
+2024-03-06 18:03:10,042 - INFO - evaluate expression: not ( 1 == 1 )
+2024-03-06 18:03:10,042 - INFO - evaluate expression: not 1
+2024-03-06 18:03:10,042 - INFO - expression_result: 0
+2024-03-06 18:03:10,042 - INFO - M.19_expression: ['IG.35-I.112', '>=', '1', '?', 'Ja', ':', 'Nein']
+2024-03-06 18:03:10,042 - INFO - expression_Value: 1 >= 1 ? Ja : Nein
+2024-03-06 18:03:10,043 - INFO - evaluate expression: 1 >= 1 ? Ja : Nein
+2024-03-06 18:03:10,043 - INFO - expression_result: "Ja"
+2024-03-06 18:03:10,043 - INFO - CD.10_expression: ['!', '(', 'IG.35-I.113', '==', '1', ')']
+2024-03-06 18:03:10,043 - INFO - expression_Value: ! ( 0 == 1 )
+2024-03-06 18:03:10,043 - INFO - evaluate expression: not ( 0 == 1 )
+2024-03-06 18:03:10,043 - INFO - evaluate expression: not 0
+2024-03-06 18:03:10,043 - INFO - expression_result: 1
+2024-03-06 18:03:10,044 - INFO - CD.12_expression: ['!', '(', 'IG.35-I.114', '==', '1', ')']
+2024-03-06 18:03:10,044 - INFO - expression_Value: ! ( 0 == 1 )
+2024-03-06 18:03:10,044 - INFO - evaluate expression: not ( 0 == 1 )
+2024-03-06 18:03:10,044 - INFO - evaluate expression: not 0
+2024-03-06 18:03:10,044 - INFO - expression_result: 1
+2024-03-06 18:03:10,044 - INFO - CD.13_expression: ['!', '(', 'IG.35-I.115', '==', '1', ')']
+2024-03-06 18:03:10,045 - INFO - expression_Value: ! ( 0 == 1 )
+2024-03-06 18:03:10,045 - INFO - evaluate expression: not ( 0 == 1 )
+2024-03-06 18:03:10,045 - INFO - evaluate expression: not 0
+2024-03-06 18:03:10,045 - INFO - expression_result: 1
+2024-03-06 18:03:10,045 - INFO - C.16_expression: ['!', '(', 'IG.35-I.90', '==', '1', ')']
+2024-03-06 18:03:10,045 - INFO - expression_Value: ! ( 1 == 1 )
+2024-03-06 18:03:10,045 - INFO - evaluate expression: not ( 1 == 1 )
+2024-03-06 18:03:10,045 - INFO - evaluate expression: not 1
+2024-03-06 18:03:10,046 - INFO - expression_result: 0
+2024-03-06 18:03:10,046 - INFO - M.28_expression: ['IG.35-I.90', '<', '1', 'OR', 'IG.32-I.100', '<', '1', '?', 'Aktuell', 'besteht', 'kein', 'Bedarf', 'für', 'ein', 'Psychosomatisches', 'Konsil.', ':', 'Bitte', 'melden', 'Sie', 'ein', 'Psychosomatisches', 'Konsil', 'an.']
+2024-03-06 18:03:10,046 - INFO - expression_Value: 1 < 1 OR 0 < 1 ? Aktuell besteht kein Bedarf für ein Psychosomatisches Konsil. : Bitte melden Sie ein Psychosomatisches Konsil an.
+2024-03-06 18:03:10,047 - INFO - evaluate expression: 1 < 1 or 0 < 1 ? Aktuell besteht kein Bedarf für ein Psychosomatisches Konsil. : Bitte melden Sie ein Psychosomatisches Konsil an.
+2024-03-06 18:03:10,047 - INFO - expression_result: Aktuell besteht kein Bedarf für ein Psychosomatisches Konsil.
+2024-03-06 18:03:10,047 - INFO - M.50_expression: ['F.16-IG.16-I.50', '>=', '3', '?', '1', ':', '0']
+2024-03-06 18:03:10,047 - INFO - expression_Value: 2 >= 3 ? 1 : 0
+2024-03-06 18:03:10,047 - INFO - evaluate expression: 2 >= 3 ? 1 : 0
+2024-03-06 18:03:10,047 - INFO - expression_result: 0
+2024-03-06 18:03:10,048 - INFO - M.37_expression: ['1', 'in', 'I.119', 'F.27-IG.34-I.80', 'F.27-IG.34-I.81', 'F.27-IG.34-I.82', 'F.27-IG.34-I.83', 'F.27-IG.34-I.84', 'F.27-IG.34-I.102', 'F.27-IG.34-I.103', '?', '1', ':', '0']
+2024-03-06 18:03:10,048 - INFO - expression_Value: 1 in 0 1 0 1 1 1 1 1 ? 1 : 0
+2024-03-06 18:03:10,048 - INFO - evaluate expression: 1 in [0, 1, 0, 1, 1, 1, 1, 1] ? 1 : 0
+2024-03-06 18:03:10,048 - INFO - expression_result: 1
+2024-03-06 18:03:10,048 - INFO - M.48_expression: ['IG.36-I.117', '>=', '1', '?', 'auffällig', ':', 'nicht', 'auffällig']
+2024-03-06 18:03:10,048 - INFO - expression_Value: 1 >= 1 ? auffällig : nicht auffällig
+2024-03-06 18:03:10,049 - INFO - evaluate expression: 1 >= 1 ? auffällig : nicht auffällig
+2024-03-06 18:03:10,049 - INFO - expression_result: "auffällig"
+2024-03-06 18:03:10,049 - INFO - C.24_expression: ['!', '(', 'F.16-IG.16-I.50', '==', '3', ')']
+2024-03-06 18:03:10,049 - INFO - expression_Value: ! ( 2 == 3 )
+2024-03-06 18:03:10,049 - INFO - evaluate expression: not ( 2 == 3 )
+2024-03-06 18:03:10,049 - INFO - evaluate expression: not 0
+2024-03-06 18:03:10,049 - INFO - expression_result: 1
+2024-03-06 18:03:10,050 - INFO - CD.15_expression: ['!', '(', 'F.16-IG.16-I.50', '==', '4', ')']
+2024-03-06 18:03:10,050 - INFO - expression_Value: ! ( 2 == 4 )
+2024-03-06 18:03:10,050 - INFO - evaluate expression: not ( 2 == 4 )
+2024-03-06 18:03:10,050 - INFO - evaluate expression: not 0
+2024-03-06 18:03:10,050 - INFO - expression_result: 1
+2024-03-06 18:03:10,050 - INFO - C.17_expression: ['!', '(', 'F.27-IG.34-I.80', '==', '1', ')']
+2024-03-06 18:03:10,050 - INFO - expression_Value: ! ( 1 == 1 )
+2024-03-06 18:03:10,050 - INFO - evaluate expression: not ( 1 == 1 )
+2024-03-06 18:03:10,050 - INFO - evaluate expression: not 1
+2024-03-06 18:03:10,050 - INFO - expression_result: 0
+2024-03-06 18:03:10,050 - INFO - M.30_expression: ['F.27-IG.34-I.80', '>=', '1', '?', 'Ja', ':', 'Nein']
+2024-03-06 18:03:10,051 - INFO - expression_Value: 1 >= 1 ? Ja : Nein
+2024-03-06 18:03:10,051 - INFO - evaluate expression: 1 >= 1 ? Ja : Nein
+2024-03-06 18:03:10,051 - INFO - expression_result: "Ja"
+2024-03-06 18:03:10,051 - INFO - C.18_expression: ['!', '(', 'F.27-IG.34-I.81', '==', '1', ')']
+2024-03-06 18:03:10,051 - INFO - expression_Value: ! ( 0 == 1 )
+2024-03-06 18:03:10,051 - INFO - evaluate expression: not ( 0 == 1 )
+2024-03-06 18:03:10,051 - INFO - evaluate expression: not 0
+2024-03-06 18:03:10,051 - INFO - expression_result: 1
+2024-03-06 18:03:10,052 - INFO - C.19_expression: ['!', '(', 'F.27-IG.34-I.82', '==', '1', ')']
+2024-03-06 18:03:10,052 - INFO - expression_Value: ! ( 1 == 1 )
+2024-03-06 18:03:10,052 - INFO - evaluate expression: not ( 1 == 1 )
+2024-03-06 18:03:10,052 - INFO - evaluate expression: not 1
+2024-03-06 18:03:10,052 - INFO - expression_result: 0
+2024-03-06 18:03:10,052 - INFO - M.32_expression: ['F.27-IG.34-I.82', '>=', '1', '?', 'Ja', ':', 'Nein']
+2024-03-06 18:03:10,052 - INFO - expression_Value: 1 >= 1 ? Ja : Nein
+2024-03-06 18:03:10,052 - INFO - evaluate expression: 1 >= 1 ? Ja : Nein
+2024-03-06 18:03:10,053 - INFO - expression_result: "Ja"
+2024-03-06 18:03:10,053 - INFO - C.20_expression: ['!', '(', 'F.27-IG.34-I.83', '==', '1', ')']
+2024-03-06 18:03:10,053 - INFO - expression_Value: ! ( 1 == 1 )
+2024-03-06 18:03:10,053 - INFO - evaluate expression: not ( 1 == 1 )
+2024-03-06 18:03:10,053 - INFO - evaluate expression: not 1
+2024-03-06 18:03:10,053 - INFO - expression_result: 0
+2024-03-06 18:03:10,053 - INFO - M.33_expression: ['F.27-IG.34-I.83', '>=', '1', '?', 'Ja', ':', 'Nein']
+2024-03-06 18:03:10,053 - INFO - expression_Value: 1 >= 1 ? Ja : Nein
+2024-03-06 18:03:10,053 - INFO - evaluate expression: 1 >= 1 ? Ja : Nein
+2024-03-06 18:03:10,053 - INFO - expression_result: "Ja"
+2024-03-06 18:03:10,055 - INFO - C.21_expression: ['!', '(', 'F.27-IG.34-I.84', '==', '1', ')']
+2024-03-06 18:03:10,055 - INFO - expression_Value: ! ( 1 == 1 )
+2024-03-06 18:03:10,055 - INFO - evaluate expression: not ( 1 == 1 )
+2024-03-06 18:03:10,055 - INFO - evaluate expression: not 1
+2024-03-06 18:03:10,055 - INFO - expression_result: 0
+2024-03-06 18:03:10,055 - INFO - M.34_expression: ['F.27-IG.34-I.84', '>=', '1', '?', 'Ja', ':', 'Nein']
+2024-03-06 18:03:10,055 - INFO - expression_Value: 1 >= 1 ? Ja : Nein
+2024-03-06 18:03:10,055 - INFO - evaluate expression: 1 >= 1 ? Ja : Nein
+2024-03-06 18:03:10,056 - INFO - expression_result: "Ja"
+2024-03-06 18:03:10,056 - INFO - C.22_expression: ['!', '(', 'F.27-IG.34-I.102', '==', '1', ')']
+2024-03-06 18:03:10,056 - INFO - expression_Value: ! ( 1 == 1 )
+2024-03-06 18:03:10,056 - INFO - evaluate expression: not ( 1 == 1 )
+2024-03-06 18:03:10,056 - INFO - evaluate expression: not 1
+2024-03-06 18:03:10,056 - INFO - expression_result: 0
+2024-03-06 18:03:10,056 - INFO - M.35_expression: ['F.27-IG.34-I.102', '>=', '1', '?', 'Ja', ':', 'Nein']
+2024-03-06 18:03:10,056 - INFO - expression_Value: 1 >= 1 ? Ja : Nein
+2024-03-06 18:03:10,057 - INFO - evaluate expression: 1 >= 1 ? Ja : Nein
+2024-03-06 18:03:10,057 - INFO - expression_result: "Ja"
+2024-03-06 18:03:10,057 - INFO - C.23_expression: ['!', '(', 'F.27-IG.34-I.103', '==', '1', ')']
+2024-03-06 18:03:10,057 - INFO - expression_Value: ! ( 1 == 1 )
+2024-03-06 18:03:10,057 - INFO - evaluate expression: not ( 1 == 1 )
+2024-03-06 18:03:10,057 - INFO - evaluate expression: not 1
+2024-03-06 18:03:10,057 - INFO - expression_result: 0
+2024-03-06 18:03:10,058 - INFO - M.36_expression: ['F.27-IG.34-I.103', '>=', '1', '?', 'Ja', ':', 'Nein']
+2024-03-06 18:03:10,058 - INFO - expression_Value: 1 >= 1 ? Ja : Nein
+2024-03-06 18:03:10,058 - INFO - evaluate expression: 1 >= 1 ? Ja : Nein
+2024-03-06 18:03:10,058 - INFO - expression_result: "Ja"
+2024-03-06 18:03:10,058 - INFO - M.49_expression: ['IG.36-I.117', '>=', '1', '?', 'Bitte', 'den', 'Sozialdienst', 'kontaktieren.', ':', 'Eine', 'Kontaktaufnahme', 'mit', 'dem', 'Sozialdienst', 'ist', 'nicht', 'notwendig.']
+2024-03-06 18:03:10,059 - INFO - expression_Value: 1 >= 1 ? Bitte den Sozialdienst kontaktieren. : Eine Kontaktaufnahme mit dem Sozialdienst ist nicht notwendig.
+2024-03-06 18:03:10,059 - INFO - evaluate expression: 1 >= 1 ? Bitte den Sozialdienst kontaktieren. : Eine Kontaktaufnahme mit dem Sozialdienst ist nicht notwendig.
+2024-03-06 18:03:10,059 - INFO - expression_result: Bitte den Sozialdienst kontaktieren.
+2024-03-06 18:03:10,059 - INFO - CD.1_expression: ['!', '(', 'I.66', '==', '1', ')']
+2024-03-06 18:03:10,059 - INFO - expression_Value: ! ( 0 == 1 )
+2024-03-06 18:03:10,059 - INFO - evaluate expression: not ( 0 == 1 )
+2024-03-06 18:03:10,059 - INFO - evaluate expression: not 0
+2024-03-06 18:03:10,060 - INFO - expression_result: 1
+2024-03-06 18:03:10,060 - INFO - CD.2_expression: ['!', '(', 'I.68', '>', '0', ')']
+2024-03-06 18:03:10,060 - INFO - expression_Value: ! ( 3 > 0 )
+2024-03-06 18:03:10,060 - INFO - evaluate expression: not ( 3 > 0 )
+2024-03-06 18:03:10,060 - INFO - evaluate expression: not 1
+2024-03-06 18:03:10,060 - INFO - expression_result: 0
+2024-03-06 18:03:10,060 - INFO - CD.3_expression: ['!', '(', 'I.68', '>', '0', ')']
+2024-03-06 18:03:10,061 - INFO - expression_Value: ! ( 3 > 0 )
+2024-03-06 18:03:10,061 - INFO - evaluate expression: not ( 3 > 0 )
+2024-03-06 18:03:10,061 - INFO - evaluate expression: not 1
+2024-03-06 18:03:10,061 - INFO - expression_result: 0
+2024-03-06 18:03:10,062 - INFO - C.26_expression: ['!', '(', 'F.16-IG.16-I.57', '>=', '70', ')']
+2024-03-06 18:03:10,062 - INFO - expression_Value: ! ( 64 >= 70 )
+2024-03-06 18:03:10,062 - INFO - evaluate expression: not ( 64 >= 70 )
+2024-03-06 18:03:10,062 - INFO - evaluate expression: not 0
+2024-03-06 18:03:10,062 - INFO - expression_result: 1
+2024-03-06 18:03:10,062 - INFO - C.26_expression: ['!', '(', 'F.16-IG.16-I.57', '>=', '70', ')']
+2024-03-06 18:03:10,062 - INFO - expression_Value: ! ( 64 >= 70 )
+2024-03-06 18:03:10,062 - INFO - evaluate expression: not ( 64 >= 70 )
+2024-03-06 18:03:10,063 - INFO - evaluate expression: not 0
+2024-03-06 18:03:10,063 - INFO - expression_result: 1
+2024-03-06 18:03:10,063 - INFO - C.26_expression: ['!', '(', 'F.16-IG.16-I.57', '>=', '70', ')']
+2024-03-06 18:03:10,063 - INFO - expression_Value: ! ( 64 >= 70 )
+2024-03-06 18:03:10,063 - INFO - evaluate expression: not ( 64 >= 70 )
+2024-03-06 18:03:10,063 - INFO - evaluate expression: not 0
+2024-03-06 18:03:10,063 - INFO - expression_result: 1
+2024-03-06 18:03:10,063 - INFO - C.26_expression: ['!', '(', 'F.16-IG.16-I.57', '>=', '70', ')']
+2024-03-06 18:03:10,063 - INFO - expression_Value: ! ( 64 >= 70 )
+2024-03-06 18:03:10,063 - INFO - evaluate expression: not ( 64 >= 70 )
+2024-03-06 18:03:10,063 - INFO - evaluate expression: not 0
+2024-03-06 18:03:10,065 - INFO - expression_result: 1
+2024-03-06 18:03:10,065 - INFO - C.26_expression: ['!', '(', 'F.16-IG.16-I.57', '>=', '70', ')']
+2024-03-06 18:03:10,065 - INFO - expression_Value: ! ( 64 >= 70 )
+2024-03-06 18:03:10,065 - INFO - evaluate expression: not ( 64 >= 70 )
+2024-03-06 18:03:10,065 - INFO - evaluate expression: not 0
+2024-03-06 18:03:10,065 - INFO - expression_result: 1
+2024-03-06 18:03:10,065 - INFO - C.26_expression: ['!', '(', 'F.16-IG.16-I.57', '>=', '70', ')']
+2024-03-06 18:03:10,066 - INFO - expression_Value: ! ( 64 >= 70 )
+2024-03-06 18:03:10,066 - INFO - evaluate expression: not ( 64 >= 70 )
+2024-03-06 18:03:10,066 - INFO - evaluate expression: not 0
+2024-03-06 18:03:10,066 - INFO - expression_result: 1
+2024-03-06 18:03:10,066 - INFO - C.26_expression: ['!', '(', 'F.16-IG.16-I.57', '>=', '70', ')']
+2024-03-06 18:03:10,066 - INFO - expression_Value: ! ( 64 >= 70 )
+2024-03-06 18:03:10,066 - INFO - evaluate expression: not ( 64 >= 70 )
+2024-03-06 18:03:10,066 - INFO - evaluate expression: not 0
+2024-03-06 18:03:10,066 - INFO - expression_result: 1
+2024-03-06 18:03:10,067 - INFO - C.26_expression: ['!', '(', 'F.16-IG.16-I.57', '>=', '70', ')']
+2024-03-06 18:03:10,067 - INFO - expression_Value: ! ( 64 >= 70 )
+2024-03-06 18:03:10,067 - INFO - evaluate expression: not ( 64 >= 70 )
+2024-03-06 18:03:10,067 - INFO - evaluate expression: not 0
+2024-03-06 18:03:10,067 - INFO - expression_result: 1
+2024-03-06 18:03:10,067 - INFO - M.40_expression: ['(', 'F.16-IG.16-I.54', '+', 'F.16-IG.16-I.55', ')', '>=', '3', '?', '1', ':', '0']
+2024-03-06 18:03:10,067 - INFO - expression_Value: ( 0 + 0 ) >= 3 ? 1 : 0
+2024-03-06 18:03:10,068 - INFO - evaluate expression: ( 0 + 0 ) >= 3 ? 1 : 0
+2024-03-06 18:03:10,068 - INFO - evaluate expression: 0 >= 3 ? 1 : 0
+2024-03-06 18:03:10,068 - INFO - expression_result: 0
+2024-03-06 18:03:10,068 - INFO - M.41_expression: ['(', 'F.17-IG.17-I.58', '+', 'F.17-IG.17-I.59', ')', '>=', '3', '?', '1', ':', '0']
+2024-03-06 18:03:10,068 - INFO - expression_Value: ( 2 + 1 ) >= 3 ? 1 : 0
+2024-03-06 18:03:10,068 - INFO - evaluate expression: ( 2 + 1 ) >= 3 ? 1 : 0
+2024-03-06 18:03:10,068 - INFO - evaluate expression: 3 >= 3 ? 1 : 0
+2024-03-06 18:03:10,069 - INFO - expression_result: 1
+2024-03-06 18:03:10,069 - INFO - M.42_expression: ['(', 'F.17-IG.17-I.60', '+', 'F.17-IG.17-I.61', ')', '>=', '3', '?', '1', ':', '0']
+2024-03-06 18:03:10,069 - INFO - expression_Value: ( 0 + 3 ) >= 3 ? 1 : 0
+2024-03-06 18:03:10,069 - INFO - evaluate expression: ( 0 + 3 ) >= 3 ? 1 : 0
+2024-03-06 18:03:10,069 - INFO - evaluate expression: 3 >= 3 ? 1 : 0
+2024-03-06 18:03:10,069 - INFO - expression_result: 1
+2024-03-06 18:03:10,069 - INFO - M.43_expression: ['F.18-IG.18-I.62', '>=', '7', '?', '1', ':', '0']
+2024-03-06 18:03:10,070 - INFO - expression_Value: 7 >= 7 ? 1 : 0
+2024-03-06 18:03:10,070 - INFO - evaluate expression: 7 >= 7 ? 1 : 0
+2024-03-06 18:03:10,070 - INFO - expression_result: 1
+2024-03-06 18:03:10,070 - INFO - M.47_expression: ['F.16-IG.16-I.56', '==', '1', '?', '(', '(', 'F.23-IG.23-I.68', '==', '0', '?', 'F.23-IG.23-I.68', ':', '(', 'F.23-IG.23-I.68', '+', 'F.23-IG.23-I.69', '+', 'F.23-IG.23-I.70', ')', ')', '>=', '4', '?', '1', ':', '0', ')', ':', '(', '(', 'F.23-IG.23-I.68', '==', '0', '?', 'F.23-IG.23-I.68', ':', '(', 'F.23-IG.23-I.68', '+', 'F.23-IG.23-I.69', '+', 'F.23-IG.23-I.70', ')', ')', '>=', '3', '?', '1', ':', '0', ')']
+2024-03-06 18:03:10,071 - INFO - expression_Value: 2 == 1 ? ( ( 3 == 0 ? 3 : ( 3 + 2 + 1 ) ) >= 4 ? 1 : 0 ) : ( ( 3 == 0 ? 3 : ( 3 + 2 + 1 ) ) >= 3 ? 1 : 0 )
+2024-03-06 18:03:10,071 - INFO - evaluate expression: 2 == 1 ? ( ( 3 == 0 ? 3 : ( 3 + 2 + 1 ) ) >= 4 ? 1 : 0 ) : ( ( 3 == 0 ? 3 : ( 3 + 2 + 1 ) ) >= 3 ? 1 : 0 )
+2024-03-06 18:03:10,071 - INFO - evaluate expression: 2 == 1 ? ( ( 3 == 0 ? 3 : ( 3 + 2 + 1 ) ) >= 4 ? 1 : 0 ) : ( ( 3 == 0 ? 3 : 6 ) >= 3 ? 1 : 0 )
+2024-03-06 18:03:10,071 - INFO - evaluate expression: 2 == 1 ? ( ( 3 == 0 ? 3 : ( 3 + 2 + 1 ) ) >= 4 ? 1 : 0 ) : ( 6 >= 3 ? 1 : 0 )
+2024-03-06 18:03:10,071 - INFO - evaluate expression: 2 == 1 ? ( ( 3 == 0 ? 3 : ( 3 + 2 + 1 ) ) >= 4 ? 1 : 0 ) : 1
+2024-03-06 18:03:10,071 - INFO - evaluate expression: 2 == 1 ? ( ( 3 == 0 ? 3 : 6 ) >= 4 ? 1 : 0 ) : 1
+2024-03-06 18:03:10,071 - INFO - evaluate expression: 2 == 1 ? ( 6 >= 4 ? 1 : 0 ) : 1
+2024-03-06 18:03:10,071 - INFO - evaluate expression: 2 == 1 ? 1 : 1
+2024-03-06 18:03:10,072 - INFO - expression_result: 1
+2024-03-06 18:03:10,072 - INFO - M.44_expression: ['F.24-IG.24-I.71', '>=', '5', '?', '1', ':', '0']
+2024-03-06 18:03:10,072 - INFO - expression_Value: 0 >= 5 ? 1 : 0
+2024-03-06 18:03:10,072 - INFO - evaluate expression: 0 >= 5 ? 1 : 0
+2024-03-06 18:03:10,072 - INFO - expression_result: 0
+2024-03-06 18:03:10,072 - INFO - M.45_expression: ['F.16-IG.16-I.57', '<', '70', '?', '0', ':', '(', 'F.25-IG.25-I.72', '+', 'F.25-IG.25-I.73', '+', 'F.25-IG.25-I.74', '+', 'F.25-IG.25-I.75', '+', 'F.25-IG.25-I.76', '+', 'F.25-IG.25-I.77', '+', 'F.25-IG.25-I.78', ')', '>=', '5', '?', '0', ':', '1']
+2024-03-06 18:03:10,073 - INFO - expression_Value: 64 < 70 ? 0 : ( 0 + 0 + 0 + 0 + 0 + 0 + 0 ) >= 5 ? 0 : 1
+2024-03-06 18:03:10,073 - INFO - evaluate expression: 64 < 70 ? 0 : ( 0 + 0 + 0 + 0 + 0 + 0 + 0 ) >= 5 ? 0 : 1
+2024-03-06 18:03:10,073 - INFO - evaluate expression: 64 < 70 ? 0 : 0 >= 5 ? 0 : 1
+2024-03-06 18:03:10,073 - INFO - expression_result: 0
+2024-03-06 18:03:10,073 - INFO - M.39_expression: ['1', 'in', 'I.95', 'I.96', 'I.97', 'I.112', 'I.113', 'I.114', 'I.115', '?', '1', ':', '0']
+2024-03-06 18:03:10,073 - INFO - expression_Value: 1 in 0 1 1 1 1 0 0 ? 1 : 0
+2024-03-06 18:03:10,074 - INFO - evaluate expression: 1 in [0, 1, 1, 1, 1, 0, 0] ? 1 : 0
+2024-03-06 18:03:10,074 - INFO - expression_result: 1
+2024-03-06 18:03:10,074 - INFO - M.25_expression: ['IG.35-I.90', '>=', '1', '?', 'auffällig', ':', 'nicht', 'auffällig']
+2024-03-06 18:03:10,074 - INFO - expression_Value: 1 >= 1 ? auffällig : nicht auffällig
+2024-03-06 18:03:10,074 - INFO - evaluate expression: 1 >= 1 ? auffällig : nicht auffällig
+2024-03-06 18:03:10,074 - INFO - expression_result: "auffällig"
+2024-03-06 18:03:10,074 - INFO - CD.6_expression: ['!', '(', 'IG.35-I.95', '==', '1', ')']
+2024-03-06 18:03:10,075 - INFO - expression_Value: ! ( 0 == 1 )
+2024-03-06 18:03:10,075 - INFO - evaluate expression: not ( 0 == 1 )
+2024-03-06 18:03:10,075 - INFO - evaluate expression: not 0
+2024-03-06 18:03:10,075 - INFO - expression_result: 1
+2024-03-06 18:03:10,075 - INFO - CD.7_expression: ['!', '(', 'IG.35-I.96', '==', '1', ')']
+2024-03-06 18:03:10,075 - INFO - expression_Value: ! ( 1 == 1 )
+2024-03-06 18:03:10,075 - INFO - evaluate expression: not ( 1 == 1 )
+2024-03-06 18:03:10,076 - INFO - evaluate expression: not 1
+2024-03-06 18:03:10,076 - INFO - expression_result: 0
+2024-03-06 18:03:10,076 - INFO - M.17_expression: ['IG.35-I.96', '>=', '1', '?', 'Ja', ':', 'Nein']
+2024-03-06 18:03:10,076 - INFO - expression_Value: 1 >= 1 ? Ja : Nein
+2024-03-06 18:03:10,076 - INFO - evaluate expression: 1 >= 1 ? Ja : Nein
+2024-03-06 18:03:10,076 - INFO - expression_result: "Ja"
+2024-03-06 18:03:10,076 - INFO - CD.8_expression: ['!', '(', 'IG.35-I.97', '==', '1', ')']
+2024-03-06 18:03:10,077 - INFO - expression_Value: ! ( 1 == 1 )
+2024-03-06 18:03:10,077 - INFO - evaluate expression: not ( 1 == 1 )
+2024-03-06 18:03:10,077 - INFO - evaluate expression: not 1
+2024-03-06 18:03:10,077 - INFO - expression_result: 0
+2024-03-06 18:03:10,077 - INFO - M.18_expression: ['IG.35-I.97', '>=', '1', '?', 'Ja', ':', 'Nein']
+2024-03-06 18:03:10,077 - INFO - expression_Value: 1 >= 1 ? Ja : Nein
+2024-03-06 18:03:10,078 - INFO - evaluate expression: 1 >= 1 ? Ja : Nein
+2024-03-06 18:03:10,078 - INFO - expression_result: "Ja"
+2024-03-06 18:03:10,078 - INFO - CD.9_expression: ['!', '(', 'IG.35-I.112', '==', '1', ')']
+2024-03-06 18:03:10,078 - INFO - expression_Value: ! ( 1 == 1 )
+2024-03-06 18:03:10,078 - INFO - evaluate expression: not ( 1 == 1 )
+2024-03-06 18:03:10,078 - INFO - evaluate expression: not 1
+2024-03-06 18:03:10,078 - INFO - expression_result: 0
+2024-03-06 18:03:10,079 - INFO - M.19_expression: ['IG.35-I.112', '>=', '1', '?', 'Ja', ':', 'Nein']
+2024-03-06 18:03:10,079 - INFO - expression_Value: 1 >= 1 ? Ja : Nein
+2024-03-06 18:03:10,079 - INFO - evaluate expression: 1 >= 1 ? Ja : Nein
+2024-03-06 18:03:10,079 - INFO - expression_result: "Ja"
+2024-03-06 18:03:10,079 - INFO - CD.10_expression: ['!', '(', 'IG.35-I.113', '==', '1', ')']
+2024-03-06 18:03:10,079 - INFO - expression_Value: ! ( 1 == 1 )
+2024-03-06 18:03:10,079 - INFO - evaluate expression: not ( 1 == 1 )
+2024-03-06 18:03:10,080 - INFO - evaluate expression: not 1
+2024-03-06 18:03:10,080 - INFO - expression_result: 0
+2024-03-06 18:03:10,080 - INFO - M.20_expression: ['IG.35-I.113', '>=', '1', '?', 'Ja', ':', 'Nein']
+2024-03-06 18:03:10,080 - INFO - expression_Value: 1 >= 1 ? Ja : Nein
+2024-03-06 18:03:10,080 - INFO - evaluate expression: 1 >= 1 ? Ja : Nein
+2024-03-06 18:03:10,080 - INFO - expression_result: "Ja"
+2024-03-06 18:03:10,080 - INFO - CD.12_expression: ['!', '(', 'IG.35-I.114', '==', '1', ')']
+2024-03-06 18:03:10,081 - INFO - expression_Value: ! ( 0 == 1 )
+2024-03-06 18:03:10,081 - INFO - evaluate expression: not ( 0 == 1 )
+2024-03-06 18:03:10,081 - INFO - evaluate expression: not 0
+2024-03-06 18:03:10,081 - INFO - expression_result: 1
+2024-03-06 18:03:10,081 - INFO - CD.13_expression: ['!', '(', 'IG.35-I.115', '==', '1', ')']
+2024-03-06 18:03:10,081 - INFO - expression_Value: ! ( 0 == 1 )
+2024-03-06 18:03:10,081 - INFO - evaluate expression: not ( 0 == 1 )
+2024-03-06 18:03:10,081 - INFO - evaluate expression: not 0
+2024-03-06 18:03:10,082 - INFO - expression_result: 1
+2024-03-06 18:03:10,082 - INFO - C.16_expression: ['!', '(', 'IG.35-I.90', '==', '1', ')']
+2024-03-06 18:03:10,082 - INFO - expression_Value: ! ( 1 == 1 )
+2024-03-06 18:03:10,082 - INFO - evaluate expression: not ( 1 == 1 )
+2024-03-06 18:03:10,082 - INFO - evaluate expression: not 1
+2024-03-06 18:03:10,082 - INFO - expression_result: 0
+2024-03-06 18:03:10,083 - INFO - M.28_expression: ['IG.35-I.90', '<', '1', 'OR', 'IG.32-I.100', '<', '1', '?', 'Aktuell', 'besteht', 'kein', 'Bedarf', 'für', 'ein', 'Psychosomatisches', 'Konsil.', ':', 'Bitte', 'melden', 'Sie', 'ein', 'Psychosomatisches', 'Konsil', 'an.']
+2024-03-06 18:03:10,083 - INFO - expression_Value: 1 < 1 OR 0 < 1 ? Aktuell besteht kein Bedarf für ein Psychosomatisches Konsil. : Bitte melden Sie ein Psychosomatisches Konsil an.
+2024-03-06 18:03:10,083 - INFO - evaluate expression: 1 < 1 or 0 < 1 ? Aktuell besteht kein Bedarf für ein Psychosomatisches Konsil. : Bitte melden Sie ein Psychosomatisches Konsil an.
+2024-03-06 18:03:10,083 - INFO - expression_result: Aktuell besteht kein Bedarf für ein Psychosomatisches Konsil.
+2024-03-06 18:03:10,083 - INFO - M.50_expression: ['F.16-IG.16-I.50', '>=', '3', '?', '1', ':', '0']
+2024-03-06 18:03:10,083 - INFO - expression_Value: 1 >= 3 ? 1 : 0
+2024-03-06 18:03:10,084 - INFO - evaluate expression: 1 >= 3 ? 1 : 0
+2024-03-06 18:03:10,084 - INFO - expression_result: 0
+2024-03-06 18:03:10,084 - INFO - M.37_expression: ['1', 'in', 'I.119', 'F.27-IG.34-I.80', 'F.27-IG.34-I.81', 'F.27-IG.34-I.82', 'F.27-IG.34-I.83', 'F.27-IG.34-I.84', 'F.27-IG.34-I.102', 'F.27-IG.34-I.103', '?', '1', ':', '0']
+2024-03-06 18:03:10,084 - INFO - expression_Value: 1 in 0 0 0 0 0 0 1 0 ? 1 : 0
+2024-03-06 18:03:10,084 - INFO - evaluate expression: 1 in [0, 0, 0, 0, 0, 0, 1, 0] ? 1 : 0
+2024-03-06 18:03:10,084 - INFO - expression_result: 1
+2024-03-06 18:03:10,085 - INFO - M.48_expression: ['IG.36-I.117', '>=', '1', '?', 'auffällig', ':', 'nicht', 'auffällig']
+2024-03-06 18:03:10,085 - INFO - expression_Value: 1 >= 1 ? auffällig : nicht auffällig
+2024-03-06 18:03:10,085 - INFO - evaluate expression: 1 >= 1 ? auffällig : nicht auffällig
+2024-03-06 18:03:10,085 - INFO - expression_result: "auffällig"
+2024-03-06 18:03:10,085 - INFO - C.24_expression: ['!', '(', 'F.16-IG.16-I.50', '==', '3', ')']
+2024-03-06 18:03:10,085 - INFO - expression_Value: ! ( 1 == 3 )
+2024-03-06 18:03:10,085 - INFO - evaluate expression: not ( 1 == 3 )
+2024-03-06 18:03:10,085 - INFO - evaluate expression: not 0
+2024-03-06 18:03:10,086 - INFO - expression_result: 1
+2024-03-06 18:03:10,086 - INFO - CD.15_expression: ['!', '(', 'F.16-IG.16-I.50', '==', '4', ')']
+2024-03-06 18:03:10,086 - INFO - expression_Value: ! ( 1 == 4 )
+2024-03-06 18:03:10,086 - INFO - evaluate expression: not ( 1 == 4 )
+2024-03-06 18:03:10,086 - INFO - evaluate expression: not 0
+2024-03-06 18:03:10,086 - INFO - expression_result: 1
+2024-03-06 18:03:10,086 - INFO - C.17_expression: ['!', '(', 'F.27-IG.34-I.80', '==', '1', ')']
+2024-03-06 18:03:10,086 - INFO - expression_Value: ! ( 0 == 1 )
+2024-03-06 18:03:10,087 - INFO - evaluate expression: not ( 0 == 1 )
+2024-03-06 18:03:10,087 - INFO - evaluate expression: not 0
+2024-03-06 18:03:10,087 - INFO - expression_result: 1
+2024-03-06 18:03:10,087 - INFO - C.18_expression: ['!', '(', 'F.27-IG.34-I.81', '==', '1', ')']
+2024-03-06 18:03:10,087 - INFO - expression_Value: ! ( 0 == 1 )
+2024-03-06 18:03:10,087 - INFO - evaluate expression: not ( 0 == 1 )
+2024-03-06 18:03:10,087 - INFO - evaluate expression: not 0
+2024-03-06 18:03:10,087 - INFO - expression_result: 1
+2024-03-06 18:03:10,088 - INFO - C.19_expression: ['!', '(', 'F.27-IG.34-I.82', '==', '1', ')']
+2024-03-06 18:03:10,088 - INFO - expression_Value: ! ( 0 == 1 )
+2024-03-06 18:03:10,088 - INFO - evaluate expression: not ( 0 == 1 )
+2024-03-06 18:03:10,088 - INFO - evaluate expression: not 0
+2024-03-06 18:03:10,088 - INFO - expression_result: 1
+2024-03-06 18:03:10,088 - INFO - C.20_expression: ['!', '(', 'F.27-IG.34-I.83', '==', '1', ')']
+2024-03-06 18:03:10,089 - INFO - expression_Value: ! ( 0 == 1 )
+2024-03-06 18:03:10,089 - INFO - evaluate expression: not ( 0 == 1 )
+2024-03-06 18:03:10,089 - INFO - evaluate expression: not 0
+2024-03-06 18:03:10,089 - INFO - expression_result: 1
+2024-03-06 18:03:10,089 - INFO - C.21_expression: ['!', '(', 'F.27-IG.34-I.84', '==', '1', ')']
+2024-03-06 18:03:10,089 - INFO - expression_Value: ! ( 0 == 1 )
+2024-03-06 18:03:10,089 - INFO - evaluate expression: not ( 0 == 1 )
+2024-03-06 18:03:10,089 - INFO - evaluate expression: not 0
+2024-03-06 18:03:10,090 - INFO - expression_result: 1
+2024-03-06 18:03:10,090 - INFO - C.22_expression: ['!', '(', 'F.27-IG.34-I.102', '==', '1', ')']
+2024-03-06 18:03:10,090 - INFO - expression_Value: ! ( 1 == 1 )
+2024-03-06 18:03:10,090 - INFO - evaluate expression: not ( 1 == 1 )
+2024-03-06 18:03:10,090 - INFO - evaluate expression: not 1
+2024-03-06 18:03:10,090 - INFO - expression_result: 0
+2024-03-06 18:03:10,090 - INFO - M.35_expression: ['F.27-IG.34-I.102', '>=', '1', '?', 'Ja', ':', 'Nein']
+2024-03-06 18:03:10,091 - INFO - expression_Value: 1 >= 1 ? Ja : Nein
+2024-03-06 18:03:10,091 - INFO - evaluate expression: 1 >= 1 ? Ja : Nein
+2024-03-06 18:03:10,091 - INFO - expression_result: "Ja"
+2024-03-06 18:03:10,091 - INFO - C.23_expression: ['!', '(', 'F.27-IG.34-I.103', '==', '1', ')']
+2024-03-06 18:03:10,091 - INFO - expression_Value: ! ( 0 == 1 )
+2024-03-06 18:03:10,091 - INFO - evaluate expression: not ( 0 == 1 )
+2024-03-06 18:03:10,091 - INFO - evaluate expression: not 0
+2024-03-06 18:03:10,092 - INFO - expression_result: 1
+2024-03-06 18:03:10,092 - INFO - M.49_expression: ['IG.36-I.117', '>=', '1', '?', 'Bitte', 'den', 'Sozialdienst', 'kontaktieren.', ':', 'Eine', 'Kontaktaufnahme', 'mit', 'dem', 'Sozialdienst', 'ist', 'nicht', 'notwendig.']
+2024-03-06 18:03:10,092 - INFO - expression_Value: 1 >= 1 ? Bitte den Sozialdienst kontaktieren. : Eine Kontaktaufnahme mit dem Sozialdienst ist nicht notwendig.
+2024-03-06 18:03:10,093 - INFO - evaluate expression: 1 >= 1 ? Bitte den Sozialdienst kontaktieren. : Eine Kontaktaufnahme mit dem Sozialdienst ist nicht notwendig.
+2024-03-06 18:03:10,093 - INFO - expression_result: Bitte den Sozialdienst kontaktieren.
+2024-03-06 18:03:10,093 - INFO - CD.1_expression: ['!', '(', 'I.66', '==', '1', ')']
+2024-03-06 18:03:10,093 - INFO - expression_Value: ! ( 0 == 1 )
+2024-03-06 18:03:10,093 - INFO - evaluate expression: not ( 0 == 1 )
+2024-03-06 18:03:10,093 - INFO - evaluate expression: not 0
+2024-03-06 18:03:10,094 - INFO - expression_result: 1
+2024-03-06 18:03:10,094 - INFO - CD.2_expression: ['!', '(', 'I.68', '>', '0', ')']
+2024-03-06 18:03:10,094 - INFO - expression_Value: ! ( 2 > 0 )
+2024-03-06 18:03:10,094 - INFO - evaluate expression: not ( 2 > 0 )
+2024-03-06 18:03:10,094 - INFO - evaluate expression: not 1
+2024-03-06 18:03:10,095 - INFO - expression_result: 0
+2024-03-06 18:03:10,095 - INFO - CD.3_expression: ['!', '(', 'I.68', '>', '0', ')']
+2024-03-06 18:03:10,095 - INFO - expression_Value: ! ( 2 > 0 )
+2024-03-06 18:03:10,096 - INFO - evaluate expression: not ( 2 > 0 )
+2024-03-06 18:03:10,096 - INFO - evaluate expression: not 1
+2024-03-06 18:03:10,096 - INFO - expression_result: 0
+2024-03-06 18:03:10,096 - INFO - C.26_expression: ['!', '(', 'F.16-IG.16-I.57', '>=', '70', ')']
+2024-03-06 18:03:10,096 - INFO - expression_Value: ! ( 65 >= 70 )
+2024-03-06 18:03:10,096 - INFO - evaluate expression: not ( 65 >= 70 )
+2024-03-06 18:03:10,096 - INFO - evaluate expression: not 0
+2024-03-06 18:03:10,097 - INFO - expression_result: 1
+2024-03-06 18:03:10,097 - INFO - C.26_expression: ['!', '(', 'F.16-IG.16-I.57', '>=', '70', ')']
+2024-03-06 18:03:10,097 - INFO - expression_Value: ! ( 65 >= 70 )
+2024-03-06 18:03:10,097 - INFO - evaluate expression: not ( 65 >= 70 )
+2024-03-06 18:03:10,097 - INFO - evaluate expression: not 0
+2024-03-06 18:03:10,097 - INFO - expression_result: 1
+2024-03-06 18:03:10,097 - INFO - C.26_expression: ['!', '(', 'F.16-IG.16-I.57', '>=', '70', ')']
+2024-03-06 18:03:10,098 - INFO - expression_Value: ! ( 65 >= 70 )
+2024-03-06 18:03:10,098 - INFO - evaluate expression: not ( 65 >= 70 )
+2024-03-06 18:03:10,098 - INFO - evaluate expression: not 0
+2024-03-06 18:03:10,098 - INFO - expression_result: 1
+2024-03-06 18:03:10,098 - INFO - C.26_expression: ['!', '(', 'F.16-IG.16-I.57', '>=', '70', ')']
+2024-03-06 18:03:10,098 - INFO - expression_Value: ! ( 65 >= 70 )
+2024-03-06 18:03:10,098 - INFO - evaluate expression: not ( 65 >= 70 )
+2024-03-06 18:03:10,099 - INFO - evaluate expression: not 0
+2024-03-06 18:03:10,099 - INFO - expression_result: 1
+2024-03-06 18:03:10,099 - INFO - C.26_expression: ['!', '(', 'F.16-IG.16-I.57', '>=', '70', ')']
+2024-03-06 18:03:10,099 - INFO - expression_Value: ! ( 65 >= 70 )
+2024-03-06 18:03:10,099 - INFO - evaluate expression: not ( 65 >= 70 )
+2024-03-06 18:03:10,099 - INFO - evaluate expression: not 0
+2024-03-06 18:03:10,099 - INFO - expression_result: 1
+2024-03-06 18:03:10,100 - INFO - C.26_expression: ['!', '(', 'F.16-IG.16-I.57', '>=', '70', ')']
+2024-03-06 18:03:10,100 - INFO - expression_Value: ! ( 65 >= 70 )
+2024-03-06 18:03:10,100 - INFO - evaluate expression: not ( 65 >= 70 )
+2024-03-06 18:03:10,100 - INFO - evaluate expression: not 0
+2024-03-06 18:03:10,100 - INFO - expression_result: 1
+2024-03-06 18:03:10,100 - INFO - C.26_expression: ['!', '(', 'F.16-IG.16-I.57', '>=', '70', ')']
+2024-03-06 18:03:10,101 - INFO - expression_Value: ! ( 65 >= 70 )
+2024-03-06 18:03:10,101 - INFO - evaluate expression: not ( 65 >= 70 )
+2024-03-06 18:03:10,101 - INFO - evaluate expression: not 0
+2024-03-06 18:03:10,101 - INFO - expression_result: 1
+2024-03-06 18:03:10,101 - INFO - C.26_expression: ['!', '(', 'F.16-IG.16-I.57', '>=', '70', ')']
+2024-03-06 18:03:10,101 - INFO - expression_Value: ! ( 65 >= 70 )
+2024-03-06 18:03:10,101 - INFO - evaluate expression: not ( 65 >= 70 )
+2024-03-06 18:03:10,102 - INFO - evaluate expression: not 0
+2024-03-06 18:03:10,102 - INFO - expression_result: 1
+2024-03-06 18:03:10,102 - INFO - M.40_expression: ['(', 'F.16-IG.16-I.54', '+', 'F.16-IG.16-I.55', ')', '>=', '3', '?', '1', ':', '0']
+2024-03-06 18:03:10,102 - INFO - expression_Value: ( 1 + 1 ) >= 3 ? 1 : 0
+2024-03-06 18:03:10,102 - INFO - evaluate expression: ( 1 + 1 ) >= 3 ? 1 : 0
+2024-03-06 18:03:10,102 - INFO - evaluate expression: 2 >= 3 ? 1 : 0
+2024-03-06 18:03:10,102 - INFO - expression_result: 0
+2024-03-06 18:03:10,103 - INFO - M.41_expression: ['(', 'F.17-IG.17-I.58', '+', 'F.17-IG.17-I.59', ')', '>=', '3', '?', '1', ':', '0']
+2024-03-06 18:03:10,103 - INFO - expression_Value: ( 1 + 0 ) >= 3 ? 1 : 0
+2024-03-06 18:03:10,103 - INFO - evaluate expression: ( 1 + 0 ) >= 3 ? 1 : 0
+2024-03-06 18:03:10,103 - INFO - evaluate expression: 1 >= 3 ? 1 : 0
+2024-03-06 18:03:10,103 - INFO - expression_result: 0
+2024-03-06 18:03:10,103 - INFO - M.42_expression: ['(', 'F.17-IG.17-I.60', '+', 'F.17-IG.17-I.61', ')', '>=', '3', '?', '1', ':', '0']
+2024-03-06 18:03:10,104 - INFO - expression_Value: ( 0 + 1 ) >= 3 ? 1 : 0
+2024-03-06 18:03:10,104 - INFO - evaluate expression: ( 0 + 1 ) >= 3 ? 1 : 0
+2024-03-06 18:03:10,104 - INFO - evaluate expression: 1 >= 3 ? 1 : 0
+2024-03-06 18:03:10,104 - INFO - expression_result: 0
+2024-03-06 18:03:10,104 - INFO - M.43_expression: ['F.18-IG.18-I.62', '>=', '7', '?', '1', ':', '0']
+2024-03-06 18:03:10,104 - INFO - expression_Value: 10 >= 7 ? 1 : 0
+2024-03-06 18:03:10,104 - INFO - evaluate expression: 10 >= 7 ? 1 : 0
+2024-03-06 18:03:10,104 - INFO - expression_result: 1
+2024-03-06 18:03:10,105 - INFO - M.47_expression: ['F.16-IG.16-I.56', '==', '1', '?', '(', '(', 'F.23-IG.23-I.68', '==', '0', '?', 'F.23-IG.23-I.68', ':', '(', 'F.23-IG.23-I.68', '+', 'F.23-IG.23-I.69', '+', 'F.23-IG.23-I.70', ')', ')', '>=', '4', '?', '1', ':', '0', ')', ':', '(', '(', 'F.23-IG.23-I.68', '==', '0', '?', 'F.23-IG.23-I.68', ':', '(', 'F.23-IG.23-I.68', '+', 'F.23-IG.23-I.69', '+', 'F.23-IG.23-I.70', ')', ')', '>=', '3', '?', '1', ':', '0', ')']
+2024-03-06 18:03:10,105 - INFO - expression_Value: 2 == 1 ? ( ( 2 == 0 ? 2 : ( 2 + 2 + 3 ) ) >= 4 ? 1 : 0 ) : ( ( 2 == 0 ? 2 : ( 2 + 2 + 3 ) ) >= 3 ? 1 : 0 )
+2024-03-06 18:03:10,105 - INFO - evaluate expression: 2 == 1 ? ( ( 2 == 0 ? 2 : ( 2 + 2 + 3 ) ) >= 4 ? 1 : 0 ) : ( ( 2 == 0 ? 2 : ( 2 + 2 + 3 ) ) >= 3 ? 1 : 0 )
+2024-03-06 18:03:10,105 - INFO - evaluate expression: 2 == 1 ? ( ( 2 == 0 ? 2 : ( 2 + 2 + 3 ) ) >= 4 ? 1 : 0 ) : ( ( 2 == 0 ? 2 : 7 ) >= 3 ? 1 : 0 )
+2024-03-06 18:03:10,105 - INFO - evaluate expression: 2 == 1 ? ( ( 2 == 0 ? 2 : ( 2 + 2 + 3 ) ) >= 4 ? 1 : 0 ) : ( 7 >= 3 ? 1 : 0 )
+2024-03-06 18:03:10,106 - INFO - evaluate expression: 2 == 1 ? ( ( 2 == 0 ? 2 : ( 2 + 2 + 3 ) ) >= 4 ? 1 : 0 ) : 1
+2024-03-06 18:03:10,106 - INFO - evaluate expression: 2 == 1 ? ( ( 2 == 0 ? 2 : 7 ) >= 4 ? 1 : 0 ) : 1
+2024-03-06 18:03:10,106 - INFO - evaluate expression: 2 == 1 ? ( 7 >= 4 ? 1 : 0 ) : 1
+2024-03-06 18:03:10,106 - INFO - evaluate expression: 2 == 1 ? 1 : 1
+2024-03-06 18:03:10,106 - INFO - expression_result: 1
+2024-03-06 18:03:10,106 - INFO - M.44_expression: ['F.24-IG.24-I.71', '>=', '5', '?', '1', ':', '0']
+2024-03-06 18:03:10,106 - INFO - expression_Value: 0 >= 5 ? 1 : 0
+2024-03-06 18:03:10,106 - INFO - evaluate expression: 0 >= 5 ? 1 : 0
+2024-03-06 18:03:10,106 - INFO - expression_result: 0
+2024-03-06 18:03:10,107 - INFO - M.45_expression: ['F.16-IG.16-I.57', '<', '70', '?', '0', ':', '(', 'F.25-IG.25-I.72', '+', 'F.25-IG.25-I.73', '+', 'F.25-IG.25-I.74', '+', 'F.25-IG.25-I.75', '+', 'F.25-IG.25-I.76', '+', 'F.25-IG.25-I.77', '+', 'F.25-IG.25-I.78', ')', '>=', '5', '?', '0', ':', '1']
+2024-03-06 18:03:10,107 - INFO - expression_Value: 65 < 70 ? 0 : ( 0 + 0 + 0 + 0 + 0 + 0 + 0 ) >= 5 ? 0 : 1
+2024-03-06 18:03:10,107 - INFO - evaluate expression: 65 < 70 ? 0 : ( 0 + 0 + 0 + 0 + 0 + 0 + 0 ) >= 5 ? 0 : 1
+2024-03-06 18:03:10,107 - INFO - evaluate expression: 65 < 70 ? 0 : 0 >= 5 ? 0 : 1
+2024-03-06 18:03:10,107 - INFO - expression_result: 0
+2024-03-06 18:03:10,107 - INFO - M.39_expression: ['1', 'in', 'I.95', 'I.96', 'I.97', 'I.112', 'I.113', 'I.114', 'I.115', '?', '1', ':', '0']
+2024-03-06 18:03:10,108 - INFO - expression_Value: 1 in 0 0 0 1 1 0 0 ? 1 : 0
+2024-03-06 18:03:10,108 - INFO - evaluate expression: 1 in [0, 0, 0, 1, 1, 0, 0] ? 1 : 0
+2024-03-06 18:03:10,108 - INFO - expression_result: 1
+2024-03-06 18:03:10,108 - INFO - M.25_expression: ['IG.35-I.90', '>=', '1', '?', 'auffällig', ':', 'nicht', 'auffällig']
+2024-03-06 18:03:10,109 - INFO - expression_Value: 1 >= 1 ? auffällig : nicht auffällig
+2024-03-06 18:03:10,109 - INFO - evaluate expression: 1 >= 1 ? auffällig : nicht auffällig
+2024-03-06 18:03:10,109 - INFO - expression_result: "auffällig"
+2024-03-06 18:03:10,109 - INFO - CD.6_expression: ['!', '(', 'IG.35-I.95', '==', '1', ')']
+2024-03-06 18:03:10,109 - INFO - expression_Value: ! ( 0 == 1 )
+2024-03-06 18:03:10,109 - INFO - evaluate expression: not ( 0 == 1 )
+2024-03-06 18:03:10,110 - INFO - evaluate expression: not 0
+2024-03-06 18:03:10,110 - INFO - expression_result: 1
+2024-03-06 18:03:10,110 - INFO - CD.7_expression: ['!', '(', 'IG.35-I.96', '==', '1', ')']
+2024-03-06 18:03:10,110 - INFO - expression_Value: ! ( 0 == 1 )
+2024-03-06 18:03:10,110 - INFO - evaluate expression: not ( 0 == 1 )
+2024-03-06 18:03:10,110 - INFO - evaluate expression: not 0
+2024-03-06 18:03:10,110 - INFO - expression_result: 1
+2024-03-06 18:03:10,111 - INFO - CD.8_expression: ['!', '(', 'IG.35-I.97', '==', '1', ')']
+2024-03-06 18:03:10,111 - INFO - expression_Value: ! ( 0 == 1 )
+2024-03-06 18:03:10,111 - INFO - evaluate expression: not ( 0 == 1 )
+2024-03-06 18:03:10,111 - INFO - evaluate expression: not 0
+2024-03-06 18:03:10,111 - INFO - expression_result: 1
+2024-03-06 18:03:10,111 - INFO - CD.9_expression: ['!', '(', 'IG.35-I.112', '==', '1', ')']
+2024-03-06 18:03:10,111 - INFO - expression_Value: ! ( 1 == 1 )
+2024-03-06 18:03:10,111 - INFO - evaluate expression: not ( 1 == 1 )
+2024-03-06 18:03:10,112 - INFO - evaluate expression: not 1
+2024-03-06 18:03:10,112 - INFO - expression_result: 0
+2024-03-06 18:03:10,112 - INFO - M.19_expression: ['IG.35-I.112', '>=', '1', '?', 'Ja', ':', 'Nein']
+2024-03-06 18:03:10,112 - INFO - expression_Value: 1 >= 1 ? Ja : Nein
+2024-03-06 18:03:10,112 - INFO - evaluate expression: 1 >= 1 ? Ja : Nein
+2024-03-06 18:03:10,112 - INFO - expression_result: "Ja"
+2024-03-06 18:03:10,112 - INFO - CD.10_expression: ['!', '(', 'IG.35-I.113', '==', '1', ')']
+2024-03-06 18:03:10,113 - INFO - expression_Value: ! ( 1 == 1 )
+2024-03-06 18:03:10,113 - INFO - evaluate expression: not ( 1 == 1 )
+2024-03-06 18:03:10,113 - INFO - evaluate expression: not 1
+2024-03-06 18:03:10,113 - INFO - expression_result: 0
+2024-03-06 18:03:10,113 - INFO - M.20_expression: ['IG.35-I.113', '>=', '1', '?', 'Ja', ':', 'Nein']
+2024-03-06 18:03:10,113 - INFO - expression_Value: 1 >= 1 ? Ja : Nein
+2024-03-06 18:03:10,113 - INFO - evaluate expression: 1 >= 1 ? Ja : Nein
+2024-03-06 18:03:10,113 - INFO - expression_result: "Ja"
+2024-03-06 18:03:10,114 - INFO - CD.12_expression: ['!', '(', 'IG.35-I.114', '==', '1', ')']
+2024-03-06 18:03:10,114 - INFO - expression_Value: ! ( 0 == 1 )
+2024-03-06 18:03:10,114 - INFO - evaluate expression: not ( 0 == 1 )
+2024-03-06 18:03:10,114 - INFO - evaluate expression: not 0
+2024-03-06 18:03:10,114 - INFO - expression_result: 1
+2024-03-06 18:03:10,114 - INFO - CD.13_expression: ['!', '(', 'IG.35-I.115', '==', '1', ')']
+2024-03-06 18:03:10,115 - INFO - expression_Value: ! ( 0 == 1 )
+2024-03-06 18:03:10,115 - INFO - evaluate expression: not ( 0 == 1 )
+2024-03-06 18:03:10,115 - INFO - evaluate expression: not 0
+2024-03-06 18:03:10,115 - INFO - expression_result: 1
+2024-03-06 18:03:10,115 - INFO - C.16_expression: ['!', '(', 'IG.35-I.90', '==', '1', ')']
+2024-03-06 18:03:10,115 - INFO - expression_Value: ! ( 1 == 1 )
+2024-03-06 18:03:10,115 - INFO - evaluate expression: not ( 1 == 1 )
+2024-03-06 18:03:10,115 - INFO - evaluate expression: not 1
+2024-03-06 18:03:10,116 - INFO - expression_result: 0
+2024-03-06 18:03:10,116 - INFO - M.28_expression: ['IG.35-I.90', '<', '1', 'OR', 'IG.32-I.100', '<', '1', '?', 'Aktuell', 'besteht', 'kein', 'Bedarf', 'für', 'ein', 'Psychosomatisches', 'Konsil.', ':', 'Bitte', 'melden', 'Sie', 'ein', 'Psychosomatisches', 'Konsil', 'an.']
+2024-03-06 18:03:10,116 - INFO - expression_Value: 1 < 1 OR 1 < 1 ? Aktuell besteht kein Bedarf für ein Psychosomatisches Konsil. : Bitte melden Sie ein Psychosomatisches Konsil an.
+2024-03-06 18:03:10,116 - INFO - evaluate expression: 1 < 1 or 1 < 1 ? Aktuell besteht kein Bedarf für ein Psychosomatisches Konsil. : Bitte melden Sie ein Psychosomatisches Konsil an.
+2024-03-06 18:03:10,116 - INFO - expression_result: Bitte melden Sie ein Psychosomatisches Konsil an.
+2024-03-06 18:03:10,117 - INFO - M.50_expression: ['F.16-IG.16-I.50', '>=', '3', '?', '1', ':', '0']
+2024-03-06 18:03:10,117 - INFO - expression_Value: 4 >= 3 ? 1 : 0
+2024-03-06 18:03:10,117 - INFO - evaluate expression: 4 >= 3 ? 1 : 0
+2024-03-06 18:03:10,117 - INFO - expression_result: 1
+2024-03-06 18:03:10,117 - INFO - M.37_expression: ['1', 'in', 'I.119', 'F.27-IG.34-I.80', 'F.27-IG.34-I.81', 'F.27-IG.34-I.82', 'F.27-IG.34-I.83', 'F.27-IG.34-I.84', 'F.27-IG.34-I.102', 'F.27-IG.34-I.103', '?', '1', ':', '0']
+2024-03-06 18:03:10,117 - INFO - expression_Value: 1 in 1 1 0 1 0 1 0 1 ? 1 : 0
+2024-03-06 18:03:10,118 - INFO - evaluate expression: 1 in [1, 1, 0, 1, 0, 1, 0, 1] ? 1 : 0
+2024-03-06 18:03:10,118 - INFO - expression_result: 1
+2024-03-06 18:03:10,118 - INFO - M.48_expression: ['IG.36-I.117', '>=', '1', '?', 'auffällig', ':', 'nicht', 'auffällig']
+2024-03-06 18:03:10,118 - INFO - expression_Value: 1 >= 1 ? auffällig : nicht auffällig
+2024-03-06 18:03:10,118 - INFO - evaluate expression: 1 >= 1 ? auffällig : nicht auffällig
+2024-03-06 18:03:10,118 - INFO - expression_result: "auffällig"
+2024-03-06 18:03:10,118 - INFO - C.24_expression: ['!', '(', 'F.16-IG.16-I.50', '==', '3', ')']
+2024-03-06 18:03:10,119 - INFO - expression_Value: ! ( 4 == 3 )
+2024-03-06 18:03:10,119 - INFO - evaluate expression: not ( 4 == 3 )
+2024-03-06 18:03:10,119 - INFO - evaluate expression: not 0
+2024-03-06 18:03:10,119 - INFO - expression_result: 1
+2024-03-06 18:03:10,119 - INFO - CD.15_expression: ['!', '(', 'F.16-IG.16-I.50', '==', '4', ')']
+2024-03-06 18:03:10,119 - INFO - expression_Value: ! ( 4 == 4 )
+2024-03-06 18:03:10,119 - INFO - evaluate expression: not ( 4 == 4 )
+2024-03-06 18:03:10,120 - INFO - evaluate expression: not 1
+2024-03-06 18:03:10,120 - INFO - expression_result: 0
+2024-03-06 18:03:10,120 - INFO - M.29_expression: ['F.16-IG.16-I.50', '==', '4', '?', 'Ja', ':', 'Nein']
+2024-03-06 18:03:10,120 - INFO - expression_Value: 4 == 4 ? Ja : Nein
+2024-03-06 18:03:10,120 - INFO - evaluate expression: 4 == 4 ? Ja : Nein
+2024-03-06 18:03:10,120 - INFO - expression_result: "Ja"
+2024-03-06 18:03:10,120 - INFO - C.17_expression: ['!', '(', 'F.27-IG.34-I.80', '==', '1', ')']
+2024-03-06 18:03:10,121 - INFO - expression_Value: ! ( 1 == 1 )
+2024-03-06 18:03:10,121 - INFO - evaluate expression: not ( 1 == 1 )
+2024-03-06 18:03:10,121 - INFO - evaluate expression: not 1
+2024-03-06 18:03:10,121 - INFO - expression_result: 0
+2024-03-06 18:03:10,121 - INFO - M.30_expression: ['F.27-IG.34-I.80', '>=', '1', '?', 'Ja', ':', 'Nein']
+2024-03-06 18:03:10,121 - INFO - expression_Value: 1 >= 1 ? Ja : Nein
+2024-03-06 18:03:10,121 - INFO - evaluate expression: 1 >= 1 ? Ja : Nein
+2024-03-06 18:03:10,121 - INFO - expression_result: "Ja"
+2024-03-06 18:03:10,122 - INFO - C.18_expression: ['!', '(', 'F.27-IG.34-I.81', '==', '1', ')']
+2024-03-06 18:03:10,122 - INFO - expression_Value: ! ( 0 == 1 )
+2024-03-06 18:03:10,122 - INFO - evaluate expression: not ( 0 == 1 )
+2024-03-06 18:03:10,122 - INFO - evaluate expression: not 0
+2024-03-06 18:03:10,122 - INFO - expression_result: 1
+2024-03-06 18:03:10,122 - INFO - C.19_expression: ['!', '(', 'F.27-IG.34-I.82', '==', '1', ')']
+2024-03-06 18:03:10,122 - INFO - expression_Value: ! ( 1 == 1 )
+2024-03-06 18:03:10,123 - INFO - evaluate expression: not ( 1 == 1 )
+2024-03-06 18:03:10,123 - INFO - evaluate expression: not 1
+2024-03-06 18:03:10,123 - INFO - expression_result: 0
+2024-03-06 18:03:10,123 - INFO - M.32_expression: ['F.27-IG.34-I.82', '>=', '1', '?', 'Ja', ':', 'Nein']
+2024-03-06 18:03:10,123 - INFO - expression_Value: 1 >= 1 ? Ja : Nein
+2024-03-06 18:03:10,123 - INFO - evaluate expression: 1 >= 1 ? Ja : Nein
+2024-03-06 18:03:10,123 - INFO - expression_result: "Ja"
+2024-03-06 18:03:10,124 - INFO - C.20_expression: ['!', '(', 'F.27-IG.34-I.83', '==', '1', ')']
+2024-03-06 18:03:10,124 - INFO - expression_Value: ! ( 0 == 1 )
+2024-03-06 18:03:10,124 - INFO - evaluate expression: not ( 0 == 1 )
+2024-03-06 18:03:10,124 - INFO - evaluate expression: not 0
+2024-03-06 18:03:10,124 - INFO - expression_result: 1
+2024-03-06 18:03:10,124 - INFO - C.21_expression: ['!', '(', 'F.27-IG.34-I.84', '==', '1', ')']
+2024-03-06 18:03:10,125 - INFO - expression_Value: ! ( 1 == 1 )
+2024-03-06 18:03:10,125 - INFO - evaluate expression: not ( 1 == 1 )
+2024-03-06 18:03:10,125 - INFO - evaluate expression: not 1
+2024-03-06 18:03:10,125 - INFO - expression_result: 0
+2024-03-06 18:03:10,126 - INFO - M.34_expression: ['F.27-IG.34-I.84', '>=', '1', '?', 'Ja', ':', 'Nein']
+2024-03-06 18:03:10,126 - INFO - expression_Value: 1 >= 1 ? Ja : Nein
+2024-03-06 18:03:10,126 - INFO - evaluate expression: 1 >= 1 ? Ja : Nein
+2024-03-06 18:03:10,126 - INFO - expression_result: "Ja"
+2024-03-06 18:03:10,126 - INFO - C.22_expression: ['!', '(', 'F.27-IG.34-I.102', '==', '1', ')']
+2024-03-06 18:03:10,126 - INFO - expression_Value: ! ( 0 == 1 )
+2024-03-06 18:03:10,127 - INFO - evaluate expression: not ( 0 == 1 )
+2024-03-06 18:03:10,127 - INFO - evaluate expression: not 0
+2024-03-06 18:03:10,127 - INFO - expression_result: 1
+2024-03-06 18:03:10,127 - INFO - C.23_expression: ['!', '(', 'F.27-IG.34-I.103', '==', '1', ')']
+2024-03-06 18:03:10,127 - INFO - expression_Value: ! ( 1 == 1 )
+2024-03-06 18:03:10,128 - INFO - evaluate expression: not ( 1 == 1 )
+2024-03-06 18:03:10,128 - INFO - evaluate expression: not 1
+2024-03-06 18:03:10,128 - INFO - expression_result: 0
+2024-03-06 18:03:10,128 - INFO - M.36_expression: ['F.27-IG.34-I.103', '>=', '1', '?', 'Ja', ':', 'Nein']
+2024-03-06 18:03:10,128 - INFO - expression_Value: 1 >= 1 ? Ja : Nein
+2024-03-06 18:03:10,128 - INFO - evaluate expression: 1 >= 1 ? Ja : Nein
+2024-03-06 18:03:10,128 - INFO - expression_result: "Ja"
+2024-03-06 18:03:10,129 - INFO - M.49_expression: ['IG.36-I.117', '>=', '1', '?', 'Bitte', 'den', 'Sozialdienst', 'kontaktieren.', ':', 'Eine', 'Kontaktaufnahme', 'mit', 'dem', 'Sozialdienst', 'ist', 'nicht', 'notwendig.']
+2024-03-06 18:03:10,129 - INFO - expression_Value: 1 >= 1 ? Bitte den Sozialdienst kontaktieren. : Eine Kontaktaufnahme mit dem Sozialdienst ist nicht notwendig.
+2024-03-06 18:03:10,129 - INFO - evaluate expression: 1 >= 1 ? Bitte den Sozialdienst kontaktieren. : Eine Kontaktaufnahme mit dem Sozialdienst ist nicht notwendig.
+2024-03-06 18:03:10,129 - INFO - expression_result: Bitte den Sozialdienst kontaktieren.
+2024-03-06 18:03:10,130 - INFO - CD.1_expression: ['!', '(', 'I.66', '==', '1', ')']
+2024-03-06 18:03:10,130 - INFO - expression_Value: ! ( 1 == 1 )
+2024-03-06 18:03:10,130 - INFO - evaluate expression: not ( 1 == 1 )
+2024-03-06 18:03:10,130 - INFO - evaluate expression: not 1
+2024-03-06 18:03:10,130 - INFO - expression_result: 0
+2024-03-06 18:03:10,130 - INFO - CD.2_expression: ['!', '(', 'I.68', '>', '0', ')']
+2024-03-06 18:03:10,131 - INFO - expression_Value: ! ( 2 > 0 )
+2024-03-06 18:03:10,131 - INFO - evaluate expression: not ( 2 > 0 )
+2024-03-06 18:03:10,131 - INFO - evaluate expression: not 1
+2024-03-06 18:03:10,131 - INFO - expression_result: 0
+2024-03-06 18:03:10,131 - INFO - CD.3_expression: ['!', '(', 'I.68', '>', '0', ')']
+2024-03-06 18:03:10,132 - INFO - expression_Value: ! ( 2 > 0 )
+2024-03-06 18:03:10,132 - INFO - evaluate expression: not ( 2 > 0 )
+2024-03-06 18:03:10,132 - INFO - evaluate expression: not 1
+2024-03-06 18:03:10,132 - INFO - expression_result: 0
+2024-03-06 18:03:10,132 - INFO - C.26_expression: ['!', '(', 'F.16-IG.16-I.57', '>=', '70', ')']
+2024-03-06 18:03:10,132 - INFO - expression_Value: ! ( 85 >= 70 )
+2024-03-06 18:03:10,133 - INFO - evaluate expression: not ( 85 >= 70 )
+2024-03-06 18:03:10,133 - INFO - evaluate expression: not 1
+2024-03-06 18:03:10,133 - INFO - expression_result: 0
+2024-03-06 18:03:10,133 - INFO - C.26_expression: ['!', '(', 'F.16-IG.16-I.57', '>=', '70', ')']
+2024-03-06 18:03:10,133 - INFO - expression_Value: ! ( 85 >= 70 )
+2024-03-06 18:03:10,134 - INFO - evaluate expression: not ( 85 >= 70 )
+2024-03-06 18:03:10,134 - INFO - evaluate expression: not 1
+2024-03-06 18:03:10,134 - INFO - expression_result: 0
+2024-03-06 18:03:10,134 - INFO - C.26_expression: ['!', '(', 'F.16-IG.16-I.57', '>=', '70', ')']
+2024-03-06 18:03:10,134 - INFO - expression_Value: ! ( 85 >= 70 )
+2024-03-06 18:03:10,134 - INFO - evaluate expression: not ( 85 >= 70 )
+2024-03-06 18:03:10,135 - INFO - evaluate expression: not 1
+2024-03-06 18:03:10,135 - INFO - expression_result: 0
+2024-03-06 18:03:10,135 - INFO - C.26_expression: ['!', '(', 'F.16-IG.16-I.57', '>=', '70', ')']
+2024-03-06 18:03:10,135 - INFO - expression_Value: ! ( 85 >= 70 )
+2024-03-06 18:03:10,135 - INFO - evaluate expression: not ( 85 >= 70 )
+2024-03-06 18:03:10,135 - INFO - evaluate expression: not 1
+2024-03-06 18:03:10,136 - INFO - expression_result: 0
+2024-03-06 18:03:10,136 - INFO - C.26_expression: ['!', '(', 'F.16-IG.16-I.57', '>=', '70', ')']
+2024-03-06 18:03:10,136 - INFO - expression_Value: ! ( 85 >= 70 )
+2024-03-06 18:03:10,136 - INFO - evaluate expression: not ( 85 >= 70 )
+2024-03-06 18:03:10,136 - INFO - evaluate expression: not 1
+2024-03-06 18:03:10,136 - INFO - expression_result: 0
+2024-03-06 18:03:10,136 - INFO - C.26_expression: ['!', '(', 'F.16-IG.16-I.57', '>=', '70', ')']
+2024-03-06 18:03:10,137 - INFO - expression_Value: ! ( 85 >= 70 )
+2024-03-06 18:03:10,137 - INFO - evaluate expression: not ( 85 >= 70 )
+2024-03-06 18:03:10,137 - INFO - evaluate expression: not 1
+2024-03-06 18:03:10,137 - INFO - expression_result: 0
+2024-03-06 18:03:10,137 - INFO - C.26_expression: ['!', '(', 'F.16-IG.16-I.57', '>=', '70', ')']
+2024-03-06 18:03:10,138 - INFO - expression_Value: ! ( 85 >= 70 )
+2024-03-06 18:03:10,138 - INFO - evaluate expression: not ( 85 >= 70 )
+2024-03-06 18:03:10,138 - INFO - evaluate expression: not 1
+2024-03-06 18:03:10,138 - INFO - expression_result: 0
+2024-03-06 18:03:10,138 - INFO - C.26_expression: ['!', '(', 'F.16-IG.16-I.57', '>=', '70', ')']
+2024-03-06 18:03:10,139 - INFO - expression_Value: ! ( 85 >= 70 )
+2024-03-06 18:03:10,139 - INFO - evaluate expression: not ( 85 >= 70 )
+2024-03-06 18:03:10,139 - INFO - evaluate expression: not 1
+2024-03-06 18:03:10,139 - INFO - expression_result: 0
+2024-03-06 18:03:10,139 - INFO - M.40_expression: ['(', 'F.16-IG.16-I.54', '+', 'F.16-IG.16-I.55', ')', '>=', '3', '?', '1', ':', '0']
+2024-03-06 18:03:10,139 - INFO - expression_Value: ( 0 + 0 ) >= 3 ? 1 : 0
+2024-03-06 18:03:10,139 - INFO - evaluate expression: ( 0 + 0 ) >= 3 ? 1 : 0
+2024-03-06 18:03:10,140 - INFO - evaluate expression: 0 >= 3 ? 1 : 0
+2024-03-06 18:03:10,140 - INFO - expression_result: 0
+2024-03-06 18:03:10,140 - INFO - M.41_expression: ['(', 'F.17-IG.17-I.58', '+', 'F.17-IG.17-I.59', ')', '>=', '3', '?', '1', ':', '0']
+2024-03-06 18:03:10,140 - INFO - expression_Value: ( 1 + 0 ) >= 3 ? 1 : 0
+2024-03-06 18:03:10,140 - INFO - evaluate expression: ( 1 + 0 ) >= 3 ? 1 : 0
+2024-03-06 18:03:10,141 - INFO - evaluate expression: 1 >= 3 ? 1 : 0
+2024-03-06 18:03:10,141 - INFO - expression_result: 0
+2024-03-06 18:03:10,141 - INFO - M.42_expression: ['(', 'F.17-IG.17-I.60', '+', 'F.17-IG.17-I.61', ')', '>=', '3', '?', '1', ':', '0']
+2024-03-06 18:03:10,141 - INFO - expression_Value: ( 0 + 2 ) >= 3 ? 1 : 0
+2024-03-06 18:03:10,141 - INFO - evaluate expression: ( 0 + 2 ) >= 3 ? 1 : 0
+2024-03-06 18:03:10,141 - INFO - evaluate expression: 2 >= 3 ? 1 : 0
+2024-03-06 18:03:10,141 - INFO - expression_result: 0
+2024-03-06 18:03:10,142 - INFO - M.43_expression: ['F.18-IG.18-I.62', '>=', '7', '?', '1', ':', '0']
+2024-03-06 18:03:10,142 - INFO - expression_Value: 4 >= 7 ? 1 : 0
+2024-03-06 18:03:10,142 - INFO - evaluate expression: 4 >= 7 ? 1 : 0
+2024-03-06 18:03:10,142 - INFO - expression_result: 0
+2024-03-06 18:03:10,143 - INFO - M.47_expression: ['F.16-IG.16-I.56', '==', '1', '?', '(', '(', 'F.23-IG.23-I.68', '==', '0', '?', 'F.23-IG.23-I.68', ':', '(', 'F.23-IG.23-I.68', '+', 'F.23-IG.23-I.69', '+', 'F.23-IG.23-I.70', ')', ')', '>=', '4', '?', '1', ':', '0', ')', ':', '(', '(', 'F.23-IG.23-I.68', '==', '0', '?', 'F.23-IG.23-I.68', ':', '(', 'F.23-IG.23-I.68', '+', 'F.23-IG.23-I.69', '+', 'F.23-IG.23-I.70', ')', ')', '>=', '3', '?', '1', ':', '0', ')']
+2024-03-06 18:03:10,143 - INFO - expression_Value: 1 == 1 ? ( ( 2 == 0 ? 2 : ( 2 + 4 + 1 ) ) >= 4 ? 1 : 0 ) : ( ( 2 == 0 ? 2 : ( 2 + 4 + 1 ) ) >= 3 ? 1 : 0 )
+2024-03-06 18:03:10,144 - INFO - evaluate expression: 1 == 1 ? ( ( 2 == 0 ? 2 : ( 2 + 4 + 1 ) ) >= 4 ? 1 : 0 ) : ( ( 2 == 0 ? 2 : ( 2 + 4 + 1 ) ) >= 3 ? 1 : 0 )
+2024-03-06 18:03:10,144 - INFO - evaluate expression: 1 == 1 ? ( ( 2 == 0 ? 2 : ( 2 + 4 + 1 ) ) >= 4 ? 1 : 0 ) : ( ( 2 == 0 ? 2 : 7 ) >= 3 ? 1 : 0 )
+2024-03-06 18:03:10,144 - INFO - evaluate expression: 1 == 1 ? ( ( 2 == 0 ? 2 : ( 2 + 4 + 1 ) ) >= 4 ? 1 : 0 ) : ( 7 >= 3 ? 1 : 0 )
+2024-03-06 18:03:10,144 - INFO - evaluate expression: 1 == 1 ? ( ( 2 == 0 ? 2 : ( 2 + 4 + 1 ) ) >= 4 ? 1 : 0 ) : 1
+2024-03-06 18:03:10,144 - INFO - evaluate expression: 1 == 1 ? ( ( 2 == 0 ? 2 : 7 ) >= 4 ? 1 : 0 ) : 1
+2024-03-06 18:03:10,144 - INFO - evaluate expression: 1 == 1 ? ( 7 >= 4 ? 1 : 0 ) : 1
+2024-03-06 18:03:10,145 - INFO - evaluate expression: 1 == 1 ? 1 : 1
+2024-03-06 18:03:10,145 - INFO - expression_result: 1
+2024-03-06 18:03:10,145 - INFO - M.44_expression: ['F.24-IG.24-I.71', '>=', '5', '?', '1', ':', '0']
+2024-03-06 18:03:10,145 - INFO - expression_Value: 5 >= 5 ? 1 : 0
+2024-03-06 18:03:10,145 - INFO - evaluate expression: 5 >= 5 ? 1 : 0
+2024-03-06 18:03:10,145 - INFO - expression_result: 1
+2024-03-06 18:03:10,146 - INFO - M.45_expression: ['F.16-IG.16-I.57', '<', '70', '?', '0', ':', '(', 'F.25-IG.25-I.72', '+', 'F.25-IG.25-I.73', '+', 'F.25-IG.25-I.74', '+', 'F.25-IG.25-I.75', '+', 'F.25-IG.25-I.76', '+', 'F.25-IG.25-I.77', '+', 'F.25-IG.25-I.78', ')', '>=', '5', '?', '0', ':', '1']
+2024-03-06 18:03:10,146 - INFO - expression_Value: 85 < 70 ? 0 : ( 0 + 0 + 0 + 0 + 0 + 0 + 0 ) >= 5 ? 0 : 1
+2024-03-06 18:03:10,146 - INFO - evaluate expression: 85 < 70 ? 0 : ( 0 + 0 + 0 + 0 + 0 + 0 + 0 ) >= 5 ? 0 : 1
+2024-03-06 18:03:10,146 - INFO - evaluate expression: 85 < 70 ? 0 : 0 >= 5 ? 0 : 1
+2024-03-06 18:03:10,146 - INFO - expression_result: 1
+2024-03-06 18:03:10,147 - INFO - M.39_expression: ['1', 'in', 'I.95', 'I.96', 'I.97', 'I.112', 'I.113', 'I.114', 'I.115', '?', '1', ':', '0']
+2024-03-06 18:03:10,147 - INFO - expression_Value: 1 in 0 0 0 0 1 1 1 ? 1 : 0
+2024-03-06 18:03:10,147 - INFO - evaluate expression: 1 in [0, 0, 0, 0, 1, 1, 1] ? 1 : 0
+2024-03-06 18:03:10,147 - INFO - expression_result: 1
+2024-03-06 18:03:10,147 - INFO - M.25_expression: ['IG.35-I.90', '>=', '1', '?', 'auffällig', ':', 'nicht', 'auffällig']
+2024-03-06 18:03:10,148 - INFO - expression_Value: 1 >= 1 ? auffällig : nicht auffällig
+2024-03-06 18:03:10,148 - INFO - evaluate expression: 1 >= 1 ? auffällig : nicht auffällig
+2024-03-06 18:03:10,148 - INFO - expression_result: "auffällig"
+2024-03-06 18:03:10,148 - INFO - CD.6_expression: ['!', '(', 'IG.35-I.95', '==', '1', ')']
+2024-03-06 18:03:10,148 - INFO - expression_Value: ! ( 0 == 1 )
+2024-03-06 18:03:10,149 - INFO - evaluate expression: not ( 0 == 1 )
+2024-03-06 18:03:10,149 - INFO - evaluate expression: not 0
+2024-03-06 18:03:10,149 - INFO - expression_result: 1
+2024-03-06 18:03:10,149 - INFO - CD.7_expression: ['!', '(', 'IG.35-I.96', '==', '1', ')']
+2024-03-06 18:03:10,149 - INFO - expression_Value: ! ( 0 == 1 )
+2024-03-06 18:03:10,149 - INFO - evaluate expression: not ( 0 == 1 )
+2024-03-06 18:03:10,150 - INFO - evaluate expression: not 0
+2024-03-06 18:03:10,150 - INFO - expression_result: 1
+2024-03-06 18:03:10,150 - INFO - CD.8_expression: ['!', '(', 'IG.35-I.97', '==', '1', ')']
+2024-03-06 18:03:10,150 - INFO - expression_Value: ! ( 0 == 1 )
+2024-03-06 18:03:10,150 - INFO - evaluate expression: not ( 0 == 1 )
+2024-03-06 18:03:10,150 - INFO - evaluate expression: not 0
+2024-03-06 18:03:10,150 - INFO - expression_result: 1
+2024-03-06 18:03:10,150 - INFO - CD.9_expression: ['!', '(', 'IG.35-I.112', '==', '1', ')']
+2024-03-06 18:03:10,150 - INFO - expression_Value: ! ( 0 == 1 )
+2024-03-06 18:03:10,151 - INFO - evaluate expression: not ( 0 == 1 )
+2024-03-06 18:03:10,151 - INFO - evaluate expression: not 0
+2024-03-06 18:03:10,151 - INFO - expression_result: 1
+2024-03-06 18:03:10,151 - INFO - CD.10_expression: ['!', '(', 'IG.35-I.113', '==', '1', ')']
+2024-03-06 18:03:10,151 - INFO - expression_Value: ! ( 1 == 1 )
+2024-03-06 18:03:10,151 - INFO - evaluate expression: not ( 1 == 1 )
+2024-03-06 18:03:10,151 - INFO - evaluate expression: not 1
+2024-03-06 18:03:10,151 - INFO - expression_result: 0
+2024-03-06 18:03:10,152 - INFO - M.20_expression: ['IG.35-I.113', '>=', '1', '?', 'Ja', ':', 'Nein']
+2024-03-06 18:03:10,152 - INFO - expression_Value: 1 >= 1 ? Ja : Nein
+2024-03-06 18:03:10,152 - INFO - evaluate expression: 1 >= 1 ? Ja : Nein
+2024-03-06 18:03:10,152 - INFO - expression_result: "Ja"
+2024-03-06 18:03:10,152 - INFO - CD.12_expression: ['!', '(', 'IG.35-I.114', '==', '1', ')']
+2024-03-06 18:03:10,152 - INFO - expression_Value: ! ( 1 == 1 )
+2024-03-06 18:03:10,153 - INFO - evaluate expression: not ( 1 == 1 )
+2024-03-06 18:03:10,153 - INFO - evaluate expression: not 1
+2024-03-06 18:03:10,153 - INFO - expression_result: 0
+2024-03-06 18:03:10,153 - INFO - M.22_expression: ['IG.35-I.114', '>=', '1', '?', 'Ja', ':', 'Nein']
+2024-03-06 18:03:10,153 - INFO - expression_Value: 1 >= 1 ? Ja : Nein
+2024-03-06 18:03:10,153 - INFO - evaluate expression: 1 >= 1 ? Ja : Nein
+2024-03-06 18:03:10,153 - INFO - expression_result: "Ja"
+2024-03-06 18:03:10,153 - INFO - CD.13_expression: ['!', '(', 'IG.35-I.115', '==', '1', ')']
+2024-03-06 18:03:10,153 - INFO - expression_Value: ! ( 1 == 1 )
+2024-03-06 18:03:10,153 - INFO - evaluate expression: not ( 1 == 1 )
+2024-03-06 18:03:10,155 - INFO - evaluate expression: not 1
+2024-03-06 18:03:10,155 - INFO - expression_result: 0
+2024-03-06 18:03:10,155 - INFO - M.23_expression: ['IG.35-I.115', '>=', '1', '?', 'Ja', ':', 'Nein']
+2024-03-06 18:03:10,155 - INFO - expression_Value: 1 >= 1 ? Ja : Nein
+2024-03-06 18:03:10,155 - INFO - evaluate expression: 1 >= 1 ? Ja : Nein
+2024-03-06 18:03:10,155 - INFO - expression_result: "Ja"
+2024-03-06 18:03:10,155 - INFO - C.16_expression: ['!', '(', 'IG.35-I.90', '==', '1', ')']
+2024-03-06 18:03:10,156 - INFO - expression_Value: ! ( 1 == 1 )
+2024-03-06 18:03:10,156 - INFO - evaluate expression: not ( 1 == 1 )
+2024-03-06 18:03:10,156 - INFO - evaluate expression: not 1
+2024-03-06 18:03:10,156 - INFO - expression_result: 0
+2024-03-06 18:03:10,156 - INFO - M.28_expression: ['IG.35-I.90', '<', '1', 'OR', 'IG.32-I.100', '<', '1', '?', 'Aktuell', 'besteht', 'kein', 'Bedarf', 'für', 'ein', 'Psychosomatisches', 'Konsil.', ':', 'Bitte', 'melden', 'Sie', 'ein', 'Psychosomatisches', 'Konsil', 'an.']
+2024-03-06 18:03:10,156 - INFO - expression_Value: 1 < 1 OR 0 < 1 ? Aktuell besteht kein Bedarf für ein Psychosomatisches Konsil. : Bitte melden Sie ein Psychosomatisches Konsil an.
+2024-03-06 18:03:10,157 - INFO - evaluate expression: 1 < 1 or 0 < 1 ? Aktuell besteht kein Bedarf für ein Psychosomatisches Konsil. : Bitte melden Sie ein Psychosomatisches Konsil an.
+2024-03-06 18:03:10,157 - INFO - expression_result: Aktuell besteht kein Bedarf für ein Psychosomatisches Konsil.
+2024-03-06 18:03:10,157 - INFO - M.50_expression: ['F.16-IG.16-I.50', '>=', '3', '?', '1', ':', '0']
+2024-03-06 18:03:10,157 - INFO - expression_Value: 4 >= 3 ? 1 : 0
+2024-03-06 18:03:10,157 - INFO - evaluate expression: 4 >= 3 ? 1 : 0
+2024-03-06 18:03:10,157 - INFO - expression_result: 1
+2024-03-06 18:03:10,158 - INFO - M.37_expression: ['1', 'in', 'I.119', 'F.27-IG.34-I.80', 'F.27-IG.34-I.81', 'F.27-IG.34-I.82', 'F.27-IG.34-I.83', 'F.27-IG.34-I.84', 'F.27-IG.34-I.102', 'F.27-IG.34-I.103', '?', '1', ':', '0']
+2024-03-06 18:03:10,158 - INFO - expression_Value: 1 in 1 1 0 1 0 0 1 1 ? 1 : 0
+2024-03-06 18:03:10,158 - INFO - evaluate expression: 1 in [1, 1, 0, 1, 0, 0, 1, 1] ? 1 : 0
+2024-03-06 18:03:10,158 - INFO - expression_result: 1
+2024-03-06 18:03:10,158 - INFO - M.48_expression: ['IG.36-I.117', '>=', '1', '?', 'auffällig', ':', 'nicht', 'auffällig']
+2024-03-06 18:03:10,159 - INFO - expression_Value: 1 >= 1 ? auffällig : nicht auffällig
+2024-03-06 18:03:10,159 - INFO - evaluate expression: 1 >= 1 ? auffällig : nicht auffällig
+2024-03-06 18:03:10,159 - INFO - expression_result: "auffällig"
+2024-03-06 18:03:10,159 - INFO - C.24_expression: ['!', '(', 'F.16-IG.16-I.50', '==', '3', ')']
+2024-03-06 18:03:10,160 - INFO - expression_Value: ! ( 4 == 3 )
+2024-03-06 18:03:10,160 - INFO - evaluate expression: not ( 4 == 3 )
+2024-03-06 18:03:10,160 - INFO - evaluate expression: not 0
+2024-03-06 18:03:10,160 - INFO - expression_result: 1
+2024-03-06 18:03:10,160 - INFO - CD.15_expression: ['!', '(', 'F.16-IG.16-I.50', '==', '4', ')']
+2024-03-06 18:03:10,160 - INFO - expression_Value: ! ( 4 == 4 )
+2024-03-06 18:03:10,161 - INFO - evaluate expression: not ( 4 == 4 )
+2024-03-06 18:03:10,161 - INFO - evaluate expression: not 1
+2024-03-06 18:03:10,161 - INFO - expression_result: 0
+2024-03-06 18:03:10,161 - INFO - M.29_expression: ['F.16-IG.16-I.50', '==', '4', '?', 'Ja', ':', 'Nein']
+2024-03-06 18:03:10,161 - INFO - expression_Value: 4 == 4 ? Ja : Nein
+2024-03-06 18:03:10,161 - INFO - evaluate expression: 4 == 4 ? Ja : Nein
+2024-03-06 18:03:10,162 - INFO - expression_result: "Ja"
+2024-03-06 18:03:10,162 - INFO - C.17_expression: ['!', '(', 'F.27-IG.34-I.80', '==', '1', ')']
+2024-03-06 18:03:10,162 - INFO - expression_Value: ! ( 1 == 1 )
+2024-03-06 18:03:10,162 - INFO - evaluate expression: not ( 1 == 1 )
+2024-03-06 18:03:10,162 - INFO - evaluate expression: not 1
+2024-03-06 18:03:10,162 - INFO - expression_result: 0
+2024-03-06 18:03:10,163 - INFO - M.30_expression: ['F.27-IG.34-I.80', '>=', '1', '?', 'Ja', ':', 'Nein']
+2024-03-06 18:03:10,163 - INFO - expression_Value: 1 >= 1 ? Ja : Nein
+2024-03-06 18:03:10,163 - INFO - evaluate expression: 1 >= 1 ? Ja : Nein
+2024-03-06 18:03:10,163 - INFO - expression_result: "Ja"
+2024-03-06 18:03:10,163 - INFO - C.18_expression: ['!', '(', 'F.27-IG.34-I.81', '==', '1', ')']
+2024-03-06 18:03:10,163 - INFO - expression_Value: ! ( 0 == 1 )
+2024-03-06 18:03:10,163 - INFO - evaluate expression: not ( 0 == 1 )
+2024-03-06 18:03:10,163 - INFO - evaluate expression: not 0
+2024-03-06 18:03:10,163 - INFO - expression_result: 1
+2024-03-06 18:03:10,165 - INFO - C.19_expression: ['!', '(', 'F.27-IG.34-I.82', '==', '1', ')']
+2024-03-06 18:03:10,165 - INFO - expression_Value: ! ( 1 == 1 )
+2024-03-06 18:03:10,165 - INFO - evaluate expression: not ( 1 == 1 )
+2024-03-06 18:03:10,165 - INFO - evaluate expression: not 1
+2024-03-06 18:03:10,165 - INFO - expression_result: 0
+2024-03-06 18:03:10,165 - INFO - M.32_expression: ['F.27-IG.34-I.82', '>=', '1', '?', 'Ja', ':', 'Nein']
+2024-03-06 18:03:10,165 - INFO - expression_Value: 1 >= 1 ? Ja : Nein
+2024-03-06 18:03:10,165 - INFO - evaluate expression: 1 >= 1 ? Ja : Nein
+2024-03-06 18:03:10,166 - INFO - expression_result: "Ja"
+2024-03-06 18:03:10,166 - INFO - C.20_expression: ['!', '(', 'F.27-IG.34-I.83', '==', '1', ')']
+2024-03-06 18:03:10,166 - INFO - expression_Value: ! ( 0 == 1 )
+2024-03-06 18:03:10,166 - INFO - evaluate expression: not ( 0 == 1 )
+2024-03-06 18:03:10,166 - INFO - evaluate expression: not 0
+2024-03-06 18:03:10,166 - INFO - expression_result: 1
+2024-03-06 18:03:10,166 - INFO - C.21_expression: ['!', '(', 'F.27-IG.34-I.84', '==', '1', ')']
+2024-03-06 18:03:10,166 - INFO - expression_Value: ! ( 0 == 1 )
+2024-03-06 18:03:10,167 - INFO - evaluate expression: not ( 0 == 1 )
+2024-03-06 18:03:10,167 - INFO - evaluate expression: not 0
+2024-03-06 18:03:10,167 - INFO - expression_result: 1
+2024-03-06 18:03:10,167 - INFO - C.22_expression: ['!', '(', 'F.27-IG.34-I.102', '==', '1', ')']
+2024-03-06 18:03:10,167 - INFO - expression_Value: ! ( 1 == 1 )
+2024-03-06 18:03:10,167 - INFO - evaluate expression: not ( 1 == 1 )
+2024-03-06 18:03:10,168 - INFO - evaluate expression: not 1
+2024-03-06 18:03:10,168 - INFO - expression_result: 0
+2024-03-06 18:03:10,168 - INFO - M.35_expression: ['F.27-IG.34-I.102', '>=', '1', '?', 'Ja', ':', 'Nein']
+2024-03-06 18:03:10,168 - INFO - expression_Value: 1 >= 1 ? Ja : Nein
+2024-03-06 18:03:10,168 - INFO - evaluate expression: 1 >= 1 ? Ja : Nein
+2024-03-06 18:03:10,168 - INFO - expression_result: "Ja"
+2024-03-06 18:03:10,169 - INFO - C.23_expression: ['!', '(', 'F.27-IG.34-I.103', '==', '1', ')']
+2024-03-06 18:03:10,169 - INFO - expression_Value: ! ( 1 == 1 )
+2024-03-06 18:03:10,169 - INFO - evaluate expression: not ( 1 == 1 )
+2024-03-06 18:03:10,169 - INFO - evaluate expression: not 1
+2024-03-06 18:03:10,169 - INFO - expression_result: 0
+2024-03-06 18:03:10,169 - INFO - M.36_expression: ['F.27-IG.34-I.103', '>=', '1', '?', 'Ja', ':', 'Nein']
+2024-03-06 18:03:10,170 - INFO - expression_Value: 1 >= 1 ? Ja : Nein
+2024-03-06 18:03:10,170 - INFO - evaluate expression: 1 >= 1 ? Ja : Nein
+2024-03-06 18:03:10,170 - INFO - expression_result: "Ja"
+2024-03-06 18:03:10,170 - INFO - M.49_expression: ['IG.36-I.117', '>=', '1', '?', 'Bitte', 'den', 'Sozialdienst', 'kontaktieren.', ':', 'Eine', 'Kontaktaufnahme', 'mit', 'dem', 'Sozialdienst', 'ist', 'nicht', 'notwendig.']
+2024-03-06 18:03:10,171 - INFO - expression_Value: 1 >= 1 ? Bitte den Sozialdienst kontaktieren. : Eine Kontaktaufnahme mit dem Sozialdienst ist nicht notwendig.
+2024-03-06 18:03:10,171 - INFO - evaluate expression: 1 >= 1 ? Bitte den Sozialdienst kontaktieren. : Eine Kontaktaufnahme mit dem Sozialdienst ist nicht notwendig.
+2024-03-06 18:03:10,171 - INFO - expression_result: Bitte den Sozialdienst kontaktieren.

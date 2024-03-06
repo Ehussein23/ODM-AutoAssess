@@ -251,6 +251,13 @@ def extract_metadata(xml_file, num_test_cases):
                  for form_ref in study_event_info.get('Forms', []):
                     if form_ref.get('FormOID') == item_def.get('FormsOID'):
                         item_def['StudyEventOID'] = study_event_info.get('OID')
+        
+        for study_event_info in study_events:
+            for item_def in item_defs:
+                for forms_ref in study_event_info.get('Forms', []):
+                    if forms_ref.get('FormOID') == item_def.get('FormsOID') and forms_ref.get('CollectionExceptionConditionOID') is not None:
+                        item_def['ConditionOID'] = forms_ref.get('CollectionExceptionConditionOID')
+
 
         # Extrahiere alle ItemOIDs aus allen ItemRefs in allen Gruppen
         all_item_refs = [item_ref for group_info in item_group_defs for item_ref in group_info['ItemRefs']]
@@ -299,8 +306,6 @@ def extract_metadata(xml_file, num_test_cases):
                 condition_info['UsedStatus'] = 'Used'
             elif condition_info['OID'] not in condition_oids:
                 condition_info['UsedStatus'] = 'Unused.!!'
-
-
 
         # Entfernen Sie mögliche Duplikate und leere Einträge
         condition_oids = list(filter(None, set(condition_oids)))
