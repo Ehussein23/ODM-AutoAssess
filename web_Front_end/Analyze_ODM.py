@@ -194,11 +194,12 @@ def extract_metadata(xml_file, num_test_cases):
                 'Comment': item_def.get('Comment'),
                 'Question': item_def.find('./odm:Question/odm:TranslatedText', ns).text,
                 'Aliases': [{'Context': alias.get('Context'), 'Name': alias.get('Name')} for alias in item_def.findall('./odm:Alias', ns)],
+                'StudyEventOID': '-',
                 'FormsOID': '-',
                 'GroupOID': '-',
                 'GroupOrderNumber': '-',
                 'Mandatory': '-',            
-                'CodeListRef': '-',
+                'CodeListRef': None,
                 'MethodOID': '-',
                 'ConditionOID': '-'
 
@@ -207,8 +208,8 @@ def extract_metadata(xml_file, num_test_cases):
 
             # Extrahiere CodeListRef, wenn vorhanden
             code_list_ref = item_def.find('./odm:CodeListRef', ns)
-            if code_list_ref is not None:
-                item_info['CodeListRef'] = code_list_ref.get('CodeListOID', '-')
+            if code_list_ref is not None :
+                item_info['CodeListRef'] = code_list_ref.get('CodeListOID')
 
             # Extrahiere MeasurementUnitRef, wenn vorhanden
             measurement_unit_ref = item_def.find('./odm:MeasurementUnitRef', ns)
@@ -243,6 +244,12 @@ def extract_metadata(xml_file, num_test_cases):
                         item_def['MethodOID'] = item_group_ref.get('MethodOID', '-')
                         item_def['ConditionOID'] = item_group_ref.get('CollectionExceptionConditionOID', '-')
         
+        for study_event_info in study_events:
+             for item_def in item_defs:
+                 for form_ref in study_event_info.get('Forms', []):
+                    if form_ref.get('FormOID') == item_def.get('FormsOID'):
+                        item_def['StudyEventOID'] = study_event_info.get('OID')
+
         # Extrahiere alle ItemOIDs aus allen ItemRefs in allen Gruppen
         all_item_refs = [item_ref for group_info in item_group_defs for item_ref in group_info['ItemRefs']]
         item_oid_order = [item_ref['ItemOID'] for item_ref in all_item_refs]
@@ -461,6 +468,7 @@ def generate_test_cases(item_defs, code_lists, method_defs, condition_defs, num_
 
             for item_def in items_with_none_condition_oid:                                     
                 test_item = {
+                    'CodeList' : item_def.get('CodeListRef', None),
                     'GroupOID': item_def.get('GroupOID', '-'),    
                     'ItemOID': item_def.get('OID', '-'),        
                     'QuestionText': item_def.get('Question', '-'),
@@ -468,11 +476,11 @@ def generate_test_cases(item_defs, code_lists, method_defs, condition_defs, num_
                     'CodedValue': '',
                     'DataType': item_def.get('DataType', '-'),  
                     'MethodOID': item_def.get('MethodOID', '-'),    
-                    'FormalExpressionOID': f"{item_def.get('FormsOID', '-')}-{item_def.get('GroupOID', '-')}-{item_def.get('OID', '-')}",
+                    'FormalExpressionOID': f"{item_def.get('StudyEventOID', '-')}-{item_def.get('FormsOID', '-')}-{item_def.get('GroupOID', '-')}-{item_def.get('OID', '-')}",
                     'ConditionOID': item_def.get('ConditionOID', '-')
                 }
 
-                if item_def['CodeListRef'] != '-':
+                if item_def['CodeListRef'] is not None:
                     code_list_oid = item_def.get('CodeListRef')
                     if code_list_oid:
                         code_list_items = code_lists.get(code_list_oid, {}).get('CodeListItems', [])
@@ -486,7 +494,7 @@ def generate_test_cases(item_defs, code_lists, method_defs, condition_defs, num_
                     test_item['Answers-Text'] = (random_answer.get('Decode', '-'))
                     test_item['CodedValue'] = (random_answer.get('CodedValue', '-'))
 
-                elif item_def['CodeListRef'] == '-':
+                elif item_def['CodeListRef'] is None:
                     if item_def.get('MethodOID') is None :
                         random_answer = None                
                         if item_def['DataType'] == 'integer':
@@ -515,6 +523,7 @@ def generate_test_cases(item_defs, code_lists, method_defs, condition_defs, num_
             
             for item_def in items_with_not_none_condition_oid:                                     
                 test_item = {
+                    'CodeList' : item_def.get('CodeListRef', None),
                     'GroupOID': item_def.get('GroupOID', '-'),    
                     'ItemOID': item_def.get('OID', '-'),        
                     'QuestionText': item_def.get('Question', '-'),
@@ -522,7 +531,7 @@ def generate_test_cases(item_defs, code_lists, method_defs, condition_defs, num_
                     'CodedValue': '',
                     'DataType': item_def.get('DataType', '-'),  
                     'MethodOID': item_def.get('MethodOID', '-'),    
-                    'FormalExpressionOID': f"{item_def.get('FormsOID', '-')}-{item_def.get('GroupOID', '-')}-{item_def.get('OID', '-')}",
+                    'FormalExpressionOID': f"{item_def.get('StudyEventOID', '-')}-{item_def.get('FormsOID', '-')}-{item_def.get('GroupOID', '-')}-{item_def.get('OID', '-')}",
                     'ConditionOID': item_def.get('ConditionOID', '-')
                 }
 
@@ -544,7 +553,7 @@ def generate_test_cases(item_defs, code_lists, method_defs, condition_defs, num_
                             # Condition is met 
                             if not result and result is not None:
                                 test_item['ConditionOID'] = (f"{item_def['ConditionOID']} Condition is met")
-                                if item_def['CodeListRef'] != '-':
+                                if item_def['CodeListRef'] is not None:
                                     code_list_oid = item_def.get('CodeListRef')
                                     if code_list_oid:
                                         code_list_items = code_lists.get(code_list_oid, {}).get('CodeListItems', [])
@@ -558,7 +567,7 @@ def generate_test_cases(item_defs, code_lists, method_defs, condition_defs, num_
                                     test_item['Answers-Text'] = (random_answer.get('Decode', '-'))
                                     test_item['CodedValue'] = (random_answer.get('CodedValue', '-'))
 
-                                elif item_def['CodeListRef'] == '-':
+                                elif item_def['CodeListRef'] is None:
                                     if item_def.get('MethodOID') is None :                    
                                         if item_def['DataType'] == 'integer':
                                             range_checks = item_def.get('RangeChecks', [])
@@ -939,7 +948,7 @@ def math_eval (expr):
             return None
 
 def save_test_cases_to_html(test_cases):
-    fields_test_case = ['FormalExpressionOID', 'QuestionText', 'Answers-Text', 'DataType', 'CodedValue', 'MethodOID', 'ConditionOID']
+    fields_test_case = ['FormalExpressionOID', 'QuestionText', 'Answers-Text', 'DataType', 'CodedValue', 'CodeList', 'MethodOID', 'ConditionOID']
     try:
         with open(r"web_Front_end\generated_files\test_cases.html", "w", encoding='utf-8' ) as file:
             file.write("""
