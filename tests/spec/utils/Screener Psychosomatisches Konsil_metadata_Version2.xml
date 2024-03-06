@@ -1,0 +1,1617 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ODM xmlns="http://www.cdisc.org/ns/odm/v1.3" FileType="Snapshot" FileOID="Screener Psychosomatisches Konsil" CreationDateTime="2024-02-07T15:22:59.073Z" ODMVersion="1.3.2" SourceSystem="OpenEDC">
+    <Study OID="S.1">
+        <GlobalVariables>
+            <StudyName>Screener Psychosomatisches Konsil</StudyName>
+            <StudyDescription>Erste Version / Screening Pilotierung</StudyDescription>
+            <ProtocolName>Psychosomatik_Screener</ProtocolName>
+        </GlobalVariables>
+        <BasicDefinitions>
+        </BasicDefinitions>
+        <MetaDataVersion OID="MDV.1" Name="MetaDataVersion">
+            <Protocol>
+                <StudyEventRef StudyEventOID="SE.2" Mandatory="No"/>
+            </Protocol>
+            <StudyEventDef OID="SE.2" Name="Screening Psychosomatik Version 2" Repeating="No" Type="Common">
+                <Description>
+                    <TranslatedText xml:lang="de">Screening Psychosomatik Version 2</TranslatedText>
+                </Description>
+                <FormRef FormOID="F.16" Mandatory="No"/>
+                <FormRef FormOID="F.17" Mandatory="No"/>
+                <FormRef FormOID="F.18" Mandatory="No"/>
+                <FormRef FormOID="F.19" Mandatory="No"/>
+                <FormRef FormOID="F.20" Mandatory="No"/>
+                <FormRef FormOID="F.21" Mandatory="No"/>
+                <FormRef FormOID="F.22" Mandatory="No"/>
+                <FormRef FormOID="F.23" Mandatory="No"/>
+                <FormRef FormOID="F.24" Mandatory="No" CollectionExceptionConditionOID="C.26"/>
+                <FormRef FormOID="F.25" Mandatory="No" CollectionExceptionConditionOID="C.26"/>
+                <FormRef FormOID="F.26" Mandatory="No"/>
+                <FormRef FormOID="F.27" Mandatory="No"/>
+                <FormRef FormOID="F.29" Mandatory="No"/>
+                <FormRef FormOID="F.30" Mandatory="No"/>
+                <Alias Context="openedc-settings" Name="{&quot;OpenEDC&quot;:{&quot;event-disabled&quot;:true},&quot;PDF Plugin&quot;:{}}"/>
+            </StudyEventDef>
+            <FormDef OID="F.16" Name="Soziodemographische Daten" Repeating="No">
+                <Description>
+                    <TranslatedText xml:lang="de">Soziodemographische Daten</TranslatedText>
+                </Description>
+                <ItemGroupRef ItemGroupOID="IG.16" Mandatory="No"/>
+            </FormDef>
+            <FormDef OID="F.17" Name="Screening Depression und Angst (PHQ-4) " Repeating="No">
+                <Description>
+                    <TranslatedText xml:lang="de">Screening Depression und Angst (PHQ-4) </TranslatedText>
+                </Description>
+                <ItemGroupRef ItemGroupOID="IG.17" Mandatory="No"/>
+            </FormDef>
+            <FormDef OID="F.18" Name="Krankheitsbelastung" Repeating="No">
+                <Description>
+                    <TranslatedText xml:lang="de">Krankheitsbelastung</TranslatedText>
+                </Description>
+                <ItemGroupRef ItemGroupOID="IG.18" Mandatory="No"/>
+            </FormDef>
+            <FormDef OID="F.21" Name="Screening Gewichtsverlust" Repeating="No">
+                <Description>
+                    <TranslatedText xml:lang="de">Screening Gewichtsverlust</TranslatedText>
+                </Description>
+                <ItemGroupRef ItemGroupOID="IG.21" Mandatory="No"/>
+            </FormDef>
+            <FormDef OID="F.22" Name="Screening Rauchen" Repeating="No">
+                <Description>
+                    <TranslatedText xml:lang="de">Screening Rauchen</TranslatedText>
+                </Description>
+                <ItemGroupRef ItemGroupOID="IG.22" Mandatory="No"/>
+            </FormDef>
+            <FormDef OID="F.23" Name="Alkohol-Screening" Repeating="No">
+                <Description>
+                    <TranslatedText xml:lang="de">Alkohol-Screening</TranslatedText>
+                </Description>
+                <ItemGroupRef ItemGroupOID="IG.23" Mandatory="No"/>
+            </FormDef>
+            <FormDef OID="F.24" Name="Frailty Screening" Repeating="No">
+                <Description>
+                    <TranslatedText xml:lang="de">Frailty Screening</TranslatedText>
+                </Description>
+                <ItemGroupRef ItemGroupOID="IG.24" Mandatory="No" CollectionExceptionConditionOID="C.26"/>
+            </FormDef>
+            <FormDef OID="F.25" Name="Kognitionsscreening" Repeating="No">
+                <Description>
+                    <TranslatedText xml:lang="de">Kognitionsscreening</TranslatedText>
+                </Description>
+                <ItemGroupRef ItemGroupOID="IG.25" Mandatory="No"/>
+            </FormDef>
+            <FormDef OID="F.26" Name="Polypharmazie" Repeating="No">
+                <Description>
+                    <TranslatedText xml:lang="de">Polypharmazie</TranslatedText>
+                </Description>
+                <ItemGroupRef ItemGroupOID="IG.26" Mandatory="No"/>
+            </FormDef>
+            <FormDef OID="F.30" Name="Screening Sozialdienst" Repeating="No">
+                <Description>
+                    <TranslatedText xml:lang="de">Screening Sozialdienst</TranslatedText>
+                </Description>
+                <ItemGroupRef ItemGroupOID="IG.36" Mandatory="No" CollectionExceptionConditionOID="C.25"/>
+                <ItemGroupRef ItemGroupOID="IG.27" Mandatory="No"/>
+                <ItemGroupRef ItemGroupOID="IG.30" Mandatory="No" CollectionExceptionConditionOID="C.27"/>
+                <ItemGroupRef ItemGroupOID="IG.28" Mandatory="No"/>
+                <Alias Context="openedc-settings" Name="{&quot;OpenEDC&quot;:{},&quot;PDF Plugin&quot;:{&quot;exclude-from-pdf-setting&quot;:true}}"/>
+            </FormDef>
+            <FormDef OID="F.19" Name="Screening Schmerzen" Repeating="No">
+                <Description>
+                    <TranslatedText xml:lang="de">Screening Schmerzen</TranslatedText>
+                </Description>
+                <ItemGroupRef ItemGroupOID="IG.19" Mandatory="No"/>
+            </FormDef>
+            <FormDef OID="F.20" Name="Screening Müdigkeit" Repeating="No">
+                <Description>
+                    <TranslatedText xml:lang="de">Screening Müdigkeit</TranslatedText>
+                </Description>
+                <ItemGroupRef ItemGroupOID="IG.20" Mandatory="No"/>
+            </FormDef>
+            <FormDef OID="F.29" Name="Screening Psychosomatisches Konsil" Repeating="No">
+                <Description>
+                    <TranslatedText xml:lang="de">Screening Psychosomatisches Konsil</TranslatedText>
+                </Description>
+                <ItemGroupRef ItemGroupOID="IG.35" Mandatory="No" CollectionExceptionConditionOID="C.25"/>
+                <ItemGroupRef ItemGroupOID="IG.31" Mandatory="No"/>
+                <ItemGroupRef ItemGroupOID="IG.29" Mandatory="No" CollectionExceptionConditionOID="C.28"/>
+                <ItemGroupRef ItemGroupOID="IG.32" Mandatory="No" CollectionExceptionConditionOID="C.28"/>
+                <ItemGroupRef ItemGroupOID="IG.33" Mandatory="No"/>
+                <Alias Context="openedc-settings" Name="{&quot;OpenEDC&quot;:{},&quot;PDF Plugin&quot;:{&quot;exclude-from-pdf-setting&quot;:true}}"/>
+            </FormDef>
+            <FormDef OID="F.27" Name="Sozialdienstliche Fragestellungen" Repeating="No">
+                <Description>
+                    <TranslatedText xml:lang="de">Sozialdienstliche Fragestellungen</TranslatedText>
+                </Description>
+                <ItemGroupRef ItemGroupOID="IG.34" Mandatory="No"/>
+            </FormDef>
+            <ItemGroupDef OID="IG.16" Name="Soziodemographische Daten" Repeating="No">
+                <Description>
+                    <TranslatedText xml:lang="de">Soziodemographische Daten</TranslatedText>
+                </Description>
+                <ItemRef ItemOID="I.50" Mandatory="No"/>
+                <ItemRef ItemOID="I.51" Mandatory="No"/>
+                <ItemRef ItemOID="I.52" Mandatory="No"/>
+                <ItemRef ItemOID="I.53" Mandatory="No"/>
+                <ItemRef ItemOID="I.54" Mandatory="No"/>
+                <ItemRef ItemOID="I.55" Mandatory="No"/>
+                <ItemRef ItemOID="I.56" Mandatory="No"/>
+                <ItemRef ItemOID="I.57" Mandatory="No"/>
+            </ItemGroupDef>
+            <ItemGroupDef OID="IG.17" Name="Wie oft fühlten Sie sich im Verlauf der letzten 2 Wochen durch die folgenden Beschwerden beeinträchtigt?" Repeating="No">
+                <Description>
+                    <TranslatedText xml:lang="de">Wie oft fühlten Sie sich im Verlauf der letzten 2 Wochen durch die folgenden Beschwerden beeinträchtigt?</TranslatedText>
+                </Description>
+                <ItemRef ItemOID="I.58" Mandatory="Yes"/>
+                <ItemRef ItemOID="I.59" Mandatory="Yes"/>
+                <ItemRef ItemOID="I.60" Mandatory="No"/>
+                <ItemRef ItemOID="I.61" Mandatory="Yes"/>
+            </ItemGroupDef>
+            <ItemGroupDef OID="IG.18" Name="Krankheitsbelastung" Repeating="No">
+                <Description>
+                    <TranslatedText xml:lang="de">Krankheitsbelastung</TranslatedText>
+                </Description>
+                <ItemRef ItemOID="I.62" Mandatory="Yes"/>
+            </ItemGroupDef>
+            <ItemGroupDef OID="IG.21" Name="Screening Gewichtsverlust" Repeating="No">
+                <Description>
+                    <TranslatedText xml:lang="de">Screening Gewichtsverlust</TranslatedText>
+                </Description>
+                <ItemRef ItemOID="I.65" Mandatory="Yes"/>
+            </ItemGroupDef>
+            <ItemGroupDef OID="IG.22" Name="Screening Rauchen" Repeating="No">
+                <Description>
+                    <TranslatedText xml:lang="de">Screening Rauchen</TranslatedText>
+                </Description>
+                <ItemRef ItemOID="I.66" Mandatory="Yes"/>
+                <ItemRef ItemOID="I.67" Mandatory="No" CollectionExceptionConditionOID="CD.1"/>
+            </ItemGroupDef>
+            <ItemGroupDef OID="IG.23" Name="Alkohol-Screening AUDIT-C" Repeating="No">
+                <Description>
+                    <TranslatedText xml:lang="de">Alkohol-Screening AUDIT-C</TranslatedText>
+                </Description>
+                <ItemRef ItemOID="I.68" Mandatory="Yes"/>
+                <ItemRef ItemOID="I.69" Mandatory="No" CollectionExceptionConditionOID="CD.2"/>
+                <ItemRef ItemOID="I.70" Mandatory="No" CollectionExceptionConditionOID="CD.3"/>
+            </ItemGroupDef>
+            <ItemGroupDef OID="IG.24" Name="Clinical Frailty Scale bei Patientinnen über 70 Jahre" Repeating="No">
+                <Description>
+                    <TranslatedText xml:lang="de">Clinical Frailty Scale bei Patientinnen über 70 Jahre</TranslatedText>
+                </Description>
+                <ItemRef ItemOID="I.71" Mandatory="No"/>
+            </ItemGroupDef>
+            <ItemGroupDef OID="IG.25" Name="Six Item Screener - Screening Kognition" Repeating="No">
+                <Description>
+                    <TranslatedText xml:lang="de">Six Item Screener - Screening Kognition</TranslatedText>
+                </Description>
+                <ItemRef ItemOID="I.72" Mandatory="No"/>
+                <ItemRef ItemOID="I.73" Mandatory="No"/>
+                <ItemRef ItemOID="I.74" Mandatory="No"/>
+                <ItemRef ItemOID="I.75" Mandatory="No"/>
+                <ItemRef ItemOID="I.76" Mandatory="No"/>
+                <ItemRef ItemOID="I.77" Mandatory="No"/>
+                <ItemRef ItemOID="I.78" Mandatory="No"/>
+            </ItemGroupDef>
+            <ItemGroupDef OID="IG.26" Name="Polypharmazie" Repeating="No">
+                <Description>
+                    <TranslatedText xml:lang="de">Polypharmazie</TranslatedText>
+                </Description>
+                <ItemRef ItemOID="I.79" Mandatory="Yes"/>
+            </ItemGroupDef>
+            <ItemGroupDef OID="IG.30" Name="Kontaktaufnahme Sozialdienst" Repeating="No">
+                <Description>
+                    <TranslatedText xml:lang="de">Wegen nachfolgender Aspekte ist eine Kontaktaufnahme mit dem Sozialdienst sinnvoll:</TranslatedText>
+                </Description>
+                <ItemRef ItemOID="I.94" Mandatory="No" CollectionExceptionConditionOID="C.24" MethodOID="M.38"/>
+                <ItemRef ItemOID="I.98" Mandatory="Yes" CollectionExceptionConditionOID="CD.15" MethodOID="M.29"/>
+                <ItemRef ItemOID="I.105" Mandatory="No" CollectionExceptionConditionOID="C.17" MethodOID="M.30"/>
+                <ItemRef ItemOID="I.106" Mandatory="No" CollectionExceptionConditionOID="C.18" MethodOID="M.31"/>
+                <ItemRef ItemOID="I.107" Mandatory="No" CollectionExceptionConditionOID="C.19" MethodOID="M.32"/>
+                <ItemRef ItemOID="I.108" Mandatory="No" CollectionExceptionConditionOID="C.20" MethodOID="M.33"/>
+                <ItemRef ItemOID="I.109" Mandatory="No" CollectionExceptionConditionOID="C.21" MethodOID="M.34"/>
+                <ItemRef ItemOID="I.110" Mandatory="No" CollectionExceptionConditionOID="C.22" MethodOID="M.35"/>
+                <ItemRef ItemOID="I.111" Mandatory="No" CollectionExceptionConditionOID="C.23" MethodOID="M.36"/>
+            </ItemGroupDef>
+            <ItemGroupDef OID="IG.19" Name="Screening Schmerzen" Repeating="No">
+                <Description>
+                    <TranslatedText xml:lang="de">Screening Schmerzen</TranslatedText>
+                </Description>
+                <ItemRef ItemOID="I.63" Mandatory="Yes"/>
+            </ItemGroupDef>
+            <ItemGroupDef OID="IG.20" Name="Screening Müdigkeit" Repeating="No">
+                <Description>
+                    <TranslatedText xml:lang="de">Screening Müdigkeit</TranslatedText>
+                </Description>
+                <ItemRef ItemOID="I.64" Mandatory="Yes"/>
+            </ItemGroupDef>
+            <ItemGroupDef OID="IG.29" Name="Bedarf eines Psychosomatischen Konsils" Repeating="No">
+                <Description>
+                    <TranslatedText xml:lang="de">Wegen nachfolgender Aspekte ist die Anmeldung eines psychosomatischen Konsils sinnvoll:</TranslatedText>
+                </Description>
+                <ItemRef ItemOID="I.85" Mandatory="No" MethodOID="M.16" CollectionExceptionConditionOID="CD.6"/>
+                <ItemRef ItemOID="I.86" Mandatory="No" MethodOID="M.17" CollectionExceptionConditionOID="CD.7"/>
+                <ItemRef ItemOID="I.87" Mandatory="No" MethodOID="M.18" CollectionExceptionConditionOID="CD.8"/>
+                <ItemRef ItemOID="I.88" Mandatory="No" MethodOID="M.19" CollectionExceptionConditionOID="CD.9"/>
+                <ItemRef ItemOID="I.89" Mandatory="No" MethodOID="M.20" CollectionExceptionConditionOID="CD.10"/>
+                <ItemRef ItemOID="I.91" Mandatory="No" MethodOID="M.22" CollectionExceptionConditionOID="CD.12"/>
+                <ItemRef ItemOID="I.92" Mandatory="No" CollectionExceptionConditionOID="CD.13" MethodOID="M.23"/>
+            </ItemGroupDef>
+            <ItemGroupDef OID="IG.31" Name="Screening Psychosomatisches Konsil:" Repeating="No">
+                <Description>
+                    <TranslatedText xml:lang="de">Screening Psychosomatisches Konsil:</TranslatedText>
+                </Description>
+                <ItemRef ItemOID="I.99" Mandatory="No" MethodOID="M.25"/>
+            </ItemGroupDef>
+            <ItemGroupDef OID="IG.32" Name="Zustimmung Patientin/Patient:" Repeating="No">
+                <Description>
+                    <TranslatedText xml:lang="de">Zustimmung Patientin/Patient:</TranslatedText>
+                </Description>
+                <ItemRef ItemOID="I.100" Mandatory="No" CollectionExceptionConditionOID="C.16"/>
+            </ItemGroupDef>
+            <ItemGroupDef OID="IG.33" Name="Anmeldung Psychosomatisches Konsil" Repeating="No">
+                <Description>
+                    <TranslatedText xml:lang="de">Anmeldung Psychosomatisches Konsil:</TranslatedText>
+                </Description>
+                <ItemRef ItemOID="I.101" Mandatory="No" MethodOID="M.28"/>
+            </ItemGroupDef>
+            <ItemGroupDef OID="IG.34" Name="Bedarf einer sozialdienstlichen Vorstellung" Repeating="No">
+                <Description>
+                    <TranslatedText xml:lang="de">Aufgelistet finden Sie mögliche Gründe für eine sozialdienstliche Vorstellung:</TranslatedText>
+                </Description>
+                <ItemRef ItemOID="I.80" Mandatory="Yes"/>
+                <ItemRef ItemOID="I.81" Mandatory="Yes"/>
+                <ItemRef ItemOID="I.82" Mandatory="Yes"/>
+                <ItemRef ItemOID="I.83" Mandatory="Yes"/>
+                <ItemRef ItemOID="I.84" Mandatory="Yes"/>
+                <ItemRef ItemOID="I.102" Mandatory="Yes"/>
+                <ItemRef ItemOID="I.103" Mandatory="Yes"/>
+            </ItemGroupDef>
+            <ItemGroupDef OID="IG.27" Name="Screening Sozialdienst:" Repeating="No">
+                <Description>
+                    <TranslatedText xml:lang="de">Screening Sozialdienst:</TranslatedText>
+                </Description>
+                <ItemRef ItemOID="I.104" Mandatory="No" MethodOID="M.48"/>
+            </ItemGroupDef>
+            <ItemGroupDef OID="IG.28" Name="Kontaktaufnahme mit dem Sozialdienst:" Repeating="No">
+                <Description>
+                    <TranslatedText xml:lang="de">Kontaktaufnahme mit dem Sozialdienst:</TranslatedText>
+                </Description>
+                <ItemRef ItemOID="I.118" Mandatory="No" MethodOID="M.49"/>
+            </ItemGroupDef>
+            <ItemGroupDef OID="IG.35" Name="invis" Repeating="No">
+                <Description>
+                    <TranslatedText xml:lang="de">invis</TranslatedText>
+                </Description>
+                <ItemRef ItemOID="I.95" Mandatory="No" MethodOID="M.40"/>
+                <ItemRef ItemOID="I.96" Mandatory="No" MethodOID="M.41"/>
+                <ItemRef ItemOID="I.97" Mandatory="No" MethodOID="M.42"/>
+                <ItemRef ItemOID="I.112" Mandatory="No" MethodOID="M.43"/>
+                <ItemRef ItemOID="I.113" Mandatory="No" MethodOID="M.47"/>
+                <ItemRef ItemOID="I.114" Mandatory="No" MethodOID="M.44"/>
+                <ItemRef ItemOID="I.115" Mandatory="No" MethodOID="M.45"/>
+                <ItemRef ItemOID="I.90" Mandatory="No" MethodOID="M.39"/>
+                <Alias Context="openedc-settings" Name="{&quot;OpenEDC&quot;:{},&quot;PDF Plugin&quot;:{&quot;exclude-from-pdf-setting&quot;:true}}"/>
+            </ItemGroupDef>
+            <ItemGroupDef OID="IG.36" Name="invis" Repeating="No">
+                <Description>
+                    <TranslatedText xml:lang="de">invis</TranslatedText>
+                </Description>
+                <ItemRef ItemOID="I.119" Mandatory="No" MethodOID="M.50"/>
+                <ItemRef ItemOID="I.117" Mandatory="No" MethodOID="M.37"/>
+                <Alias Context="openedc-settings" Name="{&quot;OpenEDC&quot;:{},&quot;PDF Plugin&quot;:{&quot;exclude-from-pdf-setting&quot;:true}}"/>
+            </ItemGroupDef>
+            <ItemDef OID="I.50" Name="Haushalt" DataType="text">
+                <Question>
+                    <TranslatedText xml:lang="de">Haushalt</TranslatedText>
+                </Question>
+                <CodeListRef CodeListOID="CL.25"/>
+            </ItemDef>
+            <ItemDef OID="I.51" Name="Partner" DataType="boolean">
+                <Question>
+                    <TranslatedText xml:lang="de">Partner</TranslatedText>
+                </Question>
+            </ItemDef>
+            <ItemDef OID="I.52" Name="Kinder" DataType="boolean">
+                <Question>
+                    <TranslatedText xml:lang="de">Kinder</TranslatedText>
+                </Question>
+            </ItemDef>
+            <ItemDef OID="I.53" Name="Berufstätigkeit" DataType="boolean">
+                <Question>
+                    <TranslatedText xml:lang="de">Berufstätigkeit</TranslatedText>
+                </Question>
+            </ItemDef>
+            <ItemDef OID="I.54" Name="Psychopharmaka, Schlafmittel" DataType="integer">
+                <Question>
+                    <TranslatedText xml:lang="de">Psychopharmaka, Schlafmittel</TranslatedText>
+                </Question>
+                <CodeListRef CodeListOID="CL.26"/>
+            </ItemDef>
+            <ItemDef OID="I.55" Name="Neue Frage" DataType="integer">
+                <Question>
+                    <TranslatedText xml:lang="de">Schlafstörung</TranslatedText>
+                </Question>
+                <CodeListRef CodeListOID="CL.27"/>
+            </ItemDef>
+            <ItemDef OID="I.58" Name="Wenig Interesse oder Freude" DataType="integer">
+                <Question>
+                    <TranslatedText xml:lang="de">Wenig Interesse oder Freude an Ihren Tätigkeiten </TranslatedText>
+                </Question>
+                <CodeListRef CodeListOID="CL.29"/>
+            </ItemDef>
+            <ItemDef OID="I.59" Name="Niedergeschlagenheit, Schwermut oder Hoffnungslosigkeit " DataType="integer">
+                <Question>
+                    <TranslatedText xml:lang="de">Niedergeschlagenheit, Schwermut oder Hoffnungslosigkeit </TranslatedText>
+                </Question>
+                <CodeListRef CodeListOID="CL.29"/>
+            </ItemDef>
+            <ItemDef OID="I.60" Name="Nervosität, Ängstlichkeit oder Anspannung " DataType="text">
+                <Question>
+                    <TranslatedText xml:lang="de">Nervosität, Ängstlichkeit oder Anspannung </TranslatedText>
+                </Question>
+                <CodeListRef CodeListOID="CL.29"/>
+            </ItemDef>
+            <ItemDef OID="I.61" Name="Sorgen nicht kontrollierbar" DataType="text">
+                <Question>
+                    <TranslatedText xml:lang="de">Nicht in der Lage sein, Sorgen zu stoppen oder zu kontrollieren </TranslatedText>
+                </Question>
+                <CodeListRef CodeListOID="CL.29"/>
+            </ItemDef>
+            <ItemDef OID="I.62" Name="Krankheitsbelastung - Wie schätzt die Patientin/ der Patient die Belastung durch seine Erkrankung ein? " DataType="integer">
+                <Question>
+                    <TranslatedText xml:lang="de">Bitte wählen Sie auf einer Skala von 0 bis 10 aus, wie stark Sie sich in der letzten Woche einschließlich heute belastet gefühlt haben (0 = gar nicht belastet, 10 = extrem belastet).</TranslatedText>
+                </Question>
+                <RangeCheck Comparator="GE" SoftHard="Hard">
+                    <CheckValue>0</CheckValue>
+                </RangeCheck>
+                <RangeCheck Comparator="LE" SoftHard="Hard">
+                    <CheckValue>10</CheckValue>
+                </RangeCheck>
+            </ItemDef>
+            <ItemDef OID="I.65" Name="Gewichtsverlust" DataType="integer">
+                <Question>
+                    <TranslatedText xml:lang="de">Innerhalb des letzten Jahres, haben Sie ungewollt mehr als 4,5kg abgenommen (z.B. nicht durch eine Diät oder Training).</TranslatedText>
+                </Question>
+                <CodeListRef CodeListOID="CL.33"/>
+            </ItemDef>
+            <ItemDef OID="I.66" Name="Rauchen Sie (einschließlich E-Zigaretten)?" DataType="float">
+                <Question>
+                    <TranslatedText xml:lang="de">Rauchen Sie (einschließlich E-Zigaretten)?</TranslatedText>
+                </Question>
+                <CodeListRef CodeListOID="CL.34"/>
+            </ItemDef>
+            <ItemDef OID="I.67" Name="Falls Sie Rauchen, bitte pack-years angeben" DataType="integer">
+                <Question>
+                    <TranslatedText xml:lang="de">Falls Sie Rauchen, bitte pack-years angeben</TranslatedText>
+                </Question>
+            </ItemDef>
+            <ItemDef OID="I.68" Name="Häufigkeit Alkoholkonsum" DataType="text">
+                <Question>
+                    <TranslatedText xml:lang="de">Wie oft trinken Sie Alkohol?</TranslatedText>
+                </Question>
+                <CodeListRef CodeListOID="CL.35"/>
+            </ItemDef>
+            <ItemDef OID="I.69" Name="Menge Alkoholkonsum" DataType="text">
+                <Question>
+                    <TranslatedText xml:lang="de">Wenn Sie Alkohol trinken, wie viele Gläser trinken Sie dann an einem Tag? (ein Glas entspricht 0,33L Bier, 0,25L Wein oder 0,02L Schnaps)</TranslatedText>
+                </Question>
+                <CodeListRef CodeListOID="CL.36"/>
+            </ItemDef>
+            <ItemDef OID="I.70" Name="Mehr als sechs alkoholische Getränke" DataType="text">
+                <Question>
+                    <TranslatedText xml:lang="de">Wie oft trinken Sie an einem Tag sechs oder mehr alkoholische Getränke?</TranslatedText>
+                </Question>
+                <CodeListRef CodeListOID="CL.37"/>
+            </ItemDef>
+            <ItemDef OID="I.71" Name="Fähigkeiten vor zwei Wochen" DataType="integer">
+                <Question>
+                    <TranslatedText xml:lang="de">Bitte auswählen welche Fähigkeiten die betreffende Person vor ZWEI Wochen hatte:</TranslatedText>
+                </Question>
+                <CodeListRef CodeListOID="CL.38"/>
+            </ItemDef>
+            <ItemDef OID="I.72" Name="Eingangsfrage Kognition" DataType="text">
+                <Question>
+                    <TranslatedText xml:lang="de">Ich nenne Ihnen 3 Dinge. Bitte warten Sie, bis ich alle 3 Wörter gesagt habe, und wiederholen Sie sie dann. Merken Sie sich die Wörter, denn ich frage Sie demnächst noch einmal danach. Bitte wiederholen Sie: (1. Wort) - (2. Wort) - (3. Wort) z. B. Auto - Blume - Ball"
+(maximal 3 Lernversuche: alle 3 Wörter richtig wiederholt?)</TranslatedText>
+                </Question>
+                <CodeListRef CodeListOID="CL.30"/>
+            </ItemDef>
+            <ItemDef OID="I.79" Name="Anzahl der Medikamente" DataType="integer">
+                <Question>
+                    <TranslatedText xml:lang="de">Anzahl der Medikamente</TranslatedText>
+                </Question>
+                <RangeCheck Comparator="GE" SoftHard="Hard">
+                    <CheckValue>0</CheckValue>
+                </RangeCheck>
+                <RangeCheck Comparator="LE" SoftHard="Hard">
+                    <CheckValue>30</CheckValue>
+                </RangeCheck>
+            </ItemDef>
+            <ItemDef OID="I.73" Name="SIS_1" DataType="text">
+                <Question>
+                    <TranslatedText xml:lang="de">Jetzt stelle ich Ihnen 3 Fragen:
+Welches Jahr haben wir?
+</TranslatedText>
+                </Question>
+                <CodeListRef CodeListOID="CL.39"/>
+            </ItemDef>
+            <ItemDef OID="I.74" Name="SIS_2" DataType="text">
+                <Question>
+                    <TranslatedText xml:lang="de">Welchen Monat haben wir?</TranslatedText>
+                </Question>
+                <CodeListRef CodeListOID="CL.40"/>
+            </ItemDef>
+            <ItemDef OID="I.75" Name="SIS_3" DataType="text">
+                <Question>
+                    <TranslatedText xml:lang="de">Welchen Wochentag haben wir?</TranslatedText>
+                </Question>
+                <CodeListRef CodeListOID="CL.41"/>
+            </ItemDef>
+            <ItemDef OID="I.76" Name="SIS_4" DataType="text">
+                <Question>
+                    <TranslatedText xml:lang="de">Wie hießen die 3 Dinge, die Sie sich merken sollten?
+(1. Wort)</TranslatedText>
+                </Question>
+                <CodeListRef CodeListOID="CL.42"/>
+            </ItemDef>
+            <ItemDef OID="I.77" Name="SIS_5" DataType="text">
+                <Question>
+                    <TranslatedText xml:lang="de">(2. Wort)</TranslatedText>
+                </Question>
+                <CodeListRef CodeListOID="CL.43"/>
+            </ItemDef>
+            <ItemDef OID="I.78" Name="SIS_6" DataType="text">
+                <Question>
+                    <TranslatedText xml:lang="de">(3. Wort)</TranslatedText>
+                </Question>
+                <CodeListRef CodeListOID="CL.44"/>
+            </ItemDef>
+            <ItemDef OID="I.57" Name="Alter" DataType="integer">
+                <Question>
+                    <TranslatedText xml:lang="de">Alter</TranslatedText>
+                </Question>
+                <RangeCheck Comparator="GE" SoftHard="Hard">
+                    <CheckValue>18</CheckValue>
+                </RangeCheck>
+                <RangeCheck Comparator="LE" SoftHard="Hard">
+                    <CheckValue>120</CheckValue>
+                </RangeCheck>
+            </ItemDef>
+            <ItemDef OID="I.56" Name="Geschlecht" DataType="integer">
+                <Question>
+                    <TranslatedText xml:lang="de">Geschlecht</TranslatedText>
+                </Question>
+                <CodeListRef CodeListOID="CL.28"/>
+            </ItemDef>
+            <ItemDef OID="I.98" Name="Kein fester Wohnsitz" DataType="text">
+                <Question>
+                    <TranslatedText xml:lang="de">Kein fester Wohnsitz</TranslatedText>
+                </Question>
+                <Alias Context="openedc-settings" Name="{&quot;OpenEDC&quot;:{}}"/>
+            </ItemDef>
+            <ItemDef OID="I.63" Name="Subjektives Schmerzempfinden" DataType="integer">
+                <Question>
+                    <TranslatedText xml:lang="de">Bitte geben Sie Ihre durchschnittliche Schmerzstärke während der letzten 4 Wochen an (0 = kein Schmerz, 10 = stärkster vorstellbarer Schmerz).</TranslatedText>
+                </Question>
+                <RangeCheck Comparator="GE" SoftHard="Hard">
+                    <CheckValue>0</CheckValue>
+                </RangeCheck>
+                <RangeCheck Comparator="LE" SoftHard="Hard">
+                    <CheckValue>10</CheckValue>
+                </RangeCheck>
+            </ItemDef>
+            <ItemDef OID="I.64" Name="Subjektives Müdigkeitsempfinden" DataType="integer">
+                <Question>
+                    <TranslatedText xml:lang="de">Wie stark haben Sie sich in den letzten 4 Wochen durch Müdigkeit oder Erschöpfung beeinträchtigt gefühlt (0=gar nicht müde bzw. erschöpft; 10= stärkste Müdigkeit bzw. Erschöpfung)?</TranslatedText>
+                </Question>
+                <RangeCheck Comparator="GE" SoftHard="Hard">
+                    <CheckValue>0</CheckValue>
+                </RangeCheck>
+                <RangeCheck Comparator="LE" SoftHard="Hard">
+                    <CheckValue>10</CheckValue>
+                </RangeCheck>
+            </ItemDef>
+            <ItemDef OID="I.86" Name="Hinweis auf Depression" DataType="text">
+                <Question>
+                    <TranslatedText xml:lang="de">Hinweis auf Depression</TranslatedText>
+                </Question>
+            </ItemDef>
+            <ItemDef OID="I.85" Name="Täglicher Gebrauch von Psychopharmaka und Schlafstörung:" DataType="text">
+                <Question>
+                    <TranslatedText xml:lang="de">Täglicher Gebrauch von Psychopharmaka und Schlafstörung</TranslatedText>
+                </Question>
+            </ItemDef>
+            <ItemDef OID="I.87" Name="Hinweis auf Angststörung" DataType="text">
+                <Question>
+                    <TranslatedText xml:lang="de">Hinweis auf Angststörung</TranslatedText>
+                </Question>
+            </ItemDef>
+            <ItemDef OID="I.88" Name="Hinweis auf erhöhte subjektive Belastung" DataType="text">
+                <Question>
+                    <TranslatedText xml:lang="de">Hinweis auf erhöhte subjektive Belastung</TranslatedText>
+                </Question>
+            </ItemDef>
+            <ItemDef OID="I.89" Name="Alkoholscreening auffällig" DataType="text">
+                <Question>
+                    <TranslatedText xml:lang="de">Risiko für eine alkoholbezogene Störung</TranslatedText>
+                </Question>
+            </ItemDef>
+            <ItemDef OID="I.91" Name="Frailty auffällig" DataType="text">
+                <Question>
+                    <TranslatedText xml:lang="de">Hinweis auf Frailty (Gebrechlichkeit)</TranslatedText>
+                </Question>
+            </ItemDef>
+            <ItemDef OID="I.92" Name="Kognitives Screening auffällig" DataType="text">
+                <Question>
+                    <TranslatedText xml:lang="de">Hinweis auf eine kognitive Störung</TranslatedText>
+                </Question>
+            </ItemDef>
+            <ItemDef OID="I.99" Name="Auswertung Screening" DataType="text">
+                <Question>
+                    <TranslatedText xml:lang="de">Auswertung Screening</TranslatedText>
+                </Question>
+            </ItemDef>
+            <ItemDef OID="I.100" Name="Einverständnis Konsil PatientIn" DataType="integer">
+                <Question>
+                    <TranslatedText xml:lang="de">Ist Patientin/Patient mit der Durchführung eines Psychosomatischen Konsils einverstanden?</TranslatedText>
+                </Question>
+                <CodeListRef CodeListOID="CL.46"/>
+            </ItemDef>
+            <ItemDef OID="I.101" Name="Bedarf eines Psychosomatischen Konsils" DataType="text">
+                <Question>
+                    <TranslatedText xml:lang="de">Besteht der Bedarf eines Psychosomatischen Konsils?</TranslatedText>
+                </Question>
+            </ItemDef>
+            <ItemDef OID="I.80" Name="Aufklärungsbedarf sozialrechtliche Themen" DataType="integer">
+                <Question>
+                    <TranslatedText xml:lang="de">Besteht ein Aufklärungsbedarf zu beispielsweise Krankengeld oder anderen sozialrechtlichen Themen?</TranslatedText>
+                </Question>
+                <CodeListRef CodeListOID="CL.45"/>
+            </ItemDef>
+            <ItemDef OID="I.81" Name="Fehlende Krankenversicherung" DataType="integer">
+                <Question>
+                    <TranslatedText xml:lang="de">Fehlt eine Krankenversicherung?</TranslatedText>
+                </Question>
+                <CodeListRef CodeListOID="CL.45"/>
+            </ItemDef>
+            <ItemDef OID="I.82" Name="Finanzielle Absicherung gefährdet" DataType="integer">
+                <Question>
+                    <TranslatedText xml:lang="de">Ist die finanzielle Absicherung gefährdet? Bsp. Bürgergeld läuft während Aufenthalt ab und ist nicht weiter beantragt, Krankengeld wurde (noch) nicht ausbezahlt etc.</TranslatedText>
+                </Question>
+                <CodeListRef CodeListOID="CL.45"/>
+            </ItemDef>
+            <ItemDef OID="I.83" Name="Gesetzliche Betreuung vorhanden" DataType="integer">
+                <Question>
+                    <TranslatedText xml:lang="de">Ist eine gesetzliche Betreuung vorhanden und Absprachen müssen getätigt werden?</TranslatedText>
+                </Question>
+                <CodeListRef CodeListOID="CL.45"/>
+            </ItemDef>
+            <ItemDef OID="I.84" Name="Häusliche Versorgung" DataType="integer">
+                <Question>
+                    <TranslatedText xml:lang="de">Die Versorgung zu Hause scheint nicht gesichert – Pflegedienst/Kurzzeitpflege/stat. Pflege ist ggf. im Anschluss an die Behandlung zu organisieren oder zu intensivieren, Sauerstoffversorgung muss implementiert werden.</TranslatedText>
+                </Question>
+                <CodeListRef CodeListOID="CL.45"/>
+            </ItemDef>
+            <ItemDef OID="I.102" Name="Bestehender oder zu erhöhender Pflegegrad" DataType="integer">
+                <Question>
+                    <TranslatedText xml:lang="de">Ein Pflegegrad ist vorhanden bzw. muss ggf. erhöht werden.</TranslatedText>
+                </Question>
+                <CodeListRef CodeListOID="CL.45"/>
+            </ItemDef>
+            <ItemDef OID="I.103" Name="Organisation einer Anschlussheilbehandlung" DataType="integer">
+                <Question>
+                    <TranslatedText xml:lang="de">Eine Anschlussheilbehandlung muss wahrscheinlich organisiert werden</TranslatedText>
+                </Question>
+                <CodeListRef CodeListOID="CL.45"/>
+            </ItemDef>
+            <ItemDef OID="I.104" Name="Auswertung Screening" DataType="text">
+                <Question>
+                    <TranslatedText xml:lang="de">Auswertung Screening</TranslatedText>
+                </Question>
+            </ItemDef>
+            <ItemDef OID="I.105" Name="Aufklärungsbedarf zu Krankengeld oder anderen sozialrechtlichen Themen" DataType="text">
+                <Question>
+                    <TranslatedText xml:lang="de">Aufklärungsbedarf zu Krankengeld oder anderen sozialrechtlichen Themen</TranslatedText>
+                </Question>
+            </ItemDef>
+            <ItemDef OID="I.106" Name="Fehlende Krankenversicherung" DataType="text">
+                <Question>
+                    <TranslatedText xml:lang="de">Fehlende Krankenversicherung</TranslatedText>
+                </Question>
+            </ItemDef>
+            <ItemDef OID="I.107" Name="Finanzielle Absicherung gefährdet" DataType="text">
+                <Question>
+                    <TranslatedText xml:lang="de">Finanzielle Absicherung gefährdet</TranslatedText>
+                </Question>
+            </ItemDef>
+            <ItemDef OID="I.108" Name="Gesetzliche Betreuung vorhanden" DataType="text">
+                <Question>
+                    <TranslatedText xml:lang="de">Gesetzliche Betreuung vorhanden</TranslatedText>
+                </Question>
+            </ItemDef>
+            <ItemDef OID="I.109" Name="Versorgung zu Hause ist nicht gesichert" DataType="text">
+                <Question>
+                    <TranslatedText xml:lang="de">Versorgung zu Hause ist nicht gesichert</TranslatedText>
+                </Question>
+            </ItemDef>
+            <ItemDef OID="I.110" Name="Pflegegrad ist vorhanden oder muss erhöht oder ggf. beantragt werden" DataType="text">
+                <Question>
+                    <TranslatedText xml:lang="de">Pflegegrad ist vorhanden oder muss erhöht oder ggf. beantragt werden</TranslatedText>
+                </Question>
+            </ItemDef>
+            <ItemDef OID="I.111" Name="Anschlussheilbehandlung muss organisiert werden" DataType="text">
+                <Question>
+                    <TranslatedText xml:lang="de">Anschlussheilbehandlung muss organisiert werden</TranslatedText>
+                </Question>
+            </ItemDef>
+            <ItemDef OID="I.94" Name="Lebt im Pflegeheim, Wohnheim, Einrichtung, etc." DataType="text">
+                <Question>
+                    <TranslatedText xml:lang="de">Lebt im Pflegeheim, Wohnheim, Einrichtung, etc.</TranslatedText>
+                </Question>
+            </ItemDef>
+            <ItemDef OID="I.95" Name="Psychopharmaka und Schlafstörungen" DataType="integer">
+                <Question>
+                    <TranslatedText xml:lang="de">Psychopharmaka und Schlafstörungen</TranslatedText>
+                </Question>
+            </ItemDef>
+            <ItemDef OID="I.96" Name="Depression" DataType="integer">
+                <Question>
+                    <TranslatedText xml:lang="de">Depression</TranslatedText>
+                </Question>
+            </ItemDef>
+            <ItemDef OID="I.97" Name="Angststörung" DataType="integer">
+                <Question>
+                    <TranslatedText xml:lang="de">Angststörung</TranslatedText>
+                </Question>
+            </ItemDef>
+            <ItemDef OID="I.112" Name="subjektive Belastung" DataType="integer">
+                <Question>
+                    <TranslatedText xml:lang="de">subjektive Belastung</TranslatedText>
+                </Question>
+            </ItemDef>
+            <ItemDef OID="I.113" Name="alkoholbezogene Störung" DataType="integer">
+                <Question>
+                    <TranslatedText xml:lang="de">alkoholbezogene Störung</TranslatedText>
+                </Question>
+            </ItemDef>
+            <ItemDef OID="I.114" Name="Frailty" DataType="integer">
+                <Question>
+                    <TranslatedText xml:lang="de">Frailty</TranslatedText>
+                </Question>
+            </ItemDef>
+            <ItemDef OID="I.115" Name="kognitive Störung" DataType="integer">
+                <Question>
+                    <TranslatedText xml:lang="de">kognitive Störung</TranslatedText>
+                </Question>
+            </ItemDef>
+            <ItemDef OID="I.90" Name="Total" DataType="integer">
+                <Question>
+                    <TranslatedText xml:lang="de">Total</TranslatedText>
+                </Question>
+            </ItemDef>
+            <ItemDef OID="I.117" Name="Total" DataType="integer">
+                <Question>
+                    <TranslatedText xml:lang="de">Total</TranslatedText>
+                </Question>
+            </ItemDef>
+            <ItemDef OID="I.118" Name="Besteht der Bedarf einer sozialdienstlichen Vorstellung?" DataType="text">
+                <Question>
+                    <TranslatedText xml:lang="de">Besteht der Bedarf einer sozialdienstlichen Vorstellung?</TranslatedText>
+                </Question>
+            </ItemDef>
+            <ItemDef OID="I.119" Name="Wohnsitz" DataType="integer">
+                <Question>
+                    <TranslatedText xml:lang="de">Wohnsitz</TranslatedText>
+                </Question>
+            </ItemDef>
+            <CodeList OID="CL.25" Name="CL.1" DataType="text">
+                <CodeListItem CodedValue="1">
+                    <Decode>
+                        <TranslatedText xml:lang="de">lebt allein</TranslatedText>
+                    </Decode>
+                </CodeListItem>
+                <CodeListItem CodedValue="2">
+                    <Decode>
+                        <TranslatedText xml:lang="de">lebt mit Partner, Kindern, Freunden, Eltern, etc</TranslatedText>
+                    </Decode>
+                </CodeListItem>
+                <CodeListItem CodedValue="3">
+                    <Decode>
+                        <TranslatedText xml:lang="de">lebt im Pflegeheim, Wohnheim, etc</TranslatedText>
+                    </Decode>
+                </CodeListItem>
+                <CodeListItem CodedValue="4">
+                    <Decode>
+                        <TranslatedText xml:lang="de">keinen festen Wohnsitz</TranslatedText>
+                    </Decode>
+                </CodeListItem>
+            </CodeList>
+            <CodeList OID="CL.26" Name="CL.2" DataType="integer">
+                <CodeListItem CodedValue="0">
+                    <Decode>
+                        <TranslatedText xml:lang="de">Nein</TranslatedText>
+                    </Decode>
+                </CodeListItem>
+                <CodeListItem CodedValue="1">
+                    <Decode>
+                        <TranslatedText xml:lang="de">ja, gelegentlich</TranslatedText>
+                    </Decode>
+                </CodeListItem>
+                <CodeListItem CodedValue="2">
+                    <Decode>
+                        <TranslatedText xml:lang="de">ja, täglich</TranslatedText>
+                    </Decode>
+                </CodeListItem>
+            </CodeList>
+            <CodeList OID="CL.29" Name="CL.3" DataType="integer">
+                <CodeListItem CodedValue="0">
+                    <Decode>
+                        <TranslatedText xml:lang="de">Überhaupt nicht</TranslatedText>
+                    </Decode>
+                </CodeListItem>
+                <CodeListItem CodedValue="1">
+                    <Decode>
+                        <TranslatedText xml:lang="de">An einzelnen Tagen</TranslatedText>
+                    </Decode>
+                </CodeListItem>
+                <CodeListItem CodedValue="2">
+                    <Decode>
+                        <TranslatedText xml:lang="de">An mehr als der Hälfte der Tage</TranslatedText>
+                    </Decode>
+                </CodeListItem>
+                <CodeListItem CodedValue="3">
+                    <Decode>
+                        <TranslatedText xml:lang="de">Beinahe jeden Tag</TranslatedText>
+                    </Decode>
+                </CodeListItem>
+            </CodeList>
+            <CodeList OID="CL.35" Name="CL.7" DataType="text">
+                <CodeListItem CodedValue="0">
+                    <Decode>
+                        <TranslatedText xml:lang="de">Nie</TranslatedText>
+                    </Decode>
+                </CodeListItem>
+                <CodeListItem CodedValue="1">
+                    <Decode>
+                        <TranslatedText xml:lang="de">Einmal im Monat oder seltener</TranslatedText>
+                    </Decode>
+                </CodeListItem>
+                <CodeListItem CodedValue="2">
+                    <Decode>
+                        <TranslatedText xml:lang="de">Zwei- bis viermal im Monat</TranslatedText>
+                    </Decode>
+                </CodeListItem>
+                <CodeListItem CodedValue="3">
+                    <Decode>
+                        <TranslatedText xml:lang="de">Zwei- bis dreimal die Woche</TranslatedText>
+                    </Decode>
+                </CodeListItem>
+                <CodeListItem CodedValue="4">
+                    <Decode>
+                        <TranslatedText xml:lang="de">Viermal die Woche oder öfter</TranslatedText>
+                    </Decode>
+                </CodeListItem>
+            </CodeList>
+            <CodeList OID="CL.36" Name="CL.8" DataType="text">
+                <CodeListItem CodedValue="0">
+                    <Decode>
+                        <TranslatedText xml:lang="de">1 bis 2 Gläser pro Tag</TranslatedText>
+                    </Decode>
+                </CodeListItem>
+                <CodeListItem CodedValue="1">
+                    <Decode>
+                        <TranslatedText xml:lang="de">3 bis 4 Gläser pro Tag</TranslatedText>
+                    </Decode>
+                </CodeListItem>
+                <CodeListItem CodedValue="2">
+                    <Decode>
+                        <TranslatedText xml:lang="de">5 bis 6 Gläser pro Tag</TranslatedText>
+                    </Decode>
+                </CodeListItem>
+                <CodeListItem CodedValue="3">
+                    <Decode>
+                        <TranslatedText xml:lang="de">7 bis 9 Gläser pro Tag</TranslatedText>
+                    </Decode>
+                </CodeListItem>
+                <CodeListItem CodedValue="4">
+                    <Decode>
+                        <TranslatedText xml:lang="de">10 oder mehr Gläser pro Tag</TranslatedText>
+                    </Decode>
+                </CodeListItem>
+            </CodeList>
+            <CodeList OID="CL.37" Name="CL.9" DataType="text">
+                <CodeListItem CodedValue="0">
+                    <Decode>
+                        <TranslatedText xml:lang="de">Nie</TranslatedText>
+                    </Decode>
+                </CodeListItem>
+                <CodeListItem CodedValue="1">
+                    <Decode>
+                        <TranslatedText xml:lang="de">Seltener als einmal im Monat</TranslatedText>
+                    </Decode>
+                </CodeListItem>
+                <CodeListItem CodedValue="2">
+                    <Decode>
+                        <TranslatedText xml:lang="de">Jeden Monat</TranslatedText>
+                    </Decode>
+                </CodeListItem>
+                <CodeListItem CodedValue="3">
+                    <Decode>
+                        <TranslatedText xml:lang="de">Jede Woche</TranslatedText>
+                    </Decode>
+                </CodeListItem>
+                <CodeListItem CodedValue="4">
+                    <Decode>
+                        <TranslatedText xml:lang="de">Jeden oder fast jeden Tag</TranslatedText>
+                    </Decode>
+                </CodeListItem>
+            </CodeList>
+            <CodeList OID="CL.38" Name="CL.10" DataType="integer">
+                <CodeListItem CodedValue="1">
+                    <Decode>
+                        <TranslatedText xml:lang="de">Sehr fit: Personen in dieser Kategorie sind robust, aktiv, voller Energie und motiviert. Sie trainieren üblicherweise regelmäßig und sind mit die Fittesten innerhalb ihrer Altersgruppe.</TranslatedText>
+                    </Decode>
+                </CodeListItem>
+                <CodeListItem CodedValue="2">
+                    <Decode>
+                        <TranslatedText xml:lang="de">Durchschnittlich aktiv: Personen in dieser Kategorie zeigen keine aktiven Krankheitssymptome, sind aber nicht so fit wie Personen in Kategorie 1. Sie sind durchschnittlich aktiv oder zeitweilig sehr aktiv, z.B. saisonal.</TranslatedText>
+                    </Decode>
+                </CodeListItem>
+                <CodeListItem CodedValue="3">
+                    <Decode>
+                        <TranslatedText xml:lang="de">Gut zurechtkommend: Die Krankheitssymptome dieser Personengruppe sind gut kontrolliert, aber außer Gehen im Rahmen von Alltagsaktivitäten bewegen sie sich nicht regelmäßig.</TranslatedText>
+                    </Decode>
+                </CodeListItem>
+                <CodeListItem CodedValue="4">
+                    <Decode>
+                        <TranslatedText xml:lang="de">Vulnerabel: Auch wenn sie nicht auf externe Hilfen im Alltag angewiesen sind, sind Personen in dieser Kategorie aufgrund ihrer Krankheitssymptome oft in ihren Aktivitäten eingeschränkt. Häufig klagen sie über Tagesmüdigkeit und/oder berichten, dass Alltagsaktivitäten mehr Zeit benötigen.</TranslatedText>
+                    </Decode>
+                </CodeListItem>
+                <CodeListItem CodedValue="5">
+                    <Decode>
+                        <TranslatedText xml:lang="de">Geringgradig frail: Personen in dieser Kategorie sind offensichtlich in ihren Aktivitäten verlangsamt und benötigen Hilfe bei anspruchsvollen Alltagsaktivitäten, wie finanziellen Angelegenheiten, Transport, schwerer Hausarbeit und im Umgang mit Medikamenten. Geringgradige Frailty beeinträchtigt das selbständige Einkaufen, Spazierengehen sowie die Essenszubereitung und Haushaltstätigkeiten.</TranslatedText>
+                    </Decode>
+                </CodeListItem>
+                <CodeListItem CodedValue="6">
+                    <Decode>
+                        <TranslatedText xml:lang="de">Mittelgradig frail: Personen in dieser Kategorie benötigen Hilfe bei allen außerhäuslichen Tätigkeiten und bei der Haushaltsführung. Im Haus haben sie oft Schwierigkeiten mit Treppen, benötigen Hilfe beim Baden/Duschen und eventuell Anleitung oder minimale Unterstützung beim Ankleiden.</TranslatedText>
+                    </Decode>
+                </CodeListItem>
+                <CodeListItem CodedValue="7">
+                    <Decode>
+                        <TranslatedText xml:lang="de">Ausgeprägt frail: Personen in dieser Kategorie sind aufgrund körperlicher oder kognitiver Einschränkungen bei der Körperpflege komplett auf externe Hilfe angewiesen. Dennoch sind sie gesundheitlich stabil. Die Wahrscheinlichkeit, dass sie innerhalb der nächsten 6 Monate sterben, ist gering.</TranslatedText>
+                    </Decode>
+                </CodeListItem>
+                <CodeListItem CodedValue="8">
+                    <Decode>
+                        <TranslatedText xml:lang="de">Extrem frail: Komplett von Unterstützung ab hängig und sich ihrem Lebensende nähernd. Oft erholen sich Personen in dieser Kategorie auch von leichten Erkrankungen nicht.</TranslatedText>
+                    </Decode>
+                </CodeListItem>
+                <CodeListItem CodedValue="9">
+                    <Decode>
+                        <TranslatedText xml:lang="de">Terminal erkrankt: Personen in dieser Kategorie haben eine Lebenserwartung &lt;6 Monate. Die Kategorie bezieht sich auf Personen, die anderweitig keine Zeichen von Frailty aufweisen.</TranslatedText>
+                    </Decode>
+                </CodeListItem>
+            </CodeList>
+            <CodeList OID="CL.39" Name="CL.12" DataType="text">
+                <CodeListItem CodedValue="1">
+                    <Decode>
+                        <TranslatedText xml:lang="de">Korrekt</TranslatedText>
+                    </Decode>
+                </CodeListItem>
+                <CodeListItem CodedValue="0">
+                    <Decode>
+                        <TranslatedText xml:lang="de">Nicht Korrekt</TranslatedText>
+                    </Decode>
+                </CodeListItem>
+            </CodeList>
+            <CodeList OID="CL.40" Name="CL.13" DataType="text">
+                <CodeListItem CodedValue="1">
+                    <Decode>
+                        <TranslatedText xml:lang="de">Korrekt</TranslatedText>
+                    </Decode>
+                </CodeListItem>
+                <CodeListItem CodedValue="0">
+                    <Decode>
+                        <TranslatedText xml:lang="de">Nicht korrekt</TranslatedText>
+                    </Decode>
+                </CodeListItem>
+            </CodeList>
+            <CodeList OID="CL.41" Name="CL.14" DataType="text">
+                <CodeListItem CodedValue="1">
+                    <Decode>
+                        <TranslatedText xml:lang="de">Korrekt</TranslatedText>
+                    </Decode>
+                </CodeListItem>
+                <CodeListItem CodedValue="0">
+                    <Decode>
+                        <TranslatedText xml:lang="de">Nicht Korrekt</TranslatedText>
+                    </Decode>
+                </CodeListItem>
+            </CodeList>
+            <CodeList OID="CL.42" Name="CL.11" DataType="text">
+                <CodeListItem CodedValue="1">
+                    <Decode>
+                        <TranslatedText xml:lang="de">Korrekt</TranslatedText>
+                    </Decode>
+                </CodeListItem>
+                <CodeListItem CodedValue="0">
+                    <Decode>
+                        <TranslatedText xml:lang="de">Nicht korrekt</TranslatedText>
+                    </Decode>
+                </CodeListItem>
+            </CodeList>
+            <CodeList OID="CL.43" Name="CL.15" DataType="text">
+                <CodeListItem CodedValue="1">
+                    <Decode>
+                        <TranslatedText xml:lang="de">Korrekt</TranslatedText>
+                    </Decode>
+                </CodeListItem>
+                <CodeListItem CodedValue="0">
+                    <Decode>
+                        <TranslatedText xml:lang="de">Nicht korrekt</TranslatedText>
+                    </Decode>
+                </CodeListItem>
+            </CodeList>
+            <CodeList OID="CL.44" Name="CL.16" DataType="text">
+                <CodeListItem CodedValue="1">
+                    <Decode>
+                        <TranslatedText xml:lang="de">Korrekt</TranslatedText>
+                    </Decode>
+                </CodeListItem>
+                <CodeListItem CodedValue="0">
+                    <Decode>
+                        <TranslatedText xml:lang="de">Nicht korrekt</TranslatedText>
+                    </Decode>
+                </CodeListItem>
+            </CodeList>
+            <CodeList OID="CL.28" Name="CL.17" DataType="integer">
+                <CodeListItem CodedValue="1">
+                    <Decode>
+                        <TranslatedText xml:lang="de">Männlich</TranslatedText>
+                    </Decode>
+                </CodeListItem>
+                <CodeListItem CodedValue="2">
+                    <Decode>
+                        <TranslatedText xml:lang="de">Weiblich</TranslatedText>
+                    </Decode>
+                </CodeListItem>
+                <CodeListItem CodedValue="3">
+                    <Decode>
+                        <TranslatedText xml:lang="de">Divers</TranslatedText>
+                    </Decode>
+                </CodeListItem>
+            </CodeList>
+            <CodeList OID="CL.27" Name="CL.21" DataType="integer">
+                <CodeListItem CodedValue="1">
+                    <Decode>
+                        <TranslatedText xml:lang="de">"Ja"</TranslatedText>
+                    </Decode>
+                </CodeListItem>
+                <CodeListItem CodedValue="0">
+                    <Decode>
+                        <TranslatedText xml:lang="de">"Nein"</TranslatedText>
+                    </Decode>
+                </CodeListItem>
+            </CodeList>
+            <CodeList OID="CL.33" Name="CL.22" DataType="integer">
+                <CodeListItem CodedValue="1">
+                    <Decode>
+                        <TranslatedText xml:lang="de">"Ja"</TranslatedText>
+                    </Decode>
+                </CodeListItem>
+                <CodeListItem CodedValue="0">
+                    <Decode>
+                        <TranslatedText xml:lang="de">"Nein"</TranslatedText>
+                    </Decode>
+                </CodeListItem>
+            </CodeList>
+            <CodeList OID="CL.34" Name="CL.23" DataType="float">
+                <CodeListItem CodedValue="1">
+                    <Decode>
+                        <TranslatedText xml:lang="de">"Ja"</TranslatedText>
+                    </Decode>
+                </CodeListItem>
+                <CodeListItem CodedValue="0">
+                    <Decode>
+                        <TranslatedText xml:lang="de">"Nein"</TranslatedText>
+                    </Decode>
+                </CodeListItem>
+            </CodeList>
+            <CodeList OID="CL.45" Name="CL.45" DataType="integer">
+                <CodeListItem CodedValue="1">
+                    <Decode>
+                        <TranslatedText xml:lang="de">Ja</TranslatedText>
+                    </Decode>
+                </CodeListItem>
+                <CodeListItem CodedValue="0">
+                    <Decode>
+                        <TranslatedText xml:lang="de">Nein</TranslatedText>
+                    </Decode>
+                </CodeListItem>
+            </CodeList>
+            <CodeList OID="CL.46" Name="CL.46" DataType="integer">
+                <CodeListItem CodedValue="1">
+                    <Decode>
+                        <TranslatedText xml:lang="de">Ja</TranslatedText>
+                    </Decode>
+                </CodeListItem>
+                <CodeListItem CodedValue="0">
+                    <Decode>
+                        <TranslatedText xml:lang="de">Nein</TranslatedText>
+                    </Decode>
+                </CodeListItem>
+            </CodeList>
+            <CodeList OID="CL.30" Name="CL.30" DataType="text">
+                <CodeListItem CodedValue="1">
+                    <Decode>
+                        <TranslatedText xml:lang="de">"Ja"</TranslatedText>
+                    </Decode>
+                </CodeListItem>
+                <CodeListItem CodedValue="0">
+                    <Decode>
+                        <TranslatedText xml:lang="de">"Nein"</TranslatedText>
+                    </Decode>
+                </CodeListItem>
+            </CodeList>
+            <ConditionDef OID="C.2" Name="C.2">
+                <Description>
+                    <TranslatedText xml:lang="de">C.2</TranslatedText>
+                </Description>
+                <FormalExpression Context="OpenEDC">!(F.1-IG.1-I.29 &gt; 70)</FormalExpression>
+            </ConditionDef>
+            <ConditionDef OID="C.1" Name="C.1">
+                <Description>
+                    <TranslatedText xml:lang="de">C.1</TranslatedText>
+                </Description>
+                <FormalExpression Context="OpenEDC">!(F.1-IG.1-I.1 == "4")</FormalExpression>
+            </ConditionDef>
+            <ConditionDef OID="CD.15" Name="C.1">
+                <Description>
+                    <TranslatedText xml:lang="de">C.1</TranslatedText>
+                </Description>
+                <FormalExpression Context="OpenEDC">!(F.16-IG.16-I.50 == "4")</FormalExpression>
+            </ConditionDef>
+            <ConditionDef OID="C.3" Name="C.3">
+                <Description>
+                    <TranslatedText xml:lang="de">C.3</TranslatedText>
+                </Description>
+                <FormalExpression Context="OpenEDC">!(F.1-IG.1-I.5 == "2" AND F.1-IG.1-I.6 == "1")</FormalExpression>
+            </ConditionDef>
+            <ConditionDef OID="CD.6" Name="C.3">
+                <Description>
+                    <TranslatedText xml:lang="de">C.3</TranslatedText>
+                </Description>
+                <FormalExpression Context="OpenEDC">!(IG.35-I.95 == "1")</FormalExpression>
+            </ConditionDef>
+            <ConditionDef OID="C.4" Name="C.4">
+                <Description>
+                    <TranslatedText xml:lang="de">C.4</TranslatedText>
+                </Description>
+                <FormalExpression Context="OpenEDC">!(F.2-IG.2-I.7 + F.2-IG.2-I.8 &gt;= 3)</FormalExpression>
+            </ConditionDef>
+            <ConditionDef OID="CD.7" Name="C.4">
+                <Description>
+                    <TranslatedText xml:lang="de">C.4</TranslatedText>
+                </Description>
+                <FormalExpression Context="OpenEDC">!(IG.35-I.96 == "1")</FormalExpression>
+            </ConditionDef>
+            <ConditionDef OID="C.5" Name="C.5">
+                <Description>
+                    <TranslatedText xml:lang="de">C.5</TranslatedText>
+                </Description>
+                <FormalExpression Context="OpenEDC">!(F.2-IG.2-I.9 + F.2-IG.2-I.10 &gt;= 3)</FormalExpression>
+            </ConditionDef>
+            <ConditionDef OID="CD.8" Name="C.5">
+                <Description>
+                    <TranslatedText xml:lang="de">C.5</TranslatedText>
+                </Description>
+                <FormalExpression Context="OpenEDC">!(IG.35-I.97 == "1")</FormalExpression>
+            </ConditionDef>
+            <ConditionDef OID="C.6" Name="C.6">
+                <Description>
+                    <TranslatedText xml:lang="de">C.6</TranslatedText>
+                </Description>
+                <FormalExpression Context="OpenEDC">!(F.3-IG.3-I.11 &gt;= 7)</FormalExpression>
+            </ConditionDef>
+            <ConditionDef OID="CD.9" Name="C.6">
+                <Description>
+                    <TranslatedText xml:lang="de">C.6</TranslatedText>
+                </Description>
+                <FormalExpression Context="OpenEDC">!(IG.35-I.112 == "1")</FormalExpression>
+            </ConditionDef>
+            <ConditionDef OID="C.8" Name="C.8">
+                <Description>
+                    <TranslatedText xml:lang="de">C.8</TranslatedText>
+                </Description>
+                <FormalExpression Context="OpenEDC">!(F.1-IG.1-I.30 == "2" AND (F.6-IG.6-I.15 + F.6-IG.6-I.16 + F.6-IG.6-I.17) &gt;= 4)</FormalExpression>
+            </ConditionDef>
+            <ConditionDef OID="CD.11" Name="C.8">
+                <Description>
+                    <TranslatedText xml:lang="de">C.8</TranslatedText>
+                </Description>
+                <FormalExpression Context="OpenEDC">!(F.16-IG.16-I.56 == "2" AND (F.23-IG.23-I.68 + F.23-IG.23-I.69 + F.23-IG.23-I.70) &gt;= 4)</FormalExpression>
+            </ConditionDef>
+            <ConditionDef OID="C.9" Name="C.9">
+                <Description>
+                    <TranslatedText xml:lang="de">C.9</TranslatedText>
+                </Description>
+                <FormalExpression Context="OpenEDC">!(F.7-IG.7-I.18 &gt;= "5")</FormalExpression>
+            </ConditionDef>
+            <ConditionDef OID="CD.12" Name="C.9">
+                <Description>
+                    <TranslatedText xml:lang="de">C.9</TranslatedText>
+                </Description>
+                <FormalExpression Context="OpenEDC">!(IG.35-I.114 == "1")</FormalExpression>
+            </ConditionDef>
+            <ConditionDef OID="C.10" Name="C.10">
+                <Description>
+                    <TranslatedText xml:lang="de">C.10</TranslatedText>
+                </Description>
+                <FormalExpression Context="OpenEDC">!((F.8-IG.8-I.19 + F.8-IG.8-I.22 + F.8-IG.8-I.23 + F.8-IG.8-I.24 + F.8-IG.8-I.25 + F.8-IG.8-I.26 + F.8-IG.8-I.27) &lt;= 3)</FormalExpression>
+            </ConditionDef>
+            <ConditionDef OID="CD.13" Name="C.10">
+                <Description>
+                    <TranslatedText xml:lang="de">C.10</TranslatedText>
+                </Description>
+                <FormalExpression Context="OpenEDC">!(IG.35-I.115 == "1")</FormalExpression>
+            </ConditionDef>
+            <ConditionDef OID="C.11" Name="C.11">
+                <Description>
+                    <TranslatedText xml:lang="de">C.11</TranslatedText>
+                </Description>
+                <FormalExpression Context="OpenEDC">!(F.9-IG.9-I.20 &gt;= 5)</FormalExpression>
+            </ConditionDef>
+            <ConditionDef OID="CD.14" Name="C.11">
+                <Description>
+                    <TranslatedText xml:lang="de">C.11</TranslatedText>
+                </Description>
+                <FormalExpression Context="OpenEDC">!(IG.35-I.116 == "1")</FormalExpression>
+            </ConditionDef>
+            <ConditionDef OID="C.12" Name="C.12">
+                <Description>
+                    <TranslatedText xml:lang="de">C.12</TranslatedText>
+                </Description>
+                <FormalExpression Context="OpenEDC">!(I.33 == "0")</FormalExpression>
+            </ConditionDef>
+            <ConditionDef OID="CD.4" Name="C.12">
+                <Description>
+                    <TranslatedText xml:lang="de">C.12</TranslatedText>
+                </Description>
+                <FormalExpression Context="OpenEDC">!(I.81 == "0")</FormalExpression>
+            </ConditionDef>
+            <ConditionDef OID="C.13" Name="C.13">
+                <Description>
+                    <TranslatedText xml:lang="de">C.13</TranslatedText>
+                </Description>
+                <FormalExpression Context="OpenEDC">!(I.34 == "1")</FormalExpression>
+            </ConditionDef>
+            <ConditionDef OID="CD.5" Name="C.13">
+                <Description>
+                    <TranslatedText xml:lang="de">C.13</TranslatedText>
+                </Description>
+                <FormalExpression Context="OpenEDC">!(I.83 == "1")</FormalExpression>
+            </ConditionDef>
+            <ConditionDef OID="C.7" Name="C.7">
+                <Description>
+                    <TranslatedText xml:lang="de">C.7</TranslatedText>
+                </Description>
+                <FormalExpression Context="OpenEDC">!(F.1-IG.1-I.30 == "1" AND (F.6-IG.6-I.15 + F.6-IG.6-I.16 + F.6-IG.6-I.17) &gt;= 3 OR F.1-IG.1-I.30 == "2" AND (F.6-IG.6-I.15 + F.6-IG.6-I.16 + F.6-IG.6-I.17) &gt;= 3)</FormalExpression>
+            </ConditionDef>
+            <ConditionDef OID="CD.10" Name="C.7">
+                <Description>
+                    <TranslatedText xml:lang="de">C.7</TranslatedText>
+                </Description>
+                <FormalExpression Context="OpenEDC">!(IG.35-I.113 == "1")</FormalExpression>
+            </ConditionDef>
+            <ConditionDef OID="C.14" Name="C.14">
+                <Description>
+                    <TranslatedText xml:lang="de">C.14</TranslatedText>
+                </Description>
+                <FormalExpression Context="OpenEDC">!(I.13 == "1")</FormalExpression>
+            </ConditionDef>
+            <ConditionDef OID="CD.1" Name="C.14">
+                <Description>
+                    <TranslatedText xml:lang="de">C.14</TranslatedText>
+                </Description>
+                <FormalExpression Context="OpenEDC">!(I.66 == "1")</FormalExpression>
+            </ConditionDef>
+            <ConditionDef OID="C.15" Name="C.15">
+                <Description>
+                    <TranslatedText xml:lang="de">C.15</TranslatedText>
+                </Description>
+                <FormalExpression Context="OpenEDC">!(I.15 &gt; "0")</FormalExpression>
+            </ConditionDef>
+            <ConditionDef OID="CD.3" Name="C.15">
+                <Description>
+                    <TranslatedText xml:lang="de">C.15</TranslatedText>
+                </Description>
+                <FormalExpression Context="OpenEDC">!(I.68 &gt; "0")</FormalExpression>
+            </ConditionDef>
+            <ConditionDef OID="CD.2" Name="C.15">
+                <Description>
+                    <TranslatedText xml:lang="de">C.15</TranslatedText>
+                </Description>
+                <FormalExpression Context="OpenEDC">!(I.68 &gt; "0")</FormalExpression>
+            </ConditionDef>
+            <ConditionDef OID="C.16" Name="C.16">
+                <Description>
+                    <TranslatedText xml:lang="de">C.16</TranslatedText>
+                </Description>
+                <FormalExpression Context="OpenEDC">!(IG.35-I.90 == "1")</FormalExpression>
+            </ConditionDef>
+            <ConditionDef OID="C.17" Name="C.17">
+                <Description>
+                    <TranslatedText xml:lang="de">C.17</TranslatedText>
+                </Description>
+                <FormalExpression Context="OpenEDC">!(F.27-IG.34-I.80 == "1")</FormalExpression>
+            </ConditionDef>
+            <ConditionDef OID="C.18" Name="C.18">
+                <Description>
+                    <TranslatedText xml:lang="de">C.18</TranslatedText>
+                </Description>
+                <FormalExpression Context="OpenEDC">!(F.27-IG.34-I.81 == "1")</FormalExpression>
+            </ConditionDef>
+            <ConditionDef OID="C.19" Name="C.19">
+                <Description>
+                    <TranslatedText xml:lang="de">C.19</TranslatedText>
+                </Description>
+                <FormalExpression Context="OpenEDC">!(F.27-IG.34-I.82 == "1")</FormalExpression>
+            </ConditionDef>
+            <ConditionDef OID="C.20" Name="C.20">
+                <Description>
+                    <TranslatedText xml:lang="de">C.20</TranslatedText>
+                </Description>
+                <FormalExpression Context="OpenEDC">!(F.27-IG.34-I.83 == "1")</FormalExpression>
+            </ConditionDef>
+            <ConditionDef OID="C.21" Name="C.21">
+                <Description>
+                    <TranslatedText xml:lang="de">C.21</TranslatedText>
+                </Description>
+                <FormalExpression Context="OpenEDC">!(F.27-IG.34-I.84 == "1")</FormalExpression>
+            </ConditionDef>
+            <ConditionDef OID="C.22" Name="C.22">
+                <Description>
+                    <TranslatedText xml:lang="de">C.22</TranslatedText>
+                </Description>
+                <FormalExpression Context="OpenEDC">!(F.27-IG.34-I.102 == "1")</FormalExpression>
+            </ConditionDef>
+            <ConditionDef OID="C.23" Name="C.23">
+                <Description>
+                    <TranslatedText xml:lang="de">C.23</TranslatedText>
+                </Description>
+                <FormalExpression Context="OpenEDC">!(F.27-IG.34-I.103 == "1")</FormalExpression>
+            </ConditionDef>
+            <ConditionDef OID="C.24" Name="C.24">
+                <Description>
+                    <TranslatedText xml:lang="de">C.24</TranslatedText>
+                </Description>
+                <FormalExpression Context="OpenEDC">!(F.16-IG.16-I.50 == "3")</FormalExpression>
+            </ConditionDef>
+            <ConditionDef OID="C.25" Name="C.25">
+                <Description>
+                    <TranslatedText xml:lang="de">C.25</TranslatedText>
+                </Description>
+                <FormalExpression Context="OpenEDC">!(false)</FormalExpression>
+            </ConditionDef>
+            <ConditionDef OID="C.27" Name="C.27">
+                <Description>
+                    <TranslatedText xml:lang="de">C.27</TranslatedText>
+                </Description>
+                <FormalExpression Context="OpenEDC">!(IG.36-I.117 == "1")</FormalExpression>
+            </ConditionDef>
+            <ConditionDef OID="C.28" Name="C.28">
+                <Description>
+                    <TranslatedText xml:lang="de">C.28</TranslatedText>
+                </Description>
+                <FormalExpression Context="OpenEDC">!(IG.35-I.90 &gt;= 1)</FormalExpression>
+            </ConditionDef>
+            <ConditionDef OID="C.26" Name="C.26">
+                <Description>
+                    <TranslatedText xml:lang="de">C.26</TranslatedText>
+                </Description>
+                <FormalExpression Context="OpenEDC">!(F.16-IG.16-I.57 &gt;= 70)</FormalExpression>
+            </ConditionDef>
+            <MethodDef OID="M.1" Name="M.1" Type="Computation">
+                <Description>
+                    <TranslatedText xml:lang="de">M.1</TranslatedText>
+                </Description>
+                <FormalExpression Context="OpenEDC">F.1-IG.1-I.1 == 4 ? "Bitte Sozialdienst kontaktieren - Hier ist das feedback" : ""</FormalExpression>
+            </MethodDef>
+            <MethodDef OID="M.2" Name="M.2" Type="Computation">
+                <Description>
+                    <TranslatedText xml:lang="de">M.2</TranslatedText>
+                </Description>
+                <FormalExpression Context="OpenEDC">((F.2-IG.2-I.7 + F.2-IG.2-I.8) &gt;= 3 ? 1 : 0) &gt;= 1 ? "Ja" : "Nein"</FormalExpression>
+            </MethodDef>
+            <MethodDef OID="M.17" Name="M.2" Type="Computation">
+                <Description>
+                    <TranslatedText xml:lang="de">M.2</TranslatedText>
+                </Description>
+                <FormalExpression Context="OpenEDC">IG.35-I.96 &gt;= 1 ? "Ja" : "Nein"</FormalExpression>
+            </MethodDef>
+            <MethodDef OID="M.3" Name="M.3" Type="Computation">
+                <Description>
+                    <TranslatedText xml:lang="de">M.3</TranslatedText>
+                </Description>
+                <FormalExpression Context="OpenEDC">((F.1-IG.1-I.5 + F.1-IG.1-I.6) &gt;= 3 ? 1: 0) &gt;= 1 ? "Ja" : "Nein"</FormalExpression>
+            </MethodDef>
+            <MethodDef OID="M.16" Name="M.3" Type="Computation">
+                <Description>
+                    <TranslatedText xml:lang="de">M.3</TranslatedText>
+                </Description>
+                <FormalExpression Context="OpenEDC">IG.35-I.95 &gt;= 1 ? "Ja" : "Nein"</FormalExpression>
+            </MethodDef>
+            <MethodDef OID="M.4" Name="M.4" Type="Computation">
+                <Description>
+                    <TranslatedText xml:lang="de">M.4</TranslatedText>
+                </Description>
+                <FormalExpression Context="OpenEDC">((F.2-IG.2-I.9 + F.2-IG.2-I.10) &gt;= 3 ? 1 : 0) &gt;= 1 ? "Ja" : "Nein"</FormalExpression>
+            </MethodDef>
+            <MethodDef OID="M.18" Name="M.4" Type="Computation">
+                <Description>
+                    <TranslatedText xml:lang="de">M.4</TranslatedText>
+                </Description>
+                <FormalExpression Context="OpenEDC">IG.35-I.97 &gt;= 1 ? "Ja" : "Nein"</FormalExpression>
+            </MethodDef>
+            <MethodDef OID="M.5" Name="M.5" Type="Computation">
+                <Description>
+                    <TranslatedText xml:lang="de">M.5</TranslatedText>
+                </Description>
+                <FormalExpression Context="OpenEDC">(F.3-IG.3-I.11 &gt;= 7 ? 1 : 0) &gt;= 1 ? "Ja" : "Nein"</FormalExpression>
+            </MethodDef>
+            <MethodDef OID="M.19" Name="M.5" Type="Computation">
+                <Description>
+                    <TranslatedText xml:lang="de">M.5</TranslatedText>
+                </Description>
+                <FormalExpression Context="OpenEDC">IG.35-I.112 &gt;= 1 ? "Ja" : "Nein"</FormalExpression>
+            </MethodDef>
+            <MethodDef OID="M.6" Name="M.6" Type="Computation">
+                <Description>
+                    <TranslatedText xml:lang="de">M.6</TranslatedText>
+                </Description>
+                <FormalExpression Context="OpenEDC">((F.1-IG.1-I.30 == "1" &amp;&amp; (F.6-IG.6-I.15 + F.6-IG.6-I.16 + F.6-IG.6-I.17) &gt;= 3) ? 1 : 0) &gt;= 1 ? "Ja" : "Nein"</FormalExpression>
+            </MethodDef>
+            <MethodDef OID="M.20" Name="M.6" Type="Computation">
+                <Description>
+                    <TranslatedText xml:lang="de">M.6</TranslatedText>
+                </Description>
+                <FormalExpression Context="OpenEDC">IG.35-I.113 &gt;= 1 ? "Ja" : "Nein"</FormalExpression>
+            </MethodDef>
+            <MethodDef OID="M.7" Name="M.7" Type="Computation">
+                <Description>
+                    <TranslatedText xml:lang="de">M.7</TranslatedText>
+                </Description>
+                <FormalExpression Context="OpenEDC">((F.1-IG.1-I.30 == "2" &amp;&amp; (F.6-IG.6-I.15 + F.6-IG.6-I.16 + F.6-IG.6-I.17) &gt;= 4) ? 1 : 0) &gt;= 1 ? "Ja" : "Nein"</FormalExpression>
+            </MethodDef>
+            <MethodDef OID="M.21" Name="M.7" Type="Computation">
+                <Description>
+                    <TranslatedText xml:lang="de">M.7</TranslatedText>
+                </Description>
+                <FormalExpression Context="OpenEDC">((F.16-IG.16-I.56 == "2" &amp;&amp; (F.23-IG.23-I.68 + F.23-IG.23-I.69 + F.23-IG.23-I.70) &gt;= 4) ? 1 : 0) &gt;= 1 ? "Ja" : "Nein"</FormalExpression>
+            </MethodDef>
+            <MethodDef OID="M.8" Name="M.8" Type="Computation">
+                <Description>
+                    <TranslatedText xml:lang="de">M.8</TranslatedText>
+                </Description>
+                <FormalExpression Context="OpenEDC">(F.7-IG.7-I.18 &gt;= "5"  ? 1 : 0 ) &gt;= 1 ? "Ja" : "Nein"</FormalExpression>
+            </MethodDef>
+            <MethodDef OID="M.22" Name="M.8" Type="Computation">
+                <Description>
+                    <TranslatedText xml:lang="de">M.8</TranslatedText>
+                </Description>
+                <FormalExpression Context="OpenEDC">IG.35-I.114 &gt;= 1 ? "Ja" : "Nein"</FormalExpression>
+            </MethodDef>
+            <MethodDef OID="M.9" Name="M.9" Type="Computation">
+                <Description>
+                    <TranslatedText xml:lang="de">M.9</TranslatedText>
+                </Description>
+                <FormalExpression Context="OpenEDC">((F.8-IG.8-I.19 + F.8-IG.8-I.22 + F.8-IG.8-I.23 + F.8-IG.8-I.24 + F.8-IG.8-I.25 + F.8-IG.8-I.26 + F.8-IG.8-I.27) &gt;= 4 ? 1:0) &lt; 1 ? "Ja" : "Nein"</FormalExpression>
+            </MethodDef>
+            <MethodDef OID="M.23" Name="M.9" Type="Computation">
+                <Description>
+                    <TranslatedText xml:lang="de">M.9</TranslatedText>
+                </Description>
+                <FormalExpression Context="OpenEDC">IG.35-I.115 &gt;= 1 ? "Ja" : "Nein"</FormalExpression>
+            </MethodDef>
+            <MethodDef OID="M.10" Name="M.10" Type="Computation">
+                <Description>
+                    <TranslatedText xml:lang="de">M.10</TranslatedText>
+                </Description>
+                <FormalExpression Context="OpenEDC">(F.9-IG.9-I.20 &gt;= 5 ? 1 : 0) &gt;= 1 ? "Ja" : "Nein"</FormalExpression>
+            </MethodDef>
+            <MethodDef OID="M.24" Name="M.10" Type="Computation">
+                <Description>
+                    <TranslatedText xml:lang="de">M.10</TranslatedText>
+                </Description>
+                <FormalExpression Context="OpenEDC">IG.35-I.116 &gt;= 1 ? "Ja" : "Nein"</FormalExpression>
+            </MethodDef>
+            <MethodDef OID="M.11" Name="M.11" Type="Computation">
+                <Description>
+                    <TranslatedText xml:lang="de">M.11</TranslatedText>
+                </Description>
+                <FormalExpression Context="OpenEDC">F.10-IG.10-I.21 == "Ja" ? "Ja" : "Nein"</FormalExpression>
+            </MethodDef>
+            <MethodDef OID="M.27" Name="M.11" Type="Computation">
+                <Description>
+                    <TranslatedText xml:lang="de">M.11</TranslatedText>
+                </Description>
+                <FormalExpression Context="OpenEDC">F.27-IG.27-I.80 == "Ja" ? "Ja" : "Nein"</FormalExpression>
+            </MethodDef>
+            <MethodDef OID="M.12" Name="M.12" Type="Computation">
+                <Description>
+                    <TranslatedText xml:lang="de">M.12</TranslatedText>
+                </Description>
+                <FormalExpression Context="OpenEDC">F.1-IG.1-I.1 &gt;= 4 ? "Ja" : "Nein"</FormalExpression>
+            </MethodDef>
+            <MethodDef OID="M.29" Name="M.12" Type="Computation">
+                <Description>
+                    <TranslatedText xml:lang="de">M.12</TranslatedText>
+                </Description>
+                <FormalExpression Context="OpenEDC">F.16-IG.16-I.50 == "4" ? "Ja" : "Nein"</FormalExpression>
+            </MethodDef>
+            <MethodDef OID="M.13" Name="M.13" Type="Computation">
+                <Description>
+                    <TranslatedText xml:lang="de">M.13</TranslatedText>
+                </Description>
+                <FormalExpression Context="OpenEDC">(((((F.1-IG.1-I.5 + F.1-IG.1-I.6) &gt;= 3 ? 1 : 0) + ((F.2-IG.2-I.7 + F.2-IG.2-I.8) &gt;= 3 ? 1 : 0) + ((F.2-IG.2-I.9 + F.2-IG.2-I.10) &gt;= 3 ? 1 : 0) + (F.3-IG.3-I.11 &gt;= 7 ? 1 : 0) + (F.1-IG.1-I.30 == "1" ? ((F.6-IG.6-I.15 == "0" ? F.6-IG.6-I.15 : (F.6-IG.6-I.15 + F.6-IG.6-I.16 + F.6-IG.6-I.17)) &gt;= 3 ? 1 : 0) : ((F.6-IG.6-I.15 == "0" ? F.6-IG.6-I.15 : (F.6-IG.6-I.15 + F.6-IG.6-I.16 + F.6-IG.6-I.17)) &gt;= 4 ? 1 : 0)) + (F.7-IG.7-I.18 &gt;= 5  ? 1 : 0 ) + ((F.8-IG.8-I.19 + F.8-IG.8-I.22 + F.8-IG.8-I.23 + F.8-IG.8-I.24 + F.8-IG.8-I.25 + F.8-IG.8-I.26 + F.8-IG.8-I.27) &lt; 5 ? 1 : 0) + (F.9-IG.9-I.20 &gt;= 5 ? 1 : 0)) &gt;= 1 ? 1 : 0) + I.21) &gt;= 2 ? "Bitte melden Sie ein Psychosomatisches Konsil an" : "Aktuell besteht kein Bedarf für ein Psychosomatisches Konsil" OR (I.34 + I.21) &gt;= 2 ? "Bitte melden Sie ein Psychosomatisches Konsil an" : "Aktuell besteht kein Bedarf für ein Psychosomatisches Konsil"</FormalExpression>
+            </MethodDef>
+            <MethodDef OID="M.28" Name="M.13" Type="Computation">
+                <Description>
+                    <TranslatedText xml:lang="de">M.13</TranslatedText>
+                </Description>
+                <FormalExpression Context="OpenEDC">IG.35-I.90 &lt; 1 OR IG.32-I.100 &lt; 1 ? "Aktuell besteht kein Bedarf für ein Psychosomatisches Konsil." : "Bitte melden Sie ein Psychosomatisches Konsil an."</FormalExpression>
+            </MethodDef>
+            <MethodDef OID="M.14" Name="M.14" Type="Computation">
+                <Description>
+                    <TranslatedText xml:lang="de">M.14</TranslatedText>
+                </Description>
+                <FormalExpression Context="OpenEDC">(((F.1-IG.1-I.5 + F.1-IG.1-I.6) &gt;= 3 ? 1 : 0) + ((F.2-IG.2-I.7 + F.2-IG.2-I.8) &gt;= 3 ? 1 : 0) + ((F.2-IG.2-I.9 + F.2-IG.2-I.10) &gt;= 3 ? 1 : 0) + (F.3-IG.3-I.11 &gt;= 7 ? 1 : 0) + (F.1-IG.1-I.30 == "1" ? ((F.6-IG.6-I.15 == "0" ? F.6-IG.6-I.15 : (F.6-IG.6-I.15 + F.6-IG.6-I.16 + F.6-IG.6-I.17)) &gt;= 3 ? 1 : 0) : ((F.6-IG.6-I.15 == "0" ? F.6-IG.6-I.15 : (F.6-IG.6-I.15 + F.6-IG.6-I.16 + F.6-IG.6-I.17)) &gt;= 4 ? 1 : 0)) + (F.7-IG.7-I.18 &gt;= 5  ? 1 : 0 ) + ((F.8-IG.8-I.19 + F.8-IG.8-I.22 + F.8-IG.8-I.23 + F.8-IG.8-I.24 + F.8-IG.8-I.25 + F.8-IG.8-I.26 + F.8-IG.8-I.27) &lt; 5 ? 1 : 0) + (F.9-IG.9-I.20 &gt;= 5 ? 1 : 0)) &gt;= 1 ? "auffällig" : "nicht auffällig"</FormalExpression>
+            </MethodDef>
+            <MethodDef OID="M.25" Name="M.14" Type="Computation">
+                <Description>
+                    <TranslatedText xml:lang="de">M.14</TranslatedText>
+                </Description>
+                <FormalExpression Context="OpenEDC">IG.35-I.90 &gt;= 1 ? "auffällig" : "nicht auffällig"</FormalExpression>
+            </MethodDef>
+            <MethodDef OID="M.15" Name="M.15" Type="Computation">
+                <Description>
+                    <TranslatedText xml:lang="de">M.15</TranslatedText>
+                </Description>
+                <FormalExpression Context="OpenEDC">F.15-IG.15-I.34 &gt;= 1 ? "Ja" : "Nein"</FormalExpression>
+            </MethodDef>
+            <MethodDef OID="M.26" Name="M.15" Type="Computation">
+                <Description>
+                    <TranslatedText xml:lang="de">M.15</TranslatedText>
+                </Description>
+                <FormalExpression Context="OpenEDC">F.28-IG.28-I.83 &gt;= 1 ? "Ja" : "Nein"</FormalExpression>
+            </MethodDef>
+            <MethodDef OID="M.30" Name="M.30" Type="Computation">
+                <Description>
+                    <TranslatedText xml:lang="de">M.30</TranslatedText>
+                </Description>
+                <FormalExpression Context="OpenEDC">F.27-IG.34-I.80 &gt;= 1 ? "Ja" : "Nein"</FormalExpression>
+            </MethodDef>
+            <MethodDef OID="M.31" Name="M.31" Type="Computation">
+                <Description>
+                    <TranslatedText xml:lang="de">M.31</TranslatedText>
+                </Description>
+                <FormalExpression Context="OpenEDC">F.27-IG.34-I.81 &gt;= 1 ? "Ja" : "Nein"</FormalExpression>
+            </MethodDef>
+            <MethodDef OID="M.32" Name="M.32" Type="Computation">
+                <Description>
+                    <TranslatedText xml:lang="de">M.32</TranslatedText>
+                </Description>
+                <FormalExpression Context="OpenEDC">F.27-IG.34-I.82 &gt;= 1 ? "Ja" : "Nein"</FormalExpression>
+            </MethodDef>
+            <MethodDef OID="M.33" Name="M.33" Type="Computation">
+                <Description>
+                    <TranslatedText xml:lang="de">M.33</TranslatedText>
+                </Description>
+                <FormalExpression Context="OpenEDC">F.27-IG.34-I.83 &gt;= 1 ? "Ja" : "Nein"</FormalExpression>
+            </MethodDef>
+            <MethodDef OID="M.34" Name="M.34" Type="Computation">
+                <Description>
+                    <TranslatedText xml:lang="de">M.34</TranslatedText>
+                </Description>
+                <FormalExpression Context="OpenEDC">F.27-IG.34-I.84 &gt;= 1 ? "Ja" : "Nein"</FormalExpression>
+            </MethodDef>
+            <MethodDef OID="M.35" Name="M.35" Type="Computation">
+                <Description>
+                    <TranslatedText xml:lang="de">M.35</TranslatedText>
+                </Description>
+                <FormalExpression Context="OpenEDC">F.27-IG.34-I.102 &gt;= 1 ? "Ja" : "Nein"</FormalExpression>
+            </MethodDef>
+            <MethodDef OID="M.36" Name="M.36" Type="Computation">
+                <Description>
+                    <TranslatedText xml:lang="de">M.36</TranslatedText>
+                </Description>
+                <FormalExpression Context="OpenEDC">F.27-IG.34-I.103 &gt;= 1 ? "Ja" : "Nein"</FormalExpression>
+            </MethodDef>
+            <MethodDef OID="M.38" Name="M.38" Type="Computation">
+                <Description>
+                    <TranslatedText xml:lang="de">M.38</TranslatedText>
+                </Description>
+                <FormalExpression Context="OpenEDC">F.16-IG.16-I.50 == "3" ? "Ja" : "Nein"</FormalExpression>
+            </MethodDef>
+            <MethodDef OID="M.39" Name="M.39" Type="Computation">
+                <Description>
+                    <TranslatedText xml:lang="de">M.39</TranslatedText>
+                </Description>
+                <FormalExpression Context="OpenEDC">"1" in [I.95, I.96, I.97, I.112, I.113, I.114, I.115] ? 1 : 0</FormalExpression>
+            </MethodDef>
+            <MethodDef OID="M.40" Name="M.40" Type="Computation">
+                <Description>
+                    <TranslatedText xml:lang="de">M.40</TranslatedText>
+                </Description>
+                <FormalExpression Context="OpenEDC">(F.16-IG.16-I.54 + F.16-IG.16-I.55) &gt;= 3 ? 1 : 0</FormalExpression>
+            </MethodDef>
+            <MethodDef OID="M.41" Name="M.41" Type="Computation">
+                <Description>
+                    <TranslatedText xml:lang="de">M.41</TranslatedText>
+                </Description>
+                <FormalExpression Context="OpenEDC">(F.17-IG.17-I.58 + F.17-IG.17-I.59) &gt;= 3 ? 1 : 0</FormalExpression>
+            </MethodDef>
+            <MethodDef OID="M.42" Name="M.42" Type="Computation">
+                <Description>
+                    <TranslatedText xml:lang="de">M.42</TranslatedText>
+                </Description>
+                <FormalExpression Context="OpenEDC">(F.17-IG.17-I.60 + F.17-IG.17-I.61) &gt;= 3 ? 1 : 0</FormalExpression>
+            </MethodDef>
+            <MethodDef OID="M.43" Name="M.43" Type="Computation">
+                <Description>
+                    <TranslatedText xml:lang="de">M.43</TranslatedText>
+                </Description>
+                <FormalExpression Context="OpenEDC">F.18-IG.18-I.62 &gt;= 7 ? 1 : 0</FormalExpression>
+            </MethodDef>
+            <MethodDef OID="M.44" Name="M.44" Type="Computation">
+                <Description>
+                    <TranslatedText xml:lang="de">M.44</TranslatedText>
+                </Description>
+                <FormalExpression Context="OpenEDC">F.24-IG.24-I.71 &gt;= 5  ? 1 : 0</FormalExpression>
+            </MethodDef>
+            <MethodDef OID="M.45" Name="M.45" Type="Computation">
+                <Description>
+                    <TranslatedText xml:lang="de">M.45</TranslatedText>
+                </Description>
+                <FormalExpression Context="OpenEDC">F.16-IG.16-I.57 &lt; 70 ? 0 : (F.25-IG.25-I.72 + F.25-IG.25-I.73 + F.25-IG.25-I.74 + F.25-IG.25-I.75 + F.25-IG.25-I.76 + F.25-IG.25-I.77 + F.25-IG.25-I.78) &gt;= 5 ? 0 : 1</FormalExpression>
+            </MethodDef>
+            <MethodDef OID="M.46" Name="M.46" Type="Computation">
+                <Description>
+                    <TranslatedText xml:lang="de">M.46</TranslatedText>
+                </Description>
+                <FormalExpression Context="OpenEDC">F.26-IG.26-I.79 &gt;= 5 ? 1 : 0</FormalExpression>
+            </MethodDef>
+            <MethodDef OID="M.47" Name="M.47" Type="Computation">
+                <Description>
+                    <TranslatedText xml:lang="de">M.47</TranslatedText>
+                </Description>
+                <FormalExpression Context="OpenEDC">F.16-IG.16-I.56 == "1" ? ((F.23-IG.23-I.68 == "0" ? F.23-IG.23-I.68 : (F.23-IG.23-I.68 + F.23-IG.23-I.69 + F.23-IG.23-I.70)) &gt;= 4 ? 1 : 0) : ((F.23-IG.23-I.68 == "0" ? F.23-IG.23-I.68 : (F.23-IG.23-I.68 + F.23-IG.23-I.69 + F.23-IG.23-I.70)) &gt;= 3 ? 1 : 0)</FormalExpression>
+            </MethodDef>
+            <MethodDef OID="M.48" Name="M.48" Type="Computation">
+                <Description>
+                    <TranslatedText xml:lang="de">M.48</TranslatedText>
+                </Description>
+                <FormalExpression Context="OpenEDC">IG.36-I.117 &gt;= 1 ? "auffällig" : "nicht auffällig"</FormalExpression>
+            </MethodDef>
+            <MethodDef OID="M.49" Name="M.49" Type="Computation">
+                <Description>
+                    <TranslatedText xml:lang="de">M.49</TranslatedText>
+                </Description>
+                <FormalExpression Context="OpenEDC">IG.36-I.117 &gt;= 1 ? "Bitte den Sozialdienst kontaktieren." : "Eine Kontaktaufnahme mit dem Sozialdienst ist nicht notwendig."</FormalExpression>
+            </MethodDef>
+            <MethodDef OID="M.37" Name="M.37" Type="Computation">
+                <Description>
+                    <TranslatedText xml:lang="de">M.37</TranslatedText>
+                </Description>
+                <FormalExpression Context="OpenEDC">"1" in [I.119, F.27-IG.34-I.80, F.27-IG.34-I.81, F.27-IG.34-I.82, F.27-IG.34-I.83, F.27-IG.34-I.84, F.27-IG.34-I.102, F.27-IG.34-I.103] ? 1 : 0</FormalExpression>
+            </MethodDef>
+            <MethodDef OID="M.50" Name="M.50" Type="Computation">
+                <Description>
+                    <TranslatedText xml:lang="de">M.50</TranslatedText>
+                </Description>
+                <FormalExpression Context="OpenEDC">F.16-IG.16-I.50 &gt;= 3 ? 1 : 0</FormalExpression>
+            </MethodDef>
+        </MetaDataVersion>
+    </Study>
+</ODM>

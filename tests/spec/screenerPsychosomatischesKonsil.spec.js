@@ -4,7 +4,10 @@ const ClinicalDataSection = require('../pageObjects/clinicalDataSection');
 describe('Start Modal Page Tests', () => {
     let startModalPage;
     let clinicalDataSection;
-    const filePath = "C:/Users/elyas/OneDrive - Universität Heidelberg/Elyas_Phd/Doku/ODM/ODM_ZMP/Psychosomatik/Screener Psychosomatisches Konsil_metadata_Version2.xml";
+    
+    const path = require('path');
+    const filePath = path.resolve(__dirname, 'utils', 'Screener Psychosomatisches Konsil_metadata_Version2.xml');
+
 
     beforeAll(async () => {
         startModalPage = new StartModalPage(global.driver);
