@@ -6,7 +6,7 @@ describe('Start Modal Page Tests', () => {
     let clinicalDataSection;
     
     const path = require('path');
-    const filePath = path.resolve(__dirname, 'utils', 'Screener Psychosomatisches Konsil_metadata_Version2.xml');
+    const filePath = path.resolve(__dirname, 'utils', 'ScreenerPsychosomatischesKonsil_metadata_Version2.xml');
 
 
     beforeAll(async () => {
