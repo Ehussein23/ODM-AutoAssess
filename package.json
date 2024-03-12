@@ -1,9 +1,6 @@
 {
   "dependencies": {
-<<<<<<< HEAD
     "cheerio": "^1.0.0-rc.12",
-=======
->>>>>>> 55e708be5d520b5483002d905040d438c1c94306
     "chromedriver": "^122.0.4",
     "puppeteer": "^22.3.0",
     "selenium-webdriver": "^4.18.1"

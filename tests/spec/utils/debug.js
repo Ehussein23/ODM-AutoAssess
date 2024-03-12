@@ -1,4 +1,4 @@
-const extractTestCases = require('./seleniumTestGenerator.js');
+const extractTestCases = require('./extractTestCases.js');
 const { By } = require('selenium-webdriver');
 const fs = require('fs');
 
@@ -24,20 +24,31 @@ async function generateTests() {
     const testGenerator = new extractTestCases();
     const testCases = testGenerator.extractTestCasesFromHTML('./ODM_testCases_Screener_3.html');
 
-    const testDescriptions = [];
+    let testFileContent = '';
 
     // Definiere Tests basierend auf den Testfällen
     for (const testCase of testCases) {
+        const testDescriptions = [];
         const testCaseID = testCase.testCaseID;
         const testCaseDescription = `Testcase: ${testCaseID}`;
 
+        testDescriptions.push({ testCaseDescription: testCaseDescription});
+
         for (const testItem of testCase.testItems) {
             const { dataType, methodOID, answersText, questionText, CodeList } = testItem;
+            
+            //Selectors def
             const rootOIDParts = testItem.rootOID.split('-');
             const studyEventOID = rootOIDParts[0];
             const formOID = rootOIDParts[1];
             const itemGroupContentOID = rootOIDParts[2];
             const itemFieldOID = rootOIDParts[3];
+
+            const StudyEventSelector = `#clinicaldata-study-event-panel-blocks a[oid="${studyEventOID}"]`;
+            const FormSelector = `#clinicaldata-form-panel-blocks a[oid="${formOID}"]`;
+            const ItemGroupContentSelector = `#clinicaldata-content .item-group-content[item-group-content-oid="${itemGroupContentOID}"]`;
+            const ItemFieldSelector = `#clinicaldata-content .item-field[item-field-oid="${itemFieldOID}"]`;
+
 
             const isOutput = methodOID !== 'None';
             let command = ''; // Initialize command variable
@@ -58,12 +69,12 @@ async function generateTests() {
                 }
             }
 
-            const testDescription = `Test für ${questionText}`;
+            const testItmeDescription = `Test für Item: ${questionText}`;
             const testFunction = async () => {
-                const studyEventSelector = `#clinicaldata-study-event-panel-blocks a[oid="${studyEventOID}"]`;
-                const formSelector = `#clinicaldata-form-panel-blocks a[oid="${formOID}"]`;
-                const itemGroupContentSelector = `#clinicaldata-content .item-group-content[item-group-content-oid="${itemGroupContentOID}"]`;
-                const itemFieldSelector = `#clinicaldata-content .item-field[item-field-oid="${itemFieldOID}"]`;
+                const studyEventSelector = StudyEventSelector;
+                const formSelector = FormSelector;
+                const itemGroupContentSelector = ItemGroupContentSelector;
+                const itemFieldSelector = ItemFieldSelector;
 
                 const isVisible = await checkVisibilityAndClick(driver, studyEventSelector, formSelector, itemGroupContentSelector, itemFieldSelector, conditionOID);
 
@@ -76,19 +87,26 @@ async function generateTests() {
                 }
             };
 
-            testDescriptions.push({ description: testCaseDescription, testDescription: testDescription, test: testFunction });
+            testDescriptions.push({ testItmeDescription: testItmeDescription, test: testFunction });
         }
+
+        console.log(testDescriptions)
+        
+        // Keep track of unique testCaseDescriptions to ensure `describe` block is added only once per testCaseDescription
+
+        testFileContent += `describe('${testDescriptions[0].testCaseDescription}', () => {\n\n`;
+        testDescriptions.forEach((testDescription, index) => {
+            // Add the individual test (`test()`) for each test testCaseDescription
+            testFileContent += `    test('${testDescription.testItmeDescription}', `;
+            testFileContent += `${testDescription.test});\n\n`;
+        });
+
+        // Close the `describe` block
+        testFileContent += `});\n\n`;
+
     }
 
-    // Erstelle die Testdatei basierend auf den Testbeschreibungen
-    let testFileContent = '';
-
-    testDescriptions.forEach((testDescription, index) => {
-        testFileContent += `describe('${testDescription.description}', () => {\n\n`;
-        testFileContent += `    test('${testDescription.testDescription}',`;
-        testFileContent += `    ${testDescription.test});\n`;
-        testFileContent += `});\n\n`;
-    });
+    // Erstelle die Testdatei basierend auf den Testbeschreibungen    
 
     fs.writeFileSync('Elyas_selenium_tests_generated.js', testFileContent);
 }

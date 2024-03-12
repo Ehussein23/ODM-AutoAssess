@@ -80,7 +80,6 @@ class StartModalPage {
         this.importMDMButtonXPath = `${this.buttonsContainerXPath}//button[contains(text(), 'Import MDM-Portal')]`;
         this.exampleButtonXPath = `${this.buttonsContainerXPath}//button[contains(text(), 'Example')]`;
 
-
     }
 
     
@@ -114,7 +113,7 @@ class StartModalPage {
         const fileInputElement = await this.driver.findElement(By.name('odm-xml'));
         // Datei auswählen, indem der Dateipfad an das Datei-Upload-Popup gesendet wird
         await fileInputElement.sendKeys(filePath);
-        await new Promise(resolve => setTimeout(resolve, 5000));
+        await new Promise(resolve => setTimeout(resolve, 2000));
     
         // Warten, bis das Datei-Upload-Popup geschlossen ist und der ausgewählte Dateipfad sichtbar wird
         //await this.driver.wait(until.elementTextMatches(fileInputElement, new RegExp(filePath)), 5000);

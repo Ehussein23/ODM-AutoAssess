@@ -15,17 +15,4 @@ afterAll(async () => {
    // await global.driver.quit();
 });
 
-/* Proxy-Konfiguration und benutzerdefinierte Browserkonfiguration
-const options = new chrome.Options()
-    .setProxy({ proxyType: 'manual', httpProxy: 'your_http_proxy', sslProxy: 'your_ssl_proxy' }) // Proxy-Konfiguration hinzufügen
-    .windowSize({ width: 1920, height: 1080 });
 
-// Wartezeiten konfigurieren
-const driver = new Builder()
-    .forBrowser('chrome')
-    .setChromeOptions(options)
-    .setPageLoadTimeout(30000) // Timeout für das Laden der Seite festlegen
-    .setScriptTimeout(10000) // Timeout für die Ausführung von JavaScript festlegen
-    .build();
-
-// Weitere Testschritte hier...*/
