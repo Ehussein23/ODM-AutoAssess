@@ -2,7 +2,9 @@ const extractTestCases = require('./extractTestCases.js');
 const { By } = require('selenium-webdriver');
 const fs = require('fs');
 
-let previousForm; // Globale Variable für das aktuelle Formular
+let previousForm = null; // Globale Variable für das aktuelle Formular
+let isPopupHandlerRunning = false;
+let popupHandlerInterval;
 
 async function ensureVisible(element) {
     const classAttributeValue = await element.getAttribute('class');
@@ -21,19 +23,10 @@ async function checkVisibilityAndClick( driver, studyEventSelector, formSelector
         
         // Formular wird nur beim ersten Aufruf dieser Funktion aktualisiert
         const formElement = await driver.findElement(By.css(formSelector));
-        if (previousForm !== undefined && formElement !== previousForm){
-            await monitorFormChanges(formElement);
-        }
-
         await ensureVisible(formElement);
         
         //const itemGroupContentElement = await driver.findElement(By.css(itemGroupContentSelector));
         const itemFieldElement = await driver.findElement(By.css(itemFieldSelector));
-
-        //await itemFieldElement.click();
-
-        // Überprüfen, ob das Item sichtbar ist
-        //const isVisible = await itemFieldElement.isDisplayed();
 
         // Überprüfen, ob die Condition erfüllt ist
         const isConditionMet = conditionOID === 'None' || conditionOID.includes('Condition is met');
@@ -43,7 +36,7 @@ async function checkVisibilityAndClick( driver, studyEventSelector, formSelector
             //console.log('Item is now visible after clicking Study-Event and Form.');
             return true;
         } else {
-            //console.log('Item is not visible or condition is not met.');
+            console.log('Item is not visible or condition is not met.');
             return false;
         }
     } catch (error) {
@@ -51,12 +44,9 @@ async function checkVisibilityAndClick( driver, studyEventSelector, formSelector
     }
 }
 
-async function selectAnswer( itemFieldSelector, testItem) {
+async function selectAnswer(itemFieldSelector, testItem) {
     const { rootOID, questionText, answersText, codedValue } = testItem;
-
     const itemFieldOID = rootOID.split('-')[3];
-
-    // Finden des Elternelements
     const itemFieldElement = await driver.findElement(By.css(itemFieldSelector));
 
     // Finden des Frageelements innerhalb des Elternelements
@@ -66,25 +56,27 @@ async function selectAnswer( itemFieldSelector, testItem) {
     // Klicken auf das Frageelement
     await questionElement.click();
 
-    // Überprüfen, ob das Frageelement gefunden wurde
     if (questionElement) {
-        // CSS-Selektor für die Antwortoptionen
-        const optionsSelector = `.field input[type="radio"][item-oid="${itemFieldOID}"], .field select[type="select"][item-oid="${itemFieldOID}"]`;
-        const optionsElements = await itemFieldElement.findElements(By.css(optionsSelector));
+        // CSS-Selektoren für die verschiedenen Antworttypen
+        const radioTypSelector = `.field input[type="radio"][item-oid="${itemFieldOID}"]`;
+        const selectTypSelector = `.field select[type="select"][item-oid="${itemFieldOID}"]`;
+        const inputTypSelector = `.field input[type="text"][item-oid="${itemFieldOID}"]`;
 
-        // Überprüfen, ob mindestens eine Antwortoption gefunden wurde
-        if (optionsElements.length > 0) {
-            // Wenn mehr als 5 Optionen vorhanden sind, wird ein Dropdown-Menü verwendet
-            if (optionsElements.length > 5) {
-                const selectElement = await itemFieldElement.findElement(By.css('.field select[type="select"][value="${codedValue}"]'));
-                await selectElement.sendKeys(answersText);
-            } else {
-                // Wenn weniger als oder genau 5 Optionen vorhanden sind, werden Radio-Buttons verwendet
-                const radioButtonElement = await itemFieldElement.findElement(By.css(`.field input[type="radio"][value="${codedValue}"]`));
-                //const labelText = await radioLabelElement.getText();
-                await radioButtonElement.click();
-            }
-            console.log(`Answered question "${questionText}" with answer "${answersText}"`);
+        // Elemente für die verschiedenen Antworttypen finden
+        const radioElements = await itemFieldElement.findElements(By.css(radioTypSelector));
+        const selectElements = await itemFieldElement.findElements(By.css(selectTypSelector));
+        const inputElements = await itemFieldElement.findElements(By.css(inputTypSelector));
+
+        // Überprüfen, welcher Antworttyp vorhanden ist und entsprechend handeln
+        if (radioElements.length > 0) {
+            // Radio-Buttons vorhanden
+            await clickRadioButton(radioElements, codedValue);
+        } else if (selectElements.length > 0) {
+            // Dropdown-Menü vorhanden
+            await selectDropdownOption(selectElements, answersText);
+        } else if (inputElements.length > 0) {
+            // Texteingabefeld vorhanden
+            await fillInput(inputElements, answersText);
         } else {
             console.error(`No answer options found for question "${questionText}"`);
         }
@@ -93,23 +85,35 @@ async function selectAnswer( itemFieldSelector, testItem) {
     }
 }
 
-// Überwacht kontinuierlich das aktuelle Formular
-async function monitorFormChanges(currentForm) {
-    while (true) {
-        if (currentForm !== previousForm) {
-            await pressNextButton();
-            previousForm = currentForm;
+async function clickRadioButton(radioElements, value) {
+    for (const radioElement of radioElements) {
+        const radioValue = await radioElement.getAttribute('value');
+        if (radioValue === value) {
+            await radioElement.click();
+            break;
         }
+    }
+}
 
-        await sleep(1000);
+async function selectDropdownOption(selectElements, optionText) {
+    for (const selectElement of selectElements) {
+        await selectElement.click();
+        await selectElement.sendKeys(optionText);
+    }
+}
+
+async function fillInput(inputElements, text) {
+    for (const inputElement of inputElements) {
+        await inputElement.sendKeys(text);
     }
 }
 
 // Funktion zum Drücken des Weiter-Buttons
-async function pressNextButton() {
+async function pressNextButton(driver) {
     const nextButtonId = "clinicaldata-next-button";
-    const nextButton = await global.driver.findElement(By.id(nextButtonId));
+    const nextButton = await driver.findElement(By.id(nextButtonId));
     await nextButton.click();
+    await sleep(1000);
 }
 
 // Funktion zum Warten für eine bestimmte Zeit
@@ -144,6 +148,55 @@ async function waitForPopup(driver) {
     }
 }
 
+async function handlePopup(driver) {
+    try {
+        while (true) {
+            // Warten bis das Popup-Fenster sichtbar ist
+            await driver.wait(until.elementLocated(By.id('message-modal')), 5000);
+
+            // Popup-Fenster gefunden, Test stoppen oder andere Aktionen durchführen
+            console.log('Popup-Fenster gefunden. Test wird gestoppt.');
+
+            // Beispiel: Klicken auf die Schaltfläche "Okay"
+            const okayButton = await driver.findElement(By.css('#message-modal .button.is-link.is-small'));
+            await okayButton.click();
+
+            // Hier können Sie den Test anhalten oder andere Aktionen ausführen, je nach Bedarf
+
+            // Warten bis das Popup-Fenster geschlossen ist, um den nächsten Durchlauf zu beginnen
+            await driver.wait(until.stalenessOf(okayButton), 5000);
+        }
+    } catch (error) {
+        // Popup-Fenster nicht gefunden oder andere Fehler
+        console.log('Popup-Fenster nicht gefunden oder ein anderer Fehler ist aufgetreten:', error.message);
+    }
+}
+
+
+
+// Funktion zum Starten des Popup-Handlers
+function startPopupHandler(driver) {
+    if (!isPopupHandlerRunning) {
+        isPopupHandlerRunning = true;
+        popupHandlerInterval = setInterval(async () => {
+            await handlePopup(driver);
+        }, 1000); // Intervall zum Überprüfen des Popup-Fensters (hier 1 Sekunde)
+        console.log('Popup-Handler gestartet.');
+    } else {
+        console.log('Popup-Handler läuft bereits.');
+    }
+}
+
+// Funktion zum Stoppen des Popup-Handlers
+function stopPopupHandler() {
+    if (isPopupHandlerRunning) {
+        clearInterval(popupHandlerInterval);
+        isPopupHandlerRunning = false;
+        console.log('Popup-Handler gestoppt.');
+    } else {
+        console.log('Popup-Handler ist bereits gestoppt.');
+    }
+}
 
 async function generateTests(driver) {
     const testGenerator = new extractTestCases();
@@ -151,17 +204,25 @@ async function generateTests(driver) {
 
     const Driver = driver;
     //waitForPopup (driver);
+    
 
     // Definiere Tests basierend auf den Testfällen
     for (const testCase of testCases) {
         const testCaseID = testCase.testCaseID;
         const testCaseDescription = `Testcase: ${testCaseID}`;
+        let counter = 0;
 
         // Erstelle den `describe`-Block für den aktuellen Testfall
         describe(testCaseDescription, () => {
             for (const testItem of testCase.testItems) {
                 const { rootOID, questionText, answersText, dataType, methodOID, CodeList, conditionOID} = testItem;
 
+                const formId = rootOID.split('-')[1];
+                const studyEventId = rootOID.split('-')[0];
+                
+
+                // Überprüfen, ob sich die Form-ID geändert hat
+                
                 // Erhalte die Selektoren mithilfe der Klasse extractTestCases
                 const studyEventSelector = testGenerator.getStudyEventSelector(rootOID.split('-')[0]);
                 const formSelector = testGenerator.getFormSelector(rootOID.split('-')[1]);
@@ -170,29 +231,40 @@ async function generateTests(driver) {
 
                 // Test durchführen
                 test(testItem.questionText, async () => {
+                    
+                    startPopupHandler(driver);
+
+                    if (formId !== previousForm) {
+                        
+                        if (counter == 0)
+                        {
+                            previousForm = formId;
+                        } else{
+                            // Wenn sich die Form-ID geändert hat, navigieren Sie zur nächsten Form
+                            console.log("pressNextButton: pressed  counter = ", counter);
+                            await pressNextButton(driver);
+                            // Aktualisieren Sie die aktuelle Form-ID
+                        }
+
+                    }
 
                     //console.log("studyEventSelector:", studyEventSelector);
                     console.log("formSelector:", formSelector);
                     //console.log("itemGroupContentSelector:", itemGroupContentSelector);
                     console.log("itemFieldSelector:", itemFieldSelector);
 
-                    await monitorFormChanges(formSelector);
+                    //await monitorFormChanges(formSelector);
 
                     const isVisible = await checkVisibilityAndClick(Driver, studyEventSelector, formSelector, itemFieldSelector, conditionOID);
                     //isVisible = true;
                     if (isVisible) {
-                        await driver.sleep(1000);
-                        console.log(`Element sichtbar: ${questionText}`);
-
-                        if (CodeList !== 'None' || dataType === 'boolean') {
+                        await driver.sleep(2000);
+                        console.log(`Element: "${questionText}" ist sichtbar:`);
+                    
+                        if (methodOID === 'None') {
                             // Wenn eine CodeList vorhanden ist, wählen Sie eine Antwort aus, die mit answersText übereinstimmt
-                            await selectAnswer( itemFieldSelector, testItem);
-                            
-                        } else if (CodeList == 'None' && methodOID == 'None'){
-                            console.log(`Input field`);
-                        }
-        
-                        if (methodOID !== 'None') {
+                            await selectAnswer(itemFieldSelector, testItem);
+                        } else {
                             // Hier wird der Text im HTML-Element abgerufen und mit dem answersText verglichen
                             const htmlElementText = this.getHtmlElementText(formOID, itemGroupContentOID, itemFieldOID);
                             if (htmlElementText === answersText) {
@@ -203,7 +275,10 @@ async function generateTests(driver) {
                         }
                     } else {
                         console.log(`Element nicht sichtbar: ${questionText}`);
-                    }
+                    }  
+                    
+                    counter++;
+                    stopPopupHandler();
                 });
             }
         });

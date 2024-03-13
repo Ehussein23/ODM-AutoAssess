@@ -725,6 +725,16 @@ Welches Jahr haben wir?
                         <TranslatedText xml:lang="de">keinen festen Wohnsitz</TranslatedText>
                     </Decode>
                 </CodeListItem>
+                <CodeListItem CodedValue="5">
+                    <Decode>
+                        <TranslatedText xml:lang="de">neee</TranslatedText>
+                    </Decode>
+                </CodeListItem>
+                <CodeListItem CodedValue="6">
+                    <Decode>
+                        <TranslatedText xml:lang="de">eeen</TranslatedText>
+                    </Decode>
+                </CodeListItem>
             </CodeList>
             <CodeList OID="CL.26" Name="CL.2" DataType="integer">
                 <CodeListItem CodedValue="0">
