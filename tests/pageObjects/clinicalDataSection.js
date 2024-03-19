@@ -10,6 +10,7 @@ class ClinicalDataSection {
         this.clinicalDataColumnId = "clinicaldata-column";
 
         // IDs der spezifischen Elemente in den Spalten
+        this.SubjectInputElement = "subject-key-mode-manual-element";
         this.addSubjectInputId = "add-subject-input";
         this.nextButtonId = "clinicaldata-next-button";
         this.previousButtonId = "clinicaldata-previous-button";
@@ -39,7 +40,8 @@ class ClinicalDataSection {
 
     async enterSubjectInSubjectsColumn(subject) {
        // await this.driver.wait(until.elementIsVisible(By.id(this.addSubjectInputId)), 5000);
-        const addSubjectInput = await this.driver.findElement(By.id(this.addSubjectInputId));
+       const subjectInputElement = await this.driver.findElement(By.id(this.SubjectInputElement));
+        const addSubjectInput = await subjectInputElement.findElement(By.id(this.addSubjectInputId));
         await addSubjectInput.sendKeys(subject);
 
         await new Promise(resolve => setTimeout(resolve, 1000));

@@ -17,7 +17,7 @@ describe('Start Modal Page Tests', () => {
     });
 
     beforeEach(async () => {
-        clinicalDataSection = new ClinicalDataSection(global.driver);
+        //clinicalDataSection = new ClinicalDataSection(global.driver);
     });
 
     test('Check if start modal is open', async () => {
@@ -30,14 +30,14 @@ describe('Start Modal Page Tests', () => {
         //await startModalPage.clickOpenButton();
     });
 
-    test('Add test person to subjects column if visible', async () => {
+    /*test('Add test person to subjects column if visible', async () => {
         const isSubjectsColumnVisible = await clinicalDataSection.isSubjectsColumnVisible();
         expect(isSubjectsColumnVisible).toBe(true);
         
         if (isSubjectsColumnVisible) {
             await clinicalDataSection.enterSubjectInSubjectsColumn('Testperson 1');
         }
-    });
+    });*/
 });
 
 generateTests(global.driver);
