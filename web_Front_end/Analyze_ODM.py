@@ -19,6 +19,9 @@ def initialize_logging(FileName):
     # Erstelle den Ordner, wenn er nicht existiert
     os.makedirs(log_folder, exist_ok=True)
 
+    # Lösche alle vorhandenen Logdateien im Ordner
+    delete_all_files_in_folder(log_folder)
+
     # Generiere einen eindeutigen Dateinamen fuer das Protokoll basierend auf dem aktuellen Zeitstempel
     logfile = os.path.join(log_folder, f"{FileName}.log")
 
@@ -40,6 +43,13 @@ def add_data_to_table(table, fields, data):
     for idx, row_data in enumerate(data, start=1):
         row = [idx] + [row_data.get(field, '-') for field in fields]
         table.add_row(row)
+
+def delete_all_files_in_folder(folder_path):
+    # Lösche alle vorhandenen Dateien im Ordner
+    for file in os.listdir(folder_path):
+        file_path = os.path.join(folder_path, file)
+        if os.path.isfile(file_path):
+            os.remove(file_path)
 
 def extract_metadata(xml_file, num_test_cases):
     try:
@@ -131,7 +141,9 @@ def extract_metadata(xml_file, num_test_cases):
                 'ItemGroupRefs': [
                     {
                         'ItemGroupOID': item_group_ref.get('ItemGroupOID'),
-                        'Mandatory': item_group_ref.get('Mandatory')
+                        'OrderNumber': item_group_ref.get('OrderNumber'),
+                        'Mandatory': item_group_ref.get('Mandatory'),
+                        'CollectionExceptionConditionOID': item_group_ref.get('CollectionExceptionConditionOID')
                     }
                     for item_group_ref in form_def.findall('./odm:ItemGroupRef', ns)
                 ]
@@ -246,18 +258,28 @@ def extract_metadata(xml_file, num_test_cases):
                         item_def['MethodOID'] = item_group_ref.get('MethodOID', '-')
                         item_def['ConditionOID'] = item_group_ref.get('CollectionExceptionConditionOID', '-')
         
+        # StudyEventOID zu den Igems hinzufügen
         for study_event_info in study_events:
              for item_def in item_defs:
                  for form_ref in study_event_info.get('Forms', []):
                     if form_ref.get('FormOID') == item_def.get('FormsOID'):
                         item_def['StudyEventOID'] = study_event_info.get('OID')
         
+        '''
+        # Codition von Form-ebene auf Item-übertragen 
         for study_event_info in study_events:
             for item_def in item_defs:
                 for forms_ref in study_event_info.get('Forms', []):
                     if forms_ref.get('FormOID') == item_def.get('FormsOID') and forms_ref.get('CollectionExceptionConditionOID') is not None:
                         item_def['ConditionOID'] = forms_ref.get('CollectionExceptionConditionOID')
-
+        
+        # Codition von Group-ebene auf Item-übertragen 
+        for form in forms:
+            for item_def in item_defs:
+                for group_ref in form.get('ItemGroupRefs', []):
+                    if group_ref.get('ItemGroupOID') == item_def.get('GroupOID') and group_ref.get('CollectionExceptionConditionOID') is not None:
+                        item_def['ConditionOID'] = group_ref.get('CollectionExceptionConditionOID')
+        '''
 
         # Extrahiere alle ItemOIDs aus allen ItemRefs in allen Gruppen
         all_item_refs = [item_ref for group_info in item_group_defs for item_ref in group_info['ItemRefs']]
@@ -446,6 +468,10 @@ def extract_metadata(xml_file, num_test_cases):
             </body>
             </html>
         """
+
+        # All FIles löschen
+        folder_path = os.path.join("web_Front_end", "generated_files")
+        delete_all_files_in_folder(folder_path)
 
         # Speichere kombinierten HTML-String mit dynamisch generiertem Dateinamen
         MetaFilePath= rf"web_Front_end\generated_files\{ODMFileName}_metadata.html"
@@ -641,8 +667,8 @@ def generate_test_cases(item_defs, code_lists, method_defs, condition_defs, num_
                             # Condition is not met 
                             elif result and result is not None:
                                 test_item['ConditionOID'] = (f"{item_def['ConditionOID']} Condition is not met")
-                                test_item['Answers-Text'] = ('Condition is not met')
-                                test_item['CodedValue'] = (0)
+                                test_item['Answers-Text'] = ("Item is not visibel")
+                                test_item['CodedValue'] = 0
                             
                             elif result is None:
                                 test_item['ConditionOID'] = (f"{item_def['ConditionOID']} Condition can not be calculated (!..Please check your definition..!)")
@@ -807,18 +833,7 @@ def calculate_method_value(Condition_method_def, test_case):
         expression_string = ' '.join(map(str, operand_values))
         print(expression_string)
         logging.info(f"expression_Value: {expression_string}")
-
-        if ('isSet' in expression_string):
-            numbers = [int(match.group(1)) for match in re.finditer(r'\b(\d+)\b', expression_string)]
-
-            # Ueberpruefe, ob alle Zahlen nicht None sind
-            if all(x is not None for x in numbers):
-                result = False
-                return result
-            else:
-                result = True
-                return result
-   
+  
         expression_string = convert_conditional_expression(expression_string)
         result = evaluate_expression(expression_string)
       
@@ -832,47 +847,21 @@ def calculate_method_value(Condition_method_def, test_case):
 def convert_conditional_expression(expression):
     # Entfernen von Leerzeichen aus dem Ausdruck
     try:
-        if ' in ' in expression or ' not in ' in expression:
-            # Finden der Indizes von "in", "?", und ":"
-            index_in = expression.find(' in ')
-            index_not_in = expression.find(' not in ')
 
-            if index_in != -1:
-                index_operator = index_in + 1
-                operator = 'in'
-            elif index_not_in != -1:
-                index_operator = index_not_in + 1 
-                operator = 'not in'
-            else:
-                return None, None
+        if 'allItemsSet' in expression:
+            expression = allItemsSet(expression)
 
-            index_question_mark = expression.find('?')
-            index_colon = expression.find(':')
+        if ('isSet' in expression):            
+            def evaluate_isSet(match):
+                    value = int(match.group(1))  # Extrahiere den Wert aus der Klammer
+                    return str(int(value is not None))  # Wandele in True oder False um
 
-            before_operator = expression[:index_operator].strip()
-            operands_part = expression[index_operator + len(operator):index_question_mark].strip()
-            operands_list= [operand.strip() for operand in operands_part if operand.strip()]
-            converted_operands = []
-            for operand in operands_list:
-                try:
-                    converted_operands.append(int(operand))
-                except ValueError:
-                    try:
-                        converted_operands.append(float(operand))
-                    except ValueError:
-                        converted_operands.append(operand)
-            true_part = expression[index_question_mark + 1:index_colon].strip()
-            false_part = expression[index_colon + 1:].strip()
-
-            expression =f"{before_operator} in {converted_operands} ? {true_part} : {false_part}"
+            # Ersetze isSet-Ausdrücke durch True oder False abhängig vom Wert in den Klammern
+            expression = re.sub(r'isSet\s*\((.*?)\)', lambda match: evaluate_isSet(match), expression)
 
         if '! (' in expression or '!(' in expression:
             # Suche nach '!' innerhalb von Klammern und ersetze es durch 'not'
             expression = expression.replace('! (', 'not (') 
-        #if '?' in expression:
-        #    expression = expression.replace("?", " if ")
-        #if ':' in expression:
-        #    expression = expression.replace(":", " else ")
         if 'AND' in expression or '&&' in expression :
             expression = expression.replace("AND", "and")
         if '&&' in expression :
@@ -888,6 +877,53 @@ def convert_conditional_expression(expression):
     except Exception as e:
             # Fehlerbehandlung und Protokollierung von Fehlern
             logging.error(f"Fehler bei der Konvertierung des Berechnungsausdrucks: {e}", exc_info=True)
+
+def allItemsSet(expression):
+    def allItems(items):
+        return '0' if 'None' in items or 'undefined' in items else '1'
+    
+    def replaceAllItems(match):
+        items = match.group(1).split()
+        return allItems(items)
+    
+    return re.sub(r'allItemsSet\s*\((.*?)\)', replaceAllItems, expression)
+
+def modify_in_operands(expression):
+
+    # Finden der Indizes von "in", "?", und ":"
+    index_in = expression.find(' in ')
+    index_not_in = expression.find(' not in ')
+
+    if index_in != -1:
+        index_operator = index_in + 1
+        operator = 'in'
+    elif index_not_in != -1:
+        index_operator = index_not_in + 1 
+        operator = 'not in'
+    else:
+        return None, None
+
+    index_question_mark = expression.find('?')
+    index_colon = expression.find(':')
+
+    before_operator = expression[:index_operator].strip()
+    operands_part = expression[index_operator + len(operator):index_question_mark].strip()
+    operands_list= [operand.strip() for operand in operands_part if operand.strip()]
+    converted_operands = []
+    for operand in operands_list:
+        try:
+            converted_operands.append(int(operand))
+        except ValueError:
+            try:
+                converted_operands.append(float(operand))
+            except ValueError:
+                converted_operands.append(operand)
+    true_part = expression[index_question_mark + 1:index_colon].strip()
+    false_part = expression[index_colon + 1:].strip()
+
+    expression =f"{before_operator} in {converted_operands} ? {true_part} : {false_part}" 
+
+    return expression
 
 def evaluate_expression(expr):
     try:
@@ -928,6 +964,9 @@ def math_eval (expr):
                             '%', '<<', '>>', '&', '|', '^', '~', '==', '!=', '<>', '?','in', 'not in', 'is', 'is not'}
     try:
 
+        if ' in ' in expr or ' not in ' in expr:
+            expr = modify_in_operands(expr)
+
         # Überprüfen, ob der Ausdruck Zahlen enthält
         contains_numbers = any(char.isdigit() for char in expr)
 
@@ -962,10 +1001,10 @@ def math_eval (expr):
 
         result = eval(expr)  
 
-        if if_condition is True:
-            if result is True:
+        if if_condition:
+            if result is True or bool(result) is True:
                 result = answer1
-            elif result is False:
+            elif result is False or bool(result) is False:
                 result = answer2
         
         result = int(result) if isinstance(result, bool) else (round(result, 2) if isinstance(result, float) else result)
