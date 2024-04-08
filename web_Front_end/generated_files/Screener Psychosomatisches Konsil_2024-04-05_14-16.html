@@ -1,0 +1,3762 @@
+
+            <html>
+            <head>
+                <meta charset="UTF-8">
+                <meta name="viewport" content="width=device-width, initial-scale=1.0">
+                <style>
+                    body {
+                        width: 100vw; /* Fixiert die Breite auf die volle Bildschirmbreite */
+                        margin: 0; /* Entfernt den Seitenrand */
+                        padding: 0; /* Entfernt das Padding */
+                    }
+
+                    table {
+                        max-width: 100%;
+                        border-collapse: collapse;
+                    }
+
+                    th, td {
+                        border: 1px solid #ddd;
+                        padding: 8px;
+                        text-align: left;
+                        font-size: 1em; /* Dynamische Schriftgröße */
+                    }
+
+                    th {
+                        font-weight: bold; /* Fettschrift fuer Tabellenueberschriften */
+                    }
+
+                    tr {
+                        line-height: 1.5; /* Dynamische Zeilenhöhe */
+                    }
+
+                    .table-title {
+                        font-size: 1.5em;
+                        margin-top: 20px;
+                    }
+                </style>
+                <title>ODM Metadata Tables</title>
+            </head>
+            <body>
+                <h1 class="table-title">ODM Information</h1>
+                <table>
+                    <tr>
+                        <th>Attribute</th>
+                        <th>Value</th>
+                    </tr>
+                    <tr><td>Description</td><td>None</td></tr><tr><td>FileOID</td><td>Screener Psychosomatisches Konsil</td></tr><tr><td>CreationDateTime</td><td>2024-03-22T12:57:03.496Z</td></tr><tr><td>ODMVersion</td><td>1.3.2</td></tr><tr><td>MetaDataVersionOID</td><td>MDV.SCR_PSM_1</td></tr>
+                </table>
+
+                <h1 class="table-title">Study Events (Ereignisse)</h1>
+                <table>
+    <thead>
+        <tr>
+            <th></th>
+            <th>OID</th>
+            <th>Name</th>
+            <th>Repeating</th>
+            <th>Type</th>
+            <th>Forms</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td>1</td>
+            <td>SE.SCR_PSM_2</td>
+            <td>Screening Psychosomatik Version 2</td>
+            <td>No</td>
+            <td>Common</td>
+            <td>[{&#x27;FormOID&#x27;: &#x27;F.SCR_PSM_16&#x27;, &#x27;OrderNumber&#x27;: None, &#x27;Mandatory&#x27;: &#x27;No&#x27;, &#x27;CollectionExceptionConditionOID&#x27;: None}, {&#x27;FormOID&#x27;: &#x27;F.SCR_PSM_17&#x27;, &#x27;OrderNumber&#x27;: None, &#x27;Mandatory&#x27;: &#x27;No&#x27;, &#x27;CollectionExceptionConditionOID&#x27;: None}, {&#x27;FormOID&#x27;: &#x27;F.SCR_PSM_18&#x27;, &#x27;OrderNumber&#x27;: None, &#x27;Mandatory&#x27;: &#x27;No&#x27;, &#x27;CollectionExceptionConditionOID&#x27;: None}, {&#x27;FormOID&#x27;: &#x27;F.SCR_PSM_19&#x27;, &#x27;OrderNumber&#x27;: None, &#x27;Mandatory&#x27;: &#x27;No&#x27;, &#x27;CollectionExceptionConditionOID&#x27;: None}, {&#x27;FormOID&#x27;: &#x27;F.SCR_PSM_20&#x27;, &#x27;OrderNumber&#x27;: None, &#x27;Mandatory&#x27;: &#x27;No&#x27;, &#x27;CollectionExceptionConditionOID&#x27;: None}, {&#x27;FormOID&#x27;: &#x27;F.SCR_PSM_21&#x27;, &#x27;OrderNumber&#x27;: None, &#x27;Mandatory&#x27;: &#x27;No&#x27;, &#x27;CollectionExceptionConditionOID&#x27;: None}, {&#x27;FormOID&#x27;: &#x27;F.SCR_PSM_22&#x27;, &#x27;OrderNumber&#x27;: None, &#x27;Mandatory&#x27;: &#x27;No&#x27;, &#x27;CollectionExceptionConditionOID&#x27;: None}, {&#x27;FormOID&#x27;: &#x27;F.SCR_PSM_23&#x27;, &#x27;OrderNumber&#x27;: None, &#x27;Mandatory&#x27;: &#x27;No&#x27;, &#x27;CollectionExceptionConditionOID&#x27;: None}, {&#x27;FormOID&#x27;: &#x27;F.SCR_PSM_24&#x27;, &#x27;OrderNumber&#x27;: None, &#x27;Mandatory&#x27;: &#x27;No&#x27;, &#x27;CollectionExceptionConditionOID&#x27;: &#x27;C.SCR_PSM_26&#x27;}, {&#x27;FormOID&#x27;: &#x27;F.SCR_PSM_25&#x27;, &#x27;OrderNumber&#x27;: None, &#x27;Mandatory&#x27;: &#x27;No&#x27;, &#x27;CollectionExceptionConditionOID&#x27;: &#x27;C.SCR_PSM_26&#x27;}, {&#x27;FormOID&#x27;: &#x27;F.SCR_PSM_26&#x27;, &#x27;OrderNumber&#x27;: None, &#x27;Mandatory&#x27;: &#x27;No&#x27;, &#x27;CollectionExceptionConditionOID&#x27;: None}, {&#x27;FormOID&#x27;: &#x27;F.SCR_PSM_27&#x27;, &#x27;OrderNumber&#x27;: None, &#x27;Mandatory&#x27;: &#x27;No&#x27;, &#x27;CollectionExceptionConditionOID&#x27;: None}, {&#x27;FormOID&#x27;: &#x27;F.SCR_PSM_29&#x27;, &#x27;OrderNumber&#x27;: None, &#x27;Mandatory&#x27;: &#x27;No&#x27;, &#x27;CollectionExceptionConditionOID&#x27;: None}, {&#x27;FormOID&#x27;: &#x27;F.SCR_PSM_30&#x27;, &#x27;OrderNumber&#x27;: None, &#x27;Mandatory&#x27;: &#x27;No&#x27;, &#x27;CollectionExceptionConditionOID&#x27;: None}]</td>
+        </tr>
+    </tbody>
+</table>
+
+                <h1 class="table-title">Forms (Formulare)</h1>
+                <table>
+    <thead>
+        <tr>
+            <th></th>
+            <th>OID</th>
+            <th>Name</th>
+            <th>Repeating</th>
+            <th>ItemGroupRefs</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td>1</td>
+            <td>F.SCR_PSM_16</td>
+            <td>Soziodemographische Daten</td>
+            <td>No</td>
+            <td>[{&#x27;ItemGroupOID&#x27;: &#x27;IG.SCR_PSM_16&#x27;, &#x27;OrderNumber&#x27;: None, &#x27;Mandatory&#x27;: &#x27;No&#x27;, &#x27;CollectionExceptionConditionOID&#x27;: None}]</td>
+        </tr>
+        <tr>
+            <td>2</td>
+            <td>F.SCR_PSM_17</td>
+            <td>Screening Depression und Angst (PHQ-4) </td>
+            <td>No</td>
+            <td>[{&#x27;ItemGroupOID&#x27;: &#x27;IG.SCR_PSM_17&#x27;, &#x27;OrderNumber&#x27;: None, &#x27;Mandatory&#x27;: &#x27;No&#x27;, &#x27;CollectionExceptionConditionOID&#x27;: None}]</td>
+        </tr>
+        <tr>
+            <td>3</td>
+            <td>F.SCR_PSM_18</td>
+            <td>Krankheitsbelastung</td>
+            <td>No</td>
+            <td>[{&#x27;ItemGroupOID&#x27;: &#x27;IG.SCR_PSM_18&#x27;, &#x27;OrderNumber&#x27;: None, &#x27;Mandatory&#x27;: &#x27;No&#x27;, &#x27;CollectionExceptionConditionOID&#x27;: None}]</td>
+        </tr>
+        <tr>
+            <td>4</td>
+            <td>F.SCR_PSM_19</td>
+            <td>Screening Schmerzen</td>
+            <td>No</td>
+            <td>[{&#x27;ItemGroupOID&#x27;: &#x27;IG.SCR_PSM_19&#x27;, &#x27;OrderNumber&#x27;: None, &#x27;Mandatory&#x27;: &#x27;No&#x27;, &#x27;CollectionExceptionConditionOID&#x27;: None}]</td>
+        </tr>
+        <tr>
+            <td>5</td>
+            <td>F.SCR_PSM_20</td>
+            <td>Screening Müdigkeit</td>
+            <td>No</td>
+            <td>[{&#x27;ItemGroupOID&#x27;: &#x27;IG.SCR_PSM_20&#x27;, &#x27;OrderNumber&#x27;: None, &#x27;Mandatory&#x27;: &#x27;No&#x27;, &#x27;CollectionExceptionConditionOID&#x27;: None}]</td>
+        </tr>
+        <tr>
+            <td>6</td>
+            <td>F.SCR_PSM_21</td>
+            <td>Screening Gewichtsverlust</td>
+            <td>No</td>
+            <td>[{&#x27;ItemGroupOID&#x27;: &#x27;IG.SCR_PSM_21&#x27;, &#x27;OrderNumber&#x27;: None, &#x27;Mandatory&#x27;: &#x27;No&#x27;, &#x27;CollectionExceptionConditionOID&#x27;: None}]</td>
+        </tr>
+        <tr>
+            <td>7</td>
+            <td>F.SCR_PSM_22</td>
+            <td>Screening Rauchen</td>
+            <td>No</td>
+            <td>[{&#x27;ItemGroupOID&#x27;: &#x27;IG.SCR_PSM_22&#x27;, &#x27;OrderNumber&#x27;: None, &#x27;Mandatory&#x27;: &#x27;No&#x27;, &#x27;CollectionExceptionConditionOID&#x27;: None}]</td>
+        </tr>
+        <tr>
+            <td>8</td>
+            <td>F.SCR_PSM_23</td>
+            <td>Alkohol-Screening</td>
+            <td>No</td>
+            <td>[{&#x27;ItemGroupOID&#x27;: &#x27;IG.SCR_PSM_23&#x27;, &#x27;OrderNumber&#x27;: None, &#x27;Mandatory&#x27;: &#x27;No&#x27;, &#x27;CollectionExceptionConditionOID&#x27;: None}]</td>
+        </tr>
+        <tr>
+            <td>9</td>
+            <td>F.SCR_PSM_24</td>
+            <td>Frailty Screening</td>
+            <td>No</td>
+            <td>[{&#x27;ItemGroupOID&#x27;: &#x27;IG.SCR_PSM_24&#x27;, &#x27;OrderNumber&#x27;: None, &#x27;Mandatory&#x27;: &#x27;No&#x27;, &#x27;CollectionExceptionConditionOID&#x27;: &#x27;C.SCR_PSM_26&#x27;}]</td>
+        </tr>
+        <tr>
+            <td>10</td>
+            <td>F.SCR_PSM_25</td>
+            <td>Kognitionsscreening</td>
+            <td>No</td>
+            <td>[{&#x27;ItemGroupOID&#x27;: &#x27;IG.SCR_PSM_25&#x27;, &#x27;OrderNumber&#x27;: None, &#x27;Mandatory&#x27;: &#x27;No&#x27;, &#x27;CollectionExceptionConditionOID&#x27;: None}]</td>
+        </tr>
+        <tr>
+            <td>11</td>
+            <td>F.SCR_PSM_26</td>
+            <td>Polypharmazie</td>
+            <td>No</td>
+            <td>[{&#x27;ItemGroupOID&#x27;: &#x27;IG.SCR_PSM_26&#x27;, &#x27;OrderNumber&#x27;: None, &#x27;Mandatory&#x27;: &#x27;No&#x27;, &#x27;CollectionExceptionConditionOID&#x27;: None}]</td>
+        </tr>
+        <tr>
+            <td>12</td>
+            <td>F.SCR_PSM_27</td>
+            <td>Sozialdienstliche Fragestellungen</td>
+            <td>No</td>
+            <td>[{&#x27;ItemGroupOID&#x27;: &#x27;IG.SCR_PSM_34&#x27;, &#x27;OrderNumber&#x27;: None, &#x27;Mandatory&#x27;: &#x27;No&#x27;, &#x27;CollectionExceptionConditionOID&#x27;: None}]</td>
+        </tr>
+        <tr>
+            <td>13</td>
+            <td>F.SCR_PSM_29</td>
+            <td>Screening Psychosomatisches Konsil</td>
+            <td>No</td>
+            <td>[{&#x27;ItemGroupOID&#x27;: &#x27;IG.SCR_PSM_35&#x27;, &#x27;OrderNumber&#x27;: None, &#x27;Mandatory&#x27;: &#x27;No&#x27;, &#x27;CollectionExceptionConditionOID&#x27;: &#x27;C.SCR_PSM_25&#x27;}, {&#x27;ItemGroupOID&#x27;: &#x27;IG.SCR_PSM_31&#x27;, &#x27;OrderNumber&#x27;: None, &#x27;Mandatory&#x27;: &#x27;No&#x27;, &#x27;CollectionExceptionConditionOID&#x27;: None}, {&#x27;ItemGroupOID&#x27;: &#x27;IG.SCR_PSM_29&#x27;, &#x27;OrderNumber&#x27;: None, &#x27;Mandatory&#x27;: &#x27;No&#x27;, &#x27;CollectionExceptionConditionOID&#x27;: None}, {&#x27;ItemGroupOID&#x27;: &#x27;IG.SCR_PSM_32&#x27;, &#x27;OrderNumber&#x27;: None, &#x27;Mandatory&#x27;: &#x27;No&#x27;, &#x27;CollectionExceptionConditionOID&#x27;: &#x27;C.SCR_PSM_28&#x27;}, {&#x27;ItemGroupOID&#x27;: &#x27;IG.SCR_PSM_33&#x27;, &#x27;OrderNumber&#x27;: None, &#x27;Mandatory&#x27;: &#x27;No&#x27;, &#x27;CollectionExceptionConditionOID&#x27;: None}]</td>
+        </tr>
+        <tr>
+            <td>14</td>
+            <td>F.SCR_PSM_30</td>
+            <td>Screening Sozialdienst</td>
+            <td>No</td>
+            <td>[{&#x27;ItemGroupOID&#x27;: &#x27;IG.SCR_PSM_36&#x27;, &#x27;OrderNumber&#x27;: None, &#x27;Mandatory&#x27;: &#x27;No&#x27;, &#x27;CollectionExceptionConditionOID&#x27;: &#x27;C.SCR_PSM_25&#x27;}, {&#x27;ItemGroupOID&#x27;: &#x27;IG.SCR_PSM_27&#x27;, &#x27;OrderNumber&#x27;: None, &#x27;Mandatory&#x27;: &#x27;No&#x27;, &#x27;CollectionExceptionConditionOID&#x27;: None}, {&#x27;ItemGroupOID&#x27;: &#x27;IG.SCR_PSM_30&#x27;, &#x27;OrderNumber&#x27;: None, &#x27;Mandatory&#x27;: &#x27;No&#x27;, &#x27;CollectionExceptionConditionOID&#x27;: None}, {&#x27;ItemGroupOID&#x27;: &#x27;IG.SCR_PSM_28&#x27;, &#x27;OrderNumber&#x27;: None, &#x27;Mandatory&#x27;: &#x27;No&#x27;, &#x27;CollectionExceptionConditionOID&#x27;: None}]</td>
+        </tr>
+    </tbody>
+</table>
+
+                <h1 class="table-title">Item Group Definitions (Itemgruppen)</h1>
+                <table>
+    <thead>
+        <tr>
+            <th></th>
+            <th>OID</th>
+            <th>Name</th>
+            <th>Repeating</th>
+            <th>SASDatasetName</th>
+            <th>Comment</th>
+            <th>Description</th>
+            <th>FormsOID</th>
+            <th>ItemRefs</th>
+            <th>Aliases</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td>1</td>
+            <td>IG.SCR_PSM_16</td>
+            <td>Soziodemographische Daten</td>
+            <td>No</td>
+            <td>None</td>
+            <td>None</td>
+            <td>Soziodemographische Daten</td>
+            <td>F.SCR_PSM_16</td>
+            <td>[{&#x27;OrderNumber&#x27;: None, &#x27;Mandatory&#x27;: &#x27;No&#x27;, &#x27;ItemOID&#x27;: &#x27;I.SCR_PSM_50&#x27;, &#x27;MethodOID&#x27;: None, &#x27;CollectionExceptionConditionOID&#x27;: None}, {&#x27;OrderNumber&#x27;: None, &#x27;Mandatory&#x27;: &#x27;No&#x27;, &#x27;ItemOID&#x27;: &#x27;I.SCR_PSM_51&#x27;, &#x27;MethodOID&#x27;: None, &#x27;CollectionExceptionConditionOID&#x27;: None}, {&#x27;OrderNumber&#x27;: None, &#x27;Mandatory&#x27;: &#x27;No&#x27;, &#x27;ItemOID&#x27;: &#x27;I.SCR_PSM_52&#x27;, &#x27;MethodOID&#x27;: None, &#x27;CollectionExceptionConditionOID&#x27;: None}, {&#x27;OrderNumber&#x27;: None, &#x27;Mandatory&#x27;: &#x27;No&#x27;, &#x27;ItemOID&#x27;: &#x27;I.SCR_PSM_53&#x27;, &#x27;MethodOID&#x27;: None, &#x27;CollectionExceptionConditionOID&#x27;: None}, {&#x27;OrderNumber&#x27;: None, &#x27;Mandatory&#x27;: &#x27;No&#x27;, &#x27;ItemOID&#x27;: &#x27;I.SCR_PSM_54&#x27;, &#x27;MethodOID&#x27;: None, &#x27;CollectionExceptionConditionOID&#x27;: None}, {&#x27;OrderNumber&#x27;: None, &#x27;Mandatory&#x27;: &#x27;No&#x27;, &#x27;ItemOID&#x27;: &#x27;I.SCR_PSM_55&#x27;, &#x27;MethodOID&#x27;: None, &#x27;CollectionExceptionConditionOID&#x27;: None}, {&#x27;OrderNumber&#x27;: None, &#x27;Mandatory&#x27;: &#x27;No&#x27;, &#x27;ItemOID&#x27;: &#x27;I.SCR_PSM_56&#x27;, &#x27;MethodOID&#x27;: None, &#x27;CollectionExceptionConditionOID&#x27;: None}, {&#x27;OrderNumber&#x27;: None, &#x27;Mandatory&#x27;: &#x27;No&#x27;, &#x27;ItemOID&#x27;: &#x27;I.SCR_PSM_57&#x27;, &#x27;MethodOID&#x27;: None, &#x27;CollectionExceptionConditionOID&#x27;: None}]</td>
+            <td>[]</td>
+        </tr>
+        <tr>
+            <td>2</td>
+            <td>IG.SCR_PSM_17</td>
+            <td>Wie oft fühlten Sie sich im Verlauf der letzten 2 Wochen durch die folgenden Beschwerden beeinträchtigt?</td>
+            <td>No</td>
+            <td>None</td>
+            <td>None</td>
+            <td>Wie oft fühlten Sie sich im Verlauf der letzten 2 Wochen durch die folgenden Beschwerden beeinträchtigt?</td>
+            <td>F.SCR_PSM_17</td>
+            <td>[{&#x27;OrderNumber&#x27;: None, &#x27;Mandatory&#x27;: &#x27;Yes&#x27;, &#x27;ItemOID&#x27;: &#x27;I.SCR_PSM_58&#x27;, &#x27;MethodOID&#x27;: None, &#x27;CollectionExceptionConditionOID&#x27;: None}, {&#x27;OrderNumber&#x27;: None, &#x27;Mandatory&#x27;: &#x27;Yes&#x27;, &#x27;ItemOID&#x27;: &#x27;I.SCR_PSM_59&#x27;, &#x27;MethodOID&#x27;: None, &#x27;CollectionExceptionConditionOID&#x27;: None}, {&#x27;OrderNumber&#x27;: None, &#x27;Mandatory&#x27;: &#x27;No&#x27;, &#x27;ItemOID&#x27;: &#x27;I.SCR_PSM_60&#x27;, &#x27;MethodOID&#x27;: None, &#x27;CollectionExceptionConditionOID&#x27;: None}, {&#x27;OrderNumber&#x27;: None, &#x27;Mandatory&#x27;: &#x27;Yes&#x27;, &#x27;ItemOID&#x27;: &#x27;I.SCR_PSM_61&#x27;, &#x27;MethodOID&#x27;: None, &#x27;CollectionExceptionConditionOID&#x27;: None}]</td>
+            <td>[]</td>
+        </tr>
+        <tr>
+            <td>3</td>
+            <td>IG.SCR_PSM_18</td>
+            <td>Krankheitsbelastung</td>
+            <td>No</td>
+            <td>None</td>
+            <td>None</td>
+            <td>Krankheitsbelastung</td>
+            <td>F.SCR_PSM_18</td>
+            <td>[{&#x27;OrderNumber&#x27;: None, &#x27;Mandatory&#x27;: &#x27;Yes&#x27;, &#x27;ItemOID&#x27;: &#x27;I.SCR_PSM_62&#x27;, &#x27;MethodOID&#x27;: None, &#x27;CollectionExceptionConditionOID&#x27;: None}]</td>
+            <td>[]</td>
+        </tr>
+        <tr>
+            <td>4</td>
+            <td>IG.SCR_PSM_19</td>
+            <td>Screening Schmerzen</td>
+            <td>No</td>
+            <td>None</td>
+            <td>None</td>
+            <td>Screening Schmerzen</td>
+            <td>F.SCR_PSM_19</td>
+            <td>[{&#x27;OrderNumber&#x27;: None, &#x27;Mandatory&#x27;: &#x27;Yes&#x27;, &#x27;ItemOID&#x27;: &#x27;I.SCR_PSM_63&#x27;, &#x27;MethodOID&#x27;: None, &#x27;CollectionExceptionConditionOID&#x27;: None}]</td>
+            <td>[]</td>
+        </tr>
+        <tr>
+            <td>5</td>
+            <td>IG.SCR_PSM_20</td>
+            <td>Screening Müdigkeit</td>
+            <td>No</td>
+            <td>None</td>
+            <td>None</td>
+            <td>Screening Müdigkeit</td>
+            <td>F.SCR_PSM_20</td>
+            <td>[{&#x27;OrderNumber&#x27;: None, &#x27;Mandatory&#x27;: &#x27;Yes&#x27;, &#x27;ItemOID&#x27;: &#x27;I.SCR_PSM_64&#x27;, &#x27;MethodOID&#x27;: None, &#x27;CollectionExceptionConditionOID&#x27;: None}]</td>
+            <td>[]</td>
+        </tr>
+        <tr>
+            <td>6</td>
+            <td>IG.SCR_PSM_21</td>
+            <td>Screening Gewichtsverlust</td>
+            <td>No</td>
+            <td>None</td>
+            <td>None</td>
+            <td>Screening Gewichtsverlust</td>
+            <td>F.SCR_PSM_21</td>
+            <td>[{&#x27;OrderNumber&#x27;: None, &#x27;Mandatory&#x27;: &#x27;Yes&#x27;, &#x27;ItemOID&#x27;: &#x27;I.SCR_PSM_65&#x27;, &#x27;MethodOID&#x27;: None, &#x27;CollectionExceptionConditionOID&#x27;: None}]</td>
+            <td>[]</td>
+        </tr>
+        <tr>
+            <td>7</td>
+            <td>IG.SCR_PSM_22</td>
+            <td>Screening Rauchen</td>
+            <td>No</td>
+            <td>None</td>
+            <td>None</td>
+            <td>Screening Rauchen</td>
+            <td>F.SCR_PSM_22</td>
+            <td>[{&#x27;OrderNumber&#x27;: None, &#x27;Mandatory&#x27;: &#x27;Yes&#x27;, &#x27;ItemOID&#x27;: &#x27;I.SCR_PSM_66&#x27;, &#x27;MethodOID&#x27;: None, &#x27;CollectionExceptionConditionOID&#x27;: None}, {&#x27;OrderNumber&#x27;: None, &#x27;Mandatory&#x27;: &#x27;No&#x27;, &#x27;ItemOID&#x27;: &#x27;I.SCR_PSM_67&#x27;, &#x27;MethodOID&#x27;: None, &#x27;CollectionExceptionConditionOID&#x27;: &#x27;CD.SCR_PSM_1&#x27;}]</td>
+            <td>[]</td>
+        </tr>
+        <tr>
+            <td>8</td>
+            <td>IG.SCR_PSM_23</td>
+            <td>Alkohol-Screening AUDIT-C</td>
+            <td>No</td>
+            <td>None</td>
+            <td>None</td>
+            <td>Alkohol-Screening AUDIT-C</td>
+            <td>F.SCR_PSM_23</td>
+            <td>[{&#x27;OrderNumber&#x27;: None, &#x27;Mandatory&#x27;: &#x27;Yes&#x27;, &#x27;ItemOID&#x27;: &#x27;I.SCR_PSM_68&#x27;, &#x27;MethodOID&#x27;: None, &#x27;CollectionExceptionConditionOID&#x27;: None}, {&#x27;OrderNumber&#x27;: None, &#x27;Mandatory&#x27;: &#x27;No&#x27;, &#x27;ItemOID&#x27;: &#x27;I.SCR_PSM_69&#x27;, &#x27;MethodOID&#x27;: None, &#x27;CollectionExceptionConditionOID&#x27;: &#x27;CD.SCR_PSM_2&#x27;}, {&#x27;OrderNumber&#x27;: None, &#x27;Mandatory&#x27;: &#x27;No&#x27;, &#x27;ItemOID&#x27;: &#x27;I.SCR_PSM_70&#x27;, &#x27;MethodOID&#x27;: None, &#x27;CollectionExceptionConditionOID&#x27;: &#x27;CD.SCR_PSM_3&#x27;}]</td>
+            <td>[]</td>
+        </tr>
+        <tr>
+            <td>9</td>
+            <td>IG.SCR_PSM_24</td>
+            <td>Clinical Frailty Scale bei Patientinnen über 70 Jahre</td>
+            <td>No</td>
+            <td>None</td>
+            <td>None</td>
+            <td>Clinical Frailty Scale bei Patientinnen über 70 Jahre</td>
+            <td>F.SCR_PSM_24</td>
+            <td>[{&#x27;OrderNumber&#x27;: None, &#x27;Mandatory&#x27;: &#x27;No&#x27;, &#x27;ItemOID&#x27;: &#x27;I.SCR_PSM_71&#x27;, &#x27;MethodOID&#x27;: None, &#x27;CollectionExceptionConditionOID&#x27;: None}]</td>
+            <td>[]</td>
+        </tr>
+        <tr>
+            <td>10</td>
+            <td>IG.SCR_PSM_25</td>
+            <td>Six Item Screener - Screening Kognition</td>
+            <td>No</td>
+            <td>None</td>
+            <td>None</td>
+            <td>Six Item Screener - Screening Kognition</td>
+            <td>F.SCR_PSM_25</td>
+            <td>[{&#x27;OrderNumber&#x27;: None, &#x27;Mandatory&#x27;: &#x27;No&#x27;, &#x27;ItemOID&#x27;: &#x27;I.SCR_PSM_72&#x27;, &#x27;MethodOID&#x27;: None, &#x27;CollectionExceptionConditionOID&#x27;: None}, {&#x27;OrderNumber&#x27;: None, &#x27;Mandatory&#x27;: &#x27;No&#x27;, &#x27;ItemOID&#x27;: &#x27;I.SCR_PSM_73&#x27;, &#x27;MethodOID&#x27;: None, &#x27;CollectionExceptionConditionOID&#x27;: None}, {&#x27;OrderNumber&#x27;: None, &#x27;Mandatory&#x27;: &#x27;No&#x27;, &#x27;ItemOID&#x27;: &#x27;I.SCR_PSM_74&#x27;, &#x27;MethodOID&#x27;: None, &#x27;CollectionExceptionConditionOID&#x27;: None}, {&#x27;OrderNumber&#x27;: None, &#x27;Mandatory&#x27;: &#x27;No&#x27;, &#x27;ItemOID&#x27;: &#x27;I.SCR_PSM_75&#x27;, &#x27;MethodOID&#x27;: None, &#x27;CollectionExceptionConditionOID&#x27;: None}, {&#x27;OrderNumber&#x27;: None, &#x27;Mandatory&#x27;: &#x27;No&#x27;, &#x27;ItemOID&#x27;: &#x27;I.SCR_PSM_76&#x27;, &#x27;MethodOID&#x27;: None, &#x27;CollectionExceptionConditionOID&#x27;: None}, {&#x27;OrderNumber&#x27;: None, &#x27;Mandatory&#x27;: &#x27;No&#x27;, &#x27;ItemOID&#x27;: &#x27;I.SCR_PSM_77&#x27;, &#x27;MethodOID&#x27;: None, &#x27;CollectionExceptionConditionOID&#x27;: None}, {&#x27;OrderNumber&#x27;: None, &#x27;Mandatory&#x27;: &#x27;No&#x27;, &#x27;ItemOID&#x27;: &#x27;I.SCR_PSM_78&#x27;, &#x27;MethodOID&#x27;: None, &#x27;CollectionExceptionConditionOID&#x27;: None}]</td>
+            <td>[]</td>
+        </tr>
+        <tr>
+            <td>11</td>
+            <td>IG.SCR_PSM_26</td>
+            <td>Polypharmazie</td>
+            <td>No</td>
+            <td>None</td>
+            <td>None</td>
+            <td>Polypharmazie</td>
+            <td>F.SCR_PSM_26</td>
+            <td>[{&#x27;OrderNumber&#x27;: None, &#x27;Mandatory&#x27;: &#x27;Yes&#x27;, &#x27;ItemOID&#x27;: &#x27;I.SCR_PSM_79&#x27;, &#x27;MethodOID&#x27;: None, &#x27;CollectionExceptionConditionOID&#x27;: None}]</td>
+            <td>[]</td>
+        </tr>
+        <tr>
+            <td>12</td>
+            <td>IG.SCR_PSM_34</td>
+            <td>Bedarf einer sozialdienstlichen Vorstellung</td>
+            <td>No</td>
+            <td>None</td>
+            <td>None</td>
+            <td>Aufgelistet finden Sie mögliche Gründe für eine sozialdienstliche Vorstellung:</td>
+            <td>F.SCR_PSM_27</td>
+            <td>[{&#x27;OrderNumber&#x27;: None, &#x27;Mandatory&#x27;: &#x27;Yes&#x27;, &#x27;ItemOID&#x27;: &#x27;I.SCR_PSM_80&#x27;, &#x27;MethodOID&#x27;: None, &#x27;CollectionExceptionConditionOID&#x27;: None}, {&#x27;OrderNumber&#x27;: None, &#x27;Mandatory&#x27;: &#x27;Yes&#x27;, &#x27;ItemOID&#x27;: &#x27;I.SCR_PSM_81&#x27;, &#x27;MethodOID&#x27;: None, &#x27;CollectionExceptionConditionOID&#x27;: None}, {&#x27;OrderNumber&#x27;: None, &#x27;Mandatory&#x27;: &#x27;Yes&#x27;, &#x27;ItemOID&#x27;: &#x27;I.SCR_PSM_82&#x27;, &#x27;MethodOID&#x27;: None, &#x27;CollectionExceptionConditionOID&#x27;: None}, {&#x27;OrderNumber&#x27;: None, &#x27;Mandatory&#x27;: &#x27;Yes&#x27;, &#x27;ItemOID&#x27;: &#x27;I.SCR_PSM_83&#x27;, &#x27;MethodOID&#x27;: None, &#x27;CollectionExceptionConditionOID&#x27;: None}, {&#x27;OrderNumber&#x27;: None, &#x27;Mandatory&#x27;: &#x27;Yes&#x27;, &#x27;ItemOID&#x27;: &#x27;I.SCR_PSM_84&#x27;, &#x27;MethodOID&#x27;: None, &#x27;CollectionExceptionConditionOID&#x27;: None}, {&#x27;OrderNumber&#x27;: None, &#x27;Mandatory&#x27;: &#x27;Yes&#x27;, &#x27;ItemOID&#x27;: &#x27;I.SCR_PSM_102&#x27;, &#x27;MethodOID&#x27;: None, &#x27;CollectionExceptionConditionOID&#x27;: None}, {&#x27;OrderNumber&#x27;: None, &#x27;Mandatory&#x27;: &#x27;No&#x27;, &#x27;ItemOID&#x27;: &#x27;I.SCR_PSM_93&#x27;, &#x27;MethodOID&#x27;: None, &#x27;CollectionExceptionConditionOID&#x27;: &#x27;C.SCR_PSM_29&#x27;}, {&#x27;OrderNumber&#x27;: None, &#x27;Mandatory&#x27;: &#x27;Yes&#x27;, &#x27;ItemOID&#x27;: &#x27;I.SCR_PSM_103&#x27;, &#x27;MethodOID&#x27;: None, &#x27;CollectionExceptionConditionOID&#x27;: None}]</td>
+            <td>[]</td>
+        </tr>
+        <tr>
+            <td>13</td>
+            <td>IG.SCR_PSM_35</td>
+            <td>invis</td>
+            <td>No</td>
+            <td>None</td>
+            <td>None</td>
+            <td>invis</td>
+            <td>F.SCR_PSM_29</td>
+            <td>[{&#x27;OrderNumber&#x27;: None, &#x27;Mandatory&#x27;: &#x27;No&#x27;, &#x27;ItemOID&#x27;: &#x27;I.SCR_PSM_95&#x27;, &#x27;MethodOID&#x27;: &#x27;M.SCR_PSM_40&#x27;, &#x27;CollectionExceptionConditionOID&#x27;: None}, {&#x27;OrderNumber&#x27;: None, &#x27;Mandatory&#x27;: &#x27;No&#x27;, &#x27;ItemOID&#x27;: &#x27;I.SCR_PSM_96&#x27;, &#x27;MethodOID&#x27;: &#x27;M.SCR_PSM_41&#x27;, &#x27;CollectionExceptionConditionOID&#x27;: None}, {&#x27;OrderNumber&#x27;: None, &#x27;Mandatory&#x27;: &#x27;No&#x27;, &#x27;ItemOID&#x27;: &#x27;I.SCR_PSM_97&#x27;, &#x27;MethodOID&#x27;: &#x27;M.SCR_PSM_42&#x27;, &#x27;CollectionExceptionConditionOID&#x27;: None}, {&#x27;OrderNumber&#x27;: None, &#x27;Mandatory&#x27;: &#x27;No&#x27;, &#x27;ItemOID&#x27;: &#x27;I.SCR_PSM_112&#x27;, &#x27;MethodOID&#x27;: &#x27;M.SCR_PSM_43&#x27;, &#x27;CollectionExceptionConditionOID&#x27;: None}, {&#x27;OrderNumber&#x27;: None, &#x27;Mandatory&#x27;: &#x27;No&#x27;, &#x27;ItemOID&#x27;: &#x27;I.SCR_PSM_113&#x27;, &#x27;MethodOID&#x27;: &#x27;M.SCR_PSM_47&#x27;, &#x27;CollectionExceptionConditionOID&#x27;: None}, {&#x27;OrderNumber&#x27;: None, &#x27;Mandatory&#x27;: &#x27;No&#x27;, &#x27;ItemOID&#x27;: &#x27;I.SCR_PSM_114&#x27;, &#x27;MethodOID&#x27;: &#x27;M.SCR_PSM_44&#x27;, &#x27;CollectionExceptionConditionOID&#x27;: &#x27;C.SCR_PSM_26&#x27;}, {&#x27;OrderNumber&#x27;: None, &#x27;Mandatory&#x27;: &#x27;No&#x27;, &#x27;ItemOID&#x27;: &#x27;I.SCR_PSM_115&#x27;, &#x27;MethodOID&#x27;: &#x27;M.SCR_PSM_45&#x27;, &#x27;CollectionExceptionConditionOID&#x27;: &#x27;C.SCR_PSM_26&#x27;}, {&#x27;OrderNumber&#x27;: None, &#x27;Mandatory&#x27;: &#x27;No&#x27;, &#x27;ItemOID&#x27;: &#x27;I.SCR_PSM_90&#x27;, &#x27;MethodOID&#x27;: &#x27;M.SCR_PSM_39&#x27;, &#x27;CollectionExceptionConditionOID&#x27;: None}, {&#x27;OrderNumber&#x27;: None, &#x27;Mandatory&#x27;: &#x27;No&#x27;, &#x27;ItemOID&#x27;: &#x27;I.SCR_PSM_1&#x27;, &#x27;MethodOID&#x27;: &#x27;M.SCR_PSM_51&#x27;, &#x27;CollectionExceptionConditionOID&#x27;: None}]</td>
+            <td>[{&#x27;Context&#x27;: &#x27;openedc-settings&#x27;, &#x27;Name&#x27;: &#x27;{&quot;OpenEDC&quot;:{},&quot;PDF Plugin&quot;:{&quot;exclude-from-pdf-setting&quot;:true}}&#x27;}]</td>
+        </tr>
+        <tr>
+            <td>14</td>
+            <td>IG.SCR_PSM_31</td>
+            <td>Screening Psychosomatisches Konsil:</td>
+            <td>No</td>
+            <td>None</td>
+            <td>None</td>
+            <td>Screening Psychosomatisches Konsil:</td>
+            <td>F.SCR_PSM_29</td>
+            <td>[{&#x27;OrderNumber&#x27;: None, &#x27;Mandatory&#x27;: &#x27;No&#x27;, &#x27;ItemOID&#x27;: &#x27;I.SCR_PSM_99&#x27;, &#x27;MethodOID&#x27;: &#x27;M.SCR_PSM_25&#x27;, &#x27;CollectionExceptionConditionOID&#x27;: None}]</td>
+            <td>[]</td>
+        </tr>
+        <tr>
+            <td>15</td>
+            <td>IG.SCR_PSM_29</td>
+            <td>Bedarf eines Psychosomatischen Konsils</td>
+            <td>No</td>
+            <td>None</td>
+            <td>None</td>
+            <td>Wegen nachfolgender Aspekte ist die Anmeldung eines psychosomatischen Konsils sinnvoll:</td>
+            <td>F.SCR_PSM_29</td>
+            <td>[{&#x27;OrderNumber&#x27;: None, &#x27;Mandatory&#x27;: &#x27;No&#x27;, &#x27;ItemOID&#x27;: &#x27;I.SCR_PSM_85&#x27;, &#x27;MethodOID&#x27;: &#x27;M.SCR_PSM_16&#x27;, &#x27;CollectionExceptionConditionOID&#x27;: None}, {&#x27;OrderNumber&#x27;: None, &#x27;Mandatory&#x27;: &#x27;No&#x27;, &#x27;ItemOID&#x27;: &#x27;I.SCR_PSM_86&#x27;, &#x27;MethodOID&#x27;: &#x27;M.SCR_PSM_17&#x27;, &#x27;CollectionExceptionConditionOID&#x27;: None}, {&#x27;OrderNumber&#x27;: None, &#x27;Mandatory&#x27;: &#x27;No&#x27;, &#x27;ItemOID&#x27;: &#x27;I.SCR_PSM_87&#x27;, &#x27;MethodOID&#x27;: &#x27;M.SCR_PSM_18&#x27;, &#x27;CollectionExceptionConditionOID&#x27;: None}, {&#x27;OrderNumber&#x27;: None, &#x27;Mandatory&#x27;: &#x27;No&#x27;, &#x27;ItemOID&#x27;: &#x27;I.SCR_PSM_88&#x27;, &#x27;MethodOID&#x27;: &#x27;M.SCR_PSM_19&#x27;, &#x27;CollectionExceptionConditionOID&#x27;: None}, {&#x27;OrderNumber&#x27;: None, &#x27;Mandatory&#x27;: &#x27;No&#x27;, &#x27;ItemOID&#x27;: &#x27;I.SCR_PSM_89&#x27;, &#x27;MethodOID&#x27;: &#x27;M.SCR_PSM_20&#x27;, &#x27;CollectionExceptionConditionOID&#x27;: None}, {&#x27;OrderNumber&#x27;: None, &#x27;Mandatory&#x27;: &#x27;No&#x27;, &#x27;ItemOID&#x27;: &#x27;I.SCR_PSM_91&#x27;, &#x27;MethodOID&#x27;: &#x27;M.SCR_PSM_22&#x27;, &#x27;CollectionExceptionConditionOID&#x27;: &#x27;C.SCR_PSM_26&#x27;}, {&#x27;OrderNumber&#x27;: None, &#x27;Mandatory&#x27;: &#x27;No&#x27;, &#x27;ItemOID&#x27;: &#x27;I.SCR_PSM_92&#x27;, &#x27;MethodOID&#x27;: &#x27;M.SCR_PSM_23&#x27;, &#x27;CollectionExceptionConditionOID&#x27;: &#x27;C.SCR_PSM_26&#x27;}]</td>
+            <td>[]</td>
+        </tr>
+        <tr>
+            <td>16</td>
+            <td>IG.SCR_PSM_32</td>
+            <td>Zustimmung Patientin/Patient:</td>
+            <td>No</td>
+            <td>None</td>
+            <td>None</td>
+            <td>Zustimmung Patientin/Patient:</td>
+            <td>F.SCR_PSM_29</td>
+            <td>[{&#x27;OrderNumber&#x27;: None, &#x27;Mandatory&#x27;: &#x27;No&#x27;, &#x27;ItemOID&#x27;: &#x27;I.SCR_PSM_100&#x27;, &#x27;MethodOID&#x27;: None, &#x27;CollectionExceptionConditionOID&#x27;: &#x27;C.SCR_PSM_16&#x27;}]</td>
+            <td>[]</td>
+        </tr>
+        <tr>
+            <td>17</td>
+            <td>IG.SCR_PSM_33</td>
+            <td>Anmeldung Psychosomatisches Konsil</td>
+            <td>No</td>
+            <td>None</td>
+            <td>None</td>
+            <td>Anmeldung Psychosomatisches Konsil:</td>
+            <td>F.SCR_PSM_29</td>
+            <td>[{&#x27;OrderNumber&#x27;: None, &#x27;Mandatory&#x27;: &#x27;No&#x27;, &#x27;ItemOID&#x27;: &#x27;I.SCR_PSM_101&#x27;, &#x27;MethodOID&#x27;: &#x27;M.SCR_PSM_28&#x27;, &#x27;CollectionExceptionConditionOID&#x27;: None}]</td>
+            <td>[]</td>
+        </tr>
+        <tr>
+            <td>18</td>
+            <td>IG.SCR_PSM_36</td>
+            <td>invis</td>
+            <td>No</td>
+            <td>None</td>
+            <td>None</td>
+            <td>invis</td>
+            <td>F.SCR_PSM_30</td>
+            <td>[{&#x27;OrderNumber&#x27;: None, &#x27;Mandatory&#x27;: &#x27;No&#x27;, &#x27;ItemOID&#x27;: &#x27;I.SCR_PSM_119&#x27;, &#x27;MethodOID&#x27;: &#x27;M.SCR_PSM_50&#x27;, &#x27;CollectionExceptionConditionOID&#x27;: None}, {&#x27;OrderNumber&#x27;: None, &#x27;Mandatory&#x27;: &#x27;No&#x27;, &#x27;ItemOID&#x27;: &#x27;I.SCR_PSM_117&#x27;, &#x27;MethodOID&#x27;: &#x27;M.SCR_PSM_37&#x27;, &#x27;CollectionExceptionConditionOID&#x27;: None}, {&#x27;OrderNumber&#x27;: None, &#x27;Mandatory&#x27;: &#x27;No&#x27;, &#x27;ItemOID&#x27;: &#x27;I.SCR_PSM_2&#x27;, &#x27;MethodOID&#x27;: &#x27;M.SCR_PSM_52&#x27;, &#x27;CollectionExceptionConditionOID&#x27;: None}]</td>
+            <td>[{&#x27;Context&#x27;: &#x27;openedc-settings&#x27;, &#x27;Name&#x27;: &#x27;{&quot;OpenEDC&quot;:{},&quot;PDF Plugin&quot;:{&quot;exclude-from-pdf-setting&quot;:true}}&#x27;}]</td>
+        </tr>
+        <tr>
+            <td>19</td>
+            <td>IG.SCR_PSM_27</td>
+            <td>Screening Sozialdienst:</td>
+            <td>No</td>
+            <td>None</td>
+            <td>None</td>
+            <td>Screening Sozialdienst:</td>
+            <td>F.SCR_PSM_30</td>
+            <td>[{&#x27;OrderNumber&#x27;: None, &#x27;Mandatory&#x27;: &#x27;No&#x27;, &#x27;ItemOID&#x27;: &#x27;I.SCR_PSM_104&#x27;, &#x27;MethodOID&#x27;: &#x27;M.SCR_PSM_48&#x27;, &#x27;CollectionExceptionConditionOID&#x27;: None}]</td>
+            <td>[]</td>
+        </tr>
+        <tr>
+            <td>20</td>
+            <td>IG.SCR_PSM_30</td>
+            <td>Kontaktaufnahme Sozialdienst</td>
+            <td>No</td>
+            <td>None</td>
+            <td>None</td>
+            <td>Wegen nachfolgender Aspekte ist eine Kontaktaufnahme mit dem Sozialdienst sinnvoll:</td>
+            <td>F.SCR_PSM_30</td>
+            <td>[{&#x27;OrderNumber&#x27;: None, &#x27;Mandatory&#x27;: &#x27;No&#x27;, &#x27;ItemOID&#x27;: &#x27;I.SCR_PSM_94&#x27;, &#x27;MethodOID&#x27;: &#x27;M.SCR_PSM_38&#x27;, &#x27;CollectionExceptionConditionOID&#x27;: None}, {&#x27;OrderNumber&#x27;: None, &#x27;Mandatory&#x27;: &#x27;Yes&#x27;, &#x27;ItemOID&#x27;: &#x27;I.SCR_PSM_98&#x27;, &#x27;MethodOID&#x27;: &#x27;M.SCR_PSM_29&#x27;, &#x27;CollectionExceptionConditionOID&#x27;: None}, {&#x27;OrderNumber&#x27;: None, &#x27;Mandatory&#x27;: &#x27;No&#x27;, &#x27;ItemOID&#x27;: &#x27;I.SCR_PSM_105&#x27;, &#x27;MethodOID&#x27;: &#x27;M.SCR_PSM_30&#x27;, &#x27;CollectionExceptionConditionOID&#x27;: None}, {&#x27;OrderNumber&#x27;: None, &#x27;Mandatory&#x27;: &#x27;No&#x27;, &#x27;ItemOID&#x27;: &#x27;I.SCR_PSM_106&#x27;, &#x27;MethodOID&#x27;: &#x27;M.SCR_PSM_31&#x27;, &#x27;CollectionExceptionConditionOID&#x27;: None}, {&#x27;OrderNumber&#x27;: None, &#x27;Mandatory&#x27;: &#x27;No&#x27;, &#x27;ItemOID&#x27;: &#x27;I.SCR_PSM_107&#x27;, &#x27;MethodOID&#x27;: &#x27;M.SCR_PSM_32&#x27;, &#x27;CollectionExceptionConditionOID&#x27;: None}, {&#x27;OrderNumber&#x27;: None, &#x27;Mandatory&#x27;: &#x27;No&#x27;, &#x27;ItemOID&#x27;: &#x27;I.SCR_PSM_108&#x27;, &#x27;MethodOID&#x27;: &#x27;M.SCR_PSM_33&#x27;, &#x27;CollectionExceptionConditionOID&#x27;: None}, {&#x27;OrderNumber&#x27;: None, &#x27;Mandatory&#x27;: &#x27;No&#x27;, &#x27;ItemOID&#x27;: &#x27;I.SCR_PSM_109&#x27;, &#x27;MethodOID&#x27;: &#x27;M.SCR_PSM_34&#x27;, &#x27;CollectionExceptionConditionOID&#x27;: None}, {&#x27;OrderNumber&#x27;: None, &#x27;Mandatory&#x27;: &#x27;No&#x27;, &#x27;ItemOID&#x27;: &#x27;I.SCR_PSM_110&#x27;, &#x27;MethodOID&#x27;: &#x27;M.SCR_PSM_35&#x27;, &#x27;CollectionExceptionConditionOID&#x27;: None}, {&#x27;OrderNumber&#x27;: None, &#x27;Mandatory&#x27;: &#x27;No&#x27;, &#x27;ItemOID&#x27;: &#x27;I.SCR_PSM_111&#x27;, &#x27;MethodOID&#x27;: &#x27;M.SCR_PSM_36&#x27;, &#x27;CollectionExceptionConditionOID&#x27;: None}]</td>
+            <td>[]</td>
+        </tr>
+        <tr>
+            <td>21</td>
+            <td>IG.SCR_PSM_28</td>
+            <td>Kontaktaufnahme mit dem Sozialdienst:</td>
+            <td>No</td>
+            <td>None</td>
+            <td>None</td>
+            <td>Kontaktaufnahme mit dem Sozialdienst:</td>
+            <td>F.SCR_PSM_30</td>
+            <td>[{&#x27;OrderNumber&#x27;: None, &#x27;Mandatory&#x27;: &#x27;No&#x27;, &#x27;ItemOID&#x27;: &#x27;I.SCR_PSM_118&#x27;, &#x27;MethodOID&#x27;: &#x27;M.SCR_PSM_49&#x27;, &#x27;CollectionExceptionConditionOID&#x27;: None}]</td>
+            <td>[]</td>
+        </tr>
+    </tbody>
+</table>
+
+                <h1 class="table-title">Item Definitions (Items/Fragen)</h1>
+                <table>
+    <thead>
+        <tr>
+            <th></th>
+            <th>OID</th>
+            <th>Name</th>
+            <th>DataType</th>
+            <th>Question</th>
+            <th>MeasurementUnitRef</th>
+            <th>RangeChecks</th>
+            <th>FormsOID</th>
+            <th>GroupOID</th>
+            <th>Mandatory</th>
+            <th>CodeListRef</th>
+            <th>MethodOID</th>
+            <th>ConditionOID</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td>1</td>
+            <td>I.SCR_PSM_50</td>
+            <td>Haushalt</td>
+            <td>text</td>
+            <td>Haushalt</td>
+            <td>-</td>
+            <td>-</td>
+            <td>F.SCR_PSM_16</td>
+            <td>IG.SCR_PSM_16</td>
+            <td>No</td>
+            <td>CL.SCR_PSM_25</td>
+            <td>None</td>
+            <td>None</td>
+        </tr>
+        <tr>
+            <td>2</td>
+            <td>I.SCR_PSM_51</td>
+            <td>Partner</td>
+            <td>boolean</td>
+            <td>Partner</td>
+            <td>-</td>
+            <td>-</td>
+            <td>F.SCR_PSM_16</td>
+            <td>IG.SCR_PSM_16</td>
+            <td>No</td>
+            <td>None</td>
+            <td>None</td>
+            <td>None</td>
+        </tr>
+        <tr>
+            <td>3</td>
+            <td>I.SCR_PSM_52</td>
+            <td>Kinder</td>
+            <td>boolean</td>
+            <td>Kinder</td>
+            <td>-</td>
+            <td>-</td>
+            <td>F.SCR_PSM_16</td>
+            <td>IG.SCR_PSM_16</td>
+            <td>No</td>
+            <td>None</td>
+            <td>None</td>
+            <td>None</td>
+        </tr>
+        <tr>
+            <td>4</td>
+            <td>I.SCR_PSM_53</td>
+            <td>Berufstätigkeit</td>
+            <td>boolean</td>
+            <td>Berufstätigkeit</td>
+            <td>-</td>
+            <td>-</td>
+            <td>F.SCR_PSM_16</td>
+            <td>IG.SCR_PSM_16</td>
+            <td>No</td>
+            <td>None</td>
+            <td>None</td>
+            <td>None</td>
+        </tr>
+        <tr>
+            <td>5</td>
+            <td>I.SCR_PSM_54</td>
+            <td>Psychopharmaka, Schlafmittel</td>
+            <td>integer</td>
+            <td>Psychopharmaka, Schlafmittel</td>
+            <td>-</td>
+            <td>-</td>
+            <td>F.SCR_PSM_16</td>
+            <td>IG.SCR_PSM_16</td>
+            <td>No</td>
+            <td>CL.SCR_PSM_26</td>
+            <td>None</td>
+            <td>None</td>
+        </tr>
+        <tr>
+            <td>6</td>
+            <td>I.SCR_PSM_55</td>
+            <td>Neue Frage</td>
+            <td>integer</td>
+            <td>Schlafstörung</td>
+            <td>-</td>
+            <td>-</td>
+            <td>F.SCR_PSM_16</td>
+            <td>IG.SCR_PSM_16</td>
+            <td>No</td>
+            <td>CL.SCR_PSM_27</td>
+            <td>None</td>
+            <td>None</td>
+        </tr>
+        <tr>
+            <td>7</td>
+            <td>I.SCR_PSM_56</td>
+            <td>Geschlecht</td>
+            <td>integer</td>
+            <td>Geschlecht</td>
+            <td>-</td>
+            <td>-</td>
+            <td>F.SCR_PSM_16</td>
+            <td>IG.SCR_PSM_16</td>
+            <td>No</td>
+            <td>CL.SCR_PSM_28</td>
+            <td>None</td>
+            <td>None</td>
+        </tr>
+        <tr>
+            <td>8</td>
+            <td>I.SCR_PSM_57</td>
+            <td>Alter</td>
+            <td>integer</td>
+            <td>Alter</td>
+            <td>-</td>
+            <td>[{&#x27;Comparator&#x27;: &#x27;GE&#x27;, &#x27;SoftHard&#x27;: &#x27;Hard&#x27;, &#x27;CheckValue&#x27;: &#x27;18&#x27;, &#x27;ErrorMessage&#x27;: &#x27;-&#x27;}, {&#x27;Comparator&#x27;: &#x27;LE&#x27;, &#x27;SoftHard&#x27;: &#x27;Hard&#x27;, &#x27;CheckValue&#x27;: &#x27;120&#x27;, &#x27;ErrorMessage&#x27;: &#x27;-&#x27;}]</td>
+            <td>F.SCR_PSM_16</td>
+            <td>IG.SCR_PSM_16</td>
+            <td>No</td>
+            <td>None</td>
+            <td>None</td>
+            <td>None</td>
+        </tr>
+        <tr>
+            <td>9</td>
+            <td>I.SCR_PSM_58</td>
+            <td>Wenig Interesse oder Freude</td>
+            <td>integer</td>
+            <td>Wenig Interesse oder Freude an Ihren Tätigkeiten </td>
+            <td>-</td>
+            <td>-</td>
+            <td>F.SCR_PSM_17</td>
+            <td>IG.SCR_PSM_17</td>
+            <td>Yes</td>
+            <td>CL.SCR_PSM_29</td>
+            <td>None</td>
+            <td>None</td>
+        </tr>
+        <tr>
+            <td>10</td>
+            <td>I.SCR_PSM_59</td>
+            <td>Niedergeschlagenheit, Schwermut oder Hoffnungslosigkeit </td>
+            <td>integer</td>
+            <td>Niedergeschlagenheit, Schwermut oder Hoffnungslosigkeit </td>
+            <td>-</td>
+            <td>-</td>
+            <td>F.SCR_PSM_17</td>
+            <td>IG.SCR_PSM_17</td>
+            <td>Yes</td>
+            <td>CL.SCR_PSM_29</td>
+            <td>None</td>
+            <td>None</td>
+        </tr>
+        <tr>
+            <td>11</td>
+            <td>I.SCR_PSM_60</td>
+            <td>Nervosität, Ängstlichkeit oder Anspannung </td>
+            <td>text</td>
+            <td>Nervosität, Ängstlichkeit oder Anspannung </td>
+            <td>-</td>
+            <td>-</td>
+            <td>F.SCR_PSM_17</td>
+            <td>IG.SCR_PSM_17</td>
+            <td>No</td>
+            <td>CL.SCR_PSM_29</td>
+            <td>None</td>
+            <td>None</td>
+        </tr>
+        <tr>
+            <td>12</td>
+            <td>I.SCR_PSM_61</td>
+            <td>Sorgen nicht kontrollierbar</td>
+            <td>text</td>
+            <td>Nicht in der Lage sein, Sorgen zu stoppen oder zu kontrollieren </td>
+            <td>-</td>
+            <td>-</td>
+            <td>F.SCR_PSM_17</td>
+            <td>IG.SCR_PSM_17</td>
+            <td>Yes</td>
+            <td>CL.SCR_PSM_29</td>
+            <td>None</td>
+            <td>None</td>
+        </tr>
+        <tr>
+            <td>13</td>
+            <td>I.SCR_PSM_62</td>
+            <td>Krankheitsbelastung - Wie schätzt die Patientin/ der Patient die Belastung durch seine Erkrankung ein? </td>
+            <td>integer</td>
+            <td>Bitte wählen Sie auf einer Skala von 0 bis 10 aus, wie stark Sie sich in der letzten Woche einschließlich heute belastet gefühlt haben (0 = gar nicht belastet, 10 = extrem belastet).</td>
+            <td>-</td>
+            <td>[{&#x27;Comparator&#x27;: &#x27;GE&#x27;, &#x27;SoftHard&#x27;: &#x27;Hard&#x27;, &#x27;CheckValue&#x27;: &#x27;0&#x27;, &#x27;ErrorMessage&#x27;: &#x27;-&#x27;}, {&#x27;Comparator&#x27;: &#x27;LE&#x27;, &#x27;SoftHard&#x27;: &#x27;Hard&#x27;, &#x27;CheckValue&#x27;: &#x27;10&#x27;, &#x27;ErrorMessage&#x27;: &#x27;-&#x27;}]</td>
+            <td>F.SCR_PSM_18</td>
+            <td>IG.SCR_PSM_18</td>
+            <td>Yes</td>
+            <td>None</td>
+            <td>None</td>
+            <td>None</td>
+        </tr>
+        <tr>
+            <td>14</td>
+            <td>I.SCR_PSM_63</td>
+            <td>Subjektives Schmerzempfinden</td>
+            <td>integer</td>
+            <td>Bitte geben Sie Ihre durchschnittliche Schmerzstärke während der letzten 4 Wochen an (0 = kein Schmerz, 10 = stärkster vorstellbarer Schmerz).</td>
+            <td>-</td>
+            <td>[{&#x27;Comparator&#x27;: &#x27;GE&#x27;, &#x27;SoftHard&#x27;: &#x27;Hard&#x27;, &#x27;CheckValue&#x27;: &#x27;0&#x27;, &#x27;ErrorMessage&#x27;: &#x27;-&#x27;}, {&#x27;Comparator&#x27;: &#x27;LE&#x27;, &#x27;SoftHard&#x27;: &#x27;Hard&#x27;, &#x27;CheckValue&#x27;: &#x27;10&#x27;, &#x27;ErrorMessage&#x27;: &#x27;-&#x27;}]</td>
+            <td>F.SCR_PSM_19</td>
+            <td>IG.SCR_PSM_19</td>
+            <td>Yes</td>
+            <td>None</td>
+            <td>None</td>
+            <td>None</td>
+        </tr>
+        <tr>
+            <td>15</td>
+            <td>I.SCR_PSM_64</td>
+            <td>Subjektives Müdigkeitsempfinden</td>
+            <td>integer</td>
+            <td>Wie stark haben Sie sich in den letzten 4 Wochen durch Müdigkeit oder Erschöpfung beeinträchtigt gefühlt (0=gar nicht müde bzw. erschöpft; 10= stärkste Müdigkeit bzw. Erschöpfung)?</td>
+            <td>-</td>
+            <td>[{&#x27;Comparator&#x27;: &#x27;GE&#x27;, &#x27;SoftHard&#x27;: &#x27;Hard&#x27;, &#x27;CheckValue&#x27;: &#x27;0&#x27;, &#x27;ErrorMessage&#x27;: &#x27;-&#x27;}, {&#x27;Comparator&#x27;: &#x27;LE&#x27;, &#x27;SoftHard&#x27;: &#x27;Hard&#x27;, &#x27;CheckValue&#x27;: &#x27;10&#x27;, &#x27;ErrorMessage&#x27;: &#x27;-&#x27;}]</td>
+            <td>F.SCR_PSM_20</td>
+            <td>IG.SCR_PSM_20</td>
+            <td>Yes</td>
+            <td>None</td>
+            <td>None</td>
+            <td>None</td>
+        </tr>
+        <tr>
+            <td>16</td>
+            <td>I.SCR_PSM_65</td>
+            <td>Gewichtsverlust</td>
+            <td>integer</td>
+            <td>Innerhalb des letzten Jahres, haben Sie ungewollt mehr als 4,5kg abgenommen (z.B. nicht durch eine Diät oder Training).</td>
+            <td>-</td>
+            <td>-</td>
+            <td>F.SCR_PSM_21</td>
+            <td>IG.SCR_PSM_21</td>
+            <td>Yes</td>
+            <td>CL.SCR_PSM_33</td>
+            <td>None</td>
+            <td>None</td>
+        </tr>
+        <tr>
+            <td>17</td>
+            <td>I.SCR_PSM_66</td>
+            <td>Rauchen Sie (einschließlich E-Zigaretten)?</td>
+            <td>float</td>
+            <td>Rauchen Sie (einschließlich E-Zigaretten)?</td>
+            <td>-</td>
+            <td>-</td>
+            <td>F.SCR_PSM_22</td>
+            <td>IG.SCR_PSM_22</td>
+            <td>Yes</td>
+            <td>CL.SCR_PSM_34</td>
+            <td>None</td>
+            <td>None</td>
+        </tr>
+        <tr>
+            <td>18</td>
+            <td>I.SCR_PSM_67</td>
+            <td>Falls Sie Rauchen, bitte pack-years angeben</td>
+            <td>integer</td>
+            <td>Falls Sie Rauchen, bitte pack-years angeben</td>
+            <td>-</td>
+            <td>[{&#x27;Comparator&#x27;: &#x27;GE&#x27;, &#x27;SoftHard&#x27;: &#x27;Hard&#x27;, &#x27;CheckValue&#x27;: &#x27;0&#x27;, &#x27;ErrorMessage&#x27;: &#x27;-&#x27;}, {&#x27;Comparator&#x27;: &#x27;LE&#x27;, &#x27;SoftHard&#x27;: &#x27;Hard&#x27;, &#x27;CheckValue&#x27;: &#x27;100&#x27;, &#x27;ErrorMessage&#x27;: &#x27;-&#x27;}]</td>
+            <td>F.SCR_PSM_22</td>
+            <td>IG.SCR_PSM_22</td>
+            <td>No</td>
+            <td>None</td>
+            <td>None</td>
+            <td>CD.SCR_PSM_1</td>
+        </tr>
+        <tr>
+            <td>19</td>
+            <td>I.SCR_PSM_68</td>
+            <td>Häufigkeit Alkoholkonsum</td>
+            <td>text</td>
+            <td>Wie oft trinken Sie Alkohol?</td>
+            <td>-</td>
+            <td>-</td>
+            <td>F.SCR_PSM_23</td>
+            <td>IG.SCR_PSM_23</td>
+            <td>Yes</td>
+            <td>CL.SCR_PSM_35</td>
+            <td>None</td>
+            <td>None</td>
+        </tr>
+        <tr>
+            <td>20</td>
+            <td>I.SCR_PSM_69</td>
+            <td>Menge Alkoholkonsum</td>
+            <td>text</td>
+            <td>Wenn Sie Alkohol trinken, wie viele Gläser trinken Sie dann an einem Tag? (ein Glas entspricht 0,33L Bier, 0,25L Wein oder 0,02L Schnaps)</td>
+            <td>-</td>
+            <td>-</td>
+            <td>F.SCR_PSM_23</td>
+            <td>IG.SCR_PSM_23</td>
+            <td>No</td>
+            <td>CL.SCR_PSM_36</td>
+            <td>None</td>
+            <td>CD.SCR_PSM_2</td>
+        </tr>
+        <tr>
+            <td>21</td>
+            <td>I.SCR_PSM_70</td>
+            <td>Mehr als sechs alkoholische Getränke</td>
+            <td>text</td>
+            <td>Wie oft trinken Sie an einem Tag sechs oder mehr alkoholische Getränke?</td>
+            <td>-</td>
+            <td>-</td>
+            <td>F.SCR_PSM_23</td>
+            <td>IG.SCR_PSM_23</td>
+            <td>No</td>
+            <td>CL.SCR_PSM_37</td>
+            <td>None</td>
+            <td>CD.SCR_PSM_3</td>
+        </tr>
+        <tr>
+            <td>22</td>
+            <td>I.SCR_PSM_71</td>
+            <td>Fähigkeiten vor zwei Wochen</td>
+            <td>integer</td>
+            <td>Bitte auswählen welche Fähigkeiten die betreffende Person vor ZWEI Wochen hatte:</td>
+            <td>-</td>
+            <td>-</td>
+            <td>F.SCR_PSM_24</td>
+            <td>IG.SCR_PSM_24</td>
+            <td>No</td>
+            <td>CL.SCR_PSM_38</td>
+            <td>None</td>
+            <td>None</td>
+        </tr>
+        <tr>
+            <td>23</td>
+            <td>I.SCR_PSM_72</td>
+            <td>Eingangsfrage Kognition</td>
+            <td>text</td>
+            <td>Ich nenne Ihnen 3 Dinge. Bitte warten Sie, bis ich alle 3 Wörter gesagt habe, und wiederholen Sie sie dann. Merken Sie sich die Wörter, denn ich frage Sie demnächst noch einmal danach. Bitte wiederholen Sie: (1. Wort) - (2. Wort) - (3. Wort) z. B. Auto - Blume - Ball&quot;<br>(maximal 3 Lernversuche: alle 3 Wörter richtig wiederholt?)</td>
+            <td>-</td>
+            <td>-</td>
+            <td>F.SCR_PSM_25</td>
+            <td>IG.SCR_PSM_25</td>
+            <td>No</td>
+            <td>CL.SCR_PSM_30</td>
+            <td>None</td>
+            <td>None</td>
+        </tr>
+        <tr>
+            <td>24</td>
+            <td>I.SCR_PSM_73</td>
+            <td>SIS_1</td>
+            <td>text</td>
+            <td>Jetzt stelle ich Ihnen 3 Fragen:<br>Welches Jahr haben wir?<br></td>
+            <td>-</td>
+            <td>-</td>
+            <td>F.SCR_PSM_25</td>
+            <td>IG.SCR_PSM_25</td>
+            <td>No</td>
+            <td>CL.SCR_PSM_39</td>
+            <td>None</td>
+            <td>None</td>
+        </tr>
+        <tr>
+            <td>25</td>
+            <td>I.SCR_PSM_74</td>
+            <td>SIS_2</td>
+            <td>text</td>
+            <td>Welchen Monat haben wir?</td>
+            <td>-</td>
+            <td>-</td>
+            <td>F.SCR_PSM_25</td>
+            <td>IG.SCR_PSM_25</td>
+            <td>No</td>
+            <td>CL.SCR_PSM_40</td>
+            <td>None</td>
+            <td>None</td>
+        </tr>
+        <tr>
+            <td>26</td>
+            <td>I.SCR_PSM_75</td>
+            <td>SIS_3</td>
+            <td>text</td>
+            <td>Welchen Wochentag haben wir?</td>
+            <td>-</td>
+            <td>-</td>
+            <td>F.SCR_PSM_25</td>
+            <td>IG.SCR_PSM_25</td>
+            <td>No</td>
+            <td>CL.SCR_PSM_41</td>
+            <td>None</td>
+            <td>None</td>
+        </tr>
+        <tr>
+            <td>27</td>
+            <td>I.SCR_PSM_76</td>
+            <td>SIS_4</td>
+            <td>text</td>
+            <td>Wie hießen die 3 Dinge, die Sie sich merken sollten?<br>(1. Wort)</td>
+            <td>-</td>
+            <td>-</td>
+            <td>F.SCR_PSM_25</td>
+            <td>IG.SCR_PSM_25</td>
+            <td>No</td>
+            <td>CL.SCR_PSM_42</td>
+            <td>None</td>
+            <td>None</td>
+        </tr>
+        <tr>
+            <td>28</td>
+            <td>I.SCR_PSM_77</td>
+            <td>SIS_5</td>
+            <td>text</td>
+            <td>(2. Wort)</td>
+            <td>-</td>
+            <td>-</td>
+            <td>F.SCR_PSM_25</td>
+            <td>IG.SCR_PSM_25</td>
+            <td>No</td>
+            <td>CL.SCR_PSM_43</td>
+            <td>None</td>
+            <td>None</td>
+        </tr>
+        <tr>
+            <td>29</td>
+            <td>I.SCR_PSM_78</td>
+            <td>SIS_6</td>
+            <td>text</td>
+            <td>(3. Wort)</td>
+            <td>-</td>
+            <td>-</td>
+            <td>F.SCR_PSM_25</td>
+            <td>IG.SCR_PSM_25</td>
+            <td>No</td>
+            <td>CL.SCR_PSM_44</td>
+            <td>None</td>
+            <td>None</td>
+        </tr>
+        <tr>
+            <td>30</td>
+            <td>I.SCR_PSM_79</td>
+            <td>Anzahl der Medikamente</td>
+            <td>integer</td>
+            <td>Anzahl der Medikamente</td>
+            <td>-</td>
+            <td>[{&#x27;Comparator&#x27;: &#x27;GE&#x27;, &#x27;SoftHard&#x27;: &#x27;Hard&#x27;, &#x27;CheckValue&#x27;: &#x27;0&#x27;, &#x27;ErrorMessage&#x27;: &#x27;-&#x27;}, {&#x27;Comparator&#x27;: &#x27;LE&#x27;, &#x27;SoftHard&#x27;: &#x27;Hard&#x27;, &#x27;CheckValue&#x27;: &#x27;30&#x27;, &#x27;ErrorMessage&#x27;: &#x27;-&#x27;}]</td>
+            <td>F.SCR_PSM_26</td>
+            <td>IG.SCR_PSM_26</td>
+            <td>Yes</td>
+            <td>None</td>
+            <td>None</td>
+            <td>None</td>
+        </tr>
+        <tr>
+            <td>31</td>
+            <td>I.SCR_PSM_80</td>
+            <td>Aufklärungsbedarf sozialrechtliche Themen</td>
+            <td>integer</td>
+            <td>Bestehen Fragen zu beispielswiese Krankengeld, Arbeitsunfähigkeit, Schwerbehinderung oder anderen Themen im sozialen Bereich?</td>
+            <td>-</td>
+            <td>-</td>
+            <td>F.SCR_PSM_27</td>
+            <td>IG.SCR_PSM_34</td>
+            <td>Yes</td>
+            <td>CL.SCR_PSM_45</td>
+            <td>None</td>
+            <td>None</td>
+        </tr>
+        <tr>
+            <td>32</td>
+            <td>I.SCR_PSM_81</td>
+            <td>Fehlende Krankenversicherung</td>
+            <td>integer</td>
+            <td>Fehlt eine Krankenversicherung?</td>
+            <td>-</td>
+            <td>-</td>
+            <td>F.SCR_PSM_27</td>
+            <td>IG.SCR_PSM_34</td>
+            <td>Yes</td>
+            <td>CL.SCR_PSM_45</td>
+            <td>None</td>
+            <td>None</td>
+        </tr>
+        <tr>
+            <td>33</td>
+            <td>I.SCR_PSM_82</td>
+            <td>Finanzielle Absicherung gefährdet</td>
+            <td>integer</td>
+            <td>Ist die finanzielle Absicherung gefährdet? Bsp. Bürgergeld läuft während Aufenthalt ab und ist nicht weiter beantragt, Krankengeld wurde (noch) nicht ausbezahlt etc.</td>
+            <td>-</td>
+            <td>-</td>
+            <td>F.SCR_PSM_27</td>
+            <td>IG.SCR_PSM_34</td>
+            <td>Yes</td>
+            <td>CL.SCR_PSM_45</td>
+            <td>None</td>
+            <td>None</td>
+        </tr>
+        <tr>
+            <td>34</td>
+            <td>I.SCR_PSM_83</td>
+            <td>Gesetzliche Betreuung vorhanden</td>
+            <td>integer</td>
+            <td>Ist eine gesetzliche Betreuung vorhanden und Absprachen müssen getätigt werden?</td>
+            <td>-</td>
+            <td>-</td>
+            <td>F.SCR_PSM_27</td>
+            <td>IG.SCR_PSM_34</td>
+            <td>Yes</td>
+            <td>CL.SCR_PSM_45</td>
+            <td>None</td>
+            <td>None</td>
+        </tr>
+        <tr>
+            <td>35</td>
+            <td>I.SCR_PSM_84</td>
+            <td>Häusliche Versorgung</td>
+            <td>integer</td>
+            <td>Gab es bisher (un)regelmäßig Unterstützung zu Hause, z. B. Pflegedienst, Haushaltshilfe, Nachbarschaftshilfe, Versorgung durch Angehörige? Besteht weiterer Unterstützungsbedarf?</td>
+            <td>-</td>
+            <td>-</td>
+            <td>F.SCR_PSM_27</td>
+            <td>IG.SCR_PSM_34</td>
+            <td>Yes</td>
+            <td>CL.SCR_PSM_45</td>
+            <td>None</td>
+            <td>None</td>
+        </tr>
+        <tr>
+            <td>36</td>
+            <td>I.SCR_PSM_102</td>
+            <td>Bestehender oder zu erhöhender Pflegegrad</td>
+            <td>integer</td>
+            <td>Ein Pflegegrad ist vorhanden bzw. muss ggf. erhöht werden</td>
+            <td>-</td>
+            <td>-</td>
+            <td>F.SCR_PSM_27</td>
+            <td>IG.SCR_PSM_34</td>
+            <td>Yes</td>
+            <td>CL.SCR_PSM_45</td>
+            <td>None</td>
+            <td>None</td>
+        </tr>
+        <tr>
+            <td>37</td>
+            <td>I.SCR_PSM_93</td>
+            <td>Pflegegrad exakt</td>
+            <td>integer</td>
+            <td>Welcher Pflegegrad liegt vor?</td>
+            <td>-</td>
+            <td>[{&#x27;Comparator&#x27;: &#x27;GE&#x27;, &#x27;SoftHard&#x27;: &#x27;Hard&#x27;, &#x27;CheckValue&#x27;: &#x27;1&#x27;, &#x27;ErrorMessage&#x27;: &#x27;-&#x27;}, {&#x27;Comparator&#x27;: &#x27;LE&#x27;, &#x27;SoftHard&#x27;: &#x27;Hard&#x27;, &#x27;CheckValue&#x27;: &#x27;5&#x27;, &#x27;ErrorMessage&#x27;: &#x27;-&#x27;}]</td>
+            <td>F.SCR_PSM_27</td>
+            <td>IG.SCR_PSM_34</td>
+            <td>No</td>
+            <td>None</td>
+            <td>None</td>
+            <td>C.SCR_PSM_29</td>
+        </tr>
+        <tr>
+            <td>38</td>
+            <td>I.SCR_PSM_103</td>
+            <td>Organisation einer Anschlussheilbehandlung</td>
+            <td>integer</td>
+            <td>Besteht Interesse an einer Anschlussheilbehandlung/Reha, falls möglich?</td>
+            <td>-</td>
+            <td>-</td>
+            <td>F.SCR_PSM_27</td>
+            <td>IG.SCR_PSM_34</td>
+            <td>Yes</td>
+            <td>CL.SCR_PSM_45</td>
+            <td>None</td>
+            <td>None</td>
+        </tr>
+        <tr>
+            <td>39</td>
+            <td>I.SCR_PSM_95</td>
+            <td>Psychopharmaka und Schlafstörungen</td>
+            <td>integer</td>
+            <td>Psychopharmaka und Schlafstörungen</td>
+            <td>-</td>
+            <td>-</td>
+            <td>F.SCR_PSM_29</td>
+            <td>IG.SCR_PSM_35</td>
+            <td>No</td>
+            <td>None</td>
+            <td>M.SCR_PSM_40</td>
+            <td>None</td>
+        </tr>
+        <tr>
+            <td>40</td>
+            <td>I.SCR_PSM_96</td>
+            <td>Depression</td>
+            <td>integer</td>
+            <td>Depression</td>
+            <td>-</td>
+            <td>-</td>
+            <td>F.SCR_PSM_29</td>
+            <td>IG.SCR_PSM_35</td>
+            <td>No</td>
+            <td>None</td>
+            <td>M.SCR_PSM_41</td>
+            <td>None</td>
+        </tr>
+        <tr>
+            <td>41</td>
+            <td>I.SCR_PSM_97</td>
+            <td>Angststörung</td>
+            <td>integer</td>
+            <td>Angststörung</td>
+            <td>-</td>
+            <td>-</td>
+            <td>F.SCR_PSM_29</td>
+            <td>IG.SCR_PSM_35</td>
+            <td>No</td>
+            <td>None</td>
+            <td>M.SCR_PSM_42</td>
+            <td>None</td>
+        </tr>
+        <tr>
+            <td>42</td>
+            <td>I.SCR_PSM_112</td>
+            <td>subjektive Belastung</td>
+            <td>integer</td>
+            <td>subjektive Belastung</td>
+            <td>-</td>
+            <td>-</td>
+            <td>F.SCR_PSM_29</td>
+            <td>IG.SCR_PSM_35</td>
+            <td>No</td>
+            <td>None</td>
+            <td>M.SCR_PSM_43</td>
+            <td>None</td>
+        </tr>
+        <tr>
+            <td>43</td>
+            <td>I.SCR_PSM_113</td>
+            <td>alkoholbezogene Störung</td>
+            <td>integer</td>
+            <td>alkoholbezogene Störung</td>
+            <td>-</td>
+            <td>-</td>
+            <td>F.SCR_PSM_29</td>
+            <td>IG.SCR_PSM_35</td>
+            <td>No</td>
+            <td>None</td>
+            <td>M.SCR_PSM_47</td>
+            <td>None</td>
+        </tr>
+        <tr>
+            <td>44</td>
+            <td>I.SCR_PSM_114</td>
+            <td>Frailty</td>
+            <td>integer</td>
+            <td>Frailty</td>
+            <td>-</td>
+            <td>-</td>
+            <td>F.SCR_PSM_29</td>
+            <td>IG.SCR_PSM_35</td>
+            <td>No</td>
+            <td>None</td>
+            <td>M.SCR_PSM_44</td>
+            <td>C.SCR_PSM_26</td>
+        </tr>
+        <tr>
+            <td>45</td>
+            <td>I.SCR_PSM_115</td>
+            <td>kognitive Störung</td>
+            <td>integer</td>
+            <td>kognitive Störung</td>
+            <td>-</td>
+            <td>-</td>
+            <td>F.SCR_PSM_29</td>
+            <td>IG.SCR_PSM_35</td>
+            <td>No</td>
+            <td>None</td>
+            <td>M.SCR_PSM_45</td>
+            <td>C.SCR_PSM_26</td>
+        </tr>
+        <tr>
+            <td>46</td>
+            <td>I.SCR_PSM_90</td>
+            <td>I.90</td>
+            <td>integer</td>
+            <td>Auffällige Kategorie</td>
+            <td>-</td>
+            <td>-</td>
+            <td>F.SCR_PSM_29</td>
+            <td>IG.SCR_PSM_35</td>
+            <td>No</td>
+            <td>None</td>
+            <td>M.SCR_PSM_39</td>
+            <td>None</td>
+        </tr>
+        <tr>
+            <td>47</td>
+            <td>I.SCR_PSM_1</td>
+            <td>I.1</td>
+            <td>integer</td>
+            <td>Unvollständige Kategorie</td>
+            <td>-</td>
+            <td>-</td>
+            <td>F.SCR_PSM_29</td>
+            <td>IG.SCR_PSM_35</td>
+            <td>No</td>
+            <td>None</td>
+            <td>M.SCR_PSM_51</td>
+            <td>None</td>
+        </tr>
+        <tr>
+            <td>48</td>
+            <td>I.SCR_PSM_99</td>
+            <td>Auswertung Screening</td>
+            <td>text</td>
+            <td>Auswertung Screening</td>
+            <td>-</td>
+            <td>-</td>
+            <td>F.SCR_PSM_29</td>
+            <td>IG.SCR_PSM_31</td>
+            <td>No</td>
+            <td>None</td>
+            <td>M.SCR_PSM_25</td>
+            <td>None</td>
+        </tr>
+        <tr>
+            <td>49</td>
+            <td>I.SCR_PSM_85</td>
+            <td>Täglicher Gebrauch von Psychopharmaka und Schlafstörung:</td>
+            <td>text</td>
+            <td>Täglicher Gebrauch von Psychopharmaka und Schlafstörung</td>
+            <td>-</td>
+            <td>-</td>
+            <td>F.SCR_PSM_29</td>
+            <td>IG.SCR_PSM_29</td>
+            <td>No</td>
+            <td>None</td>
+            <td>M.SCR_PSM_16</td>
+            <td>None</td>
+        </tr>
+        <tr>
+            <td>50</td>
+            <td>I.SCR_PSM_86</td>
+            <td>Hinweis auf Depression</td>
+            <td>text</td>
+            <td>Hinweis auf Depression</td>
+            <td>-</td>
+            <td>-</td>
+            <td>F.SCR_PSM_29</td>
+            <td>IG.SCR_PSM_29</td>
+            <td>No</td>
+            <td>None</td>
+            <td>M.SCR_PSM_17</td>
+            <td>None</td>
+        </tr>
+        <tr>
+            <td>51</td>
+            <td>I.SCR_PSM_87</td>
+            <td>Hinweis auf Angststörung</td>
+            <td>text</td>
+            <td>Hinweis auf Angststörung</td>
+            <td>-</td>
+            <td>-</td>
+            <td>F.SCR_PSM_29</td>
+            <td>IG.SCR_PSM_29</td>
+            <td>No</td>
+            <td>None</td>
+            <td>M.SCR_PSM_18</td>
+            <td>None</td>
+        </tr>
+        <tr>
+            <td>52</td>
+            <td>I.SCR_PSM_88</td>
+            <td>Hinweis auf erhöhte subjektive Belastung</td>
+            <td>text</td>
+            <td>Hinweis auf erhöhte subjektive Belastung</td>
+            <td>-</td>
+            <td>-</td>
+            <td>F.SCR_PSM_29</td>
+            <td>IG.SCR_PSM_29</td>
+            <td>No</td>
+            <td>None</td>
+            <td>M.SCR_PSM_19</td>
+            <td>None</td>
+        </tr>
+        <tr>
+            <td>53</td>
+            <td>I.SCR_PSM_89</td>
+            <td>Alkoholscreening auffällig</td>
+            <td>text</td>
+            <td>Risiko für eine alkoholbezogene Störung</td>
+            <td>-</td>
+            <td>-</td>
+            <td>F.SCR_PSM_29</td>
+            <td>IG.SCR_PSM_29</td>
+            <td>No</td>
+            <td>None</td>
+            <td>M.SCR_PSM_20</td>
+            <td>None</td>
+        </tr>
+        <tr>
+            <td>54</td>
+            <td>I.SCR_PSM_91</td>
+            <td>Frailty auffällig</td>
+            <td>text</td>
+            <td>Hinweis auf Frailty (Gebrechlichkeit)</td>
+            <td>-</td>
+            <td>-</td>
+            <td>F.SCR_PSM_29</td>
+            <td>IG.SCR_PSM_29</td>
+            <td>No</td>
+            <td>None</td>
+            <td>M.SCR_PSM_22</td>
+            <td>C.SCR_PSM_26</td>
+        </tr>
+        <tr>
+            <td>55</td>
+            <td>I.SCR_PSM_92</td>
+            <td>Kognitives Screening auffällig</td>
+            <td>text</td>
+            <td>Hinweis auf eine kognitive Störung</td>
+            <td>-</td>
+            <td>-</td>
+            <td>F.SCR_PSM_29</td>
+            <td>IG.SCR_PSM_29</td>
+            <td>No</td>
+            <td>None</td>
+            <td>M.SCR_PSM_23</td>
+            <td>C.SCR_PSM_26</td>
+        </tr>
+        <tr>
+            <td>56</td>
+            <td>I.SCR_PSM_100</td>
+            <td>Einverständnis Konsil PatientIn</td>
+            <td>integer</td>
+            <td>Ist Patientin/Patient mit der Durchführung eines Psychosomatischen Konsils einverstanden?</td>
+            <td>-</td>
+            <td>-</td>
+            <td>F.SCR_PSM_29</td>
+            <td>IG.SCR_PSM_32</td>
+            <td>No</td>
+            <td>CL.SCR_PSM_46</td>
+            <td>None</td>
+            <td>C.SCR_PSM_16</td>
+        </tr>
+        <tr>
+            <td>57</td>
+            <td>I.SCR_PSM_101</td>
+            <td>Bedarf eines Psychosomatischen Konsils</td>
+            <td>text</td>
+            <td>Besteht der Bedarf eines Psychosomatischen Konsils?</td>
+            <td>-</td>
+            <td>-</td>
+            <td>F.SCR_PSM_29</td>
+            <td>IG.SCR_PSM_33</td>
+            <td>No</td>
+            <td>None</td>
+            <td>M.SCR_PSM_28</td>
+            <td>None</td>
+        </tr>
+        <tr>
+            <td>58</td>
+            <td>I.SCR_PSM_119</td>
+            <td>Wohnsitz</td>
+            <td>integer</td>
+            <td>Wohnsitz</td>
+            <td>-</td>
+            <td>-</td>
+            <td>F.SCR_PSM_30</td>
+            <td>IG.SCR_PSM_36</td>
+            <td>No</td>
+            <td>None</td>
+            <td>M.SCR_PSM_50</td>
+            <td>None</td>
+        </tr>
+        <tr>
+            <td>59</td>
+            <td>I.SCR_PSM_117</td>
+            <td>I.117</td>
+            <td>integer</td>
+            <td>Auffällige Kategorie</td>
+            <td>-</td>
+            <td>-</td>
+            <td>F.SCR_PSM_30</td>
+            <td>IG.SCR_PSM_36</td>
+            <td>No</td>
+            <td>None</td>
+            <td>M.SCR_PSM_37</td>
+            <td>None</td>
+        </tr>
+        <tr>
+            <td>60</td>
+            <td>I.SCR_PSM_2</td>
+            <td>I.2</td>
+            <td>integer</td>
+            <td>Unvollständige Kategorie</td>
+            <td>-</td>
+            <td>-</td>
+            <td>F.SCR_PSM_30</td>
+            <td>IG.SCR_PSM_36</td>
+            <td>No</td>
+            <td>None</td>
+            <td>M.SCR_PSM_52</td>
+            <td>None</td>
+        </tr>
+        <tr>
+            <td>61</td>
+            <td>I.SCR_PSM_104</td>
+            <td>Auswertung Screening</td>
+            <td>text</td>
+            <td>Auswertung Screening</td>
+            <td>-</td>
+            <td>-</td>
+            <td>F.SCR_PSM_30</td>
+            <td>IG.SCR_PSM_27</td>
+            <td>No</td>
+            <td>None</td>
+            <td>M.SCR_PSM_48</td>
+            <td>None</td>
+        </tr>
+        <tr>
+            <td>62</td>
+            <td>I.SCR_PSM_94</td>
+            <td>Lebt im Pflegeheim, Wohnheim, Einrichtung, etc.</td>
+            <td>text</td>
+            <td>Lebt im Pflegeheim, Wohnheim, Einrichtung, etc.</td>
+            <td>-</td>
+            <td>-</td>
+            <td>F.SCR_PSM_30</td>
+            <td>IG.SCR_PSM_30</td>
+            <td>No</td>
+            <td>None</td>
+            <td>M.SCR_PSM_38</td>
+            <td>None</td>
+        </tr>
+        <tr>
+            <td>63</td>
+            <td>I.SCR_PSM_98</td>
+            <td>Kein fester Wohnsitz</td>
+            <td>text</td>
+            <td>Kein fester Wohnsitz</td>
+            <td>-</td>
+            <td>-</td>
+            <td>F.SCR_PSM_30</td>
+            <td>IG.SCR_PSM_30</td>
+            <td>Yes</td>
+            <td>None</td>
+            <td>M.SCR_PSM_29</td>
+            <td>None</td>
+        </tr>
+        <tr>
+            <td>64</td>
+            <td>I.SCR_PSM_105</td>
+            <td>Aufklärungsbedarf zu Krankengeld oder anderen sozialrechtlichen Themen</td>
+            <td>text</td>
+            <td>Aufklärungsbedarf zu Krankengeld oder anderen sozialrechtlichen Themen</td>
+            <td>-</td>
+            <td>-</td>
+            <td>F.SCR_PSM_30</td>
+            <td>IG.SCR_PSM_30</td>
+            <td>No</td>
+            <td>None</td>
+            <td>M.SCR_PSM_30</td>
+            <td>None</td>
+        </tr>
+        <tr>
+            <td>65</td>
+            <td>I.SCR_PSM_106</td>
+            <td>Fehlende Krankenversicherung</td>
+            <td>text</td>
+            <td>Fehlende Krankenversicherung</td>
+            <td>-</td>
+            <td>-</td>
+            <td>F.SCR_PSM_30</td>
+            <td>IG.SCR_PSM_30</td>
+            <td>No</td>
+            <td>None</td>
+            <td>M.SCR_PSM_31</td>
+            <td>None</td>
+        </tr>
+        <tr>
+            <td>66</td>
+            <td>I.SCR_PSM_107</td>
+            <td>Finanzielle Absicherung gefährdet</td>
+            <td>text</td>
+            <td>Finanzielle Absicherung gefährdet</td>
+            <td>-</td>
+            <td>-</td>
+            <td>F.SCR_PSM_30</td>
+            <td>IG.SCR_PSM_30</td>
+            <td>No</td>
+            <td>None</td>
+            <td>M.SCR_PSM_32</td>
+            <td>None</td>
+        </tr>
+        <tr>
+            <td>67</td>
+            <td>I.SCR_PSM_108</td>
+            <td>Gesetzliche Betreuung vorhanden</td>
+            <td>text</td>
+            <td>Gesetzliche Betreuung vorhanden</td>
+            <td>-</td>
+            <td>-</td>
+            <td>F.SCR_PSM_30</td>
+            <td>IG.SCR_PSM_30</td>
+            <td>No</td>
+            <td>None</td>
+            <td>M.SCR_PSM_33</td>
+            <td>None</td>
+        </tr>
+        <tr>
+            <td>68</td>
+            <td>I.SCR_PSM_109</td>
+            <td>Versorgung zu Hause ist nicht gesichert</td>
+            <td>text</td>
+            <td>Versorgung zu Hause ist nicht gesichert</td>
+            <td>-</td>
+            <td>-</td>
+            <td>F.SCR_PSM_30</td>
+            <td>IG.SCR_PSM_30</td>
+            <td>No</td>
+            <td>None</td>
+            <td>M.SCR_PSM_34</td>
+            <td>None</td>
+        </tr>
+        <tr>
+            <td>69</td>
+            <td>I.SCR_PSM_110</td>
+            <td>Pflegegrad ist vorhanden oder muss erhöht oder ggf. beantragt werden</td>
+            <td>text</td>
+            <td>Pflegegrad ist vorhanden oder muss erhöht oder ggf. beantragt werden</td>
+            <td>-</td>
+            <td>-</td>
+            <td>F.SCR_PSM_30</td>
+            <td>IG.SCR_PSM_30</td>
+            <td>No</td>
+            <td>None</td>
+            <td>M.SCR_PSM_35</td>
+            <td>None</td>
+        </tr>
+        <tr>
+            <td>70</td>
+            <td>I.SCR_PSM_111</td>
+            <td>I.111</td>
+            <td>text</td>
+            <td>Interesse an Anschlussheilbehandlung/Reha, falls möglich</td>
+            <td>-</td>
+            <td>-</td>
+            <td>F.SCR_PSM_30</td>
+            <td>IG.SCR_PSM_30</td>
+            <td>No</td>
+            <td>None</td>
+            <td>M.SCR_PSM_36</td>
+            <td>None</td>
+        </tr>
+        <tr>
+            <td>71</td>
+            <td>I.SCR_PSM_118</td>
+            <td>Besteht der Bedarf einer sozialdienstlichen Vorstellung?</td>
+            <td>text</td>
+            <td>Besteht der Bedarf einer sozialdienstlichen Vorstellung?</td>
+            <td>-</td>
+            <td>-</td>
+            <td>F.SCR_PSM_30</td>
+            <td>IG.SCR_PSM_28</td>
+            <td>No</td>
+            <td>None</td>
+            <td>M.SCR_PSM_49</td>
+            <td>None</td>
+        </tr>
+    </tbody>
+</table>
+
+                <h1 class="table-title">Code Lists (Antwortmöglichkeiten)</h1>
+                <table>
+    <thead>
+        <tr>
+            <th></th>
+            <th>OID</th>
+            <th>Name</th>
+            <th>DataType</th>
+            <th>SASFormatName</th>
+            <th>CodeListItems</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td>1</td>
+            <td>OpenEDC.Annotations</td>
+            <td>OpenEDC.Annotations</td>
+            <td>text</td>
+            <td>None</td>
+            <td>[{&#x27;CodedValue&#x27;: &#x27;1&#x27;, &#x27;Decode&#x27;: &#x27;PATIENT_ID&#x27;}]</td>
+        </tr>
+        <tr>
+            <td>2</td>
+            <td>OpenEDC.DataStatus</td>
+            <td>OpenEDC.DataStatus</td>
+            <td>text</td>
+            <td>None</td>
+            <td>[{&#x27;CodedValue&#x27;: &#x27;1&#x27;, &#x27;Decode&#x27;: &#x27;EMPTY&#x27;}, {&#x27;CodedValue&#x27;: &#x27;2&#x27;, &#x27;Decode&#x27;: &#x27;INCOMPLETE&#x27;}, {&#x27;CodedValue&#x27;: &#x27;3&#x27;, &#x27;Decode&#x27;: &#x27;COMPLETE&#x27;}, {&#x27;CodedValue&#x27;: &#x27;4&#x27;, &#x27;Decode&#x27;: &#x27;VALIDATED&#x27;}, {&#x27;CodedValue&#x27;: &#x27;5&#x27;, &#x27;Decode&#x27;: &#x27;CONFLICT&#x27;}, {&#x27;CodedValue&#x27;: &#x27;6&#x27;, &#x27;Decode&#x27;: &#x27;ARCHIVED&#x27;}]</td>
+        </tr>
+        <tr>
+            <td>3</td>
+            <td>CL.SCR_PSM_25</td>
+            <td>CL.1</td>
+            <td>text</td>
+            <td>None</td>
+            <td>[{&#x27;CodedValue&#x27;: &#x27;1&#x27;, &#x27;Decode&#x27;: &#x27;lebt allein&#x27;}, {&#x27;CodedValue&#x27;: &#x27;2&#x27;, &#x27;Decode&#x27;: &#x27;lebt mit Partner, Kindern, Freunden, Eltern, etc&#x27;}, {&#x27;CodedValue&#x27;: &#x27;3&#x27;, &#x27;Decode&#x27;: &#x27;lebt im Pflegeheim, Wohnheim, etc&#x27;}, {&#x27;CodedValue&#x27;: &#x27;4&#x27;, &#x27;Decode&#x27;: &#x27;keinen festen Wohnsitz&#x27;}]</td>
+        </tr>
+        <tr>
+            <td>4</td>
+            <td>CL.SCR_PSM_26</td>
+            <td>CL.2</td>
+            <td>integer</td>
+            <td>None</td>
+            <td>[{&#x27;CodedValue&#x27;: &#x27;0&#x27;, &#x27;Decode&#x27;: &#x27;Nein&#x27;}, {&#x27;CodedValue&#x27;: &#x27;1&#x27;, &#x27;Decode&#x27;: &#x27;ja, gelegentlich&#x27;}, {&#x27;CodedValue&#x27;: &#x27;2&#x27;, &#x27;Decode&#x27;: &#x27;ja, täglich&#x27;}]</td>
+        </tr>
+        <tr>
+            <td>5</td>
+            <td>CL.SCR_PSM_29</td>
+            <td>CL.3</td>
+            <td>integer</td>
+            <td>None</td>
+            <td>[{&#x27;CodedValue&#x27;: &#x27;0&#x27;, &#x27;Decode&#x27;: &#x27;Überhaupt nicht&#x27;}, {&#x27;CodedValue&#x27;: &#x27;1&#x27;, &#x27;Decode&#x27;: &#x27;An einzelnen Tagen&#x27;}, {&#x27;CodedValue&#x27;: &#x27;2&#x27;, &#x27;Decode&#x27;: &#x27;An mehr als der Hälfte der Tage&#x27;}, {&#x27;CodedValue&#x27;: &#x27;3&#x27;, &#x27;Decode&#x27;: &#x27;Beinahe jeden Tag&#x27;}]</td>
+        </tr>
+        <tr>
+            <td>6</td>
+            <td>CL.SCR_PSM_35</td>
+            <td>CL.7</td>
+            <td>text</td>
+            <td>None</td>
+            <td>[{&#x27;CodedValue&#x27;: &#x27;0&#x27;, &#x27;Decode&#x27;: &#x27;Nie&#x27;}, {&#x27;CodedValue&#x27;: &#x27;1&#x27;, &#x27;Decode&#x27;: &#x27;Einmal im Monat oder seltener&#x27;}, {&#x27;CodedValue&#x27;: &#x27;2&#x27;, &#x27;Decode&#x27;: &#x27;Zwei- bis viermal im Monat&#x27;}, {&#x27;CodedValue&#x27;: &#x27;3&#x27;, &#x27;Decode&#x27;: &#x27;Zwei- bis dreimal die Woche&#x27;}, {&#x27;CodedValue&#x27;: &#x27;4&#x27;, &#x27;Decode&#x27;: &#x27;Viermal die Woche oder öfter&#x27;}]</td>
+        </tr>
+        <tr>
+            <td>7</td>
+            <td>CL.SCR_PSM_36</td>
+            <td>CL.8</td>
+            <td>text</td>
+            <td>None</td>
+            <td>[{&#x27;CodedValue&#x27;: &#x27;0&#x27;, &#x27;Decode&#x27;: &#x27;1 bis 2 Gläser pro Tag&#x27;}, {&#x27;CodedValue&#x27;: &#x27;1&#x27;, &#x27;Decode&#x27;: &#x27;3 bis 4 Gläser pro Tag&#x27;}, {&#x27;CodedValue&#x27;: &#x27;2&#x27;, &#x27;Decode&#x27;: &#x27;5 bis 6 Gläser pro Tag&#x27;}, {&#x27;CodedValue&#x27;: &#x27;3&#x27;, &#x27;Decode&#x27;: &#x27;7 bis 9 Gläser pro Tag&#x27;}, {&#x27;CodedValue&#x27;: &#x27;4&#x27;, &#x27;Decode&#x27;: &#x27;10 oder mehr Gläser pro Tag&#x27;}]</td>
+        </tr>
+        <tr>
+            <td>8</td>
+            <td>CL.SCR_PSM_37</td>
+            <td>CL.9</td>
+            <td>text</td>
+            <td>None</td>
+            <td>[{&#x27;CodedValue&#x27;: &#x27;0&#x27;, &#x27;Decode&#x27;: &#x27;Nie&#x27;}, {&#x27;CodedValue&#x27;: &#x27;1&#x27;, &#x27;Decode&#x27;: &#x27;Seltener als einmal im Monat&#x27;}, {&#x27;CodedValue&#x27;: &#x27;2&#x27;, &#x27;Decode&#x27;: &#x27;Jeden Monat&#x27;}, {&#x27;CodedValue&#x27;: &#x27;3&#x27;, &#x27;Decode&#x27;: &#x27;Jede Woche&#x27;}, {&#x27;CodedValue&#x27;: &#x27;4&#x27;, &#x27;Decode&#x27;: &#x27;Jeden oder fast jeden Tag&#x27;}]</td>
+        </tr>
+        <tr>
+            <td>9</td>
+            <td>CL.SCR_PSM_38</td>
+            <td>CL.10</td>
+            <td>integer</td>
+            <td>None</td>
+            <td>[{&#x27;CodedValue&#x27;: &#x27;1&#x27;, &#x27;Decode&#x27;: &#x27;Sehr fit: Personen in dieser Kategorie sind robust, aktiv, voller Energie und motiviert. Sie trainieren üblicherweise regelmäßig und sind mit die Fittesten innerhalb ihrer Altersgruppe.&#x27;}, {&#x27;CodedValue&#x27;: &#x27;2&#x27;, &#x27;Decode&#x27;: &#x27;Durchschnittlich aktiv: Personen in dieser Kategorie zeigen keine aktiven Krankheitssymptome, sind aber nicht so fit wie Personen in Kategorie 1. Sie sind durchschnittlich aktiv oder zeitweilig sehr aktiv, z.B. saisonal.&#x27;}, {&#x27;CodedValue&#x27;: &#x27;3&#x27;, &#x27;Decode&#x27;: &#x27;Gut zurechtkommend: Die Krankheitssymptome dieser Personengruppe sind gut kontrolliert, aber außer Gehen im Rahmen von Alltagsaktivitäten bewegen sie sich nicht regelmäßig.&#x27;}, {&#x27;CodedValue&#x27;: &#x27;4&#x27;, &#x27;Decode&#x27;: &#x27;Vulnerabel: Auch wenn sie nicht auf externe Hilfen im Alltag angewiesen sind, sind Personen in dieser Kategorie aufgrund ihrer Krankheitssymptome oft in ihren Aktivitäten eingeschränkt. Häufig klagen sie über Tagesmüdigkeit und/oder berichten, dass Alltagsaktivitäten mehr Zeit benötigen.&#x27;}, {&#x27;CodedValue&#x27;: &#x27;5&#x27;, &#x27;Decode&#x27;: &#x27;Geringgradig frail: Personen in dieser Kategorie sind offensichtlich in ihren Aktivitäten verlangsamt und benötigen Hilfe bei anspruchsvollen Alltagsaktivitäten, wie finanziellen Angelegenheiten, Transport, schwerer Hausarbeit und im Umgang mit Medikamenten. Geringgradige Frailty beeinträchtigt das selbständige Einkaufen, Spazierengehen sowie die Essenszubereitung und Haushaltstätigkeiten.&#x27;}, {&#x27;CodedValue&#x27;: &#x27;6&#x27;, &#x27;Decode&#x27;: &#x27;Mittelgradig frail: Personen in dieser Kategorie benötigen Hilfe bei allen außerhäuslichen Tätigkeiten und bei der Haushaltsführung. Im Haus haben sie oft Schwierigkeiten mit Treppen, benötigen Hilfe beim Baden/Duschen und eventuell Anleitung oder minimale Unterstützung beim Ankleiden.&#x27;}, {&#x27;CodedValue&#x27;: &#x27;7&#x27;, &#x27;Decode&#x27;: &#x27;Ausgeprägt frail: Personen in dieser Kategorie sind aufgrund körperlicher oder kognitiver Einschränkungen bei der Körperpflege komplett auf externe Hilfe angewiesen. Dennoch sind sie gesundheitlich stabil. Die Wahrscheinlichkeit, dass sie innerhalb der nächsten 6 Monate sterben, ist gering.&#x27;}, {&#x27;CodedValue&#x27;: &#x27;8&#x27;, &#x27;Decode&#x27;: &#x27;Extrem frail: Komplett von Unterstützung ab hängig und sich ihrem Lebensende nähernd. Oft erholen sich Personen in dieser Kategorie auch von leichten Erkrankungen nicht.&#x27;}, {&#x27;CodedValue&#x27;: &#x27;9&#x27;, &#x27;Decode&#x27;: &#x27;Terminal erkrankt: Personen in dieser Kategorie haben eine Lebenserwartung &lt;6 Monate. Die Kategorie bezieht sich auf Personen, die anderweitig keine Zeichen von Frailty aufweisen.&#x27;}]</td>
+        </tr>
+        <tr>
+            <td>10</td>
+            <td>CL.SCR_PSM_39</td>
+            <td>CL.12</td>
+            <td>text</td>
+            <td>None</td>
+            <td>[{&#x27;CodedValue&#x27;: &#x27;1&#x27;, &#x27;Decode&#x27;: &#x27;Korrekt&#x27;}, {&#x27;CodedValue&#x27;: &#x27;0&#x27;, &#x27;Decode&#x27;: &#x27;Nicht Korrekt&#x27;}]</td>
+        </tr>
+        <tr>
+            <td>11</td>
+            <td>CL.SCR_PSM_40</td>
+            <td>CL.13</td>
+            <td>text</td>
+            <td>None</td>
+            <td>[{&#x27;CodedValue&#x27;: &#x27;1&#x27;, &#x27;Decode&#x27;: &#x27;Korrekt&#x27;}, {&#x27;CodedValue&#x27;: &#x27;0&#x27;, &#x27;Decode&#x27;: &#x27;Nicht korrekt&#x27;}]</td>
+        </tr>
+        <tr>
+            <td>12</td>
+            <td>CL.SCR_PSM_41</td>
+            <td>CL.14</td>
+            <td>text</td>
+            <td>None</td>
+            <td>[{&#x27;CodedValue&#x27;: &#x27;1&#x27;, &#x27;Decode&#x27;: &#x27;Korrekt&#x27;}, {&#x27;CodedValue&#x27;: &#x27;0&#x27;, &#x27;Decode&#x27;: &#x27;Nicht Korrekt&#x27;}]</td>
+        </tr>
+        <tr>
+            <td>13</td>
+            <td>CL.SCR_PSM_42</td>
+            <td>CL.11</td>
+            <td>text</td>
+            <td>None</td>
+            <td>[{&#x27;CodedValue&#x27;: &#x27;1&#x27;, &#x27;Decode&#x27;: &#x27;Korrekt&#x27;}, {&#x27;CodedValue&#x27;: &#x27;0&#x27;, &#x27;Decode&#x27;: &#x27;Nicht korrekt&#x27;}]</td>
+        </tr>
+        <tr>
+            <td>14</td>
+            <td>CL.SCR_PSM_43</td>
+            <td>CL.15</td>
+            <td>text</td>
+            <td>None</td>
+            <td>[{&#x27;CodedValue&#x27;: &#x27;1&#x27;, &#x27;Decode&#x27;: &#x27;Korrekt&#x27;}, {&#x27;CodedValue&#x27;: &#x27;0&#x27;, &#x27;Decode&#x27;: &#x27;Nicht korrekt&#x27;}]</td>
+        </tr>
+        <tr>
+            <td>15</td>
+            <td>CL.SCR_PSM_44</td>
+            <td>CL.16</td>
+            <td>text</td>
+            <td>None</td>
+            <td>[{&#x27;CodedValue&#x27;: &#x27;1&#x27;, &#x27;Decode&#x27;: &#x27;Korrekt&#x27;}, {&#x27;CodedValue&#x27;: &#x27;0&#x27;, &#x27;Decode&#x27;: &#x27;Nicht korrekt&#x27;}]</td>
+        </tr>
+        <tr>
+            <td>16</td>
+            <td>CL.SCR_PSM_28</td>
+            <td>CL.17</td>
+            <td>integer</td>
+            <td>None</td>
+            <td>[{&#x27;CodedValue&#x27;: &#x27;1&#x27;, &#x27;Decode&#x27;: &#x27;Männlich&#x27;}, {&#x27;CodedValue&#x27;: &#x27;2&#x27;, &#x27;Decode&#x27;: &#x27;Weiblich&#x27;}, {&#x27;CodedValue&#x27;: &#x27;3&#x27;, &#x27;Decode&#x27;: &#x27;Divers&#x27;}]</td>
+        </tr>
+        <tr>
+            <td>17</td>
+            <td>CL.SCR_PSM_27</td>
+            <td>CL.21</td>
+            <td>integer</td>
+            <td>None</td>
+            <td>[{&#x27;CodedValue&#x27;: &#x27;1&#x27;, &#x27;Decode&#x27;: &#x27;&quot;Ja&quot;&#x27;}, {&#x27;CodedValue&#x27;: &#x27;0&#x27;, &#x27;Decode&#x27;: &#x27;&quot;Nein&quot;&#x27;}]</td>
+        </tr>
+        <tr>
+            <td>18</td>
+            <td>CL.SCR_PSM_33</td>
+            <td>CL.22</td>
+            <td>integer</td>
+            <td>None</td>
+            <td>[{&#x27;CodedValue&#x27;: &#x27;1&#x27;, &#x27;Decode&#x27;: &#x27;&quot;Ja&quot;&#x27;}, {&#x27;CodedValue&#x27;: &#x27;0&#x27;, &#x27;Decode&#x27;: &#x27;&quot;Nein&quot;&#x27;}]</td>
+        </tr>
+        <tr>
+            <td>19</td>
+            <td>CL.SCR_PSM_34</td>
+            <td>CL.23</td>
+            <td>float</td>
+            <td>None</td>
+            <td>[{&#x27;CodedValue&#x27;: &#x27;1&#x27;, &#x27;Decode&#x27;: &#x27;&quot;Ja&quot;&#x27;}, {&#x27;CodedValue&#x27;: &#x27;0&#x27;, &#x27;Decode&#x27;: &#x27;&quot;Nein&quot;&#x27;}]</td>
+        </tr>
+        <tr>
+            <td>20</td>
+            <td>CL.SCR_PSM_45</td>
+            <td>CL.45</td>
+            <td>integer</td>
+            <td>None</td>
+            <td>[{&#x27;CodedValue&#x27;: &#x27;1&#x27;, &#x27;Decode&#x27;: &#x27;Ja&#x27;}, {&#x27;CodedValue&#x27;: &#x27;0&#x27;, &#x27;Decode&#x27;: &#x27;Nein&#x27;}]</td>
+        </tr>
+        <tr>
+            <td>21</td>
+            <td>CL.SCR_PSM_46</td>
+            <td>CL.46</td>
+            <td>integer</td>
+            <td>None</td>
+            <td>[{&#x27;CodedValue&#x27;: &#x27;1&#x27;, &#x27;Decode&#x27;: &#x27;Ja&#x27;}, {&#x27;CodedValue&#x27;: &#x27;0&#x27;, &#x27;Decode&#x27;: &#x27;Nein&#x27;}]</td>
+        </tr>
+        <tr>
+            <td>22</td>
+            <td>CL.SCR_PSM_30</td>
+            <td>CL.30</td>
+            <td>text</td>
+            <td>None</td>
+            <td>[{&#x27;CodedValue&#x27;: &#x27;1&#x27;, &#x27;Decode&#x27;: &#x27;&quot;Ja&quot;&#x27;}, {&#x27;CodedValue&#x27;: &#x27;0&#x27;, &#x27;Decode&#x27;: &#x27;&quot;Nein&quot;&#x27;}]</td>
+        </tr>
+    </tbody>
+</table>
+
+                <h1 class="table-title">Condition Definitions (Konditionen)</h1>
+                <table>
+    <thead>
+        <tr>
+            <th></th>
+            <th>OID</th>
+            <th>Name</th>
+            <th>Description</th>
+            <th>FormalExpression</th>
+            <th>UsedStatus</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td>1</td>
+            <td>CD.SCR_PSM_1</td>
+            <td>C.14</td>
+            <td>C.14</td>
+            <td>!(I.SCR_PSM_66 == &quot;1&quot;)</td>
+            <td>Used</td>
+        </tr>
+        <tr>
+            <td>2</td>
+            <td>CD.SCR_PSM_3</td>
+            <td>C.15</td>
+            <td>C.15</td>
+            <td>!(I.SCR_PSM_68 &gt; &quot;0&quot;)</td>
+            <td>Used</td>
+        </tr>
+        <tr>
+            <td>3</td>
+            <td>CD.SCR_PSM_2</td>
+            <td>C.15</td>
+            <td>C.15</td>
+            <td>!(I.SCR_PSM_68 &gt; &quot;0&quot;)</td>
+            <td>Used</td>
+        </tr>
+        <tr>
+            <td>4</td>
+            <td>C.SCR_PSM_16</td>
+            <td>C.16</td>
+            <td>C.16</td>
+            <td>!(IG.SCR_PSM_35-I.SCR_PSM_90 == &quot;1&quot;)</td>
+            <td>Used</td>
+        </tr>
+        <tr>
+            <td>5</td>
+            <td>C.SCR_PSM_25</td>
+            <td>C.25</td>
+            <td>C.25</td>
+            <td>!(false)</td>
+            <td>Unused.!!</td>
+        </tr>
+        <tr>
+            <td>6</td>
+            <td>C.SCR_PSM_28</td>
+            <td>C.28</td>
+            <td>C.28</td>
+            <td>!(IG.SCR_PSM_35-I.SCR_PSM_90 &gt;= 1)</td>
+            <td>Unused.!!</td>
+        </tr>
+        <tr>
+            <td>7</td>
+            <td>C.SCR_PSM_26</td>
+            <td>C.26</td>
+            <td>C.26</td>
+            <td>!(F.SCR_PSM_16-IG.SCR_PSM_16-I.SCR_PSM_57 &gt;= 70)</td>
+            <td>Used</td>
+        </tr>
+        <tr>
+            <td>8</td>
+            <td>C.SCR_PSM_29</td>
+            <td>C.29</td>
+            <td>C.29</td>
+            <td>!(I.SCR_PSM_102 == &quot;1&quot;)</td>
+            <td>Used</td>
+        </tr>
+    </tbody>
+</table>
+
+                <h1 class="table-title">Method Definitions (Berechnungsmethoden)</h1>
+                <table>
+    <thead>
+        <tr>
+            <th></th>
+            <th>OID</th>
+            <th>Name</th>
+            <th>Type</th>
+            <th>Description</th>
+            <th>FormalExpression</th>
+            <th>UsedStatus</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td>1</td>
+            <td>M.SCR_PSM_17</td>
+            <td>M.2</td>
+            <td>Computation</td>
+            <td>M.2</td>
+            <td>isSet (F.SCR_PSM_29-IG.SCR_PSM_35-I.SCR_PSM_96) ? (F.SCR_PSM_29-IG.SCR_PSM_35-I.SCR_PSM_96 &gt;= 1 ? &quot;Ja&quot; : &quot;Nein&quot;) : &quot;Unvollständig&quot;</td>
+            <td>Used</td>
+        </tr>
+        <tr>
+            <td>2</td>
+            <td>M.SCR_PSM_20</td>
+            <td>M.6</td>
+            <td>Computation</td>
+            <td>M.6</td>
+            <td>isSet (F.SCR_PSM_29-IG.SCR_PSM_35-I.SCR_PSM_113) ? (F.SCR_PSM_29-IG.SCR_PSM_35-I.SCR_PSM_113 &gt;= 1 ? &quot;Ja&quot; : &quot;Nein&quot;) : &quot;Unvollständig&quot;</td>
+            <td>Used</td>
+        </tr>
+        <tr>
+            <td>3</td>
+            <td>M.SCR_PSM_29</td>
+            <td>M.12</td>
+            <td>Computation</td>
+            <td>M.12</td>
+            <td>isSet (F.SCR_PSM_16-IG.SCR_PSM_16-I.SCR_PSM_50) ? (F.SCR_PSM_16-IG.SCR_PSM_16-I.SCR_PSM_50 == &quot;4&quot; ? &quot;Ja&quot; : &quot;Nein&quot;) : &quot;Unvollständig&quot;</td>
+            <td>Used</td>
+        </tr>
+        <tr>
+            <td>4</td>
+            <td>M.SCR_PSM_30</td>
+            <td>M.30</td>
+            <td>Computation</td>
+            <td>M.30</td>
+            <td>isSet (F.SCR_PSM_27-IG.SCR_PSM_34-I.SCR_PSM_80) ? (F.SCR_PSM_27-IG.SCR_PSM_34-I.SCR_PSM_80 &gt;= 1 ? &quot;Ja&quot; : &quot;Nein&quot;) : &quot;Unvollständig&quot;</td>
+            <td>Used</td>
+        </tr>
+        <tr>
+            <td>5</td>
+            <td>M.SCR_PSM_31</td>
+            <td>M.31</td>
+            <td>Computation</td>
+            <td>M.31</td>
+            <td>isSet (F.SCR_PSM_27-IG.SCR_PSM_34-I.SCR_PSM_81) ? (F.SCR_PSM_27-IG.SCR_PSM_34-I.SCR_PSM_81 &gt;= 1 ? &quot;Ja&quot; : &quot;Nein&quot;) : &quot;Unvollständig&quot;</td>
+            <td>Used</td>
+        </tr>
+        <tr>
+            <td>6</td>
+            <td>M.SCR_PSM_32</td>
+            <td>M.32</td>
+            <td>Computation</td>
+            <td>M.32</td>
+            <td>isSet (F.SCR_PSM_27-IG.SCR_PSM_34-I.SCR_PSM_82) ? (F.SCR_PSM_27-IG.SCR_PSM_34-I.SCR_PSM_82 &gt;= 1 ? &quot;Ja&quot; : &quot;Nein&quot;) : &quot;Unvollständig&quot;</td>
+            <td>Used</td>
+        </tr>
+        <tr>
+            <td>7</td>
+            <td>M.SCR_PSM_33</td>
+            <td>M.33</td>
+            <td>Computation</td>
+            <td>M.33</td>
+            <td>isSet (F.SCR_PSM_27-IG.SCR_PSM_34-I.SCR_PSM_83) ? (F.SCR_PSM_27-IG.SCR_PSM_34-I.SCR_PSM_83 &gt;= 1 ? &quot;Ja&quot; : &quot;Nein&quot;) : &quot;Unvollständig&quot;</td>
+            <td>Used</td>
+        </tr>
+        <tr>
+            <td>8</td>
+            <td>M.SCR_PSM_34</td>
+            <td>M.34</td>
+            <td>Computation</td>
+            <td>M.34</td>
+            <td>isSet (F.SCR_PSM_27-IG.SCR_PSM_34-I.SCR_PSM_84) ? (F.SCR_PSM_27-IG.SCR_PSM_34-I.SCR_PSM_84 &gt;= 1 ? &quot;Ja&quot; : &quot;Nein&quot;) : &quot;Unvollständig&quot;</td>
+            <td>Used</td>
+        </tr>
+        <tr>
+            <td>9</td>
+            <td>M.SCR_PSM_35</td>
+            <td>M.35</td>
+            <td>Computation</td>
+            <td>M.35</td>
+            <td>isSet (F.SCR_PSM_27-IG.SCR_PSM_34-I.SCR_PSM_102) ? (F.SCR_PSM_27-IG.SCR_PSM_34-I.SCR_PSM_102 &gt;= 1 ? &quot;Ja&quot; : &quot;Nein&quot;) : &quot;Unvollständig&quot;</td>
+            <td>Used</td>
+        </tr>
+        <tr>
+            <td>10</td>
+            <td>M.SCR_PSM_36</td>
+            <td>M.36</td>
+            <td>Computation</td>
+            <td>M.36</td>
+            <td>isSet (F.SCR_PSM_27-IG.SCR_PSM_34-I.SCR_PSM_103) ? (F.SCR_PSM_27-IG.SCR_PSM_34-I.SCR_PSM_103 &gt;= 1 ? &quot;Ja&quot; : &quot;Nein&quot;) : &quot;Unvollständig&quot;</td>
+            <td>Used</td>
+        </tr>
+        <tr>
+            <td>11</td>
+            <td>M.SCR_PSM_38</td>
+            <td>M.38</td>
+            <td>Computation</td>
+            <td>M.38</td>
+            <td>isSet (F.SCR_PSM_16-IG.SCR_PSM_16-I.SCR_PSM_50) ? (F.SCR_PSM_16-IG.SCR_PSM_16-I.SCR_PSM_50 == &quot;3&quot; ? &quot;Ja&quot; : &quot;Nein&quot;) : &quot;Unvollständig&quot;</td>
+            <td>Used</td>
+        </tr>
+        <tr>
+            <td>12</td>
+            <td>M.SCR_PSM_41</td>
+            <td>M.41</td>
+            <td>Computation</td>
+            <td>M.41</td>
+            <td>(isSet (F.SCR_PSM_17-IG.SCR_PSM_17-I.SCR_PSM_58) AND isSet (F.SCR_PSM_17-IG.SCR_PSM_17-I.SCR_PSM_59)) ? ((F.SCR_PSM_17-IG.SCR_PSM_17-I.SCR_PSM_58 + F.SCR_PSM_17-IG.SCR_PSM_17-I.SCR_PSM_59) &gt;= 3 ? 1 : 0) : undefined</td>
+            <td>Used</td>
+        </tr>
+        <tr>
+            <td>13</td>
+            <td>M.SCR_PSM_43</td>
+            <td>M.43</td>
+            <td>Computation</td>
+            <td>M.43</td>
+            <td>isSet (F.SCR_PSM_18-IG.SCR_PSM_18-I.SCR_PSM_62)  ? (F.SCR_PSM_18-IG.SCR_PSM_18-I.SCR_PSM_62  &gt;= 7 ? 1 : 0) : undefined</td>
+            <td>Used</td>
+        </tr>
+        <tr>
+            <td>14</td>
+            <td>M.SCR_PSM_44</td>
+            <td>M.44</td>
+            <td>Computation</td>
+            <td>M.44</td>
+            <td>isSet (F.SCR_PSM_24-IG.SCR_PSM_24-I.SCR_PSM_71) ? (F.SCR_PSM_24-IG.SCR_PSM_24-I.SCR_PSM_71  &gt;= 5 ? 1 : 0) : undefined</td>
+            <td>Used</td>
+        </tr>
+        <tr>
+            <td>15</td>
+            <td>M.SCR_PSM_45</td>
+            <td>M.45</td>
+            <td>Computation</td>
+            <td>M.45</td>
+            <td>(isSet (F.SCR_PSM_25-IG.SCR_PSM_25-I.SCR_PSM_72) AND isSet (F.SCR_PSM_25-IG.SCR_PSM_25-I.SCR_PSM_73) AND isSet (F.SCR_PSM_25-IG.SCR_PSM_25-I.SCR_PSM_74) AND isSet (F.SCR_PSM_25-IG.SCR_PSM_25-I.SCR_PSM_75) AND isSet (F.SCR_PSM_25-IG.SCR_PSM_25-I.SCR_PSM_76) AND isSet (F.SCR_PSM_25-IG.SCR_PSM_25-I.SCR_PSM_77) AND isSet (F.SCR_PSM_25-IG.SCR_PSM_25-I.SCR_PSM_78)) ? ((F.SCR_PSM_25-IG.SCR_PSM_25-I.SCR_PSM_72 + F.SCR_PSM_25-IG.SCR_PSM_25-I.SCR_PSM_73 + F.SCR_PSM_25-IG.SCR_PSM_25-I.SCR_PSM_74 + F.SCR_PSM_25-IG.SCR_PSM_25-I.SCR_PSM_75 + F.SCR_PSM_25-IG.SCR_PSM_25-I.SCR_PSM_76 + F.SCR_PSM_25-IG.SCR_PSM_25-I.SCR_PSM_77 + F.SCR_PSM_25-IG.SCR_PSM_25-I.SCR_PSM_78) &gt;=  5 ? 0 : 1) : undefined</td>
+            <td>Used</td>
+        </tr>
+        <tr>
+            <td>16</td>
+            <td>M.SCR_PSM_48</td>
+            <td>M.48</td>
+            <td>Computation</td>
+            <td>M.48</td>
+            <td>F.SCR_PSM_30-IG.SCR_PSM_36-I.SCR_PSM_117 == &quot;1&quot; ? &quot;Auffällig&quot; : (F.SCR_PSM_30-IG.SCR_PSM_36-I.SCR_PSM_2 == &quot;1&quot; ?  &quot;Unvollständig&quot; : &quot;Unauffällig&quot;)</td>
+            <td>Used</td>
+        </tr>
+        <tr>
+            <td>17</td>
+            <td>M.SCR_PSM_37</td>
+            <td>M.37</td>
+            <td>Computation</td>
+            <td>M.37</td>
+            <td>&quot;1&quot; in [I.SCR_PSM_119, F.SCR_PSM_27-IG.SCR_PSM_34-I.SCR_PSM_80, F.SCR_PSM_27-IG.SCR_PSM_34-I.SCR_PSM_81, F.SCR_PSM_27-IG.SCR_PSM_34-I.SCR_PSM_82, F.SCR_PSM_27-IG.SCR_PSM_34-I.SCR_PSM_83, F.SCR_PSM_27-IG.SCR_PSM_34-I.SCR_PSM_84, F.SCR_PSM_27-IG.SCR_PSM_34-I.SCR_PSM_102, F.SCR_PSM_27-IG.SCR_PSM_34-I.SCR_PSM_103] ? 1 : 0</td>
+            <td>Used</td>
+        </tr>
+        <tr>
+            <td>18</td>
+            <td>M.SCR_PSM_50</td>
+            <td>M.50</td>
+            <td>Computation</td>
+            <td>M.50</td>
+            <td>isSet (F.SCR_PSM_16-IG.SCR_PSM_16-I.SCR_PSM_50) ? (F.SCR_PSM_16-IG.SCR_PSM_16-I.SCR_PSM_50 &gt;= 3 ? 1 : 0) : undefined</td>
+            <td>Used</td>
+        </tr>
+        <tr>
+            <td>19</td>
+            <td>M.SCR_PSM_42</td>
+            <td>M.42</td>
+            <td>Computation</td>
+            <td>M.42</td>
+            <td>(isSet (F.SCR_PSM_17-IG.SCR_PSM_17-I.SCR_PSM_60) AND isSet (F.SCR_PSM_17-IG.SCR_PSM_17-I.SCR_PSM_61)) ? ((F.SCR_PSM_17-IG.SCR_PSM_17-I.SCR_PSM_60 + F.SCR_PSM_17-IG.SCR_PSM_17-I.SCR_PSM_61) &gt;= 3 ? 1 : 0) : undefined</td>
+            <td>Used</td>
+        </tr>
+        <tr>
+            <td>20</td>
+            <td>M.SCR_PSM_18</td>
+            <td>M.18</td>
+            <td>Computation</td>
+            <td>M.18</td>
+            <td>isSet (F.SCR_PSM_29-IG.SCR_PSM_35-I.SCR_PSM_97) ? (F.SCR_PSM_29-IG.SCR_PSM_35-I.SCR_PSM_97 &gt;= 1 ? &quot;Ja&quot; : &quot;Nein&quot;) : &quot;Unvollständig&quot;</td>
+            <td>Used</td>
+        </tr>
+        <tr>
+            <td>21</td>
+            <td>M.SCR_PSM_40</td>
+            <td>M.40</td>
+            <td>Computation</td>
+            <td>M.40</td>
+            <td>(isSet (F.SCR_PSM_16-IG.SCR_PSM_16-I.SCR_PSM_54) AND isSet (F.SCR_PSM_16-IG.SCR_PSM_16-I.SCR_PSM_55)) ? ((F.SCR_PSM_16-IG.SCR_PSM_16-I.SCR_PSM_54 + F.SCR_PSM_16-IG.SCR_PSM_16-I.SCR_PSM_55) &gt;= 3 ? 1 : 0) : undefined</td>
+            <td>Used</td>
+        </tr>
+        <tr>
+            <td>22</td>
+            <td>M.SCR_PSM_16</td>
+            <td>M.16</td>
+            <td>Computation</td>
+            <td>M.16</td>
+            <td>isSet (F.SCR_PSM_29-IG.SCR_PSM_35-I.SCR_PSM_95) ? (F.SCR_PSM_29-IG.SCR_PSM_35-I.SCR_PSM_95 &gt;= 1 ? &quot;Ja&quot; : &quot;Nein&quot;) : &quot;Unvollständig&quot;</td>
+            <td>Used</td>
+        </tr>
+        <tr>
+            <td>23</td>
+            <td>M.SCR_PSM_19</td>
+            <td>M.19</td>
+            <td>Computation</td>
+            <td>M.19</td>
+            <td>isSet (F.SCR_PSM_29-IG.SCR_PSM_35-I.SCR_PSM_112) ? (F.SCR_PSM_29-IG.SCR_PSM_35-I.SCR_PSM_112 &gt;= 1 ? &quot;Ja&quot; : &quot;Nein&quot;) : &quot;Unvollständig&quot;</td>
+            <td>Used</td>
+        </tr>
+        <tr>
+            <td>24</td>
+            <td>M.SCR_PSM_22</td>
+            <td>M.22</td>
+            <td>Computation</td>
+            <td>M.22</td>
+            <td>isSet (F.SCR_PSM_29-IG.SCR_PSM_35-I.SCR_PSM_114) ? (F.SCR_PSM_29-IG.SCR_PSM_35-I.SCR_PSM_114 &gt;= 1 ? &quot;Ja&quot; : &quot;Nein&quot;) : &quot;Unvollständig&quot;</td>
+            <td>Used</td>
+        </tr>
+        <tr>
+            <td>25</td>
+            <td>M.SCR_PSM_23</td>
+            <td>M.23</td>
+            <td>Computation</td>
+            <td>M.23</td>
+            <td>isSet (F.SCR_PSM_29-IG.SCR_PSM_35-I.SCR_PSM_115) ? (F.SCR_PSM_29-IG.SCR_PSM_35-I.SCR_PSM_115 &gt;= 1 ? &quot;Ja&quot; : &quot;Nein&quot;) : &quot;Unvollständig&quot;</td>
+            <td>Used</td>
+        </tr>
+        <tr>
+            <td>26</td>
+            <td>M.SCR_PSM_47</td>
+            <td>M.47</td>
+            <td>Computation</td>
+            <td>M.47</td>
+            <td>isSet (F.SCR_PSM_23-IG.SCR_PSM_23-I.SCR_PSM_68) ? ((F.SCR_PSM_23-IG.SCR_PSM_23-I.SCR_PSM_68 == &quot;0&quot; ? F.SCR_PSM_23-IG.SCR_PSM_23-I.SCR_PSM_68 : (F.SCR_PSM_23-IG.SCR_PSM_23-I.SCR_PSM_68 + F.SCR_PSM_23-IG.SCR_PSM_23-I.SCR_PSM_69 + F.SCR_PSM_23-IG.SCR_PSM_23-I.SCR_PSM_70)) &gt;= (F.SCR_PSM_16-IG.SCR_PSM_16-I.SCR_PSM_56 == &quot;1&quot; ? 4 : 3) ? 1 : 0) : undefined</td>
+            <td>Used</td>
+        </tr>
+        <tr>
+            <td>27</td>
+            <td>M.SCR_PSM_51</td>
+            <td>M.51</td>
+            <td>Computation</td>
+            <td>M.51</td>
+            <td>(F.SCR_PSM_16-IG.SCR_PSM_16-I.SCR_PSM_57 &gt;= 70 ? allItemsSet ([I.SCR_PSM_95, I.SCR_PSM_96, I.SCR_PSM_97, I.SCR_PSM_112, I.SCR_PSM_113, I.SCR_PSM_114, I.SCR_PSM_115]) : allItemsSet ([I.SCR_PSM_95, I.SCR_PSM_96, I.SCR_PSM_97, I.SCR_PSM_112, I.SCR_PSM_113])) ? 0 : 1</td>
+            <td>Used</td>
+        </tr>
+        <tr>
+            <td>28</td>
+            <td>M.SCR_PSM_39</td>
+            <td>M.39</td>
+            <td>Computation</td>
+            <td>M.39</td>
+            <td>F.SCR_PSM_16-IG.SCR_PSM_16-I.SCR_PSM_57 &gt;= 70 ? (&quot;1&quot; in [I.SCR_PSM_95, I.SCR_PSM_96, I.SCR_PSM_97, I.SCR_PSM_112, I.SCR_PSM_113, I.SCR_PSM_114, I.SCR_PSM_115] ? 1 : 0) : (&quot;1&quot; in [I.SCR_PSM_95, I.SCR_PSM_96, I.SCR_PSM_97, I.SCR_PSM_112, I.SCR_PSM_113] ? 1 : 0)</td>
+            <td>Used</td>
+        </tr>
+        <tr>
+            <td>29</td>
+            <td>M.SCR_PSM_52</td>
+            <td>M.52</td>
+            <td>Computation</td>
+            <td>M.52</td>
+            <td>allItemsSet ([I.SCR_PSM_119, F.SCR_PSM_27-IG.SCR_PSM_34-I.SCR_PSM_80, F.SCR_PSM_27-IG.SCR_PSM_34-I.SCR_PSM_81, F.SCR_PSM_27-IG.SCR_PSM_34-I.SCR_PSM_82, F.SCR_PSM_27-IG.SCR_PSM_34-I.SCR_PSM_83, F.SCR_PSM_27-IG.SCR_PSM_34-I.SCR_PSM_84, F.SCR_PSM_27-IG.SCR_PSM_34-I.SCR_PSM_102, F.SCR_PSM_27-IG.SCR_PSM_34-I.SCR_PSM_103]) ? 0 : 1</td>
+            <td>Used</td>
+        </tr>
+        <tr>
+            <td>30</td>
+            <td>M.SCR_PSM_49</td>
+            <td>M.49</td>
+            <td>Computation</td>
+            <td>M.49</td>
+            <td>F.SCR_PSM_30-IG.SCR_PSM_36-I.SCR_PSM_117 == &quot;1&quot; ? &quot;Bitte den Sozialdienst kontaktieren.&quot; : (F.SCR_PSM_30-IG.SCR_PSM_36-I.SCR_PSM_2 == &quot;1&quot; ?  &quot;Eine Beurteilung ist noch nicht möglich.&quot; : &quot;Eine Kontaktaufnahme mit dem Sozialdienst ist nicht notwendig.&quot;)</td>
+            <td>Used</td>
+        </tr>
+        <tr>
+            <td>31</td>
+            <td>M.SCR_PSM_25</td>
+            <td>M.25</td>
+            <td>Computation</td>
+            <td>M.25</td>
+            <td>F.SCR_PSM_29-IG.SCR_PSM_35-I.SCR_PSM_90 == &quot;1&quot; ? &quot;Auffällig&quot; : (F.SCR_PSM_29-IG.SCR_PSM_35-I.SCR_PSM_1 == &quot;1&quot; ?  &quot;Unvollständig&quot; : &quot;Unauffällig&quot;)</td>
+            <td>Used</td>
+        </tr>
+        <tr>
+            <td>32</td>
+            <td>M.SCR_PSM_28</td>
+            <td>M.28</td>
+            <td>Computation</td>
+            <td>M.28</td>
+            <td>F.SCR_PSM_29-IG.SCR_PSM_35-I.SCR_PSM_1 == &quot;0&quot; AND isSet(IG.SCR_PSM_32-I.SCR_PSM_100) ? (F.SCR_PSM_29-IG.SCR_PSM_35-I.SCR_PSM_90 == &quot;1&quot; AND F.SCR_PSM_29-IG.SCR_PSM_32-I.SCR_PSM_100 == &quot;1&quot; ? &quot;Bitte melden Sie ein Psychosomatisches Konsil an.&quot; : &quot;Aktuell besteht kein Bedarf für ein Psychosomatisches Konsil.&quot;) : &quot;Eine Beurteilung ist noch nicht möglich.&quot;</td>
+            <td>Used</td>
+        </tr>
+    </tbody>
+</table>
+
+                <h1 class="table-title">Measurement Units (Messeinheiten)</h1>
+                <table>
+    <thead>
+        <tr>
+            <th></th>
+            <th>OID</th>
+            <th>Name</th>
+            <th>Symbols</th>
+        </tr>
+    </thead>
+    <tbody>
+    </tbody>
+</table>
+
+            </body>
+            </html>
+        
+
+                <html>
+                <head>
+                    <style>
+                        table {
+                            width: 100%;
+                            max-width: 100%;
+                            border-collapse: collapse;
+                        }
+
+                        th, td {
+                            border: 1px solid #ddd;
+                            padding: 8px;
+                            text-align: left;
+                        }
+
+                        .table-title {
+                            font-size: 1.5em;
+                            margin-top: 20px;
+                        }
+                    </style>
+                    <title>ODM test cases</title>
+                </head>
+                <body>
+            <h2 class='table-title'>Test Case 1</h2><table>
+    <thead>
+        <tr>
+            <th></th>
+            <th>Item Root-OID</th>
+            <th>Question-Text</th>
+            <th>Answers-Text</th>
+            <th>DataType</th>
+            <th>CodedValue</th>
+            <th>CodeList</th>
+            <th>Method-OID</th>
+            <th>Condition-OID</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td>1</td>
+            <td>SE.SCR_PSM_2-F.SCR_PSM_16-IG.SCR_PSM_16-I.SCR_PSM_50</td>
+            <td>Haushalt</td>
+            <td>lebt im Pflegeheim, Wohnheim, etc</td>
+            <td>text</td>
+            <td>3</td>
+            <td>CL.SCR_PSM_25</td>
+            <td>None</td>
+            <td>None</td>
+        </tr>
+        <tr>
+            <td>2</td>
+            <td>SE.SCR_PSM_2-F.SCR_PSM_16-IG.SCR_PSM_16-I.SCR_PSM_51</td>
+            <td>Partner</td>
+            <td>True</td>
+            <td>boolean</td>
+            <td>1</td>
+            <td>None</td>
+            <td>None</td>
+            <td>None</td>
+        </tr>
+        <tr>
+            <td>3</td>
+            <td>SE.SCR_PSM_2-F.SCR_PSM_16-IG.SCR_PSM_16-I.SCR_PSM_52</td>
+            <td>Kinder</td>
+            <td>False</td>
+            <td>boolean</td>
+            <td>0</td>
+            <td>None</td>
+            <td>None</td>
+            <td>None</td>
+        </tr>
+        <tr>
+            <td>4</td>
+            <td>SE.SCR_PSM_2-F.SCR_PSM_16-IG.SCR_PSM_16-I.SCR_PSM_53</td>
+            <td>Berufstätigkeit</td>
+            <td>True</td>
+            <td>boolean</td>
+            <td>1</td>
+            <td>None</td>
+            <td>None</td>
+            <td>None</td>
+        </tr>
+        <tr>
+            <td>5</td>
+            <td>SE.SCR_PSM_2-F.SCR_PSM_16-IG.SCR_PSM_16-I.SCR_PSM_54</td>
+            <td>Psychopharmaka, Schlafmittel</td>
+            <td>ja, gelegentlich</td>
+            <td>integer</td>
+            <td>1</td>
+            <td>CL.SCR_PSM_26</td>
+            <td>None</td>
+            <td>None</td>
+        </tr>
+        <tr>
+            <td>6</td>
+            <td>SE.SCR_PSM_2-F.SCR_PSM_16-IG.SCR_PSM_16-I.SCR_PSM_55</td>
+            <td>Schlafstörung</td>
+            <td>&quot;Ja&quot;</td>
+            <td>integer</td>
+            <td>1</td>
+            <td>CL.SCR_PSM_27</td>
+            <td>None</td>
+            <td>None</td>
+        </tr>
+        <tr>
+            <td>7</td>
+            <td>SE.SCR_PSM_2-F.SCR_PSM_16-IG.SCR_PSM_16-I.SCR_PSM_56</td>
+            <td>Geschlecht</td>
+            <td>Männlich</td>
+            <td>integer</td>
+            <td>1</td>
+            <td>CL.SCR_PSM_28</td>
+            <td>None</td>
+            <td>None</td>
+        </tr>
+        <tr>
+            <td>8</td>
+            <td>SE.SCR_PSM_2-F.SCR_PSM_16-IG.SCR_PSM_16-I.SCR_PSM_57</td>
+            <td>Alter</td>
+            <td>93</td>
+            <td>integer</td>
+            <td>93</td>
+            <td>None</td>
+            <td>None</td>
+            <td>None</td>
+        </tr>
+        <tr>
+            <td>9</td>
+            <td>SE.SCR_PSM_2-F.SCR_PSM_17-IG.SCR_PSM_17-I.SCR_PSM_58</td>
+            <td>Wenig Interesse oder Freude an Ihren Tätigkeiten </td>
+            <td>An mehr als der Hälfte der Tage</td>
+            <td>integer</td>
+            <td>2</td>
+            <td>CL.SCR_PSM_29</td>
+            <td>None</td>
+            <td>None</td>
+        </tr>
+        <tr>
+            <td>10</td>
+            <td>SE.SCR_PSM_2-F.SCR_PSM_17-IG.SCR_PSM_17-I.SCR_PSM_59</td>
+            <td>Niedergeschlagenheit, Schwermut oder Hoffnungslosigkeit </td>
+            <td>Beinahe jeden Tag</td>
+            <td>integer</td>
+            <td>3</td>
+            <td>CL.SCR_PSM_29</td>
+            <td>None</td>
+            <td>None</td>
+        </tr>
+        <tr>
+            <td>11</td>
+            <td>SE.SCR_PSM_2-F.SCR_PSM_17-IG.SCR_PSM_17-I.SCR_PSM_60</td>
+            <td>Nervosität, Ängstlichkeit oder Anspannung </td>
+            <td>Überhaupt nicht</td>
+            <td>text</td>
+            <td>0</td>
+            <td>CL.SCR_PSM_29</td>
+            <td>None</td>
+            <td>None</td>
+        </tr>
+        <tr>
+            <td>12</td>
+            <td>SE.SCR_PSM_2-F.SCR_PSM_17-IG.SCR_PSM_17-I.SCR_PSM_61</td>
+            <td>Nicht in der Lage sein, Sorgen zu stoppen oder zu kontrollieren </td>
+            <td>Überhaupt nicht</td>
+            <td>text</td>
+            <td>0</td>
+            <td>CL.SCR_PSM_29</td>
+            <td>None</td>
+            <td>None</td>
+        </tr>
+        <tr>
+            <td>13</td>
+            <td>SE.SCR_PSM_2-F.SCR_PSM_18-IG.SCR_PSM_18-I.SCR_PSM_62</td>
+            <td>Bitte wählen Sie auf einer Skala von 0 bis 10 aus, wie stark Sie sich in der letzten Woche einschließlich heute belastet gefühlt haben (0 = gar nicht belastet, 10 = extrem belastet).</td>
+            <td>6</td>
+            <td>integer</td>
+            <td>6</td>
+            <td>None</td>
+            <td>None</td>
+            <td>None</td>
+        </tr>
+        <tr>
+            <td>14</td>
+            <td>SE.SCR_PSM_2-F.SCR_PSM_19-IG.SCR_PSM_19-I.SCR_PSM_63</td>
+            <td>Bitte geben Sie Ihre durchschnittliche Schmerzstärke während der letzten 4 Wochen an (0 = kein Schmerz, 10 = stärkster vorstellbarer Schmerz).</td>
+            <td>9</td>
+            <td>integer</td>
+            <td>9</td>
+            <td>None</td>
+            <td>None</td>
+            <td>None</td>
+        </tr>
+        <tr>
+            <td>15</td>
+            <td>SE.SCR_PSM_2-F.SCR_PSM_20-IG.SCR_PSM_20-I.SCR_PSM_64</td>
+            <td>Wie stark haben Sie sich in den letzten 4 Wochen durch Müdigkeit oder Erschöpfung beeinträchtigt gefühlt (0=gar nicht müde bzw. erschöpft; 10= stärkste Müdigkeit bzw. Erschöpfung)?</td>
+            <td>1</td>
+            <td>integer</td>
+            <td>1</td>
+            <td>None</td>
+            <td>None</td>
+            <td>None</td>
+        </tr>
+        <tr>
+            <td>16</td>
+            <td>SE.SCR_PSM_2-F.SCR_PSM_21-IG.SCR_PSM_21-I.SCR_PSM_65</td>
+            <td>Innerhalb des letzten Jahres, haben Sie ungewollt mehr als 4,5kg abgenommen (z.B. nicht durch eine Diät oder Training).</td>
+            <td>&quot;Ja&quot;</td>
+            <td>integer</td>
+            <td>1</td>
+            <td>CL.SCR_PSM_33</td>
+            <td>None</td>
+            <td>None</td>
+        </tr>
+        <tr>
+            <td>17</td>
+            <td>SE.SCR_PSM_2-F.SCR_PSM_22-IG.SCR_PSM_22-I.SCR_PSM_66</td>
+            <td>Rauchen Sie (einschließlich E-Zigaretten)?</td>
+            <td>&quot;Nein&quot;</td>
+            <td>float</td>
+            <td>0</td>
+            <td>CL.SCR_PSM_34</td>
+            <td>None</td>
+            <td>None</td>
+        </tr>
+        <tr>
+            <td>18</td>
+            <td>SE.SCR_PSM_2-F.SCR_PSM_22-IG.SCR_PSM_22-I.SCR_PSM_67</td>
+            <td>Falls Sie Rauchen, bitte pack-years angeben</td>
+            <td>Item is not visibel</td>
+            <td>integer</td>
+            <td>0</td>
+            <td>None</td>
+            <td>None</td>
+            <td>CD.SCR_PSM_1 Condition is not met</td>
+        </tr>
+        <tr>
+            <td>19</td>
+            <td>SE.SCR_PSM_2-F.SCR_PSM_23-IG.SCR_PSM_23-I.SCR_PSM_68</td>
+            <td>Wie oft trinken Sie Alkohol?</td>
+            <td>Zwei- bis viermal im Monat</td>
+            <td>text</td>
+            <td>2</td>
+            <td>CL.SCR_PSM_35</td>
+            <td>None</td>
+            <td>None</td>
+        </tr>
+        <tr>
+            <td>20</td>
+            <td>SE.SCR_PSM_2-F.SCR_PSM_23-IG.SCR_PSM_23-I.SCR_PSM_69</td>
+            <td>Wenn Sie Alkohol trinken, wie viele Gläser trinken Sie dann an einem Tag? (ein Glas entspricht 0,33L Bier, 0,25L Wein oder 0,02L Schnaps)</td>
+            <td>1 bis 2 Gläser pro Tag</td>
+            <td>text</td>
+            <td>0</td>
+            <td>CL.SCR_PSM_36</td>
+            <td>None</td>
+            <td>CD.SCR_PSM_2 Condition is met</td>
+        </tr>
+        <tr>
+            <td>21</td>
+            <td>SE.SCR_PSM_2-F.SCR_PSM_23-IG.SCR_PSM_23-I.SCR_PSM_70</td>
+            <td>Wie oft trinken Sie an einem Tag sechs oder mehr alkoholische Getränke?</td>
+            <td>Nie</td>
+            <td>text</td>
+            <td>0</td>
+            <td>CL.SCR_PSM_37</td>
+            <td>None</td>
+            <td>CD.SCR_PSM_3 Condition is met</td>
+        </tr>
+        <tr>
+            <td>22</td>
+            <td>SE.SCR_PSM_2-F.SCR_PSM_24-IG.SCR_PSM_24-I.SCR_PSM_71</td>
+            <td>Bitte auswählen welche Fähigkeiten die betreffende Person vor ZWEI Wochen hatte:</td>
+            <td>Vulnerabel: Auch wenn sie nicht auf externe Hilfen im Alltag angewiesen sind, sind Personen in dieser Kategorie aufgrund ihrer Krankheitssymptome oft in ihren Aktivitäten eingeschränkt. Häufig klagen sie über Tagesmüdigkeit und/oder berichten, dass Alltagsaktivitäten mehr Zeit benötigen.</td>
+            <td>integer</td>
+            <td>4</td>
+            <td>CL.SCR_PSM_38</td>
+            <td>None</td>
+            <td>None</td>
+        </tr>
+        <tr>
+            <td>23</td>
+            <td>SE.SCR_PSM_2-F.SCR_PSM_25-IG.SCR_PSM_25-I.SCR_PSM_72</td>
+            <td>Ich nenne Ihnen 3 Dinge. Bitte warten Sie, bis ich alle 3 Wörter gesagt habe, und wiederholen Sie sie dann. Merken Sie sich die Wörter, denn ich frage Sie demnächst noch einmal danach. Bitte wiederholen Sie: (1. Wort) - (2. Wort) - (3. Wort) z. B. Auto - Blume - Ball&quot;<br>(maximal 3 Lernversuche: alle 3 Wörter richtig wiederholt?)</td>
+            <td>&quot;Nein&quot;</td>
+            <td>text</td>
+            <td>0</td>
+            <td>CL.SCR_PSM_30</td>
+            <td>None</td>
+            <td>None</td>
+        </tr>
+        <tr>
+            <td>24</td>
+            <td>SE.SCR_PSM_2-F.SCR_PSM_25-IG.SCR_PSM_25-I.SCR_PSM_73</td>
+            <td>Jetzt stelle ich Ihnen 3 Fragen:<br>Welches Jahr haben wir?<br></td>
+            <td>Korrekt</td>
+            <td>text</td>
+            <td>1</td>
+            <td>CL.SCR_PSM_39</td>
+            <td>None</td>
+            <td>None</td>
+        </tr>
+        <tr>
+            <td>25</td>
+            <td>SE.SCR_PSM_2-F.SCR_PSM_25-IG.SCR_PSM_25-I.SCR_PSM_74</td>
+            <td>Welchen Monat haben wir?</td>
+            <td>Korrekt</td>
+            <td>text</td>
+            <td>1</td>
+            <td>CL.SCR_PSM_40</td>
+            <td>None</td>
+            <td>None</td>
+        </tr>
+        <tr>
+            <td>26</td>
+            <td>SE.SCR_PSM_2-F.SCR_PSM_25-IG.SCR_PSM_25-I.SCR_PSM_75</td>
+            <td>Welchen Wochentag haben wir?</td>
+            <td>Korrekt</td>
+            <td>text</td>
+            <td>1</td>
+            <td>CL.SCR_PSM_41</td>
+            <td>None</td>
+            <td>None</td>
+        </tr>
+        <tr>
+            <td>27</td>
+            <td>SE.SCR_PSM_2-F.SCR_PSM_25-IG.SCR_PSM_25-I.SCR_PSM_76</td>
+            <td>Wie hießen die 3 Dinge, die Sie sich merken sollten?<br>(1. Wort)</td>
+            <td>Nicht korrekt</td>
+            <td>text</td>
+            <td>0</td>
+            <td>CL.SCR_PSM_42</td>
+            <td>None</td>
+            <td>None</td>
+        </tr>
+        <tr>
+            <td>28</td>
+            <td>SE.SCR_PSM_2-F.SCR_PSM_25-IG.SCR_PSM_25-I.SCR_PSM_77</td>
+            <td>(2. Wort)</td>
+            <td>Korrekt</td>
+            <td>text</td>
+            <td>1</td>
+            <td>CL.SCR_PSM_43</td>
+            <td>None</td>
+            <td>None</td>
+        </tr>
+        <tr>
+            <td>29</td>
+            <td>SE.SCR_PSM_2-F.SCR_PSM_25-IG.SCR_PSM_25-I.SCR_PSM_78</td>
+            <td>(3. Wort)</td>
+            <td>Nicht korrekt</td>
+            <td>text</td>
+            <td>0</td>
+            <td>CL.SCR_PSM_44</td>
+            <td>None</td>
+            <td>None</td>
+        </tr>
+        <tr>
+            <td>30</td>
+            <td>SE.SCR_PSM_2-F.SCR_PSM_26-IG.SCR_PSM_26-I.SCR_PSM_79</td>
+            <td>Anzahl der Medikamente</td>
+            <td>28</td>
+            <td>integer</td>
+            <td>28</td>
+            <td>None</td>
+            <td>None</td>
+            <td>None</td>
+        </tr>
+        <tr>
+            <td>31</td>
+            <td>SE.SCR_PSM_2-F.SCR_PSM_27-IG.SCR_PSM_34-I.SCR_PSM_80</td>
+            <td>Bestehen Fragen zu beispielswiese Krankengeld, Arbeitsunfähigkeit, Schwerbehinderung oder anderen Themen im sozialen Bereich?</td>
+            <td>Nein</td>
+            <td>integer</td>
+            <td>0</td>
+            <td>CL.SCR_PSM_45</td>
+            <td>None</td>
+            <td>None</td>
+        </tr>
+        <tr>
+            <td>32</td>
+            <td>SE.SCR_PSM_2-F.SCR_PSM_27-IG.SCR_PSM_34-I.SCR_PSM_81</td>
+            <td>Fehlt eine Krankenversicherung?</td>
+            <td>Ja</td>
+            <td>integer</td>
+            <td>1</td>
+            <td>CL.SCR_PSM_45</td>
+            <td>None</td>
+            <td>None</td>
+        </tr>
+        <tr>
+            <td>33</td>
+            <td>SE.SCR_PSM_2-F.SCR_PSM_27-IG.SCR_PSM_34-I.SCR_PSM_82</td>
+            <td>Ist die finanzielle Absicherung gefährdet? Bsp. Bürgergeld läuft während Aufenthalt ab und ist nicht weiter beantragt, Krankengeld wurde (noch) nicht ausbezahlt etc.</td>
+            <td>Ja</td>
+            <td>integer</td>
+            <td>1</td>
+            <td>CL.SCR_PSM_45</td>
+            <td>None</td>
+            <td>None</td>
+        </tr>
+        <tr>
+            <td>34</td>
+            <td>SE.SCR_PSM_2-F.SCR_PSM_27-IG.SCR_PSM_34-I.SCR_PSM_83</td>
+            <td>Ist eine gesetzliche Betreuung vorhanden und Absprachen müssen getätigt werden?</td>
+            <td>Nein</td>
+            <td>integer</td>
+            <td>0</td>
+            <td>CL.SCR_PSM_45</td>
+            <td>None</td>
+            <td>None</td>
+        </tr>
+        <tr>
+            <td>35</td>
+            <td>SE.SCR_PSM_2-F.SCR_PSM_27-IG.SCR_PSM_34-I.SCR_PSM_84</td>
+            <td>Gab es bisher (un)regelmäßig Unterstützung zu Hause, z. B. Pflegedienst, Haushaltshilfe, Nachbarschaftshilfe, Versorgung durch Angehörige? Besteht weiterer Unterstützungsbedarf?</td>
+            <td>Ja</td>
+            <td>integer</td>
+            <td>1</td>
+            <td>CL.SCR_PSM_45</td>
+            <td>None</td>
+            <td>None</td>
+        </tr>
+        <tr>
+            <td>36</td>
+            <td>SE.SCR_PSM_2-F.SCR_PSM_27-IG.SCR_PSM_34-I.SCR_PSM_102</td>
+            <td>Ein Pflegegrad ist vorhanden bzw. muss ggf. erhöht werden</td>
+            <td>Nein</td>
+            <td>integer</td>
+            <td>0</td>
+            <td>CL.SCR_PSM_45</td>
+            <td>None</td>
+            <td>None</td>
+        </tr>
+        <tr>
+            <td>37</td>
+            <td>SE.SCR_PSM_2-F.SCR_PSM_27-IG.SCR_PSM_34-I.SCR_PSM_93</td>
+            <td>Welcher Pflegegrad liegt vor?</td>
+            <td>Item is not visibel</td>
+            <td>integer</td>
+            <td>0</td>
+            <td>None</td>
+            <td>None</td>
+            <td>C.SCR_PSM_29 Condition is not met</td>
+        </tr>
+        <tr>
+            <td>38</td>
+            <td>SE.SCR_PSM_2-F.SCR_PSM_27-IG.SCR_PSM_34-I.SCR_PSM_103</td>
+            <td>Besteht Interesse an einer Anschlussheilbehandlung/Reha, falls möglich?</td>
+            <td>Nein</td>
+            <td>integer</td>
+            <td>0</td>
+            <td>CL.SCR_PSM_45</td>
+            <td>None</td>
+            <td>None</td>
+        </tr>
+        <tr>
+            <td>39</td>
+            <td>SE.SCR_PSM_2-F.SCR_PSM_29-IG.SCR_PSM_35-I.SCR_PSM_95</td>
+            <td>Psychopharmaka und Schlafstörungen</td>
+            <td>0</td>
+            <td>integer</td>
+            <td>0</td>
+            <td>None</td>
+            <td>M.SCR_PSM_40</td>
+            <td>None</td>
+        </tr>
+        <tr>
+            <td>40</td>
+            <td>SE.SCR_PSM_2-F.SCR_PSM_29-IG.SCR_PSM_35-I.SCR_PSM_96</td>
+            <td>Depression</td>
+            <td>1</td>
+            <td>integer</td>
+            <td>1</td>
+            <td>None</td>
+            <td>M.SCR_PSM_41</td>
+            <td>None</td>
+        </tr>
+        <tr>
+            <td>41</td>
+            <td>SE.SCR_PSM_2-F.SCR_PSM_29-IG.SCR_PSM_35-I.SCR_PSM_97</td>
+            <td>Angststörung</td>
+            <td>0</td>
+            <td>integer</td>
+            <td>0</td>
+            <td>None</td>
+            <td>M.SCR_PSM_42</td>
+            <td>None</td>
+        </tr>
+        <tr>
+            <td>42</td>
+            <td>SE.SCR_PSM_2-F.SCR_PSM_29-IG.SCR_PSM_35-I.SCR_PSM_112</td>
+            <td>subjektive Belastung</td>
+            <td>0</td>
+            <td>integer</td>
+            <td>0</td>
+            <td>None</td>
+            <td>M.SCR_PSM_43</td>
+            <td>None</td>
+        </tr>
+        <tr>
+            <td>43</td>
+            <td>SE.SCR_PSM_2-F.SCR_PSM_29-IG.SCR_PSM_35-I.SCR_PSM_113</td>
+            <td>alkoholbezogene Störung</td>
+            <td>0</td>
+            <td>integer</td>
+            <td>0</td>
+            <td>None</td>
+            <td>M.SCR_PSM_47</td>
+            <td>None</td>
+        </tr>
+        <tr>
+            <td>44</td>
+            <td>SE.SCR_PSM_2-F.SCR_PSM_29-IG.SCR_PSM_35-I.SCR_PSM_114</td>
+            <td>Frailty</td>
+            <td>0</td>
+            <td>integer</td>
+            <td>0</td>
+            <td>None</td>
+            <td>M.SCR_PSM_44</td>
+            <td>C.SCR_PSM_26 Condition is met</td>
+        </tr>
+        <tr>
+            <td>45</td>
+            <td>SE.SCR_PSM_2-F.SCR_PSM_29-IG.SCR_PSM_35-I.SCR_PSM_115</td>
+            <td>kognitive Störung</td>
+            <td>1</td>
+            <td>integer</td>
+            <td>1</td>
+            <td>None</td>
+            <td>M.SCR_PSM_45</td>
+            <td>C.SCR_PSM_26 Condition is met</td>
+        </tr>
+        <tr>
+            <td>46</td>
+            <td>SE.SCR_PSM_2-F.SCR_PSM_29-IG.SCR_PSM_35-I.SCR_PSM_90</td>
+            <td>Auffällige Kategorie</td>
+            <td>1</td>
+            <td>integer</td>
+            <td>1</td>
+            <td>None</td>
+            <td>M.SCR_PSM_39</td>
+            <td>None</td>
+        </tr>
+        <tr>
+            <td>47</td>
+            <td>SE.SCR_PSM_2-F.SCR_PSM_29-IG.SCR_PSM_35-I.SCR_PSM_1</td>
+            <td>Unvollständige Kategorie</td>
+            <td>0</td>
+            <td>integer</td>
+            <td>0</td>
+            <td>None</td>
+            <td>M.SCR_PSM_51</td>
+            <td>None</td>
+        </tr>
+        <tr>
+            <td>48</td>
+            <td>SE.SCR_PSM_2-F.SCR_PSM_29-IG.SCR_PSM_31-I.SCR_PSM_99</td>
+            <td>Auswertung Screening</td>
+            <td>&quot;Auffällig&quot;</td>
+            <td>text</td>
+            <td>&quot;Auffällig&quot;</td>
+            <td>None</td>
+            <td>M.SCR_PSM_25</td>
+            <td>None</td>
+        </tr>
+        <tr>
+            <td>49</td>
+            <td>SE.SCR_PSM_2-F.SCR_PSM_29-IG.SCR_PSM_29-I.SCR_PSM_85</td>
+            <td>Täglicher Gebrauch von Psychopharmaka und Schlafstörung</td>
+            <td>&quot;Nein&quot;</td>
+            <td>text</td>
+            <td>&quot;Nein&quot;</td>
+            <td>None</td>
+            <td>M.SCR_PSM_16</td>
+            <td>None</td>
+        </tr>
+        <tr>
+            <td>50</td>
+            <td>SE.SCR_PSM_2-F.SCR_PSM_29-IG.SCR_PSM_29-I.SCR_PSM_86</td>
+            <td>Hinweis auf Depression</td>
+            <td>&quot;Ja&quot;</td>
+            <td>text</td>
+            <td>&quot;Ja&quot;</td>
+            <td>None</td>
+            <td>M.SCR_PSM_17</td>
+            <td>None</td>
+        </tr>
+        <tr>
+            <td>51</td>
+            <td>SE.SCR_PSM_2-F.SCR_PSM_29-IG.SCR_PSM_29-I.SCR_PSM_87</td>
+            <td>Hinweis auf Angststörung</td>
+            <td>&quot;Nein&quot;</td>
+            <td>text</td>
+            <td>&quot;Nein&quot;</td>
+            <td>None</td>
+            <td>M.SCR_PSM_18</td>
+            <td>None</td>
+        </tr>
+        <tr>
+            <td>52</td>
+            <td>SE.SCR_PSM_2-F.SCR_PSM_29-IG.SCR_PSM_29-I.SCR_PSM_88</td>
+            <td>Hinweis auf erhöhte subjektive Belastung</td>
+            <td>&quot;Nein&quot;</td>
+            <td>text</td>
+            <td>&quot;Nein&quot;</td>
+            <td>None</td>
+            <td>M.SCR_PSM_19</td>
+            <td>None</td>
+        </tr>
+        <tr>
+            <td>53</td>
+            <td>SE.SCR_PSM_2-F.SCR_PSM_29-IG.SCR_PSM_29-I.SCR_PSM_89</td>
+            <td>Risiko für eine alkoholbezogene Störung</td>
+            <td>&quot;Nein&quot;</td>
+            <td>text</td>
+            <td>&quot;Nein&quot;</td>
+            <td>None</td>
+            <td>M.SCR_PSM_20</td>
+            <td>None</td>
+        </tr>
+        <tr>
+            <td>54</td>
+            <td>SE.SCR_PSM_2-F.SCR_PSM_29-IG.SCR_PSM_29-I.SCR_PSM_91</td>
+            <td>Hinweis auf Frailty (Gebrechlichkeit)</td>
+            <td>&quot;Nein&quot;</td>
+            <td>text</td>
+            <td>&quot;Nein&quot;</td>
+            <td>None</td>
+            <td>M.SCR_PSM_22</td>
+            <td>C.SCR_PSM_26 Condition is met</td>
+        </tr>
+        <tr>
+            <td>55</td>
+            <td>SE.SCR_PSM_2-F.SCR_PSM_29-IG.SCR_PSM_29-I.SCR_PSM_92</td>
+            <td>Hinweis auf eine kognitive Störung</td>
+            <td>&quot;Ja&quot;</td>
+            <td>text</td>
+            <td>&quot;Ja&quot;</td>
+            <td>None</td>
+            <td>M.SCR_PSM_23</td>
+            <td>C.SCR_PSM_26 Condition is met</td>
+        </tr>
+        <tr>
+            <td>56</td>
+            <td>SE.SCR_PSM_2-F.SCR_PSM_29-IG.SCR_PSM_32-I.SCR_PSM_100</td>
+            <td>Ist Patientin/Patient mit der Durchführung eines Psychosomatischen Konsils einverstanden?</td>
+            <td>Ja</td>
+            <td>integer</td>
+            <td>1</td>
+            <td>CL.SCR_PSM_46</td>
+            <td>None</td>
+            <td>C.SCR_PSM_16 Condition is met</td>
+        </tr>
+        <tr>
+            <td>57</td>
+            <td>SE.SCR_PSM_2-F.SCR_PSM_29-IG.SCR_PSM_33-I.SCR_PSM_101</td>
+            <td>Besteht der Bedarf eines Psychosomatischen Konsils?</td>
+            <td>Bitte melden Sie ein Psychosomatisches Konsil an.</td>
+            <td>text</td>
+            <td>Bitte melden Sie ein Psychosomatisches Konsil an.</td>
+            <td>None</td>
+            <td>M.SCR_PSM_28</td>
+            <td>None</td>
+        </tr>
+        <tr>
+            <td>58</td>
+            <td>SE.SCR_PSM_2-F.SCR_PSM_30-IG.SCR_PSM_36-I.SCR_PSM_119</td>
+            <td>Wohnsitz</td>
+            <td>1</td>
+            <td>integer</td>
+            <td>1</td>
+            <td>None</td>
+            <td>M.SCR_PSM_50</td>
+            <td>None</td>
+        </tr>
+        <tr>
+            <td>59</td>
+            <td>SE.SCR_PSM_2-F.SCR_PSM_30-IG.SCR_PSM_36-I.SCR_PSM_117</td>
+            <td>Auffällige Kategorie</td>
+            <td>1</td>
+            <td>integer</td>
+            <td>1</td>
+            <td>None</td>
+            <td>M.SCR_PSM_37</td>
+            <td>None</td>
+        </tr>
+        <tr>
+            <td>60</td>
+            <td>SE.SCR_PSM_2-F.SCR_PSM_30-IG.SCR_PSM_36-I.SCR_PSM_2</td>
+            <td>Unvollständige Kategorie</td>
+            <td>0</td>
+            <td>integer</td>
+            <td>0</td>
+            <td>None</td>
+            <td>M.SCR_PSM_52</td>
+            <td>None</td>
+        </tr>
+        <tr>
+            <td>61</td>
+            <td>SE.SCR_PSM_2-F.SCR_PSM_30-IG.SCR_PSM_27-I.SCR_PSM_104</td>
+            <td>Auswertung Screening</td>
+            <td>&quot;Auffällig&quot;</td>
+            <td>text</td>
+            <td>&quot;Auffällig&quot;</td>
+            <td>None</td>
+            <td>M.SCR_PSM_48</td>
+            <td>None</td>
+        </tr>
+        <tr>
+            <td>62</td>
+            <td>SE.SCR_PSM_2-F.SCR_PSM_30-IG.SCR_PSM_30-I.SCR_PSM_94</td>
+            <td>Lebt im Pflegeheim, Wohnheim, Einrichtung, etc.</td>
+            <td>&quot;Ja&quot;</td>
+            <td>text</td>
+            <td>&quot;Ja&quot;</td>
+            <td>None</td>
+            <td>M.SCR_PSM_38</td>
+            <td>None</td>
+        </tr>
+        <tr>
+            <td>63</td>
+            <td>SE.SCR_PSM_2-F.SCR_PSM_30-IG.SCR_PSM_30-I.SCR_PSM_98</td>
+            <td>Kein fester Wohnsitz</td>
+            <td>&quot;Nein&quot;</td>
+            <td>text</td>
+            <td>&quot;Nein&quot;</td>
+            <td>None</td>
+            <td>M.SCR_PSM_29</td>
+            <td>None</td>
+        </tr>
+        <tr>
+            <td>64</td>
+            <td>SE.SCR_PSM_2-F.SCR_PSM_30-IG.SCR_PSM_30-I.SCR_PSM_105</td>
+            <td>Aufklärungsbedarf zu Krankengeld oder anderen sozialrechtlichen Themen</td>
+            <td>&quot;Nein&quot;</td>
+            <td>text</td>
+            <td>&quot;Nein&quot;</td>
+            <td>None</td>
+            <td>M.SCR_PSM_30</td>
+            <td>None</td>
+        </tr>
+        <tr>
+            <td>65</td>
+            <td>SE.SCR_PSM_2-F.SCR_PSM_30-IG.SCR_PSM_30-I.SCR_PSM_106</td>
+            <td>Fehlende Krankenversicherung</td>
+            <td>&quot;Ja&quot;</td>
+            <td>text</td>
+            <td>&quot;Ja&quot;</td>
+            <td>None</td>
+            <td>M.SCR_PSM_31</td>
+            <td>None</td>
+        </tr>
+        <tr>
+            <td>66</td>
+            <td>SE.SCR_PSM_2-F.SCR_PSM_30-IG.SCR_PSM_30-I.SCR_PSM_107</td>
+            <td>Finanzielle Absicherung gefährdet</td>
+            <td>&quot;Ja&quot;</td>
+            <td>text</td>
+            <td>&quot;Ja&quot;</td>
+            <td>None</td>
+            <td>M.SCR_PSM_32</td>
+            <td>None</td>
+        </tr>
+        <tr>
+            <td>67</td>
+            <td>SE.SCR_PSM_2-F.SCR_PSM_30-IG.SCR_PSM_30-I.SCR_PSM_108</td>
+            <td>Gesetzliche Betreuung vorhanden</td>
+            <td>&quot;Nein&quot;</td>
+            <td>text</td>
+            <td>&quot;Nein&quot;</td>
+            <td>None</td>
+            <td>M.SCR_PSM_33</td>
+            <td>None</td>
+        </tr>
+        <tr>
+            <td>68</td>
+            <td>SE.SCR_PSM_2-F.SCR_PSM_30-IG.SCR_PSM_30-I.SCR_PSM_109</td>
+            <td>Versorgung zu Hause ist nicht gesichert</td>
+            <td>&quot;Ja&quot;</td>
+            <td>text</td>
+            <td>&quot;Ja&quot;</td>
+            <td>None</td>
+            <td>M.SCR_PSM_34</td>
+            <td>None</td>
+        </tr>
+        <tr>
+            <td>69</td>
+            <td>SE.SCR_PSM_2-F.SCR_PSM_30-IG.SCR_PSM_30-I.SCR_PSM_110</td>
+            <td>Pflegegrad ist vorhanden oder muss erhöht oder ggf. beantragt werden</td>
+            <td>&quot;Nein&quot;</td>
+            <td>text</td>
+            <td>&quot;Nein&quot;</td>
+            <td>None</td>
+            <td>M.SCR_PSM_35</td>
+            <td>None</td>
+        </tr>
+        <tr>
+            <td>70</td>
+            <td>SE.SCR_PSM_2-F.SCR_PSM_30-IG.SCR_PSM_30-I.SCR_PSM_111</td>
+            <td>Interesse an Anschlussheilbehandlung/Reha, falls möglich</td>
+            <td>&quot;Nein&quot;</td>
+            <td>text</td>
+            <td>&quot;Nein&quot;</td>
+            <td>None</td>
+            <td>M.SCR_PSM_36</td>
+            <td>None</td>
+        </tr>
+        <tr>
+            <td>71</td>
+            <td>SE.SCR_PSM_2-F.SCR_PSM_30-IG.SCR_PSM_28-I.SCR_PSM_118</td>
+            <td>Besteht der Bedarf einer sozialdienstlichen Vorstellung?</td>
+            <td>Bitte den Sozialdienst kontaktieren.</td>
+            <td>text</td>
+            <td>Bitte den Sozialdienst kontaktieren.</td>
+            <td>None</td>
+            <td>M.SCR_PSM_49</td>
+            <td>None</td>
+        </tr>
+    </tbody>
+</table><br><h2 class='table-title'>Test Case 2</h2><table>
+    <thead>
+        <tr>
+            <th></th>
+            <th>Item Root-OID</th>
+            <th>Question-Text</th>
+            <th>Answers-Text</th>
+            <th>DataType</th>
+            <th>CodedValue</th>
+            <th>CodeList</th>
+            <th>Method-OID</th>
+            <th>Condition-OID</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td>1</td>
+            <td>SE.SCR_PSM_2-F.SCR_PSM_16-IG.SCR_PSM_16-I.SCR_PSM_50</td>
+            <td>Haushalt</td>
+            <td>lebt mit Partner, Kindern, Freunden, Eltern, etc</td>
+            <td>text</td>
+            <td>2</td>
+            <td>CL.SCR_PSM_25</td>
+            <td>None</td>
+            <td>None</td>
+        </tr>
+        <tr>
+            <td>2</td>
+            <td>SE.SCR_PSM_2-F.SCR_PSM_16-IG.SCR_PSM_16-I.SCR_PSM_51</td>
+            <td>Partner</td>
+            <td>False</td>
+            <td>boolean</td>
+            <td>0</td>
+            <td>None</td>
+            <td>None</td>
+            <td>None</td>
+        </tr>
+        <tr>
+            <td>3</td>
+            <td>SE.SCR_PSM_2-F.SCR_PSM_16-IG.SCR_PSM_16-I.SCR_PSM_52</td>
+            <td>Kinder</td>
+            <td>True</td>
+            <td>boolean</td>
+            <td>1</td>
+            <td>None</td>
+            <td>None</td>
+            <td>None</td>
+        </tr>
+        <tr>
+            <td>4</td>
+            <td>SE.SCR_PSM_2-F.SCR_PSM_16-IG.SCR_PSM_16-I.SCR_PSM_53</td>
+            <td>Berufstätigkeit</td>
+            <td>False</td>
+            <td>boolean</td>
+            <td>0</td>
+            <td>None</td>
+            <td>None</td>
+            <td>None</td>
+        </tr>
+        <tr>
+            <td>5</td>
+            <td>SE.SCR_PSM_2-F.SCR_PSM_16-IG.SCR_PSM_16-I.SCR_PSM_54</td>
+            <td>Psychopharmaka, Schlafmittel</td>
+            <td>ja, gelegentlich</td>
+            <td>integer</td>
+            <td>1</td>
+            <td>CL.SCR_PSM_26</td>
+            <td>None</td>
+            <td>None</td>
+        </tr>
+        <tr>
+            <td>6</td>
+            <td>SE.SCR_PSM_2-F.SCR_PSM_16-IG.SCR_PSM_16-I.SCR_PSM_55</td>
+            <td>Schlafstörung</td>
+            <td>&quot;Ja&quot;</td>
+            <td>integer</td>
+            <td>1</td>
+            <td>CL.SCR_PSM_27</td>
+            <td>None</td>
+            <td>None</td>
+        </tr>
+        <tr>
+            <td>7</td>
+            <td>SE.SCR_PSM_2-F.SCR_PSM_16-IG.SCR_PSM_16-I.SCR_PSM_56</td>
+            <td>Geschlecht</td>
+            <td>Divers</td>
+            <td>integer</td>
+            <td>3</td>
+            <td>CL.SCR_PSM_28</td>
+            <td>None</td>
+            <td>None</td>
+        </tr>
+        <tr>
+            <td>8</td>
+            <td>SE.SCR_PSM_2-F.SCR_PSM_16-IG.SCR_PSM_16-I.SCR_PSM_57</td>
+            <td>Alter</td>
+            <td>19</td>
+            <td>integer</td>
+            <td>19</td>
+            <td>None</td>
+            <td>None</td>
+            <td>None</td>
+        </tr>
+        <tr>
+            <td>9</td>
+            <td>SE.SCR_PSM_2-F.SCR_PSM_17-IG.SCR_PSM_17-I.SCR_PSM_58</td>
+            <td>Wenig Interesse oder Freude an Ihren Tätigkeiten </td>
+            <td>An einzelnen Tagen</td>
+            <td>integer</td>
+            <td>1</td>
+            <td>CL.SCR_PSM_29</td>
+            <td>None</td>
+            <td>None</td>
+        </tr>
+        <tr>
+            <td>10</td>
+            <td>SE.SCR_PSM_2-F.SCR_PSM_17-IG.SCR_PSM_17-I.SCR_PSM_59</td>
+            <td>Niedergeschlagenheit, Schwermut oder Hoffnungslosigkeit </td>
+            <td>Beinahe jeden Tag</td>
+            <td>integer</td>
+            <td>3</td>
+            <td>CL.SCR_PSM_29</td>
+            <td>None</td>
+            <td>None</td>
+        </tr>
+        <tr>
+            <td>11</td>
+            <td>SE.SCR_PSM_2-F.SCR_PSM_17-IG.SCR_PSM_17-I.SCR_PSM_60</td>
+            <td>Nervosität, Ängstlichkeit oder Anspannung </td>
+            <td>Überhaupt nicht</td>
+            <td>text</td>
+            <td>0</td>
+            <td>CL.SCR_PSM_29</td>
+            <td>None</td>
+            <td>None</td>
+        </tr>
+        <tr>
+            <td>12</td>
+            <td>SE.SCR_PSM_2-F.SCR_PSM_17-IG.SCR_PSM_17-I.SCR_PSM_61</td>
+            <td>Nicht in der Lage sein, Sorgen zu stoppen oder zu kontrollieren </td>
+            <td>Beinahe jeden Tag</td>
+            <td>text</td>
+            <td>3</td>
+            <td>CL.SCR_PSM_29</td>
+            <td>None</td>
+            <td>None</td>
+        </tr>
+        <tr>
+            <td>13</td>
+            <td>SE.SCR_PSM_2-F.SCR_PSM_18-IG.SCR_PSM_18-I.SCR_PSM_62</td>
+            <td>Bitte wählen Sie auf einer Skala von 0 bis 10 aus, wie stark Sie sich in der letzten Woche einschließlich heute belastet gefühlt haben (0 = gar nicht belastet, 10 = extrem belastet).</td>
+            <td>0</td>
+            <td>integer</td>
+            <td>0</td>
+            <td>None</td>
+            <td>None</td>
+            <td>None</td>
+        </tr>
+        <tr>
+            <td>14</td>
+            <td>SE.SCR_PSM_2-F.SCR_PSM_19-IG.SCR_PSM_19-I.SCR_PSM_63</td>
+            <td>Bitte geben Sie Ihre durchschnittliche Schmerzstärke während der letzten 4 Wochen an (0 = kein Schmerz, 10 = stärkster vorstellbarer Schmerz).</td>
+            <td>9</td>
+            <td>integer</td>
+            <td>9</td>
+            <td>None</td>
+            <td>None</td>
+            <td>None</td>
+        </tr>
+        <tr>
+            <td>15</td>
+            <td>SE.SCR_PSM_2-F.SCR_PSM_20-IG.SCR_PSM_20-I.SCR_PSM_64</td>
+            <td>Wie stark haben Sie sich in den letzten 4 Wochen durch Müdigkeit oder Erschöpfung beeinträchtigt gefühlt (0=gar nicht müde bzw. erschöpft; 10= stärkste Müdigkeit bzw. Erschöpfung)?</td>
+            <td>5</td>
+            <td>integer</td>
+            <td>5</td>
+            <td>None</td>
+            <td>None</td>
+            <td>None</td>
+        </tr>
+        <tr>
+            <td>16</td>
+            <td>SE.SCR_PSM_2-F.SCR_PSM_21-IG.SCR_PSM_21-I.SCR_PSM_65</td>
+            <td>Innerhalb des letzten Jahres, haben Sie ungewollt mehr als 4,5kg abgenommen (z.B. nicht durch eine Diät oder Training).</td>
+            <td>&quot;Nein&quot;</td>
+            <td>integer</td>
+            <td>0</td>
+            <td>CL.SCR_PSM_33</td>
+            <td>None</td>
+            <td>None</td>
+        </tr>
+        <tr>
+            <td>17</td>
+            <td>SE.SCR_PSM_2-F.SCR_PSM_22-IG.SCR_PSM_22-I.SCR_PSM_66</td>
+            <td>Rauchen Sie (einschließlich E-Zigaretten)?</td>
+            <td>&quot;Ja&quot;</td>
+            <td>float</td>
+            <td>1</td>
+            <td>CL.SCR_PSM_34</td>
+            <td>None</td>
+            <td>None</td>
+        </tr>
+        <tr>
+            <td>18</td>
+            <td>SE.SCR_PSM_2-F.SCR_PSM_22-IG.SCR_PSM_22-I.SCR_PSM_67</td>
+            <td>Falls Sie Rauchen, bitte pack-years angeben</td>
+            <td>1</td>
+            <td>integer</td>
+            <td>1</td>
+            <td>None</td>
+            <td>None</td>
+            <td>CD.SCR_PSM_1 Condition is met</td>
+        </tr>
+        <tr>
+            <td>19</td>
+            <td>SE.SCR_PSM_2-F.SCR_PSM_23-IG.SCR_PSM_23-I.SCR_PSM_68</td>
+            <td>Wie oft trinken Sie Alkohol?</td>
+            <td>Einmal im Monat oder seltener</td>
+            <td>text</td>
+            <td>1</td>
+            <td>CL.SCR_PSM_35</td>
+            <td>None</td>
+            <td>None</td>
+        </tr>
+        <tr>
+            <td>20</td>
+            <td>SE.SCR_PSM_2-F.SCR_PSM_23-IG.SCR_PSM_23-I.SCR_PSM_69</td>
+            <td>Wenn Sie Alkohol trinken, wie viele Gläser trinken Sie dann an einem Tag? (ein Glas entspricht 0,33L Bier, 0,25L Wein oder 0,02L Schnaps)</td>
+            <td>7 bis 9 Gläser pro Tag</td>
+            <td>text</td>
+            <td>3</td>
+            <td>CL.SCR_PSM_36</td>
+            <td>None</td>
+            <td>CD.SCR_PSM_2 Condition is met</td>
+        </tr>
+        <tr>
+            <td>21</td>
+            <td>SE.SCR_PSM_2-F.SCR_PSM_23-IG.SCR_PSM_23-I.SCR_PSM_70</td>
+            <td>Wie oft trinken Sie an einem Tag sechs oder mehr alkoholische Getränke?</td>
+            <td>Jeden oder fast jeden Tag</td>
+            <td>text</td>
+            <td>4</td>
+            <td>CL.SCR_PSM_37</td>
+            <td>None</td>
+            <td>CD.SCR_PSM_3 Condition is met</td>
+        </tr>
+        <tr>
+            <td>22</td>
+            <td>SE.SCR_PSM_2-F.SCR_PSM_24-IG.SCR_PSM_24-I.SCR_PSM_71</td>
+            <td>Bitte auswählen welche Fähigkeiten die betreffende Person vor ZWEI Wochen hatte:</td>
+            <td>Ausgeprägt frail: Personen in dieser Kategorie sind aufgrund körperlicher oder kognitiver Einschränkungen bei der Körperpflege komplett auf externe Hilfe angewiesen. Dennoch sind sie gesundheitlich stabil. Die Wahrscheinlichkeit, dass sie innerhalb der nächsten 6 Monate sterben, ist gering.</td>
+            <td>integer</td>
+            <td>7</td>
+            <td>CL.SCR_PSM_38</td>
+            <td>None</td>
+            <td>None</td>
+        </tr>
+        <tr>
+            <td>23</td>
+            <td>SE.SCR_PSM_2-F.SCR_PSM_25-IG.SCR_PSM_25-I.SCR_PSM_72</td>
+            <td>Ich nenne Ihnen 3 Dinge. Bitte warten Sie, bis ich alle 3 Wörter gesagt habe, und wiederholen Sie sie dann. Merken Sie sich die Wörter, denn ich frage Sie demnächst noch einmal danach. Bitte wiederholen Sie: (1. Wort) - (2. Wort) - (3. Wort) z. B. Auto - Blume - Ball&quot;<br>(maximal 3 Lernversuche: alle 3 Wörter richtig wiederholt?)</td>
+            <td>&quot;Ja&quot;</td>
+            <td>text</td>
+            <td>1</td>
+            <td>CL.SCR_PSM_30</td>
+            <td>None</td>
+            <td>None</td>
+        </tr>
+        <tr>
+            <td>24</td>
+            <td>SE.SCR_PSM_2-F.SCR_PSM_25-IG.SCR_PSM_25-I.SCR_PSM_73</td>
+            <td>Jetzt stelle ich Ihnen 3 Fragen:<br>Welches Jahr haben wir?<br></td>
+            <td>Nicht Korrekt</td>
+            <td>text</td>
+            <td>0</td>
+            <td>CL.SCR_PSM_39</td>
+            <td>None</td>
+            <td>None</td>
+        </tr>
+        <tr>
+            <td>25</td>
+            <td>SE.SCR_PSM_2-F.SCR_PSM_25-IG.SCR_PSM_25-I.SCR_PSM_74</td>
+            <td>Welchen Monat haben wir?</td>
+            <td>Korrekt</td>
+            <td>text</td>
+            <td>1</td>
+            <td>CL.SCR_PSM_40</td>
+            <td>None</td>
+            <td>None</td>
+        </tr>
+        <tr>
+            <td>26</td>
+            <td>SE.SCR_PSM_2-F.SCR_PSM_25-IG.SCR_PSM_25-I.SCR_PSM_75</td>
+            <td>Welchen Wochentag haben wir?</td>
+            <td>Nicht Korrekt</td>
+            <td>text</td>
+            <td>0</td>
+            <td>CL.SCR_PSM_41</td>
+            <td>None</td>
+            <td>None</td>
+        </tr>
+        <tr>
+            <td>27</td>
+            <td>SE.SCR_PSM_2-F.SCR_PSM_25-IG.SCR_PSM_25-I.SCR_PSM_76</td>
+            <td>Wie hießen die 3 Dinge, die Sie sich merken sollten?<br>(1. Wort)</td>
+            <td>Nicht korrekt</td>
+            <td>text</td>
+            <td>0</td>
+            <td>CL.SCR_PSM_42</td>
+            <td>None</td>
+            <td>None</td>
+        </tr>
+        <tr>
+            <td>28</td>
+            <td>SE.SCR_PSM_2-F.SCR_PSM_25-IG.SCR_PSM_25-I.SCR_PSM_77</td>
+            <td>(2. Wort)</td>
+            <td>Korrekt</td>
+            <td>text</td>
+            <td>1</td>
+            <td>CL.SCR_PSM_43</td>
+            <td>None</td>
+            <td>None</td>
+        </tr>
+        <tr>
+            <td>29</td>
+            <td>SE.SCR_PSM_2-F.SCR_PSM_25-IG.SCR_PSM_25-I.SCR_PSM_78</td>
+            <td>(3. Wort)</td>
+            <td>Nicht korrekt</td>
+            <td>text</td>
+            <td>0</td>
+            <td>CL.SCR_PSM_44</td>
+            <td>None</td>
+            <td>None</td>
+        </tr>
+        <tr>
+            <td>30</td>
+            <td>SE.SCR_PSM_2-F.SCR_PSM_26-IG.SCR_PSM_26-I.SCR_PSM_79</td>
+            <td>Anzahl der Medikamente</td>
+            <td>24</td>
+            <td>integer</td>
+            <td>24</td>
+            <td>None</td>
+            <td>None</td>
+            <td>None</td>
+        </tr>
+        <tr>
+            <td>31</td>
+            <td>SE.SCR_PSM_2-F.SCR_PSM_27-IG.SCR_PSM_34-I.SCR_PSM_80</td>
+            <td>Bestehen Fragen zu beispielswiese Krankengeld, Arbeitsunfähigkeit, Schwerbehinderung oder anderen Themen im sozialen Bereich?</td>
+            <td>Nein</td>
+            <td>integer</td>
+            <td>0</td>
+            <td>CL.SCR_PSM_45</td>
+            <td>None</td>
+            <td>None</td>
+        </tr>
+        <tr>
+            <td>32</td>
+            <td>SE.SCR_PSM_2-F.SCR_PSM_27-IG.SCR_PSM_34-I.SCR_PSM_81</td>
+            <td>Fehlt eine Krankenversicherung?</td>
+            <td>Ja</td>
+            <td>integer</td>
+            <td>1</td>
+            <td>CL.SCR_PSM_45</td>
+            <td>None</td>
+            <td>None</td>
+        </tr>
+        <tr>
+            <td>33</td>
+            <td>SE.SCR_PSM_2-F.SCR_PSM_27-IG.SCR_PSM_34-I.SCR_PSM_82</td>
+            <td>Ist die finanzielle Absicherung gefährdet? Bsp. Bürgergeld läuft während Aufenthalt ab und ist nicht weiter beantragt, Krankengeld wurde (noch) nicht ausbezahlt etc.</td>
+            <td>Nein</td>
+            <td>integer</td>
+            <td>0</td>
+            <td>CL.SCR_PSM_45</td>
+            <td>None</td>
+            <td>None</td>
+        </tr>
+        <tr>
+            <td>34</td>
+            <td>SE.SCR_PSM_2-F.SCR_PSM_27-IG.SCR_PSM_34-I.SCR_PSM_83</td>
+            <td>Ist eine gesetzliche Betreuung vorhanden und Absprachen müssen getätigt werden?</td>
+            <td>Nein</td>
+            <td>integer</td>
+            <td>0</td>
+            <td>CL.SCR_PSM_45</td>
+            <td>None</td>
+            <td>None</td>
+        </tr>
+        <tr>
+            <td>35</td>
+            <td>SE.SCR_PSM_2-F.SCR_PSM_27-IG.SCR_PSM_34-I.SCR_PSM_84</td>
+            <td>Gab es bisher (un)regelmäßig Unterstützung zu Hause, z. B. Pflegedienst, Haushaltshilfe, Nachbarschaftshilfe, Versorgung durch Angehörige? Besteht weiterer Unterstützungsbedarf?</td>
+            <td>Ja</td>
+            <td>integer</td>
+            <td>1</td>
+            <td>CL.SCR_PSM_45</td>
+            <td>None</td>
+            <td>None</td>
+        </tr>
+        <tr>
+            <td>36</td>
+            <td>SE.SCR_PSM_2-F.SCR_PSM_27-IG.SCR_PSM_34-I.SCR_PSM_102</td>
+            <td>Ein Pflegegrad ist vorhanden bzw. muss ggf. erhöht werden</td>
+            <td>Ja</td>
+            <td>integer</td>
+            <td>1</td>
+            <td>CL.SCR_PSM_45</td>
+            <td>None</td>
+            <td>None</td>
+        </tr>
+        <tr>
+            <td>37</td>
+            <td>SE.SCR_PSM_2-F.SCR_PSM_27-IG.SCR_PSM_34-I.SCR_PSM_93</td>
+            <td>Welcher Pflegegrad liegt vor?</td>
+            <td>1</td>
+            <td>integer</td>
+            <td>1</td>
+            <td>None</td>
+            <td>None</td>
+            <td>C.SCR_PSM_29 Condition is met</td>
+        </tr>
+        <tr>
+            <td>38</td>
+            <td>SE.SCR_PSM_2-F.SCR_PSM_27-IG.SCR_PSM_34-I.SCR_PSM_103</td>
+            <td>Besteht Interesse an einer Anschlussheilbehandlung/Reha, falls möglich?</td>
+            <td>Ja</td>
+            <td>integer</td>
+            <td>1</td>
+            <td>CL.SCR_PSM_45</td>
+            <td>None</td>
+            <td>None</td>
+        </tr>
+        <tr>
+            <td>39</td>
+            <td>SE.SCR_PSM_2-F.SCR_PSM_29-IG.SCR_PSM_35-I.SCR_PSM_95</td>
+            <td>Psychopharmaka und Schlafstörungen</td>
+            <td>0</td>
+            <td>integer</td>
+            <td>0</td>
+            <td>None</td>
+            <td>M.SCR_PSM_40</td>
+            <td>None</td>
+        </tr>
+        <tr>
+            <td>40</td>
+            <td>SE.SCR_PSM_2-F.SCR_PSM_29-IG.SCR_PSM_35-I.SCR_PSM_96</td>
+            <td>Depression</td>
+            <td>1</td>
+            <td>integer</td>
+            <td>1</td>
+            <td>None</td>
+            <td>M.SCR_PSM_41</td>
+            <td>None</td>
+        </tr>
+        <tr>
+            <td>41</td>
+            <td>SE.SCR_PSM_2-F.SCR_PSM_29-IG.SCR_PSM_35-I.SCR_PSM_97</td>
+            <td>Angststörung</td>
+            <td>1</td>
+            <td>integer</td>
+            <td>1</td>
+            <td>None</td>
+            <td>M.SCR_PSM_42</td>
+            <td>None</td>
+        </tr>
+        <tr>
+            <td>42</td>
+            <td>SE.SCR_PSM_2-F.SCR_PSM_29-IG.SCR_PSM_35-I.SCR_PSM_112</td>
+            <td>subjektive Belastung</td>
+            <td>0</td>
+            <td>integer</td>
+            <td>0</td>
+            <td>None</td>
+            <td>M.SCR_PSM_43</td>
+            <td>None</td>
+        </tr>
+        <tr>
+            <td>43</td>
+            <td>SE.SCR_PSM_2-F.SCR_PSM_29-IG.SCR_PSM_35-I.SCR_PSM_113</td>
+            <td>alkoholbezogene Störung</td>
+            <td>1</td>
+            <td>integer</td>
+            <td>1</td>
+            <td>None</td>
+            <td>M.SCR_PSM_47</td>
+            <td>None</td>
+        </tr>
+        <tr>
+            <td>44</td>
+            <td>SE.SCR_PSM_2-F.SCR_PSM_29-IG.SCR_PSM_35-I.SCR_PSM_114</td>
+            <td>Frailty</td>
+            <td>Item is not visibel</td>
+            <td>integer</td>
+            <td>0</td>
+            <td>None</td>
+            <td>M.SCR_PSM_44</td>
+            <td>C.SCR_PSM_26 Condition is not met</td>
+        </tr>
+        <tr>
+            <td>45</td>
+            <td>SE.SCR_PSM_2-F.SCR_PSM_29-IG.SCR_PSM_35-I.SCR_PSM_115</td>
+            <td>kognitive Störung</td>
+            <td>Item is not visibel</td>
+            <td>integer</td>
+            <td>0</td>
+            <td>None</td>
+            <td>M.SCR_PSM_45</td>
+            <td>C.SCR_PSM_26 Condition is not met</td>
+        </tr>
+        <tr>
+            <td>46</td>
+            <td>SE.SCR_PSM_2-F.SCR_PSM_29-IG.SCR_PSM_35-I.SCR_PSM_90</td>
+            <td>Auffällige Kategorie</td>
+            <td>1</td>
+            <td>integer</td>
+            <td>1</td>
+            <td>None</td>
+            <td>M.SCR_PSM_39</td>
+            <td>None</td>
+        </tr>
+        <tr>
+            <td>47</td>
+            <td>SE.SCR_PSM_2-F.SCR_PSM_29-IG.SCR_PSM_35-I.SCR_PSM_1</td>
+            <td>Unvollständige Kategorie</td>
+            <td>0</td>
+            <td>integer</td>
+            <td>0</td>
+            <td>None</td>
+            <td>M.SCR_PSM_51</td>
+            <td>None</td>
+        </tr>
+        <tr>
+            <td>48</td>
+            <td>SE.SCR_PSM_2-F.SCR_PSM_29-IG.SCR_PSM_31-I.SCR_PSM_99</td>
+            <td>Auswertung Screening</td>
+            <td>&quot;Auffällig&quot;</td>
+            <td>text</td>
+            <td>&quot;Auffällig&quot;</td>
+            <td>None</td>
+            <td>M.SCR_PSM_25</td>
+            <td>None</td>
+        </tr>
+        <tr>
+            <td>49</td>
+            <td>SE.SCR_PSM_2-F.SCR_PSM_29-IG.SCR_PSM_29-I.SCR_PSM_85</td>
+            <td>Täglicher Gebrauch von Psychopharmaka und Schlafstörung</td>
+            <td>&quot;Nein&quot;</td>
+            <td>text</td>
+            <td>&quot;Nein&quot;</td>
+            <td>None</td>
+            <td>M.SCR_PSM_16</td>
+            <td>None</td>
+        </tr>
+        <tr>
+            <td>50</td>
+            <td>SE.SCR_PSM_2-F.SCR_PSM_29-IG.SCR_PSM_29-I.SCR_PSM_86</td>
+            <td>Hinweis auf Depression</td>
+            <td>&quot;Ja&quot;</td>
+            <td>text</td>
+            <td>&quot;Ja&quot;</td>
+            <td>None</td>
+            <td>M.SCR_PSM_17</td>
+            <td>None</td>
+        </tr>
+        <tr>
+            <td>51</td>
+            <td>SE.SCR_PSM_2-F.SCR_PSM_29-IG.SCR_PSM_29-I.SCR_PSM_87</td>
+            <td>Hinweis auf Angststörung</td>
+            <td>&quot;Ja&quot;</td>
+            <td>text</td>
+            <td>&quot;Ja&quot;</td>
+            <td>None</td>
+            <td>M.SCR_PSM_18</td>
+            <td>None</td>
+        </tr>
+        <tr>
+            <td>52</td>
+            <td>SE.SCR_PSM_2-F.SCR_PSM_29-IG.SCR_PSM_29-I.SCR_PSM_88</td>
+            <td>Hinweis auf erhöhte subjektive Belastung</td>
+            <td>&quot;Nein&quot;</td>
+            <td>text</td>
+            <td>&quot;Nein&quot;</td>
+            <td>None</td>
+            <td>M.SCR_PSM_19</td>
+            <td>None</td>
+        </tr>
+        <tr>
+            <td>53</td>
+            <td>SE.SCR_PSM_2-F.SCR_PSM_29-IG.SCR_PSM_29-I.SCR_PSM_89</td>
+            <td>Risiko für eine alkoholbezogene Störung</td>
+            <td>&quot;Ja&quot;</td>
+            <td>text</td>
+            <td>&quot;Ja&quot;</td>
+            <td>None</td>
+            <td>M.SCR_PSM_20</td>
+            <td>None</td>
+        </tr>
+        <tr>
+            <td>54</td>
+            <td>SE.SCR_PSM_2-F.SCR_PSM_29-IG.SCR_PSM_29-I.SCR_PSM_91</td>
+            <td>Hinweis auf Frailty (Gebrechlichkeit)</td>
+            <td>Item is not visibel</td>
+            <td>text</td>
+            <td>0</td>
+            <td>None</td>
+            <td>M.SCR_PSM_22</td>
+            <td>C.SCR_PSM_26 Condition is not met</td>
+        </tr>
+        <tr>
+            <td>55</td>
+            <td>SE.SCR_PSM_2-F.SCR_PSM_29-IG.SCR_PSM_29-I.SCR_PSM_92</td>
+            <td>Hinweis auf eine kognitive Störung</td>
+            <td>Item is not visibel</td>
+            <td>text</td>
+            <td>0</td>
+            <td>None</td>
+            <td>M.SCR_PSM_23</td>
+            <td>C.SCR_PSM_26 Condition is not met</td>
+        </tr>
+        <tr>
+            <td>56</td>
+            <td>SE.SCR_PSM_2-F.SCR_PSM_29-IG.SCR_PSM_32-I.SCR_PSM_100</td>
+            <td>Ist Patientin/Patient mit der Durchführung eines Psychosomatischen Konsils einverstanden?</td>
+            <td>Nein</td>
+            <td>integer</td>
+            <td>0</td>
+            <td>CL.SCR_PSM_46</td>
+            <td>None</td>
+            <td>C.SCR_PSM_16 Condition is met</td>
+        </tr>
+        <tr>
+            <td>57</td>
+            <td>SE.SCR_PSM_2-F.SCR_PSM_29-IG.SCR_PSM_33-I.SCR_PSM_101</td>
+            <td>Besteht der Bedarf eines Psychosomatischen Konsils?</td>
+            <td>Aktuell besteht kein Bedarf für ein Psychosomatisches Konsil.</td>
+            <td>text</td>
+            <td>Aktuell besteht kein Bedarf für ein Psychosomatisches Konsil.</td>
+            <td>None</td>
+            <td>M.SCR_PSM_28</td>
+            <td>None</td>
+        </tr>
+        <tr>
+            <td>58</td>
+            <td>SE.SCR_PSM_2-F.SCR_PSM_30-IG.SCR_PSM_36-I.SCR_PSM_119</td>
+            <td>Wohnsitz</td>
+            <td>0</td>
+            <td>integer</td>
+            <td>0</td>
+            <td>None</td>
+            <td>M.SCR_PSM_50</td>
+            <td>None</td>
+        </tr>
+        <tr>
+            <td>59</td>
+            <td>SE.SCR_PSM_2-F.SCR_PSM_30-IG.SCR_PSM_36-I.SCR_PSM_117</td>
+            <td>Auffällige Kategorie</td>
+            <td>1</td>
+            <td>integer</td>
+            <td>1</td>
+            <td>None</td>
+            <td>M.SCR_PSM_37</td>
+            <td>None</td>
+        </tr>
+        <tr>
+            <td>60</td>
+            <td>SE.SCR_PSM_2-F.SCR_PSM_30-IG.SCR_PSM_36-I.SCR_PSM_2</td>
+            <td>Unvollständige Kategorie</td>
+            <td>0</td>
+            <td>integer</td>
+            <td>0</td>
+            <td>None</td>
+            <td>M.SCR_PSM_52</td>
+            <td>None</td>
+        </tr>
+        <tr>
+            <td>61</td>
+            <td>SE.SCR_PSM_2-F.SCR_PSM_30-IG.SCR_PSM_27-I.SCR_PSM_104</td>
+            <td>Auswertung Screening</td>
+            <td>&quot;Auffällig&quot;</td>
+            <td>text</td>
+            <td>&quot;Auffällig&quot;</td>
+            <td>None</td>
+            <td>M.SCR_PSM_48</td>
+            <td>None</td>
+        </tr>
+        <tr>
+            <td>62</td>
+            <td>SE.SCR_PSM_2-F.SCR_PSM_30-IG.SCR_PSM_30-I.SCR_PSM_94</td>
+            <td>Lebt im Pflegeheim, Wohnheim, Einrichtung, etc.</td>
+            <td>&quot;Nein&quot;</td>
+            <td>text</td>
+            <td>&quot;Nein&quot;</td>
+            <td>None</td>
+            <td>M.SCR_PSM_38</td>
+            <td>None</td>
+        </tr>
+        <tr>
+            <td>63</td>
+            <td>SE.SCR_PSM_2-F.SCR_PSM_30-IG.SCR_PSM_30-I.SCR_PSM_98</td>
+            <td>Kein fester Wohnsitz</td>
+            <td>&quot;Nein&quot;</td>
+            <td>text</td>
+            <td>&quot;Nein&quot;</td>
+            <td>None</td>
+            <td>M.SCR_PSM_29</td>
+            <td>None</td>
+        </tr>
+        <tr>
+            <td>64</td>
+            <td>SE.SCR_PSM_2-F.SCR_PSM_30-IG.SCR_PSM_30-I.SCR_PSM_105</td>
+            <td>Aufklärungsbedarf zu Krankengeld oder anderen sozialrechtlichen Themen</td>
+            <td>&quot;Nein&quot;</td>
+            <td>text</td>
+            <td>&quot;Nein&quot;</td>
+            <td>None</td>
+            <td>M.SCR_PSM_30</td>
+            <td>None</td>
+        </tr>
+        <tr>
+            <td>65</td>
+            <td>SE.SCR_PSM_2-F.SCR_PSM_30-IG.SCR_PSM_30-I.SCR_PSM_106</td>
+            <td>Fehlende Krankenversicherung</td>
+            <td>&quot;Ja&quot;</td>
+            <td>text</td>
+            <td>&quot;Ja&quot;</td>
+            <td>None</td>
+            <td>M.SCR_PSM_31</td>
+            <td>None</td>
+        </tr>
+        <tr>
+            <td>66</td>
+            <td>SE.SCR_PSM_2-F.SCR_PSM_30-IG.SCR_PSM_30-I.SCR_PSM_107</td>
+            <td>Finanzielle Absicherung gefährdet</td>
+            <td>&quot;Nein&quot;</td>
+            <td>text</td>
+            <td>&quot;Nein&quot;</td>
+            <td>None</td>
+            <td>M.SCR_PSM_32</td>
+            <td>None</td>
+        </tr>
+        <tr>
+            <td>67</td>
+            <td>SE.SCR_PSM_2-F.SCR_PSM_30-IG.SCR_PSM_30-I.SCR_PSM_108</td>
+            <td>Gesetzliche Betreuung vorhanden</td>
+            <td>&quot;Nein&quot;</td>
+            <td>text</td>
+            <td>&quot;Nein&quot;</td>
+            <td>None</td>
+            <td>M.SCR_PSM_33</td>
+            <td>None</td>
+        </tr>
+        <tr>
+            <td>68</td>
+            <td>SE.SCR_PSM_2-F.SCR_PSM_30-IG.SCR_PSM_30-I.SCR_PSM_109</td>
+            <td>Versorgung zu Hause ist nicht gesichert</td>
+            <td>&quot;Ja&quot;</td>
+            <td>text</td>
+            <td>&quot;Ja&quot;</td>
+            <td>None</td>
+            <td>M.SCR_PSM_34</td>
+            <td>None</td>
+        </tr>
+        <tr>
+            <td>69</td>
+            <td>SE.SCR_PSM_2-F.SCR_PSM_30-IG.SCR_PSM_30-I.SCR_PSM_110</td>
+            <td>Pflegegrad ist vorhanden oder muss erhöht oder ggf. beantragt werden</td>
+            <td>&quot;Ja&quot;</td>
+            <td>text</td>
+            <td>&quot;Ja&quot;</td>
+            <td>None</td>
+            <td>M.SCR_PSM_35</td>
+            <td>None</td>
+        </tr>
+        <tr>
+            <td>70</td>
+            <td>SE.SCR_PSM_2-F.SCR_PSM_30-IG.SCR_PSM_30-I.SCR_PSM_111</td>
+            <td>Interesse an Anschlussheilbehandlung/Reha, falls möglich</td>
+            <td>&quot;Ja&quot;</td>
+            <td>text</td>
+            <td>&quot;Ja&quot;</td>
+            <td>None</td>
+            <td>M.SCR_PSM_36</td>
+            <td>None</td>
+        </tr>
+        <tr>
+            <td>71</td>
+            <td>SE.SCR_PSM_2-F.SCR_PSM_30-IG.SCR_PSM_28-I.SCR_PSM_118</td>
+            <td>Besteht der Bedarf einer sozialdienstlichen Vorstellung?</td>
+            <td>Bitte den Sozialdienst kontaktieren.</td>
+            <td>text</td>
+            <td>Bitte den Sozialdienst kontaktieren.</td>
+            <td>None</td>
+            <td>M.SCR_PSM_49</td>
+            <td>None</td>
+        </tr>
+    </tbody>
+</table><br>
+                </body>
+                </html>
+            
