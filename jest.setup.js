@@ -1,5 +1,7 @@
 const { createChromeWebDriver } = require('./config/webdriver.js');
-global.driver = createChromeWebDriver();
+
+const customChromePath = './config/chrome/chrome.exe'
+global.driver = createChromeWebDriver(customChromePath);
 
 beforeAll(async () => {
   //global.driver = createChromeWebDriver();
