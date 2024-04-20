@@ -1,5 +1,6 @@
 const StartModalPage = require('../pageObjects/startModalPage');
 const ClinicalDataSection = require('../pageObjects/clinicalDataSection');
+const { handleAlerts, stopAlertHandling } = require('./alertHandler');
 const  generateTests = require('./utils/generateTestsFile'); 
 
 describe('Start Modal Page Tests', () => {

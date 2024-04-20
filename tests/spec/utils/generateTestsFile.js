@@ -1,5 +1,6 @@
 const extractTestCases = require('./extractTestCases.js');
 const ClinicalDataSection = require('../../pageObjects/clinicalDataSection');
+const interactWithMessageModal = require('./alertHandler');
 const { By } = require('selenium-webdriver');
 const fs = require('fs');
 
@@ -147,84 +148,6 @@ function sleep(ms) {
     return new Promise(resolve => setTimeout(resolve, ms));
 }
 
-async function waitForPopup(driver) {
-    while (true) {
-        try {
-            // Überprüfen, ob ein Pop-up-Fenster vorhanden ist
-            const handles = await driver.getAllWindowHandles();
-            
-            // Wenn mehr als ein Fenstergriff gefunden wird, gibt es ein Pop-up-Fenster
-            if (handles.length > 1) {
-                // Pop-up-Fenster gefunden, Tests anhalten
-                console.log('Pop-up-Fenster gefunden. Tests werden angehalten.');
-                
-                // Hier können Sie zusätzlichen Code einfügen, um Ihre Tests anzuhalten
-                // Zum Beispiel: await driver.wait(until.stalenessOf(driver.findElement(By.css('popup-selector'))));
-                
-                // Brechen Sie die Schleife ab, um zu verhindern, dass der Code weiter ausgeführt wird
-                break;
-            }
-        } catch (error) {
-            // Fehler beim Überprüfen auf Pop-up-Fenster, Fehlerbehandlung hier einfügen
-            console.error('Fehler beim Überprüfen auf Pop-up-Fenster:', error.message);
-        }
-
-        // Warten Sie eine bestimmte Zeit, bevor Sie das nächste Mal überprüfen
-        await sleep(1000); // Warten Sie 1 Sekunde, bevor Sie erneut überprüfen
-    }
-}
-
-async function handlePopup(driver) {
-    try {
-        while (true) {
-            // Warten bis das Popup-Fenster sichtbar ist
-            await driver.wait(until.elementLocated(By.id('message-modal')), 5000);
-
-            // Popup-Fenster gefunden, Test stoppen oder andere Aktionen durchführen
-            console.log('Popup-Fenster gefunden. Test wird gestoppt.');
-
-            // Beispiel: Klicken auf die Schaltfläche "Okay"
-            const okayButton = await driver.findElement(By.css('#message-modal .button.is-link.is-small'));
-            await okayButton.click();
-
-            // Hier können Sie den Test anhalten oder andere Aktionen ausführen, je nach Bedarf
-
-            // Warten bis das Popup-Fenster geschlossen ist, um den nächsten Durchlauf zu beginnen
-            await driver.wait(until.stalenessOf(okayButton), 5000);
-        }
-    } catch (error) {
-        // Popup-Fenster nicht gefunden oder andere Fehler
-        console.log('Popup-Fenster nicht gefunden oder ein anderer Fehler ist aufgetreten:', error.message);
-    }
-}
-
-
-
-// Funktion zum Starten des Popup-Handlers
-async function startPopupHandler(driver) {
-    if (!isPopupHandlerRunning) {
-        isPopupHandlerRunning = true;
-        popupHandlerInterval = setInterval(async () => {
-            await handlePopup(driver);
-        }, 1000); // Intervall zum Überprüfen des Popup-Fensters (hier 1 Sekunde)
-        console.log('Popup-Handler gestartet.');
-    } else {
-        console.log('Popup-Handler läuft bereits.');
-    }
-}
-
-// Funktion zum Stoppen des Popup-Handlers
-async function stopPopupHandler() {
-    if (isPopupHandlerRunning) {
-        clearInterval(popupHandlerInterval);
-        isPopupHandlerRunning = false;
-        console.log('Popup-Handler gestoppt.');
-    } else {
-        console.log('Popup-Handler ist bereits gestoppt.');
-    }
-}
-
-
 async function generateTests(driver) {
     const Driver = driver;
     const testGenerator = new extractTestCases();
@@ -251,6 +174,12 @@ async function generateTests(driver) {
                 await clinicalDataSection.enterSubjectInSubjectsColumn(`${testCaseID}`);
                 sleep(1000);   
             });
+
+            afterEach(async () => {
+            });
+
+            afterAll( async () => {
+            });
             
             for (const testItem of testCase.testItems) {
                 const { rootOID, questionText, answersText, dataType, methodOID, CodeList, conditionOID} = testItem;
@@ -268,9 +197,8 @@ async function generateTests(driver) {
            
                 // Test durchführen
                 test(testItem.questionText, async () => {
-            
-                    await startPopupHandler(driver);
-
+           
+                    //await startPopupHandler(driver);
                     if (formId !== previousForm) {
                         
                         if (testItemsCounter == 0)
@@ -314,7 +242,8 @@ async function generateTests(driver) {
                     }  
                     
                     testItemsCounter++;
-                    await stopPopupHandler();
+                    //await stopPopupHandler();
+                    interactWithMessageModal(Driver);
                 });
             }
         });
@@ -323,6 +252,5 @@ async function generateTests(driver) {
         sleep(5000);
     }
 }
-
 
 module.exports = generateTests;
