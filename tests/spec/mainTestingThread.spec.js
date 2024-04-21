@@ -1,24 +1,20 @@
 const StartModalPage = require('../pageObjects/startModalPage');
-const ClinicalDataSection = require('../pageObjects/clinicalDataSection');
-const { handleAlerts, stopAlertHandling } = require('./alertHandler');
+const NavBarMenu = require('../pageObjects/navBarMenu');
 const  generateTests = require('./utils/generateTestsFile'); 
 
-describe('Start Modal Page Tests', () => {
+// Start IMI-EDC and load the ODM-File
+describe('Start Modal Page controls', () => {
     let startModalPage;
-    let clinicalDataSection;
     
     const path = require('path');
-    const filePath = path.resolve(__dirname, 'utils', 'ScreenerPsychosomatischesKonsil_metadata_Version2.xml');
+    //const filePath = path.resolve(__dirname, 'utils', 'ScreenerPsychosomatischesKonsil_metadata_Version2.xml');
+    const filePath = path.resolve(__dirname, 'utils', 'WHO-5_metadata__2_.xml');
 
 
     beforeAll(async () => {
         startModalPage = new StartModalPage(global.driver);
         await startModalPage.openPage(); // Öffnen der Seite vor allen Tests
         await new Promise(resolve => setTimeout(resolve, 5000)); // Warten für 5 Sekunden
-    });
-
-    beforeEach(async () => {
-        //clinicalDataSection = new ClinicalDataSection(global.driver);
     });
 
     test('Check if start modal is open', async () => {
@@ -40,5 +36,31 @@ describe('Start Modal Page Tests', () => {
         }
     });*/
 });
+
+// Navigation bar menu items 
+describe('Navigation bar menu controls', () => {
+    
+    let navBarMenu;
+   
+    beforeAll(async () => {
+        navBarMenu = new NavBarMenu(global.driver);
+        await new Promise(resolve => setTimeout(resolve, 5000)); // Warten für 5 Sekunden
+    });
+
+    beforeEach(async () => {
+        //clinicalDataSection = new ClinicalDataSection(global.driver);
+    });
+
+    test('Change language to German', async () => {
+         await navBarMenu.changeLanguageToGerman();
+        //expect(startModal).toBe(true);
+    });
+
+    test('Get IMI-EDC Version', async () => {
+        const version = await navBarMenu.getVersionFromAboutModal();
+        console.log(version);
+    });
+});
+
 
 generateTests(global.driver);
