@@ -1,0 +1,99 @@
+2024-04-21 14:01:29,964 - INFO - C.1_expression: ['!', '(', 'isSet', '(', 'I.3', ')', 'AND', 'isSet', '(', 'I.4', ')', 'AND', 'isSet', '(', 'I.5', ')', 'AND', 'isSet', '(', 'I.1', ')', 'AND', 'isSet', '(', 'I.2', ')', '?', '(', 'I.3', '+', 'I.4', '+', 'I.5', '+', 'I.1', '+', 'I.2', ')', '*4', ':', 'undefined', ')']
+2024-04-21 14:01:29,964 - INFO - expression_Value: ! ( isSet ( 0 ) AND isSet ( 5 ) AND isSet ( 2 ) AND isSet ( 3 ) AND isSet ( 0 ) ? ( 0 + 5 + 2 + 3 + 0 ) *4 : undefined )
+2024-04-21 14:01:29,964 - INFO - evaluate expression: not ( 1 and 1 and 1 and 1 and 1 ? ( 0 + 5 + 2 + 3 + 0 ) *4 : undefined )
+2024-04-21 14:01:29,965 - INFO - evaluate expression: not ( 1 and 1 and 1 and 1 and 1 ? 10 *4 : undefined )
+2024-04-21 14:01:29,975 - INFO - evaluate expression: not 10 *4
+2024-04-21 14:01:29,975 - INFO - expression_result: 0
+2024-04-21 14:01:29,975 - INFO - M.1_expression: ['(', 'F.1-IG.1-I.5', '+', 'F.1-IG.1-I.1', '+', 'F.1-IG.1-I.2', '+', 'F.1-IG.1-I.3', '+', 'F.1-IG.1-I.4', ')', '*', '4']
+2024-04-21 14:01:29,976 - INFO - expression_Value: ( 2 + 3 + 0 + 0 + 5 ) * 4
+2024-04-21 14:01:29,976 - INFO - evaluate expression: ( 2 + 3 + 0 + 0 + 5 ) * 4
+2024-04-21 14:01:29,976 - INFO - evaluate expression: 10 * 4
+2024-04-21 14:01:29,976 - INFO - expression_result: 40
+2024-04-21 14:01:29,977 - INFO - C.1_expression: ['!', '(', 'isSet', '(', 'I.3', ')', 'AND', 'isSet', '(', 'I.4', ')', 'AND', 'isSet', '(', 'I.5', ')', 'AND', 'isSet', '(', 'I.1', ')', 'AND', 'isSet', '(', 'I.2', ')', '?', '(', 'I.3', '+', 'I.4', '+', 'I.5', '+', 'I.1', '+', 'I.2', ')', '*4', ':', 'undefined', ')']
+2024-04-21 14:01:29,977 - INFO - expression_Value: ! ( isSet ( 5 ) AND isSet ( 2 ) AND isSet ( 0 ) AND isSet ( 3 ) AND isSet ( 3 ) ? ( 5 + 2 + 0 + 3 + 3 ) *4 : undefined )
+2024-04-21 14:01:29,977 - INFO - evaluate expression: not ( 1 and 1 and 1 and 1 and 1 ? ( 5 + 2 + 0 + 3 + 3 ) *4 : undefined )
+2024-04-21 14:01:29,977 - INFO - evaluate expression: not ( 1 and 1 and 1 and 1 and 1 ? 13 *4 : undefined )
+2024-04-21 14:01:29,977 - INFO - evaluate expression: not 13 *4
+2024-04-21 14:01:29,977 - INFO - expression_result: 0
+2024-04-21 14:01:29,977 - INFO - M.1_expression: ['(', 'F.1-IG.1-I.5', '+', 'F.1-IG.1-I.1', '+', 'F.1-IG.1-I.2', '+', 'F.1-IG.1-I.3', '+', 'F.1-IG.1-I.4', ')', '*', '4']
+2024-04-21 14:01:29,978 - INFO - expression_Value: ( 0 + 3 + 3 + 5 + 2 ) * 4
+2024-04-21 14:01:29,978 - INFO - evaluate expression: ( 0 + 3 + 3 + 5 + 2 ) * 4
+2024-04-21 14:01:29,978 - INFO - evaluate expression: 13 * 4
+2024-04-21 14:01:29,978 - INFO - expression_result: 52
+2024-04-21 14:01:29,978 - INFO - C.1_expression: ['!', '(', 'isSet', '(', 'I.3', ')', 'AND', 'isSet', '(', 'I.4', ')', 'AND', 'isSet', '(', 'I.5', ')', 'AND', 'isSet', '(', 'I.1', ')', 'AND', 'isSet', '(', 'I.2', ')', '?', '(', 'I.3', '+', 'I.4', '+', 'I.5', '+', 'I.1', '+', 'I.2', ')', '*4', ':', 'undefined', ')']
+2024-04-21 14:01:29,978 - INFO - expression_Value: ! ( isSet ( 3 ) AND isSet ( 2 ) AND isSet ( 0 ) AND isSet ( 4 ) AND isSet ( 0 ) ? ( 3 + 2 + 0 + 4 + 0 ) *4 : undefined )
+2024-04-21 14:01:29,979 - INFO - evaluate expression: not ( 1 and 1 and 1 and 1 and 1 ? ( 3 + 2 + 0 + 4 + 0 ) *4 : undefined )
+2024-04-21 14:01:29,979 - INFO - evaluate expression: not ( 1 and 1 and 1 and 1 and 1 ? 9 *4 : undefined )
+2024-04-21 14:01:29,979 - INFO - evaluate expression: not 9 *4
+2024-04-21 14:01:29,979 - INFO - expression_result: 0
+2024-04-21 14:01:29,979 - INFO - M.1_expression: ['(', 'F.1-IG.1-I.5', '+', 'F.1-IG.1-I.1', '+', 'F.1-IG.1-I.2', '+', 'F.1-IG.1-I.3', '+', 'F.1-IG.1-I.4', ')', '*', '4']
+2024-04-21 14:01:29,980 - INFO - expression_Value: ( 0 + 4 + 0 + 3 + 2 ) * 4
+2024-04-21 14:01:29,980 - INFO - evaluate expression: ( 0 + 4 + 0 + 3 + 2 ) * 4
+2024-04-21 14:01:29,980 - INFO - evaluate expression: 9 * 4
+2024-04-21 14:01:29,980 - INFO - expression_result: 36
+2024-04-21 14:01:29,981 - INFO - C.1_expression: ['!', '(', 'isSet', '(', 'I.3', ')', 'AND', 'isSet', '(', 'I.4', ')', 'AND', 'isSet', '(', 'I.5', ')', 'AND', 'isSet', '(', 'I.1', ')', 'AND', 'isSet', '(', 'I.2', ')', '?', '(', 'I.3', '+', 'I.4', '+', 'I.5', '+', 'I.1', '+', 'I.2', ')', '*4', ':', 'undefined', ')']
+2024-04-21 14:01:29,981 - INFO - expression_Value: ! ( isSet ( 4 ) AND isSet ( 0 ) AND isSet ( 2 ) AND isSet ( 2 ) AND isSet ( 1 ) ? ( 4 + 0 + 2 + 2 + 1 ) *4 : undefined )
+2024-04-21 14:01:29,981 - INFO - evaluate expression: not ( 1 and 1 and 1 and 1 and 1 ? ( 4 + 0 + 2 + 2 + 1 ) *4 : undefined )
+2024-04-21 14:01:29,981 - INFO - evaluate expression: not ( 1 and 1 and 1 and 1 and 1 ? 9 *4 : undefined )
+2024-04-21 14:01:29,981 - INFO - evaluate expression: not 9 *4
+2024-04-21 14:01:29,982 - INFO - expression_result: 0
+2024-04-21 14:01:29,982 - INFO - M.1_expression: ['(', 'F.1-IG.1-I.5', '+', 'F.1-IG.1-I.1', '+', 'F.1-IG.1-I.2', '+', 'F.1-IG.1-I.3', '+', 'F.1-IG.1-I.4', ')', '*', '4']
+2024-04-21 14:01:29,982 - INFO - expression_Value: ( 2 + 2 + 1 + 4 + 0 ) * 4
+2024-04-21 14:01:29,982 - INFO - evaluate expression: ( 2 + 2 + 1 + 4 + 0 ) * 4
+2024-04-21 14:01:29,982 - INFO - evaluate expression: 9 * 4
+2024-04-21 14:01:29,983 - INFO - expression_result: 36
+2024-04-21 14:01:29,983 - INFO - C.1_expression: ['!', '(', 'isSet', '(', 'I.3', ')', 'AND', 'isSet', '(', 'I.4', ')', 'AND', 'isSet', '(', 'I.5', ')', 'AND', 'isSet', '(', 'I.1', ')', 'AND', 'isSet', '(', 'I.2', ')', '?', '(', 'I.3', '+', 'I.4', '+', 'I.5', '+', 'I.1', '+', 'I.2', ')', '*4', ':', 'undefined', ')']
+2024-04-21 14:01:29,983 - INFO - expression_Value: ! ( isSet ( 5 ) AND isSet ( 1 ) AND isSet ( 2 ) AND isSet ( 4 ) AND isSet ( 4 ) ? ( 5 + 1 + 2 + 4 + 4 ) *4 : undefined )
+2024-04-21 14:01:29,983 - INFO - evaluate expression: not ( 1 and 1 and 1 and 1 and 1 ? ( 5 + 1 + 2 + 4 + 4 ) *4 : undefined )
+2024-04-21 14:01:29,983 - INFO - evaluate expression: not ( 1 and 1 and 1 and 1 and 1 ? 16 *4 : undefined )
+2024-04-21 14:01:29,983 - INFO - evaluate expression: not 16 *4
+2024-04-21 14:01:29,983 - INFO - expression_result: 0
+2024-04-21 14:01:29,984 - INFO - M.1_expression: ['(', 'F.1-IG.1-I.5', '+', 'F.1-IG.1-I.1', '+', 'F.1-IG.1-I.2', '+', 'F.1-IG.1-I.3', '+', 'F.1-IG.1-I.4', ')', '*', '4']
+2024-04-21 14:01:29,984 - INFO - expression_Value: ( 2 + 4 + 4 + 5 + 1 ) * 4
+2024-04-21 14:01:29,984 - INFO - evaluate expression: ( 2 + 4 + 4 + 5 + 1 ) * 4
+2024-04-21 14:01:29,984 - INFO - evaluate expression: 16 * 4
+2024-04-21 14:01:29,984 - INFO - expression_result: 64
+2024-04-21 14:01:29,985 - INFO - C.1_expression: ['!', '(', 'isSet', '(', 'I.3', ')', 'AND', 'isSet', '(', 'I.4', ')', 'AND', 'isSet', '(', 'I.5', ')', 'AND', 'isSet', '(', 'I.1', ')', 'AND', 'isSet', '(', 'I.2', ')', '?', '(', 'I.3', '+', 'I.4', '+', 'I.5', '+', 'I.1', '+', 'I.2', ')', '*4', ':', 'undefined', ')']
+2024-04-21 14:01:29,985 - INFO - expression_Value: ! ( isSet ( 4 ) AND isSet ( 0 ) AND isSet ( 1 ) AND isSet ( 2 ) AND isSet ( 1 ) ? ( 4 + 0 + 1 + 2 + 1 ) *4 : undefined )
+2024-04-21 14:01:29,985 - INFO - evaluate expression: not ( 1 and 1 and 1 and 1 and 1 ? ( 4 + 0 + 1 + 2 + 1 ) *4 : undefined )
+2024-04-21 14:01:29,986 - INFO - evaluate expression: not ( 1 and 1 and 1 and 1 and 1 ? 8 *4 : undefined )
+2024-04-21 14:01:29,986 - INFO - evaluate expression: not 8 *4
+2024-04-21 14:01:29,986 - INFO - expression_result: 0
+2024-04-21 14:01:29,986 - INFO - M.1_expression: ['(', 'F.1-IG.1-I.5', '+', 'F.1-IG.1-I.1', '+', 'F.1-IG.1-I.2', '+', 'F.1-IG.1-I.3', '+', 'F.1-IG.1-I.4', ')', '*', '4']
+2024-04-21 14:01:29,986 - INFO - expression_Value: ( 1 + 2 + 1 + 4 + 0 ) * 4
+2024-04-21 14:01:29,986 - INFO - evaluate expression: ( 1 + 2 + 1 + 4 + 0 ) * 4
+2024-04-21 14:01:29,986 - INFO - evaluate expression: 8 * 4
+2024-04-21 14:01:29,987 - INFO - expression_result: 32
+2024-04-21 14:01:29,987 - INFO - C.1_expression: ['!', '(', 'isSet', '(', 'I.3', ')', 'AND', 'isSet', '(', 'I.4', ')', 'AND', 'isSet', '(', 'I.5', ')', 'AND', 'isSet', '(', 'I.1', ')', 'AND', 'isSet', '(', 'I.2', ')', '?', '(', 'I.3', '+', 'I.4', '+', 'I.5', '+', 'I.1', '+', 'I.2', ')', '*4', ':', 'undefined', ')']
+2024-04-21 14:01:29,987 - INFO - expression_Value: ! ( isSet ( 2 ) AND isSet ( 3 ) AND isSet ( 3 ) AND isSet ( 1 ) AND isSet ( 1 ) ? ( 2 + 3 + 3 + 1 + 1 ) *4 : undefined )
+2024-04-21 14:01:29,987 - INFO - evaluate expression: not ( 1 and 1 and 1 and 1 and 1 ? ( 2 + 3 + 3 + 1 + 1 ) *4 : undefined )
+2024-04-21 14:01:29,987 - INFO - evaluate expression: not ( 1 and 1 and 1 and 1 and 1 ? 10 *4 : undefined )
+2024-04-21 14:01:29,988 - INFO - evaluate expression: not 10 *4
+2024-04-21 14:01:29,988 - INFO - expression_result: 0
+2024-04-21 14:01:29,988 - INFO - M.1_expression: ['(', 'F.1-IG.1-I.5', '+', 'F.1-IG.1-I.1', '+', 'F.1-IG.1-I.2', '+', 'F.1-IG.1-I.3', '+', 'F.1-IG.1-I.4', ')', '*', '4']
+2024-04-21 14:01:29,988 - INFO - expression_Value: ( 3 + 1 + 1 + 2 + 3 ) * 4
+2024-04-21 14:01:29,988 - INFO - evaluate expression: ( 3 + 1 + 1 + 2 + 3 ) * 4
+2024-04-21 14:01:29,988 - INFO - evaluate expression: 10 * 4
+2024-04-21 14:01:29,989 - INFO - expression_result: 40
+2024-04-21 14:01:29,989 - INFO - C.1_expression: ['!', '(', 'isSet', '(', 'I.3', ')', 'AND', 'isSet', '(', 'I.4', ')', 'AND', 'isSet', '(', 'I.5', ')', 'AND', 'isSet', '(', 'I.1', ')', 'AND', 'isSet', '(', 'I.2', ')', '?', '(', 'I.3', '+', 'I.4', '+', 'I.5', '+', 'I.1', '+', 'I.2', ')', '*4', ':', 'undefined', ')']
+2024-04-21 14:01:29,989 - INFO - expression_Value: ! ( isSet ( 4 ) AND isSet ( 1 ) AND isSet ( 5 ) AND isSet ( 2 ) AND isSet ( 2 ) ? ( 4 + 1 + 5 + 2 + 2 ) *4 : undefined )
+2024-04-21 14:01:29,989 - INFO - evaluate expression: not ( 1 and 1 and 1 and 1 and 1 ? ( 4 + 1 + 5 + 2 + 2 ) *4 : undefined )
+2024-04-21 14:01:29,989 - INFO - evaluate expression: not ( 1 and 1 and 1 and 1 and 1 ? 14 *4 : undefined )
+2024-04-21 14:01:29,990 - INFO - evaluate expression: not 14 *4
+2024-04-21 14:01:29,990 - INFO - expression_result: 0
+2024-04-21 14:01:29,990 - INFO - M.1_expression: ['(', 'F.1-IG.1-I.5', '+', 'F.1-IG.1-I.1', '+', 'F.1-IG.1-I.2', '+', 'F.1-IG.1-I.3', '+', 'F.1-IG.1-I.4', ')', '*', '4']
+2024-04-21 14:01:29,990 - INFO - expression_Value: ( 5 + 2 + 2 + 4 + 1 ) * 4
+2024-04-21 14:01:29,990 - INFO - evaluate expression: ( 5 + 2 + 2 + 4 + 1 ) * 4
+2024-04-21 14:01:29,990 - INFO - evaluate expression: 14 * 4
+2024-04-21 14:01:29,991 - INFO - expression_result: 56
+2024-04-21 14:01:29,991 - INFO - C.1_expression: ['!', '(', 'isSet', '(', 'I.3', ')', 'AND', 'isSet', '(', 'I.4', ')', 'AND', 'isSet', '(', 'I.5', ')', 'AND', 'isSet', '(', 'I.1', ')', 'AND', 'isSet', '(', 'I.2', ')', '?', '(', 'I.3', '+', 'I.4', '+', 'I.5', '+', 'I.1', '+', 'I.2', ')', '*4', ':', 'undefined', ')']
+2024-04-21 14:01:29,991 - INFO - expression_Value: ! ( isSet ( 5 ) AND isSet ( 5 ) AND isSet ( 3 ) AND isSet ( 5 ) AND isSet ( 3 ) ? ( 5 + 5 + 3 + 5 + 3 ) *4 : undefined )
+2024-04-21 14:01:29,991 - INFO - evaluate expression: not ( 1 and 1 and 1 and 1 and 1 ? ( 5 + 5 + 3 + 5 + 3 ) *4 : undefined )
+2024-04-21 14:01:29,991 - INFO - evaluate expression: not ( 1 and 1 and 1 and 1 and 1 ? 21 *4 : undefined )
+2024-04-21 14:01:29,991 - INFO - evaluate expression: not 21 *4
+2024-04-21 14:01:29,991 - INFO - expression_result: 0
+2024-04-21 14:01:29,991 - INFO - M.1_expression: ['(', 'F.1-IG.1-I.5', '+', 'F.1-IG.1-I.1', '+', 'F.1-IG.1-I.2', '+', 'F.1-IG.1-I.3', '+', 'F.1-IG.1-I.4', ')', '*', '4']
+2024-04-21 14:01:29,993 - INFO - expression_Value: ( 3 + 5 + 3 + 5 + 5 ) * 4
+2024-04-21 14:01:29,993 - INFO - evaluate expression: ( 3 + 5 + 3 + 5 + 5 ) * 4
+2024-04-21 14:01:29,993 - INFO - evaluate expression: 21 * 4
+2024-04-21 14:01:29,994 - INFO - expression_result: 84
