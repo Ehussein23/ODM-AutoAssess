@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ODM Validator</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            background-color: #f4f4f4;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 250vh;
+            overflow-x: auto;
+        }
+
+        hx {
+            font-family: "Arial", sans-serif;
+            font-size: 40px;
+            color: transparent;
+            text-align: center;
+            color: #222222;
+            margin-top: 50px;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 2px rgba(0, 0, 0, 0.5);
+        }
+
+        h0 {
+            font-family: "Arial", sans-serif;
+            font-size: 30px;
+            color: transparent;
+            text-align: center;
+            color: #222222;
+            margin-top: 50px;
+            margin-bottom: 30px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+
+        h1 {
+            color: transparent;
+            text-align: center;
+            font-size: 10px;
+            color: #333;
+            margin-top: 100px;
+        }
+
+        form {
+            background-color: #fff;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            width: 500px;
+            margin-top: 20px;
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #555;
+        }
+
+        input {
+            width: 100%;
+            padding: 8px;
+            margin-bottom: 16px;
+            box-sizing: border-box;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+
+        button {
+            background-color: #4caf50;
+            color: #fff;
+            padding: 10px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            width: 100%;
+        }
+
+        button:hover {
+            background-color: #45a049;
+        }
+
+        .frame {
+            width: 100%;
+            display: flex;
+            justify-content: space-around;
+            margin-top: 20px;
+            margin-bottom: 20px;
+        }
+
+        #metadata-frame, #testcases-frame {
+            background-color: #f4f4f4;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            flex: 10;
+            margin-right: 15px;
+            margin-left: 15px;
+        }
+
+        #metadata-frame {
+            background-color: #d2d4d0; /* Hellgrün */
+        }
+
+        #testcases-frame {
+            background-color: #a4cfff; /* Gelb */
+        }
+
+        .table-title {
+            font-size: 1.5em;
+            margin-top: 20px;
+            text-align: left;
+        }
+
+        table {
+            background-color: #deebf5;
+            border-collapse: collapse;
+            margin-top: 10px;
+            overflow-x: auto;
+        }
+
+        th, td {
+            border: 1px solid #ddd;
+            padding: 8px;
+            text-align: left;
+        }
+    </style>
+</head>
+<body>
+    <hx>ODM Validator</hx>
+    <form method="post" action="/">
+        <label for="xml_file">XML File Path:</label>
+        <input type="text" id="xml_file" name="xml_file" required>
+        <br>
+        <label for="num_test_cases">Number of Test Cases:</label>
+        <input type="number" id="num_test_cases" name="num_test_cases" required>
+        <br>
+        <button type="submit">Ok</button>
+    </form>
+
+    <div class="frame">
+        {% if html_content_1 %}
+            <div id="metadata-frame">
+                <h0 font-size = 20px>Metadata - "{{ ODMFileName }}"</h0>
+                {{ html_content_1 | safe }}
+            </div>
+        {% endif %}
+    </div>
+    <div class="frame">
+        {% if html_content_2 %}
+            <div id="testcases-frame">
+                <h0>Test cases</h0>
+                {{ html_content_2 | safe }}
+            </div>
+        {% endif %}
+    </div>
+
+    <!-- Add download buttons -->
+    <div class="frame" >
+        <form action="/download_pdf" method="post">
+            <button type="submit">Download PDF</button>
+        </form>
+
+        <form action="/download_html" method="post">
+            <button style="background-color: rgb(124, 152, 182);" type="submit">Download HTML</button>
+        </form>
+
+        <form action="/download_word" method="post">
+            <button style="background-color: rgb(70, 179, 79);" type="submit">Download Word</button>
+        </form>
+
+        <form action="/download_log" method="post">
+            <button style="background-color: rgb(179, 153, 70);" type="submit">Download Logging report</button>
+        </form>
+    </div>
+</body>
+</html>
