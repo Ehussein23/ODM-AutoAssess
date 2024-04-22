@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ODM Validator</title>
+    <style>
+       
+        h1 {
+            text-align: center;
+            color: #333;
+            margin-top: 20px;
+            margin-bottom: 20px;
+        }
+
+        form {
+            background-color: #fff;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            width: 100px;
+            margin-top: 20px;
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #555;
+        }
+
+        input {
+            width: 100%;
+            margin-bottom: 16px;
+            box-sizing: border-box;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+
+        .frame {
+            width: 100%;
+            display: block;
+            justify-content: space-around;
+            margin-top: 20px;
+            margin-bottom: 20px;
+        }
+
+        #metadata-frame, #testcases-frame {
+            background-color: #f4f4f4;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            flex: 100;
+            margin-right: 1px;
+            margin-left: 1px;
+        }
+
+        #metadata-frame {
+            background-color: #d2d4d0; /* Hellgrün */
+        }
+
+        #testcases-frame {
+            background-color: #a4cfff; /* Gelb */
+        }
+
+        .table-title {
+            font-size: 0.5em;
+            margin-top: 30px;
+            text-align: left;
+        }
+
+        table {
+            width: 90%;
+            max-width: 90%;
+            background-color: #deebf5;
+            border-collapse: collapse;
+            margin-top: 10px;
+            font-size: 0.8em; /* Schriftgröße in relativen Einheiten */
+        }
+
+        th, td {
+            border: 1px solid #ddd;
+            padding: 8px;
+            text-align: left;
+        }
+
+        @media print {
+            table {
+                width: 100% !important;
+                font-size: 0.8em; /* Schriftgröße für den Druck reduzieren */
+            }
+        }
+    </style>
+</head>
+<body>
+    <h1>ODM Validator</h1>
+
+    <div class="frame">
+        {% if html_content_1 %}
+            <div id="metadata-frame">
+                <h2 class="table-title">Metadata</h2>
+                {{ html_content_1 | safe }}
+            </div>
+        {% endif %}
+    </div>
+    <div class="frame">
+        {% if html_content_2 %}
+            <div id="testcases-frame">
+                <h2 class="table-title">Testcases</h2>
+                {{ html_content_2 | safe }}
+            </div>
+        {% endif %}
+    </div>
+</body>
+</html>
