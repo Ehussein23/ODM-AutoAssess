@@ -1,6 +1,6 @@
 const StartModalPage = require('../pageObjects/startModalPage');
 const NavBarMenu = require('../pageObjects/navBarMenu');
-const  generateTests = require('./utils/generateTestsFile'); 
+const  generateTests = require('../ODM/generateTestsFile'); 
 
 // Start IMI-EDC and load the ODM-File
 describe('Start Modal Page controls', () => {

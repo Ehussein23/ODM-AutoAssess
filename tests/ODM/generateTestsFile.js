@@ -1,5 +1,5 @@
 const extractTestCases = require('./extractTestCases.js');
-const ClinicalDataSection = require('../../pageObjects/clinicalDataSection');
+const ClinicalDataSection = require('../pageObjects/clinicalDataSection');
 const interactWithMessageModal = require('./alertHandler');
 const { By } = require('selenium-webdriver');
 const fs = require('fs');
@@ -86,7 +86,7 @@ async function generateTests(driver) {
                         if (methodOID === 'None') {
                             // Wenn eine CodeList vorhanden ist, wählen Sie eine Antwort aus, die mit answersText übereinstimmt
                             await selectAnswer(Driver, itemFieldSelector, testItem);
-                            await driver.sleep(1000);
+                            //await driver.sleep(1000);
 
                         } else {
                             await driver.sleep(1000);
@@ -265,8 +265,6 @@ async function clickRadioButton(radioElements, value) {
 
 async function selectDropdownOption(selectElements, value) {
     for (const selectElement of selectElements) {
-        // Click the dropdown to open it
-        await selectElement.click();
 
         // Find all option elements within the dropdown
         const optionElements = await selectElement.findElements(By.css('option'));
@@ -282,6 +280,9 @@ async function selectDropdownOption(selectElements, value) {
                 return; // Exit the function once the option is selected
             }
         }
+
+        // Click the dropdown to open it
+        await selectElement.click();
     }
 }
 
