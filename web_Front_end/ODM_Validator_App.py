@@ -24,6 +24,10 @@ def index():
             num_test_cases = int(request.form['num_test_cases'])
             ODMFileName = extract_metadata(xml_file, num_test_cases)
 
+            # ODM.xml für das Selenium-Tests speichern 
+            utlisFolder = 'tests\spec\utils'
+            ODMFilePath = os.path.join(utlisFolder, 'temp_xml_file.xml') # hier weiter
+
             global_ODMFileName = ODMFileName
 
             MetaFilePath= rf"web_Front_end\generated_files\{ODMFileName}_metadata.html"
