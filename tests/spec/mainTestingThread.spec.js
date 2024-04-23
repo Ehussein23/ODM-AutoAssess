@@ -1,6 +1,6 @@
 const StartModalPage = require('../pageObjects/startModalPage');
 const NavBarMenu = require('../pageObjects/navBarMenu');
-const  generateTests = require('../ODM/generateTestsFile'); 
+const  generateTests = require('../ODM/generateTestsFile');
 
 // Start IMI-EDC and load the ODM-File
 describe('Start Modal Page controls', () => {
@@ -8,13 +8,15 @@ describe('Start Modal Page controls', () => {
     
     const path = require('path');
     //const filePath = path.resolve(__dirname, 'utils', 'ScreenerPsychosomatischesKonsil_metadata_Version2.xml');
-    const filePath = path.resolve(__dirname, 'utils', 'WHO-5_metadata__2_.xml');
+    const filePath = path.join(__dirname, '..', '..', 'web_Front_end', 'generated_files', 'uploaded_ODM_file.xml');
 
 
     beforeAll(async () => {
         startModalPage = new StartModalPage(global.driver);
         await startModalPage.openPage(); // Öffnen der Seite vor allen Tests
         await new Promise(resolve => setTimeout(resolve, 5000)); // Warten für 5 Sekunden
+        await driver.manage().window().maximize();
+        await driver.executeScript("document.body.style.zoom = 'scale(0.7)'");
     });
 
     test('Check if start modal is open', async () => {
@@ -44,7 +46,7 @@ describe('Navigation bar menu controls', () => {
    
     beforeAll(async () => {
         navBarMenu = new NavBarMenu(global.driver);
-        await new Promise(resolve => setTimeout(resolve, 5000)); // Warten für 5 Sekunden
+        await new Promise(resolve => setTimeout(resolve, 3000)); // Warten für 5 Sekunden
     });
 
     beforeEach(async () => {
@@ -52,8 +54,7 @@ describe('Navigation bar menu controls', () => {
     });
 
     test('Change language to German', async () => {
-         await navBarMenu.changeLanguageToGerman();
-        //expect(startModal).toBe(true);
+        await navBarMenu.changeLanguageToGerman();
     });
 
     test('Get IMI-EDC Version', async () => {

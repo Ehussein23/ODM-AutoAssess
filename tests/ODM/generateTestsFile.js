@@ -11,8 +11,11 @@ async function generateTests(driver) {
     const testGenerator = new extractTestCases();
     const clinicalDataSection = new ClinicalDataSection(global.driver);
     //const testCases = testGenerator.extractTestCasesFromHTML('./tests/spec/utils/ODM_testCases_Screener_3_10Cases.html');
-    const testCases = testGenerator.extractTestCasesFromHTML('./tests/spec/utils/WHO5_testcases.html');
 
+    const path = require('path');
+    //const filePath = path.resolve(__dirname, 'utils', 'ScreenerPsychosomatischesKonsil_metadata_Version2.xml');
+    const filePath = path.join(__dirname, '..', '..', 'web_Front_end', 'generated_files', 'test_cases.html');
+    const testCases = testGenerator.extractTestCasesFromHTML(filePath);
 
     //waitForPopup (driver);
     let testCaseCounter = 0;
@@ -27,17 +30,22 @@ async function generateTests(driver) {
         // Erstelle den `describe`-Block für den aktuellen Testfall
         describe(testCaseDescription, () => {
 
-            beforeAll( async () => {
-
-                sleep(1000);            
+            beforeAll( async () => {         
                 await clinicalDataSection.enterSubjectInSubjectsColumn(`${testCaseID}`);
-                sleep(2000);   
+                await driver.sleep(2000);   
             });
 
             afterEach(async () => {
+                // Überprüfen, ob das Nachrichtenmodal sichtbar ist, bevor der Alert Handler aufgerufen wird
+                const modalElement = await isModalVisible( Driver,'#message-modal');
+                if (modalElement) {
+                    await interactWithMessageModal(Driver);
+                }
             });
 
             afterAll( async () => {
+                await pressNextButton(Driver);
+                await driver.sleep(2000);
             });
             
             for (const testItem of testCase.testItems) {
@@ -65,7 +73,7 @@ async function generateTests(driver) {
                         } else{
                             // Wenn sich die Form-ID geändert hat, navigieren Sie zur nächsten Form
                             console.log("pressNextButton: pressed  testItemsCounter = ", testItemsCounter);
-                            await pressNextButton(driver);
+                            await pressNextButton(Driver);
                             // Aktualisieren Sie die aktuelle Form-ID
                         }
                     }
@@ -106,23 +114,12 @@ async function generateTests(driver) {
                     }  
                     
                     testItemsCounter++;
-
-                    // Überprüfen, ob das Nachrichtenmodal sichtbar ist, bevor der Alert Handler aufgerufen wird
-                    const modalElement = await isModalVisible( Driver,'message-modal');
-                    if (modalElement) {
-                        await interactWithMessageModal(Driver);
-                    }
-                    //interactWithMessageModal(Driver);
                 });
             }
         });
 
         testCaseCounter++;
-        await pressNextButton(Driver);
-        sleep(5000);
     }
-
-    await pressNextButton(Driver);
 }
 
 
@@ -169,6 +166,7 @@ async function ensureVisible(element) {
 async function pressNextButton(driver) {
     const nextButtonId = "clinicaldata-next-button";
     const nextButton = await driver.findElement(By.id(nextButtonId));
+    //const nextButton = await driver.findElement(By.id("//button[@id='clinicaldata-next-button' and @onclick='loadNextFormData()']"))
     await nextButton.click();
     await sleep(2000);
 }
@@ -295,7 +293,7 @@ async function fillInput(inputElements, text) {
 async function isModalVisible(driver, modalSelector) {
     try {
         // Überprüfen, ob das Element im DOM vorhanden ist
-        const modalElement = await driver.findElement(By.css(modalSelector));
+        const modalElement = await driver.wait(until.elementLocated(By.css('#message-modal')), 1000);
         
         // Überprüfen, ob das Element die CSS-Klasse is-active hat
         const isActiveClass = await modalElement.getAttribute('class').includes('is-active');

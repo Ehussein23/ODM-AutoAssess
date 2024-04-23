@@ -1,13 +1,26 @@
-from flask import Flask, render_template, request, send_file
-from Analyze_ODM import extract_metadata
+from flask import Flask, render_template, request, send_file, redirect, url_for, render_template_string
+from Analyze_ODM import extract_metadata, delete_all_files_in_folder
 from docx import Document
 from docx.shared import Pt
 from docx.enum.table import WD_TABLE_ALIGNMENT
 from bs4 import BeautifulSoup
+from werkzeug.utils import secure_filename
+import subprocess
 import pdfkit
+import os
+
 
 global_ODMFileName = None
 app = Flask(__name__)
+
+UPLOAD_FOLDER = 'web_Front_end/generated_files'  # Der Ordner für hochgeladene Dateien
+ALLOWED_EXTENSIONS = {'xml'}  # Erlaubte Dateierweiterungen
+
+app.config['UPLOAD_FOLDER'] = UPLOAD_FOLDER
+
+def allowed_file(filename):
+    # Überprüfen, ob die Dateierweiterung erlaubt ist
+    return '.' in filename and filename.rsplit('.', 1)[1].lower() in ALLOWED_EXTENSIONS
 
 @app.route('/', methods=['GET', 'POST'])
 def index():
@@ -17,30 +30,46 @@ def index():
         metadata_html = None
         testCases_html = None
         ODMFileName = None 
+        delete_all_files_in_folder(UPLOAD_FOLDER)
 
         if request.method == 'POST':
             # Assuming extract_metadata generates metadata_html and testCases_html
-            xml_file = request.form['xml_file']
-            num_test_cases = int(request.form['num_test_cases'])
-            ODMFileName = extract_metadata(xml_file, num_test_cases)
+            #xml_file = request.form['xml_file']
+           
+            if 'xml_file' not in request.files:
+                return 'No file part'
+            xml_file = request.files['xml_file']
 
-            # ODM.xml für das Selenium-Tests speichern 
-            utlisFolder = 'tests\spec\utils'
-            ODMFilePath = os.path.join(utlisFolder, 'temp_xml_file.xml') # hier weiter
+            if xml_file.filename == '':
+                return 'No selected file'
 
-            global_ODMFileName = ODMFileName
+            if xml_file and allowed_file(xml_file.filename):
+                # Speichern der hochgeladenen Datei
+                filename = 'uploaded_ODM_file.xml'
+                filename = secure_filename(filename)
 
-            MetaFilePath= rf"web_Front_end\generated_files\{ODMFileName}_metadata.html"
-            metadata_html = read_content_from_file(MetaFilePath)
-            testCases_html = read_content_from_file(r"web_Front_end\generated_files\test_cases.html") 
+                ODMFilePath = os.path.join(app.config['UPLOAD_FOLDER'], filename)
+                xml_file.save(ODMFilePath)
 
-            # Kombiniere den Inhalt der HTML-Dateien
-            combined_html_content = metadata_html + '\n' + testCases_html
+                num_test_cases = int(request.form['num_test_cases'])
+                ODMFileName = extract_metadata(ODMFilePath, num_test_cases)
 
-            #combined_html_content = render_template('download_template.html', metadata_html=metadata_html, testCases_html=testCases_html)
-            # HTML-Inhalt in eine Datei schreiben
-            with open(rf"web_Front_end\generated_files\{ODMFileName}.html", 'w', encoding='utf-8') as file:
-                file.write(combined_html_content)
+                if global_ODMFileName:
+                    delete_uploaded_file(os.path.join(app.config['UPLOAD_FOLDER'], global_ODMFileName))
+
+                global_ODMFileName = ODMFileName
+
+                MetaFilePath= rf"web_Front_end\generated_files\{ODMFileName}_metadata.html"
+                metadata_html = read_content_from_file(MetaFilePath)
+                testCases_html = read_content_from_file(r"web_Front_end\generated_files\test_cases.html") 
+
+                # Kombiniere den Inhalt der HTML-Dateien
+                combined_html_content = metadata_html + '\n' + testCases_html
+
+                #combined_html_content = render_template('download_template.html', metadata_html=metadata_html, testCases_html=testCases_html)
+                # HTML-Inhalt in eine Datei schreiben
+                with open(rf"web_Front_end\generated_files\{ODMFileName}.html", 'w', encoding='utf-8') as file:
+                    file.write(combined_html_content)
 
         # Render the webApp.html template and pass the HTML contents as variables
         return render_template('webApp.html', html_content_1=metadata_html, html_content_2=testCases_html, ODMFileName=ODMFileName)
@@ -48,60 +77,66 @@ def index():
     except Exception as e:
         # Fehler behandeln  
         return str(e)
-
-@app.route('/download_html', methods=['POST'])
-def download_html():
-    global global_ODMFileName
-    try:
-        
-        # HTML-Datei als Anhang zurücksenden
-        return send_file(rf"generated_files\{global_ODMFileName}.html", as_attachment=True)
-
-    except Exception as e:
-        # Fehler behandeln  
-        return str(e)
-
-@app.route('/download_pdf', methods=['POST'])
-def download_pdf():
-    global global_ODMFileName
-    try:
-       
-        # PDF speichern
-        pdf_name = rf"web_Front_end\generated_files\{global_ODMFileName}.pdf"
-        save_to_pdf(rf"web_Front_end\generated_files\{global_ODMFileName}.html", pdf_name)
-
-        # PDF-Datei als Anhang zurücksenden
-        return send_file(rf"generated_files\{global_ODMFileName}.pdf", as_attachment=True)
-
-    except Exception as e:
-        # Fehler behandeln
-        return str(e)
     
-@app.route('/download_log', methods=['POST'])
-def download_log():
+@app.route('/download_file', methods=['POST'])
+def download_file():
     global global_ODMFileName
     try:
+        file_type = request.form['file_type']
 
-        # PDF-Datei als Anhang zurücksenden
-        return send_file(rf"logs\{global_ODMFileName}.log", as_attachment=True)
-
+        if file_type == 'html':
+            # HTML-Datei als Anhang zurücksenden
+            return send_file(rf"generated_files\{global_ODMFileName}.html", as_attachment=True)
+        elif file_type == 'pdf':
+            # PDF speichern
+            pdf_name = rf"web_Front_end\generated_files\{global_ODMFileName}.pdf"
+            save_to_pdf(rf"web_Front_end\generated_files\{global_ODMFileName}.html", pdf_name)
+            # PDF-Datei als Anhang zurücksenden
+            return send_file(rf"generated_files\{global_ODMFileName}.pdf", as_attachment=True)
+        elif file_type == 'word':
+            # Word-Datei speichern
+            word_name = rf"web_Front_end\generated_files\{global_ODMFileName}.docx"
+            save_to_word(rf"web_Front_end\generated_files\{global_ODMFileName}.html", word_name)
+            # Word-Datei als Anhang zurücksenden
+            return send_file(rf"generated_files\{global_ODMFileName}.docx", as_attachment=True)
+        elif file_type == 'log':
+            # Logdatei als Anhang zurücksenden
+            return send_file(rf"logs\{global_ODMFileName}.log", as_attachment=True)
+        else:
+            return 'Invalid file type selected'
     except Exception as e:
         # Fehler behandeln
         return str(e)
 
-@app.route('/download_word', methods=['POST'])
-def download_word():
-    global global_ODMFileName
+@app.route('/run_selenium_tests', methods=['POST'])
+def run_selenium_tests():
     try:
-        # Word-Datei speichern
-        word_name = rf"web_Front_end\generated_files\{global_ODMFileName}.docx"
-        save_to_word(rf"web_Front_end\generated_files\{global_ODMFileName}.html", word_name)
+        # Führe den Befehl "npx jest" in einem neuen Terminal aus
+        subprocess.Popen(['cmd', '/c', 'start', 'cmd', '/k', 'npx', 'jest'])
 
-        # Word-Datei als Anhang zurücksenden
-        return send_file(rf"generated_files\{global_ODMFileName}.docx", as_attachment=True)
+        # JavaScript-Code, um das Popup anzuzeigen
+        popup_script = '''
+        <script>
+            // Benachrichtigung erstellen
+            var notification = document.createElement('div');
+            notification.textContent = 'Selenium tests are running in a new terminal window.';
+            notification.style.cssText = 'position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); padding: 20px; background-color: #4caf50; color: #fff; border-radius: 5px; box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2); z-index: 9999;';
+
+            // Benachrichtigung zum Dokument hinzufügen
+            document.body.appendChild(notification);
+
+            // Nach 3 Sekunden die Benachrichtigung ausblenden
+            setTimeout(function() {
+                document.body.removeChild(notification);
+            }, 3000);
+        </script>
+        '''
+
+        # HTML-Code, um das Popup anzuzeigen
+        return render_template_string('<hx>ODM Validator</hx>' + popup_script)
 
     except Exception as e:
-        # Fehler behandeln
+        # Fehlerbehandlung, falls ein Fehler auftritt
         return str(e)
 
 def save_to_pdf(html_content, pdf_name):
@@ -159,11 +194,17 @@ def save_to_word(html_file, word_file):
     # Speichern Sie das Word-Dokument
     doc.save(word_file)
 
-
 def read_content_from_file(file_path):
     with open(file_path, 'r', encoding='utf-8') as file:
         content = file.read()
     return content
+
+def delete_uploaded_file(filename):
+    # Funktion zum Löschen der hochgeladenen Datei
+    try:
+        os.remove(filename)
+    except FileNotFoundError:
+        pass
 
 if __name__ == '__main__':
     app.run(debug=True)

@@ -3,8 +3,8 @@ const { By, until } = require('selenium-webdriver');
 
 async function interactWithMessageModal(driver) {
     // Warte, bis das Modal sichtbar ist
-    const modal = await driver.wait(until.elementLocated(By.css('#message-modal')), 10000);
-    await driver.wait(until.elementIsVisible(modal), 10000);
+    const modal = await driver.wait(until.elementLocated(By.css('#message-modal')), 5000);
+    await driver.wait(until.elementIsVisible(modal), 5000);
 
     // Finde den Titel und die Nachricht im Modal
     //const modal = await driver.findElement(By.css('#message-modal'));

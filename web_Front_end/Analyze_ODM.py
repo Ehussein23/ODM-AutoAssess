@@ -470,8 +470,8 @@ def extract_metadata(xml_file, num_test_cases):
         """
 
         # All FIles löschen
-        folder_path = os.path.join("web_Front_end", "generated_files")
-        delete_all_files_in_folder(folder_path)
+        #folder_path = os.path.join("web_Front_end", "generated_files")
+        #delete_all_files_in_folder(folder_path)
 
         # Speichere kombinierten HTML-String mit dynamisch generiertem Dateinamen
         MetaFilePath= rf"web_Front_end\generated_files\{ODMFileName}_metadata.html"
