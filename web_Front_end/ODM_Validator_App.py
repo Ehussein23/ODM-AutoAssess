@@ -7,6 +7,7 @@ from bs4 import BeautifulSoup
 from werkzeug.utils import secure_filename
 import subprocess
 import pdfkit
+import atexit
 import os
 
 
@@ -205,6 +206,10 @@ def delete_uploaded_file(filename):
         os.remove(filename)
     except FileNotFoundError:
         pass
+# Funktion zum Registrieren der Löschfunktion beim Beenden der Anwendung
+def register_delete_function():
+    atexit.register(delete_all_files_in_folder, UPLOAD_FOLDER)
 
 if __name__ == '__main__':
+    register_delete_function()
     app.run(debug=True)
