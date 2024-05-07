@@ -215,7 +215,9 @@ def extract_metadata(xml_file, num_test_cases):
                 'Mandatory': '-',            
                 'CodeListRef': None,
                 'MethodOID': '-',
-                'ConditionOID': '-'
+                'ConditionOID': '-',
+                'GroupConditionOID': None,
+                'FormConditionOID': None
 
             # Fuegen Sie weitere relevante Informationen hinzu
             }
@@ -265,21 +267,19 @@ def extract_metadata(xml_file, num_test_cases):
                     if form_ref.get('FormOID') == item_def.get('FormsOID'):
                         item_def['StudyEventOID'] = study_event_info.get('OID')
         
-        '''
         # Codition von Form-ebene auf Item-übertragen 
         for study_event_info in study_events:
             for item_def in item_defs:
                 for forms_ref in study_event_info.get('Forms', []):
                     if forms_ref.get('FormOID') == item_def.get('FormsOID') and forms_ref.get('CollectionExceptionConditionOID') is not None:
-                        item_def['ConditionOID'] = forms_ref.get('CollectionExceptionConditionOID')
+                        item_def['FormConditionOID'] = forms_ref.get('CollectionExceptionConditionOID')
         
         # Codition von Group-ebene auf Item-übertragen 
         for form in forms:
             for item_def in item_defs:
                 for group_ref in form.get('ItemGroupRefs', []):
                     if group_ref.get('ItemGroupOID') == item_def.get('GroupOID') and group_ref.get('CollectionExceptionConditionOID') is not None:
-                        item_def['ConditionOID'] = group_ref.get('CollectionExceptionConditionOID')
-        '''
+                        item_def['GroupConditionOID'] = group_ref.get('CollectionExceptionConditionOID')
 
         # Extrahiere alle ItemOIDs aus allen ItemRefs in allen Gruppen
         all_item_refs = [item_ref for group_info in item_group_defs for item_ref in group_info['ItemRefs']]
@@ -322,6 +322,8 @@ def extract_metadata(xml_file, num_test_cases):
         condition_oids = []
         for item_def in item_defs:
             condition_oids.append(item_def.get('ConditionOID'))
+            condition_oids.append(item_def.get('FormConditionOID'))
+            condition_oids.append(item_def.get('GroupConditionOID'))
 
         for condition_info in condition_defs:
             if condition_info['OID'] in condition_oids:
@@ -359,8 +361,9 @@ def extract_metadata(xml_file, num_test_cases):
         # ........ Erstellen von PrettyTablen ................................... 
         
         # Erstellen Sie PrettyTables fuer jede Datenkategorie
-        fields_item_defs = ['OID', 'Name', 'DataType', 'Question', 'MeasurementUnitRef', 'RangeChecks', 'FormsOID', 'GroupOID', 'Mandatory', 'CodeListRef', 'MethodOID', 'ConditionOID']
+        fields_item_defs = ['OID', 'Name', 'DataType', 'Question', 'MeasurementUnitRef', 'RangeChecks', 'FormsOID', 'GroupOID', 'Mandatory', 'CodeListRef', 'MethodOID', 'ConditionOID', 'GroupConditionOID','FormConditionOID']
         table_item_defs = create_pretty_table(fields_item_defs, 'item-defs-table')
+        table_item_defs.field_names[table_item_defs.field_names.index('ConditionOID')] = 'ItemConditionOID'     
         add_data_to_table(table_item_defs, fields_item_defs, item_defs)
 
         fields_method_defs = ['OID', 'Name', 'Type', 'Description', 'FormalExpression', 'UsedStatus']
@@ -515,7 +518,9 @@ def generate_test_cases(item_defs, code_lists, method_defs, condition_defs, num_
             # Liste fuer Items, bei denen ConditionOID None ist
             items_with_none_condition_oid = []
             # Liste fuer Items, bei denen ConditionOID nicht None ist
-            items_with_not_none_condition_oid = []
+            items_with_condition_oid = []
+            # Liste fuer Items, bei denen Goup oder Form ConditionOID nicht None ist
+            items_with_group_form_condition_oid = []
 
             for item_def in item_defs:
                 # Kopiere die urspruengliche Reihenfolge der Item-Definitionen
@@ -524,7 +529,13 @@ def generate_test_cases(item_defs, code_lists, method_defs, condition_defs, num_
                 if item_def.get('ConditionOID') is None and item_def.get('MethodOID') is None:
                     items_with_none_condition_oid.append(item_def)
                 else:
-                    items_with_not_none_condition_oid.append(item_def)
+                    items_with_condition_oid.append(item_def)
+            
+            for item_def in item_defs:
+                if item_def.get('GroupConditionOID') is not None:
+                    items_with_group_form_condition_oid.append(item_def)
+                elif item_def.get('FormConditionOID') is not None:
+                    items_with_group_form_condition_oid.append(item_def)
 
             for item_def in items_with_none_condition_oid:                                     
                 test_item = {
@@ -537,7 +548,9 @@ def generate_test_cases(item_defs, code_lists, method_defs, condition_defs, num_
                     'DataType': item_def.get('DataType', '-'),  
                     'MethodOID': item_def.get('MethodOID', '-'),    
                     'FormalExpressionOID': f"{item_def.get('StudyEventOID', '-')}-{item_def.get('FormsOID', '-')}-{item_def.get('GroupOID', '-')}-{item_def.get('OID', '-')}",
-                    'ConditionOID': item_def.get('ConditionOID', '-')
+                    'ConditionOID': item_def.get('ConditionOID', '-'),
+                    'GroupConditionOID': item_def.get('GroupConditionOID', '-'),
+                    'FormConditionOID': item_def.get('FormConditionOID', '-')
                 }
 
                 if item_def['CodeListRef'] is not None:
@@ -581,7 +594,7 @@ def generate_test_cases(item_defs, code_lists, method_defs, condition_defs, num_
                          
                 test_case.append(test_item)
             
-            for item_def in items_with_not_none_condition_oid:                                     
+            for item_def in items_with_condition_oid:                                     
                 test_item = {
                     'CodeList' : item_def.get('CodeListRef', None),
                     'GroupOID': item_def.get('GroupOID', '-'),    
@@ -592,7 +605,9 @@ def generate_test_cases(item_defs, code_lists, method_defs, condition_defs, num_
                     'DataType': item_def.get('DataType', '-'),  
                     'MethodOID': item_def.get('MethodOID', '-'),    
                     'FormalExpressionOID': f"{item_def.get('StudyEventOID', '-')}-{item_def.get('FormsOID', '-')}-{item_def.get('GroupOID', '-')}-{item_def.get('OID', '-')}",
-                    'ConditionOID': item_def.get('ConditionOID', '-')
+                    'ConditionOID': item_def.get('ConditionOID', '-'),
+                    'GroupConditionOID': item_def.get('GroupConditionOID', '-'),
+                    'FormConditionOID': item_def.get('FormConditionOID', '-')
                 }
 
                 if item_def.get('ConditionOID') is None and item_def['MethodOID'] is not None :
@@ -667,15 +682,81 @@ def generate_test_cases(item_defs, code_lists, method_defs, condition_defs, num_
                             # Condition is not met 
                             elif result and result is not None:
                                 test_item['ConditionOID'] = (f"{item_def['ConditionOID']} Condition is not met")
-                                test_item['Answers-Text'] = ("Item is not visibel")
-                                test_item['CodedValue'] = 0
+                                test_item['Answers-Text'] = ("(Item is not visibel)")
+                                test_item['CodedValue'] = None
                             
                             elif result is None:
                                 test_item['ConditionOID'] = (f"{item_def['ConditionOID']} Condition can not be calculated (!..Please check your definition..!)")
                                 
                                 test_item['Answers-Text'] = ('Condition can not be calculated !')
                                 test_item['CodedValue'] = (result)
+                
                 test_case.append(test_item)
+            '''
+            test_items_with_form_condition_oid = []
+            # Iteriere über items_with_group_form_condition_oid, um passende Testelemente zu finden
+            for item_def in items_with_group_form_condition_oid:
+                if item_def.get('FormConditionOID') is not None:
+                    for test_item in test_case:
+                        if test_item.get('ItemOID') == item_def.get('OID') and test_item.get('FormConditionOID') is not None and test_item.get('FormConditionOID') == item_def.get('FormConditionOID'):
+                            test_items_with_form_condition_oid.append(test_item)
+
+            test_items_with_group_condition_oid = []
+            # Iteriere über items_with_group_form_condition_oid, um passende Testelemente zu finden
+            for item_def in items_with_group_form_condition_oid:
+                if item_def.get('GroupConditionOID') is not None:
+                    for test_item in test_case:
+                        if test_item.get('ItemOID') == item_def.get('OID') and test_item.get('GroupConditionOID') is not None and test_item.get('GroupConditionOID') == item_def.get('GroupConditionOID'):
+                            test_items_with_group_condition_oid.append(test_item)
+            
+            # Iteriere über die gefundenen Testelemente und aktualisiere sie entsprechend
+            for test_item in test_items_with_form_condition_oid:
+                for condition_def in condition_defs:
+                    if condition_def['OID'] == test_item['FormConditionOID']:  # Verwende test_item anstatt item_def
+                        result = calculate_method_value(condition_def, test_case)
+                        if result and result is not None:
+                            test_item['Answers-Text'] += " (Form is not visible)"  # Erweitere den Text entsprechend
+                        elif result is None:
+                            test_item['Answers-Text'] += " (Form Condition can not be calculated !)"  # Erweitere den Text entsprechend
+                # Ersetze das aktuelle test_item in test_case
+                test_case[test_case.index(test_item)] = test_item
+
+            # Iteriere über die gefundenen Testelemente und aktualisiere sie entsprechend
+            for test_item in test_items_with_group_condition_oid:
+                for condition_def in condition_defs:
+                    if condition_def['OID'] == test_item['GroupConditionOID']:  # Verwende test_item anstatt item_def
+                        result = calculate_method_value(condition_def, test_case)
+                        if result and result is not None:
+                            test_item['Answers-Text'] += " (Item group is not visible)"  # Erweitere den Text entsprechend
+                        elif result is None:
+                            test_item['Answers-Text'] += " (Group Condition can not be calculated !)"  # Erweitere den Text entsprechend
+                # Ersetze das aktuelle test_item in test_case
+                test_case[test_case.index(test_item)] = test_item
+            '''
+
+            # Iteriere über items_with_group_form_condition_oid, um passende Testelemente zu finden und sie entsprechend zu aktualisieren
+            for item_def in items_with_group_form_condition_oid:
+                test_items = [test_item for test_item in test_case if test_item.get('ItemOID') == item_def.get('OID')]
+                for test_item in test_items:
+                    if item_def.get('FormConditionOID') is not None and test_item.get('FormConditionOID') == item_def.get('FormConditionOID'):
+                        for condition_def in condition_defs:
+                            if condition_def['OID'] == item_def['FormConditionOID']:
+                                result = calculate_method_value(condition_def, test_case)
+                                if result and result is not None:
+                                    test_item['Answers-Text'] += " (Form is not visible)"  # Erweitere den Text entsprechend
+                                elif result is None:
+                                    test_item['Answers-Text'] += " (Form Condition can not be calculated !)"  # Erweitere den Text entsprechend
+                    elif item_def.get('GroupConditionOID') is not None and test_item.get('GroupConditionOID') == item_def.get('GroupConditionOID'):
+                        for condition_def in condition_defs:
+                            if condition_def['OID'] == item_def['GroupConditionOID']:
+                                result = calculate_method_value(condition_def, test_case)
+                                if result and result is not None:
+                                    test_item['Answers-Text'] += " (Item group is not visible)"  # Erweitere den Text entsprechend
+                                elif result is None:
+                                    test_item['Answers-Text'] += " (Group Condition can not be calculated !)"  # Erweitere den Text entsprechend
+                    # Ersetze das aktuelle test_item in test_case
+                    test_case[test_case.index(test_item)] = test_item
+
 
             # Sortiere test_cases entsprechend der originalen Reihenfolge der Item-Definitionen
             test_case = sorted(test_case, key=lambda x: item_oid_order.index(x['ItemOID']))
@@ -1057,7 +1138,7 @@ def save_test_cases_to_html(test_cases):
                 table_test_case.field_names[table_test_case.field_names.index('FormalExpressionOID')] = 'Item Root-OID'
                 table_test_case.field_names[table_test_case.field_names.index('QuestionText')] = 'Question-Text'
                 table_test_case.field_names[table_test_case.field_names.index('MethodOID')] = 'Method-OID'
-                table_test_case.field_names[table_test_case.field_names.index('ConditionOID')] = 'Condition-OID'
+                table_test_case.field_names[table_test_case.field_names.index('ConditionOID')] = 'ItemCondition-OID'
                 add_data_to_table(table_test_case, fields_test_case, test_case)
 
                 file.write(f"<h2 class='table-title'>{table_name}</h2>")

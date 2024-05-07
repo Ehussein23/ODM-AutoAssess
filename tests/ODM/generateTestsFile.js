@@ -23,7 +23,7 @@ async function generateTests(driver) {
     // Definiere Tests basierend auf den Testfällen
     for (const testCase of testCases) {
         const testCaseID = testCase.testCaseID;
-        const testCaseDescription = `Testcase: ${testCaseID}`;
+        const testCaseDescription = `Testcases: ${testCaseID}`;
         let testItemsCounter = 0;
 
 
@@ -32,26 +32,35 @@ async function generateTests(driver) {
 
             beforeAll( async () => {         
                 await clinicalDataSection.enterSubjectInSubjectsColumn(`${testCaseID}`);
-                await driver.sleep(2000);   
+                await driver.sleep(1000);   
             });
 
             afterEach(async () => {
                 // Überprüfen, ob das Nachrichtenmodal sichtbar ist, bevor der Alert Handler aufgerufen wird
-                const modalElement = await isModalVisible( Driver,'#message-modal');
+                /*const modalElement = await isModalVisible( Driver,'#message-modal');
                 if (modalElement) {
                     await interactWithMessageModal(Driver);
+                }*/
+                console.log("Jetzt after each .................................................");
+                try {
+                    await interactWithMessageModal(Driver);
+                } catch (info) {
+                    console.info('No interacting with message modal:', info.message);
                 }
             });
 
             afterAll( async () => {
                 await pressNextButton(Driver);
-                await driver.sleep(2000);
+                await driver.sleep(1000);
+                console.log("Jetzt after all .................................................");
+
             });
             
             for (const testItem of testCase.testItems) {
                 const { rootOID, questionText, answersText, dataType, methodOID, CodeList, conditionOID} = testItem;
 
                 const formId = rootOID.split('-')[1];
+                const currentForm = formId;
                 const studyEventId = rootOID.split('-')[0];
                 
                 // Überprüfen, ob sich die Form-ID geändert hat
@@ -61,21 +70,15 @@ async function generateTests(driver) {
                 const formSelector = testGenerator.getFormSelector(rootOID.split('-')[1]);
                 const itemGroupContentSelector = testGenerator.getItemGroupContentSelector(rootOID.split('-')[2]);
                 const itemFieldSelector = testGenerator.getItemFieldSelector(rootOID.split('-')[3]);
-           
+        
                 // Test durchführen
                 test(testItem.questionText, async () => {
 
-                    if (formId !== previousForm) {
-                        
-                        if (testItemsCounter == 0)
-                        {
-                            previousForm = formId;
-                        } else{
-                            // Wenn sich die Form-ID geändert hat, navigieren Sie zur nächsten Form
-                            console.log("pressNextButton: pressed  testItemsCounter = ", testItemsCounter);
-                            await pressNextButton(Driver);
-                            // Aktualisieren Sie die aktuelle Form-ID
-                        }
+                    if (testItemsCounter !== 0 && previousForm !== currentForm){
+                        // Wenn sich die Form-ID geändert hat, navigieren Sie zur nächsten Form
+                        console.log(previousForm, currentForm,"pressNextButton: pressed  testItemsCounter = ", testItemsCounter);
+                        await pressNextButton(Driver);
+                        // Aktualisieren Sie die aktuelle Form-ID
                     }
 
                     //console.log("studyEventSelector:", studyEventSelector);
@@ -87,8 +90,16 @@ async function generateTests(driver) {
 
                     const isVisible = await checkVisibilityAndClick(Driver, studyEventSelector, formSelector, itemFieldSelector, conditionOID);
                     
+                    /*if (!answersText.includes('not visible') ){
+                        expect(isVisible).toBeFalsy();
+                    }*/
+
+                    //await interactWithMessageModal(Driver);
+
                     if (isVisible) {
-                        await driver.sleep(2000);
+                        await driver.sleep(500);
+
+                        expect(isVisible).toBeTruthy();
                         console.log(`Element: "${questionText}" ist sichtbar:`);
                     
                         if (methodOID === 'None') {
@@ -97,11 +108,18 @@ async function generateTests(driver) {
                             //await driver.sleep(1000);
 
                         } else {
-                            await driver.sleep(1000);
+                            await driver.sleep(500);
+                            //expect(htmlElementText).toMatch(regex);
                             // Hier wird der Text im HTML-Element abgerufen und mit dem answersText verglichen
                             const htmlElementText = await checkAnswer(Driver, itemFieldSelector, testItem);
+                            // Remove double quotes from htmlElementText and escapedAnswersText
+                            const cleanHtmlElementText = htmlElementText.replace(/"/g, '');
+                            const cleanAnswersText = answersText.replace(/"/g, '');
 
-                            await driver.sleep(1000);
+                            expect(cleanHtmlElementText).toBe(cleanAnswersText);
+
+                            //expect(htmlElementText).toMatch(answersText);
+                            await driver.sleep(500);
 
                             if (htmlElementText === answersText) {
                                 console.log(`Output: ${htmlElementText} matches expected text for question: ${answersText}`);
@@ -109,11 +127,12 @@ async function generateTests(driver) {
                                 console.log(`Output: ${htmlElementText} does not match expected text for question: ${answersText}`);
                             }
                         }
-                    } else {
+                    } else if (!answersText.includes('not visible') ){
+                        expect(isVisible).toBeFalsy(); 
                         console.log(`Element nicht sichtbar: ${questionText}`);
-                    }  
-                    
+                    } 
                     testItemsCounter++;
+                    previousForm = currentForm;    
                 });
             }
         });
@@ -127,20 +146,31 @@ async function generateTests(driver) {
 async function checkVisibilityAndClick( driver, studyEventSelector, formSelector, itemFieldSelector, conditionOID) {
     try {
         const studyEventElement = await driver.findElement(By.css(studyEventSelector));
-        await ensureVisible(studyEventElement);
+        await ensureVisible(studyEventElement, "study");
         
         // Formular wird nur beim ersten Aufruf dieser Funktion aktualisiert
         const formElement = await driver.findElement(By.css(formSelector));
-        await ensureVisible(formElement);
+        await ensureVisible(formElement, "Form");
         
         //const itemGroupContentElement = await driver.findElement(By.css(itemGroupContentSelector));
         const itemFieldElement = await driver.findElement(By.css(itemFieldSelector));
 
+        // Check if the element is visible
+        const isDisplayed = await itemFieldElement.isDisplayed();
+
+        if (isDisplayed) {
+            // Element is visible, you can proceed with further actions
+            console.log('Element is found and Displayed.');
+        } else {
+            // Element is not visible, handle accordingly
+            console.log('Element is found but not Displayed.');
+        }
         // Überprüfen, ob die Condition erfüllt ist
-        const isConditionMet = conditionOID === 'None' || conditionOID.includes('Condition is met');
+        //const isConditionMet = conditionOID === 'None' || conditionOID.includes('Condition is met');
 
         // Falls das Item nicht sichtbar ist und die Condition erfüllt ist, durch Klicken auf Study-Event und Form sichtbar machen
-        if (itemFieldElement && isConditionMet) {
+        //if (itemFieldElement && isConditionMet) {
+        if ( isDisplayed && itemFieldElement) {
             //console.log('Item is now visible after clicking Study-Event and Form.');
             return true;
         } else {
@@ -148,16 +178,19 @@ async function checkVisibilityAndClick( driver, studyEventSelector, formSelector
             return false;
         }
     } catch (error) {
-        console.error('Error:', error.message);
+        //console.error('Error:', error.message);
+        return false;
     }
 }
 
-async function ensureVisible(element) {
+async function ensureVisible(element, str) {
     const classAttributeValue = await element.getAttribute('class');
     const isActive = classAttributeValue.includes('is-active');
     if (!isActive) {
 
         await element.click();
+        console.log(str + '..................ensureVisible................... clicked');
+            
         //await driver.sleep(1000);
     }
 }
@@ -168,7 +201,7 @@ async function pressNextButton(driver) {
     const nextButton = await driver.findElement(By.id(nextButtonId));
     //const nextButton = await driver.findElement(By.id("//button[@id='clinicaldata-next-button' and @onclick='loadNextFormData()']"))
     await nextButton.click();
-    await sleep(2000);
+    await sleep(1000);
 }
 
 // Funktion zum Warten für eine bestimmte Zeit
@@ -206,7 +239,7 @@ async function selectAnswer(driver, itemFieldSelector, testItem) {
         } else if (selectElements.length > 0) {
             // Dropdown-Menü vorhanden
             await selectDropdownOption(selectElements, codedValue);
-        } else if (inputElements.length > 0) {
+        } else if (inputElements.length == 1) {
             // Texteingabefeld vorhanden
             await fillInput(inputElements, answersText);
         } else {
@@ -225,8 +258,10 @@ async function checkAnswer (driver, itemFieldSelector, testItem){
     const itemFieldOID = rootOID.split('-')[3];
 
     const itemFieldElement = await driver.findElement(By.css(itemFieldSelector));
+    if (itemFieldElement){
     await itemFieldElement.click();
-
+    }
+    
     // Find the question element within the parent element
     const questionTextSelector = '.item-question label';
     const questionElement = await itemFieldElement.findElement(By.css(questionTextSelector));
@@ -241,9 +276,10 @@ async function checkAnswer (driver, itemFieldSelector, testItem){
         
         // Get the value and text of the input element
         const elementValue = await inputElement.getAttribute('value');
+        const receivedString = elementValue.replace(/&quot;/g, '');
         console.log(`Web-Element value: ${elementValue}`);
 
-        return elementValue;
+        return receivedString;
 
     } else{
         return ;
@@ -252,6 +288,7 @@ async function checkAnswer (driver, itemFieldSelector, testItem){
 }
 
 async function clickRadioButton(radioElements, value) {
+    //expect(radioElements).toContain(value);
     for (const radioElement of radioElements) {
         const radioValue = await radioElement.getAttribute('value');
         if (radioValue === value) {

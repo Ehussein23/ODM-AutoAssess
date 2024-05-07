@@ -1,0 +1,658 @@
+2024-05-06 16:48:57,801 - INFO - CD.SCR_PSM_1_expression: ['!', '(', 'I.SCR_PSM_66', '==', '1', ')']
+2024-05-06 16:48:57,818 - INFO - expression_Value: ! ( 0 == 1 )
+2024-05-06 16:48:57,822 - INFO - evaluate expression: not ( 0 == 1 )
+2024-05-06 16:48:57,822 - INFO - evaluate expression: not 0
+2024-05-06 16:48:57,822 - INFO - expression_result: 1
+2024-05-06 16:48:57,822 - INFO - CD.SCR_PSM_2_expression: ['!', '(', 'I.SCR_PSM_68', '>', '0', ')']
+2024-05-06 16:48:57,822 - INFO - expression_Value: ! ( 0 > 0 )
+2024-05-06 16:48:57,831 - INFO - evaluate expression: not ( 0 > 0 )
+2024-05-06 16:48:57,831 - INFO - evaluate expression: not 0
+2024-05-06 16:48:57,831 - INFO - expression_result: 1
+2024-05-06 16:48:57,831 - INFO - CD.SCR_PSM_3_expression: ['!', '(', 'I.SCR_PSM_68', '>', '0', ')']
+2024-05-06 16:48:57,831 - INFO - expression_Value: ! ( 0 > 0 )
+2024-05-06 16:48:57,831 - INFO - evaluate expression: not ( 0 > 0 )
+2024-05-06 16:48:57,831 - INFO - evaluate expression: not 0
+2024-05-06 16:48:57,831 - INFO - expression_result: 1
+2024-05-06 16:48:57,831 - INFO - C.1_expression: ['!', '(', 'I.SCR_PSM_72', '==', '1', ')']
+2024-05-06 16:48:57,831 - INFO - expression_Value: ! ( 1 == 1 )
+2024-05-06 16:48:57,831 - INFO - evaluate expression: not ( 1 == 1 )
+2024-05-06 16:48:57,831 - INFO - evaluate expression: not 1
+2024-05-06 16:48:57,831 - INFO - expression_result: 0
+2024-05-06 16:48:57,831 - INFO - C.1_expression: ['!', '(', 'I.SCR_PSM_72', '==', '1', ')']
+2024-05-06 16:48:57,831 - INFO - expression_Value: ! ( 1 == 1 )
+2024-05-06 16:48:57,831 - INFO - evaluate expression: not ( 1 == 1 )
+2024-05-06 16:48:57,846 - INFO - evaluate expression: not 1
+2024-05-06 16:48:57,846 - INFO - expression_result: 0
+2024-05-06 16:48:57,846 - INFO - C.1_expression: ['!', '(', 'I.SCR_PSM_72', '==', '1', ')']
+2024-05-06 16:48:57,846 - INFO - expression_Value: ! ( 1 == 1 )
+2024-05-06 16:48:57,846 - INFO - evaluate expression: not ( 1 == 1 )
+2024-05-06 16:48:57,846 - INFO - evaluate expression: not 1
+2024-05-06 16:48:57,846 - INFO - expression_result: 0
+2024-05-06 16:48:57,846 - INFO - C.SCR_PSM_29_expression: ['!', '(', 'I.SCR_PSM_102', '==', '1', ')']
+2024-05-06 16:48:57,846 - INFO - expression_Value: ! ( 1 == 1 )
+2024-05-06 16:48:57,846 - INFO - evaluate expression: not ( 1 == 1 )
+2024-05-06 16:48:57,846 - INFO - evaluate expression: not 1
+2024-05-06 16:48:57,846 - INFO - expression_result: 0
+2024-05-06 16:48:57,846 - INFO - M.SCR_PSM_40_expression: ['(', 'isSet', '(', 'F.SCR_PSM_16-IG.SCR_PSM_16-I.SCR_PSM_54', ')', 'AND', 'isSet', '(', 'F.SCR_PSM_16-IG.SCR_PSM_16-I.SCR_PSM_55', ')', ')', '?', '(', '(', 'F.SCR_PSM_16-IG.SCR_PSM_16-I.SCR_PSM_54', '+', 'F.SCR_PSM_16-IG.SCR_PSM_16-I.SCR_PSM_55', ')', '>=', '3', '?', '1', ':', '0', ')', ':', 'undefined']
+2024-05-06 16:48:57,846 - INFO - expression_Value: ( isSet ( 0 ) AND isSet ( 0 ) ) ? ( ( 0 + 0 ) >= 3 ? 1 : 0 ) : undefined
+2024-05-06 16:48:57,846 - INFO - evaluate expression: ( 1 and 1 ) ? ( ( 0 + 0 ) >= 3 ? 1 : 0 ) : undefined
+2024-05-06 16:48:57,862 - INFO - evaluate expression: ( 1 and 1 ) ? ( 0 >= 3 ? 1 : 0 ) : undefined
+2024-05-06 16:48:57,862 - INFO - evaluate expression: ( 1 and 1 ) ? 0 : undefined
+2024-05-06 16:48:57,862 - INFO - evaluate expression: 1 ? 0 : undefined
+2024-05-06 16:48:57,862 - INFO - expression_result: 0
+2024-05-06 16:48:57,862 - INFO - M.SCR_PSM_41_expression: ['(', 'isSet', '(', 'F.SCR_PSM_17-IG.SCR_PSM_17-I.SCR_PSM_58', ')', 'AND', 'isSet', '(', 'F.SCR_PSM_17-IG.SCR_PSM_17-I.SCR_PSM_59', ')', ')', '?', '(', '(', 'F.SCR_PSM_17-IG.SCR_PSM_17-I.SCR_PSM_58', '+', 'F.SCR_PSM_17-IG.SCR_PSM_17-I.SCR_PSM_59', ')', '>=', '3', '?', '1', ':', '0', ')', ':', 'undefined']
+2024-05-06 16:48:57,862 - INFO - expression_Value: ( isSet ( 0 ) AND isSet ( 0 ) ) ? ( ( 0 + 0 ) >= 3 ? 1 : 0 ) : undefined
+2024-05-06 16:48:57,862 - INFO - evaluate expression: ( 1 and 1 ) ? ( ( 0 + 0 ) >= 3 ? 1 : 0 ) : undefined
+2024-05-06 16:48:57,862 - INFO - evaluate expression: ( 1 and 1 ) ? ( 0 >= 3 ? 1 : 0 ) : undefined
+2024-05-06 16:48:57,862 - INFO - evaluate expression: ( 1 and 1 ) ? 0 : undefined
+2024-05-06 16:48:57,862 - INFO - evaluate expression: 1 ? 0 : undefined
+2024-05-06 16:48:57,862 - INFO - expression_result: 0
+2024-05-06 16:48:57,862 - INFO - M.SCR_PSM_42_expression: ['(', 'isSet', '(', 'F.SCR_PSM_17-IG.SCR_PSM_17-I.SCR_PSM_60', ')', 'AND', 'isSet', '(', 'F.SCR_PSM_17-IG.SCR_PSM_17-I.SCR_PSM_61', ')', ')', '?', '(', '(', 'F.SCR_PSM_17-IG.SCR_PSM_17-I.SCR_PSM_60', '+', 'F.SCR_PSM_17-IG.SCR_PSM_17-I.SCR_PSM_61', ')', '>=', '3', '?', '1', ':', '0', ')', ':', 'undefined']
+2024-05-06 16:48:57,862 - INFO - expression_Value: ( isSet ( 0 ) AND isSet ( 3 ) ) ? ( ( 0 + 3 ) >= 3 ? 1 : 0 ) : undefined
+2024-05-06 16:48:57,862 - INFO - evaluate expression: ( 1 and 1 ) ? ( ( 0 + 3 ) >= 3 ? 1 : 0 ) : undefined
+2024-05-06 16:48:57,862 - INFO - evaluate expression: ( 1 and 1 ) ? ( 3 >= 3 ? 1 : 0 ) : undefined
+2024-05-06 16:48:57,878 - INFO - evaluate expression: ( 1 and 1 ) ? 1 : undefined
+2024-05-06 16:48:57,878 - INFO - evaluate expression: 1 ? 1 : undefined
+2024-05-06 16:48:57,878 - INFO - expression_result: 1
+2024-05-06 16:48:57,881 - INFO - M.SCR_PSM_43_expression: ['isSet', '(', 'F.SCR_PSM_18-IG.SCR_PSM_18-I.SCR_PSM_62', ')', '?', '(', 'F.SCR_PSM_18-IG.SCR_PSM_18-I.SCR_PSM_62', '>=', '7', '?', '1', ':', '0', ')', ':', 'undefined']
+2024-05-06 16:48:57,881 - INFO - expression_Value: isSet ( 0 ) ? ( 0 >= 7 ? 1 : 0 ) : undefined
+2024-05-06 16:48:57,881 - INFO - evaluate expression: 1 ? ( 0 >= 7 ? 1 : 0 ) : undefined
+2024-05-06 16:48:57,881 - INFO - evaluate expression: 1 ? 0 : undefined
+2024-05-06 16:48:57,881 - INFO - expression_result: 0
+2024-05-06 16:48:57,881 - INFO - M.SCR_PSM_47_expression: ['isSet', '(', 'F.SCR_PSM_23-IG.SCR_PSM_23-I.SCR_PSM_68', ')', '?', '(', '(', 'F.SCR_PSM_23-IG.SCR_PSM_23-I.SCR_PSM_68', '==', '0', '?', 'F.SCR_PSM_23-IG.SCR_PSM_23-I.SCR_PSM_68', ':', '(', 'F.SCR_PSM_23-IG.SCR_PSM_23-I.SCR_PSM_68', '+', 'F.SCR_PSM_23-IG.SCR_PSM_23-I.SCR_PSM_69', '+', 'F.SCR_PSM_23-IG.SCR_PSM_23-I.SCR_PSM_70', ')', ')', '>=', '(', 'F.SCR_PSM_16-IG.SCR_PSM_16-I.SCR_PSM_56', '==', '1', '?', '4', ':', '3', ')', '?', '1', ':', '0', ')', ':', 'undefined']
+2024-05-06 16:48:57,881 - INFO - expression_Value: isSet ( 0 ) ? ( ( 0 == 0 ? 0 : ( 0 + None + None ) ) >= ( 2 == 1 ? 4 : 3 ) ? 1 : 0 ) : undefined
+2024-05-06 16:48:57,881 - INFO - evaluate expression: 1 ? ( ( 0 == 0 ? 0 : ( 0 + None + None ) ) >= ( 2 == 1 ? 4 : 3 ) ? 1 : 0 ) : undefined
+2024-05-06 16:48:57,881 - INFO - evaluate expression: 1 ? ( ( 0 == 0 ? 0 : ( 0 + None + None ) ) >= 3 ? 1 : 0 ) : undefined
+2024-05-06 16:48:57,881 - ERROR - Fehler bei der mathematischen Auswertung von Berechnung: unsupported operand type(s) for +: 'int' and 'NoneType'
+Traceback (most recent call last):
+  File "c:\Users\Elyas Hussein\Documents\VC_Workspace\web_Front_end\Analyze_ODM.py", line 1083, in math_eval
+    result = eval(expr)
+           ^^^^^^^^^^
+  File "<string>", line 1, in <module>
+TypeError: unsupported operand type(s) for +: 'int' and 'NoneType'
+2024-05-06 16:48:57,881 - INFO - evaluate expression: 1 ? ( ( 0 == 0 ? 0 : None ) >= 3 ? 1 : 0 ) : undefined
+2024-05-06 16:48:57,894 - INFO - evaluate expression: 1 ? ( 0 >= 3 ? 1 : 0 ) : undefined
+2024-05-06 16:48:57,894 - INFO - evaluate expression: 1 ? 0 : undefined
+2024-05-06 16:48:57,894 - INFO - expression_result: 0
+2024-05-06 16:48:57,894 - INFO - C.SCR_PSM_26_expression: ['!', '(', 'F.SCR_PSM_16-IG.SCR_PSM_16-I.SCR_PSM_57', '>=', '70', ')']
+2024-05-06 16:48:57,894 - INFO - expression_Value: ! ( 47 >= 70 )
+2024-05-06 16:48:57,894 - INFO - evaluate expression: not ( 47 >= 70 )
+2024-05-06 16:48:57,894 - INFO - evaluate expression: not 0
+2024-05-06 16:48:57,894 - INFO - expression_result: 1
+2024-05-06 16:48:57,894 - INFO - C.SCR_PSM_26_expression: ['!', '(', 'F.SCR_PSM_16-IG.SCR_PSM_16-I.SCR_PSM_57', '>=', '70', ')']
+2024-05-06 16:48:57,894 - INFO - expression_Value: ! ( 47 >= 70 )
+2024-05-06 16:48:57,894 - INFO - evaluate expression: not ( 47 >= 70 )
+2024-05-06 16:48:57,894 - INFO - evaluate expression: not 0
+2024-05-06 16:48:57,894 - INFO - expression_result: 1
+2024-05-06 16:48:57,894 - INFO - M.SCR_PSM_39_expression: ['F.SCR_PSM_16-IG.SCR_PSM_16-I.SCR_PSM_57', '>=', '70', '?', '(', '1', 'in', 'I.SCR_PSM_95', 'I.SCR_PSM_96', 'I.SCR_PSM_97', 'I.SCR_PSM_112', 'I.SCR_PSM_113', 'I.SCR_PSM_114', 'I.SCR_PSM_115', '?', '1', ':', '0', ')', ':', '(', '1', 'in', 'I.SCR_PSM_95', 'I.SCR_PSM_96', 'I.SCR_PSM_97', 'I.SCR_PSM_112', 'I.SCR_PSM_113', '?', '1', ':', '0', ')']
+2024-05-06 16:48:57,894 - INFO - expression_Value: 47 >= 70 ? ( 1 in 0 0 1 0 0 None None ? 1 : 0 ) : ( 1 in 0 0 1 0 0 ? 1 : 0 )
+2024-05-06 16:48:57,894 - INFO - evaluate expression: 47 >= 70 ? ( 1 in 0 0 1 0 0 None None ? 1 : 0 ) : ( 1 in 0 0 1 0 0 ? 1 : 0 )
+2024-05-06 16:48:57,894 - INFO - evaluate expression: 47 >= 70 ? ( 1 in 0 0 1 0 0 None None ? 1 : 0 ) : 1
+2024-05-06 16:48:57,909 - INFO - evaluate expression: 47 >= 70 ? 1 : 1
+2024-05-06 16:48:57,909 - INFO - expression_result: 1
+2024-05-06 16:48:57,909 - INFO - M.SCR_PSM_51_expression: ['(', 'F.SCR_PSM_16-IG.SCR_PSM_16-I.SCR_PSM_57', '>=', '70', '?', 'allItemsSet', '(', 'I.SCR_PSM_95', 'I.SCR_PSM_96', 'I.SCR_PSM_97', 'I.SCR_PSM_112', 'I.SCR_PSM_113', 'I.SCR_PSM_114', 'I.SCR_PSM_115', ')', ':', 'allItemsSet', '(', 'I.SCR_PSM_95', 'I.SCR_PSM_96', 'I.SCR_PSM_97', 'I.SCR_PSM_112', 'I.SCR_PSM_113', ')', ')', '?', '0', ':', '1']
+2024-05-06 16:48:57,909 - INFO - expression_Value: ( 47 >= 70 ? allItemsSet ( 0 0 1 0 0 None None ) : allItemsSet ( 0 0 1 0 0 ) ) ? 0 : 1
+2024-05-06 16:48:57,909 - INFO - evaluate expression: ( 47 >= 70 ? 0 : 1 ) ? 0 : 1
+2024-05-06 16:48:57,909 - INFO - evaluate expression: 1 ? 0 : 1
+2024-05-06 16:48:57,909 - INFO - expression_result: 0
+2024-05-06 16:48:57,909 - INFO - M.SCR_PSM_25_expression: ['F.SCR_PSM_29-IG.SCR_PSM_35-I.SCR_PSM_90', '==', '1', '?', 'Auffällig', ':', '(', 'F.SCR_PSM_29-IG.SCR_PSM_35-I.SCR_PSM_1', '==', '1', '?', 'Unvollständig', ':', 'Unauffällig', ')']
+2024-05-06 16:48:57,909 - INFO - expression_Value: 1 == 1 ? Auffällig : ( 0 == 1 ? Unvollständig : Unauffällig )
+2024-05-06 16:48:57,909 - INFO - evaluate expression: 1 == 1 ? Auffällig : ( 0 == 1 ? Unvollständig : Unauffällig )
+2024-05-06 16:48:57,909 - INFO - evaluate expression: 1 == 1 ? Auffällig : "Unauffällig"
+2024-05-06 16:48:57,909 - INFO - expression_result: "Auffällig"
+2024-05-06 16:48:57,909 - INFO - M.SCR_PSM_16_expression: ['isSet', '(', 'F.SCR_PSM_29-IG.SCR_PSM_35-I.SCR_PSM_95', ')', '?', '(', 'F.SCR_PSM_29-IG.SCR_PSM_35-I.SCR_PSM_95', '>=', '1', '?', 'Ja', ':', 'Nein', ')', ':', 'Unvollständig']
+2024-05-06 16:48:57,909 - INFO - expression_Value: isSet ( 0 ) ? ( 0 >= 1 ? Ja : Nein ) : Unvollständig
+2024-05-06 16:48:57,909 - INFO - evaluate expression: 1 ? ( 0 >= 1 ? Ja : Nein ) : Unvollständig
+2024-05-06 16:48:57,926 - INFO - evaluate expression: 1 ? "Nein" : Unvollständig
+2024-05-06 16:48:57,926 - INFO - expression_result: "Nein"
+2024-05-06 16:48:57,926 - INFO - M.SCR_PSM_17_expression: ['isSet', '(', 'F.SCR_PSM_29-IG.SCR_PSM_35-I.SCR_PSM_96', ')', '?', '(', 'F.SCR_PSM_29-IG.SCR_PSM_35-I.SCR_PSM_96', '>=', '1', '?', 'Ja', ':', 'Nein', ')', ':', 'Unvollständig']
+2024-05-06 16:48:57,928 - INFO - expression_Value: isSet ( 0 ) ? ( 0 >= 1 ? Ja : Nein ) : Unvollständig
+2024-05-06 16:48:57,928 - INFO - evaluate expression: 1 ? ( 0 >= 1 ? Ja : Nein ) : Unvollständig
+2024-05-06 16:48:57,931 - INFO - evaluate expression: 1 ? "Nein" : Unvollständig
+2024-05-06 16:48:57,931 - INFO - expression_result: "Nein"
+2024-05-06 16:48:57,931 - INFO - M.SCR_PSM_18_expression: ['isSet', '(', 'F.SCR_PSM_29-IG.SCR_PSM_35-I.SCR_PSM_97', ')', '?', '(', 'F.SCR_PSM_29-IG.SCR_PSM_35-I.SCR_PSM_97', '>=', '1', '?', 'Ja', ':', 'Nein', ')', ':', 'Unvollständig']
+2024-05-06 16:48:57,931 - INFO - expression_Value: isSet ( 1 ) ? ( 1 >= 1 ? Ja : Nein ) : Unvollständig
+2024-05-06 16:48:57,931 - INFO - evaluate expression: 1 ? ( 1 >= 1 ? Ja : Nein ) : Unvollständig
+2024-05-06 16:48:57,931 - INFO - evaluate expression: 1 ? "Ja" : Unvollständig
+2024-05-06 16:48:57,931 - INFO - expression_result: "Ja"
+2024-05-06 16:48:57,931 - INFO - M.SCR_PSM_19_expression: ['isSet', '(', 'F.SCR_PSM_29-IG.SCR_PSM_35-I.SCR_PSM_112', ')', '?', '(', 'F.SCR_PSM_29-IG.SCR_PSM_35-I.SCR_PSM_112', '>=', '1', '?', 'Ja', ':', 'Nein', ')', ':', 'Unvollständig']
+2024-05-06 16:48:57,941 - INFO - expression_Value: isSet ( 0 ) ? ( 0 >= 1 ? Ja : Nein ) : Unvollständig
+2024-05-06 16:48:57,941 - INFO - evaluate expression: 1 ? ( 0 >= 1 ? Ja : Nein ) : Unvollständig
+2024-05-06 16:48:57,941 - INFO - evaluate expression: 1 ? "Nein" : Unvollständig
+2024-05-06 16:48:57,941 - INFO - expression_result: "Nein"
+2024-05-06 16:48:57,941 - INFO - M.SCR_PSM_20_expression: ['isSet', '(', 'F.SCR_PSM_29-IG.SCR_PSM_35-I.SCR_PSM_113', ')', '?', '(', 'F.SCR_PSM_29-IG.SCR_PSM_35-I.SCR_PSM_113', '>=', '1', '?', 'Ja', ':', 'Nein', ')', ':', 'Unvollständig']
+2024-05-06 16:48:57,952 - INFO - expression_Value: isSet ( 0 ) ? ( 0 >= 1 ? Ja : Nein ) : Unvollständig
+2024-05-06 16:48:57,952 - INFO - evaluate expression: 1 ? ( 0 >= 1 ? Ja : Nein ) : Unvollständig
+2024-05-06 16:48:57,957 - INFO - evaluate expression: 1 ? "Nein" : Unvollständig
+2024-05-06 16:48:57,957 - INFO - expression_result: "Nein"
+2024-05-06 16:48:57,957 - INFO - C.SCR_PSM_26_expression: ['!', '(', 'F.SCR_PSM_16-IG.SCR_PSM_16-I.SCR_PSM_57', '>=', '70', ')']
+2024-05-06 16:48:57,957 - INFO - expression_Value: ! ( 47 >= 70 )
+2024-05-06 16:48:57,957 - INFO - evaluate expression: not ( 47 >= 70 )
+2024-05-06 16:48:57,957 - INFO - evaluate expression: not 0
+2024-05-06 16:48:57,957 - INFO - expression_result: 1
+2024-05-06 16:48:57,957 - INFO - C.SCR_PSM_26_expression: ['!', '(', 'F.SCR_PSM_16-IG.SCR_PSM_16-I.SCR_PSM_57', '>=', '70', ')']
+2024-05-06 16:48:57,957 - INFO - expression_Value: ! ( 47 >= 70 )
+2024-05-06 16:48:57,957 - INFO - evaluate expression: not ( 47 >= 70 )
+2024-05-06 16:48:57,957 - INFO - evaluate expression: not 0
+2024-05-06 16:48:57,957 - INFO - expression_result: 1
+2024-05-06 16:48:57,957 - INFO - C.SCR_PSM_16_expression: ['!', '(', 'IG.SCR_PSM_35-I.SCR_PSM_90', '==', '1', ')']
+2024-05-06 16:48:57,957 - INFO - expression_Value: ! ( 1 == 1 )
+2024-05-06 16:48:57,957 - INFO - evaluate expression: not ( 1 == 1 )
+2024-05-06 16:48:57,957 - INFO - evaluate expression: not 1
+2024-05-06 16:48:57,957 - INFO - expression_result: 0
+2024-05-06 16:48:57,973 - INFO - M.SCR_PSM_28_expression: ['F.SCR_PSM_29-IG.SCR_PSM_35-I.SCR_PSM_1', '==', '0', 'AND', 'isSet', '(', 'IG.SCR_PSM_32-I.SCR_PSM_100', ')', '?', '(', 'F.SCR_PSM_29-IG.SCR_PSM_35-I.SCR_PSM_90', '==', '1', 'AND', 'F.SCR_PSM_29-IG.SCR_PSM_32-I.SCR_PSM_100', '==', '1', '?', 'Bitte', 'melden', 'Sie', 'ein', 'Psychosomatisches', 'Konsil', 'an.', ':', 'Aktuell', 'besteht', 'kein', 'Bedarf', 'für', 'ein', 'Psychosomatisches', 'Konsil.', ')', ':', 'Eine', 'Beurteilung', 'ist', 'noch', 'nicht', 'möglich.']
+2024-05-06 16:48:57,973 - INFO - expression_Value: 0 == 0 AND isSet ( 0 ) ? ( 1 == 1 AND 0 == 1 ? Bitte melden Sie ein Psychosomatisches Konsil an. : Aktuell besteht kein Bedarf für ein Psychosomatisches Konsil. ) : Eine Beurteilung ist noch nicht möglich.
+2024-05-06 16:48:57,973 - INFO - evaluate expression: 0 == 0 and 1 ? ( 1 == 1 and 0 == 1 ? Bitte melden Sie ein Psychosomatisches Konsil an. : Aktuell besteht kein Bedarf für ein Psychosomatisches Konsil. ) : Eine Beurteilung ist noch nicht möglich.
+2024-05-06 16:48:57,981 - INFO - evaluate expression: 0 == 0 and 1 ? Aktuell besteht kein Bedarf für ein Psychosomatisches Konsil. : Eine Beurteilung ist noch nicht möglich.
+2024-05-06 16:48:57,981 - INFO - expression_result: Aktuell besteht kein Bedarf für ein Psychosomatisches Konsil.
+2024-05-06 16:48:57,981 - INFO - M.SCR_PSM_50_expression: ['isSet', '(', 'F.SCR_PSM_16-IG.SCR_PSM_16-I.SCR_PSM_50', ')', '?', '(', 'F.SCR_PSM_16-IG.SCR_PSM_16-I.SCR_PSM_50', '>=', '3', '?', '1', ':', '0', ')', ':', 'undefined']
+2024-05-06 16:48:57,981 - INFO - expression_Value: isSet ( 1 ) ? ( 1 >= 3 ? 1 : 0 ) : undefined
+2024-05-06 16:48:57,981 - INFO - evaluate expression: 1 ? ( 1 >= 3 ? 1 : 0 ) : undefined
+2024-05-06 16:48:57,981 - INFO - evaluate expression: 1 ? 0 : undefined
+2024-05-06 16:48:57,988 - INFO - expression_result: 0
+2024-05-06 16:48:57,988 - INFO - M.SCR_PSM_37_expression: ['1', 'in', 'I.SCR_PSM_119', 'F.SCR_PSM_27-IG.SCR_PSM_34-I.SCR_PSM_80', 'F.SCR_PSM_27-IG.SCR_PSM_34-I.SCR_PSM_81', 'F.SCR_PSM_27-IG.SCR_PSM_34-I.SCR_PSM_82', 'F.SCR_PSM_27-IG.SCR_PSM_34-I.SCR_PSM_83', 'F.SCR_PSM_27-IG.SCR_PSM_34-I.SCR_PSM_84', 'F.SCR_PSM_27-IG.SCR_PSM_34-I.SCR_PSM_102', 'F.SCR_PSM_27-IG.SCR_PSM_34-I.SCR_PSM_103', '?', '1', ':', '0']
+2024-05-06 16:48:57,988 - INFO - expression_Value: 1 in 0 1 1 1 1 1 1 1 ? 1 : 0
+2024-05-06 16:48:57,988 - INFO - evaluate expression: 1 in 0 1 1 1 1 1 1 1 ? 1 : 0
+2024-05-06 16:48:57,988 - INFO - expression_result: 1
+2024-05-06 16:48:57,988 - INFO - M.SCR_PSM_52_expression: ['allItemsSet', '(', 'I.SCR_PSM_119', 'F.SCR_PSM_27-IG.SCR_PSM_34-I.SCR_PSM_80', 'F.SCR_PSM_27-IG.SCR_PSM_34-I.SCR_PSM_81', 'F.SCR_PSM_27-IG.SCR_PSM_34-I.SCR_PSM_82', 'F.SCR_PSM_27-IG.SCR_PSM_34-I.SCR_PSM_83', 'F.SCR_PSM_27-IG.SCR_PSM_34-I.SCR_PSM_84', 'F.SCR_PSM_27-IG.SCR_PSM_34-I.SCR_PSM_102', 'F.SCR_PSM_27-IG.SCR_PSM_34-I.SCR_PSM_103', ')', '?', '0', ':', '1']
+2024-05-06 16:48:57,988 - INFO - expression_Value: allItemsSet ( 0 1 1 1 1 1 1 1 ) ? 0 : 1
+2024-05-06 16:48:57,988 - INFO - evaluate expression: 1 ? 0 : 1
+2024-05-06 16:48:57,988 - INFO - expression_result: 0
+2024-05-06 16:48:57,988 - INFO - M.SCR_PSM_48_expression: ['F.SCR_PSM_30-IG.SCR_PSM_36-I.SCR_PSM_117', '==', '1', '?', 'Auffällig', ':', '(', 'F.SCR_PSM_30-IG.SCR_PSM_36-I.SCR_PSM_2', '==', '1', '?', 'Unvollständig', ':', 'Unauffällig', ')']
+2024-05-06 16:48:58,004 - INFO - expression_Value: 1 == 1 ? Auffällig : ( 0 == 1 ? Unvollständig : Unauffällig )
+2024-05-06 16:48:58,004 - INFO - evaluate expression: 1 == 1 ? Auffällig : ( 0 == 1 ? Unvollständig : Unauffällig )
+2024-05-06 16:48:58,004 - INFO - evaluate expression: 1 == 1 ? Auffällig : "Unauffällig"
+2024-05-06 16:48:58,004 - INFO - expression_result: "Auffällig"
+2024-05-06 16:48:58,004 - INFO - M.SCR_PSM_38_expression: ['isSet', '(', 'F.SCR_PSM_16-IG.SCR_PSM_16-I.SCR_PSM_50', ')', '?', '(', 'F.SCR_PSM_16-IG.SCR_PSM_16-I.SCR_PSM_50', '==', '3', '?', 'Ja', ':', 'Nein', ')', ':', 'Unvollständig']
+2024-05-06 16:48:58,004 - INFO - expression_Value: isSet ( 1 ) ? ( 1 == 3 ? Ja : Nein ) : Unvollständig
+2024-05-06 16:48:58,004 - INFO - evaluate expression: 1 ? ( 1 == 3 ? Ja : Nein ) : Unvollständig
+2024-05-06 16:48:58,004 - INFO - evaluate expression: 1 ? "Nein" : Unvollständig
+2024-05-06 16:48:58,004 - INFO - expression_result: "Nein"
+2024-05-06 16:48:58,004 - INFO - M.SCR_PSM_29_expression: ['isSet', '(', 'F.SCR_PSM_16-IG.SCR_PSM_16-I.SCR_PSM_50', ')', '?', '(', 'F.SCR_PSM_16-IG.SCR_PSM_16-I.SCR_PSM_50', '==', '4', '?', 'Ja', ':', 'Nein', ')', ':', 'Unvollständig']
+2024-05-06 16:48:58,004 - INFO - expression_Value: isSet ( 1 ) ? ( 1 == 4 ? Ja : Nein ) : Unvollständig
+2024-05-06 16:48:58,004 - INFO - evaluate expression: 1 ? ( 1 == 4 ? Ja : Nein ) : Unvollständig
+2024-05-06 16:48:58,004 - INFO - evaluate expression: 1 ? "Nein" : Unvollständig
+2024-05-06 16:48:58,004 - INFO - expression_result: "Nein"
+2024-05-06 16:48:58,004 - INFO - M.SCR_PSM_30_expression: ['isSet', '(', 'F.SCR_PSM_27-IG.SCR_PSM_34-I.SCR_PSM_80', ')', '?', '(', 'F.SCR_PSM_27-IG.SCR_PSM_34-I.SCR_PSM_80', '>=', '1', '?', 'Ja', ':', 'Nein', ')', ':', 'Unvollständig']
+2024-05-06 16:48:58,020 - INFO - expression_Value: isSet ( 1 ) ? ( 1 >= 1 ? Ja : Nein ) : Unvollständig
+2024-05-06 16:48:58,020 - INFO - evaluate expression: 1 ? ( 1 >= 1 ? Ja : Nein ) : Unvollständig
+2024-05-06 16:48:58,020 - INFO - evaluate expression: 1 ? "Ja" : Unvollständig
+2024-05-06 16:48:58,020 - INFO - expression_result: "Ja"
+2024-05-06 16:48:58,020 - INFO - M.SCR_PSM_31_expression: ['isSet', '(', 'F.SCR_PSM_27-IG.SCR_PSM_34-I.SCR_PSM_81', ')', '?', '(', 'F.SCR_PSM_27-IG.SCR_PSM_34-I.SCR_PSM_81', '>=', '1', '?', 'Ja', ':', 'Nein', ')', ':', 'Unvollständig']
+2024-05-06 16:48:58,020 - INFO - expression_Value: isSet ( 1 ) ? ( 1 >= 1 ? Ja : Nein ) : Unvollständig
+2024-05-06 16:48:58,020 - INFO - evaluate expression: 1 ? ( 1 >= 1 ? Ja : Nein ) : Unvollständig
+2024-05-06 16:48:58,020 - INFO - evaluate expression: 1 ? "Ja" : Unvollständig
+2024-05-06 16:48:58,020 - INFO - expression_result: "Ja"
+2024-05-06 16:48:58,020 - INFO - M.SCR_PSM_32_expression: ['isSet', '(', 'F.SCR_PSM_27-IG.SCR_PSM_34-I.SCR_PSM_82', ')', '?', '(', 'F.SCR_PSM_27-IG.SCR_PSM_34-I.SCR_PSM_82', '>=', '1', '?', 'Ja', ':', 'Nein', ')', ':', 'Unvollständig']
+2024-05-06 16:48:58,020 - INFO - expression_Value: isSet ( 1 ) ? ( 1 >= 1 ? Ja : Nein ) : Unvollständig
+2024-05-06 16:48:58,020 - INFO - evaluate expression: 1 ? ( 1 >= 1 ? Ja : Nein ) : Unvollständig
+2024-05-06 16:48:58,020 - INFO - evaluate expression: 1 ? "Ja" : Unvollständig
+2024-05-06 16:48:58,035 - INFO - expression_result: "Ja"
+2024-05-06 16:48:58,035 - INFO - M.SCR_PSM_33_expression: ['isSet', '(', 'F.SCR_PSM_27-IG.SCR_PSM_34-I.SCR_PSM_83', ')', '?', '(', 'F.SCR_PSM_27-IG.SCR_PSM_34-I.SCR_PSM_83', '>=', '1', '?', 'Ja', ':', 'Nein', ')', ':', 'Unvollständig']
+2024-05-06 16:48:58,035 - INFO - expression_Value: isSet ( 1 ) ? ( 1 >= 1 ? Ja : Nein ) : Unvollständig
+2024-05-06 16:48:58,035 - INFO - evaluate expression: 1 ? ( 1 >= 1 ? Ja : Nein ) : Unvollständig
+2024-05-06 16:48:58,035 - INFO - evaluate expression: 1 ? "Ja" : Unvollständig
+2024-05-06 16:48:58,035 - INFO - expression_result: "Ja"
+2024-05-06 16:48:58,035 - INFO - M.SCR_PSM_34_expression: ['isSet', '(', 'F.SCR_PSM_27-IG.SCR_PSM_34-I.SCR_PSM_84', ')', '?', '(', 'F.SCR_PSM_27-IG.SCR_PSM_34-I.SCR_PSM_84', '>=', '1', '?', 'Ja', ':', 'Nein', ')', ':', 'Unvollständig']
+2024-05-06 16:48:58,035 - INFO - expression_Value: isSet ( 1 ) ? ( 1 >= 1 ? Ja : Nein ) : Unvollständig
+2024-05-06 16:48:58,035 - INFO - evaluate expression: 1 ? ( 1 >= 1 ? Ja : Nein ) : Unvollständig
+2024-05-06 16:48:58,035 - INFO - evaluate expression: 1 ? "Ja" : Unvollständig
+2024-05-06 16:48:58,035 - INFO - expression_result: "Ja"
+2024-05-06 16:48:58,035 - INFO - M.SCR_PSM_35_expression: ['isSet', '(', 'F.SCR_PSM_27-IG.SCR_PSM_34-I.SCR_PSM_102', ')', '?', '(', 'F.SCR_PSM_27-IG.SCR_PSM_34-I.SCR_PSM_102', '>=', '1', '?', 'Ja', ':', 'Nein', ')', ':', 'Unvollständig']
+2024-05-06 16:48:58,051 - INFO - expression_Value: isSet ( 1 ) ? ( 1 >= 1 ? Ja : Nein ) : Unvollständig
+2024-05-06 16:48:58,051 - INFO - evaluate expression: 1 ? ( 1 >= 1 ? Ja : Nein ) : Unvollständig
+2024-05-06 16:48:58,051 - INFO - evaluate expression: 1 ? "Ja" : Unvollständig
+2024-05-06 16:48:58,051 - INFO - expression_result: "Ja"
+2024-05-06 16:48:58,051 - INFO - M.SCR_PSM_36_expression: ['isSet', '(', 'F.SCR_PSM_27-IG.SCR_PSM_34-I.SCR_PSM_103', ')', '?', '(', 'F.SCR_PSM_27-IG.SCR_PSM_34-I.SCR_PSM_103', '>=', '1', '?', 'Ja', ':', 'Nein', ')', ':', 'Unvollständig']
+2024-05-06 16:48:58,051 - INFO - expression_Value: isSet ( 1 ) ? ( 1 >= 1 ? Ja : Nein ) : Unvollständig
+2024-05-06 16:48:58,051 - INFO - evaluate expression: 1 ? ( 1 >= 1 ? Ja : Nein ) : Unvollständig
+2024-05-06 16:48:58,051 - INFO - evaluate expression: 1 ? "Ja" : Unvollständig
+2024-05-06 16:48:58,051 - INFO - expression_result: "Ja"
+2024-05-06 16:48:58,051 - INFO - M.SCR_PSM_49_expression: ['F.SCR_PSM_30-IG.SCR_PSM_36-I.SCR_PSM_117', '==', '1', '?', 'Bitte', 'den', 'Sozialdienst', 'kontaktieren.', ':', '(', 'F.SCR_PSM_30-IG.SCR_PSM_36-I.SCR_PSM_2', '==', '1', '?', 'Eine', 'Beurteilung', 'ist', 'noch', 'nicht', 'möglich.', ':', 'Eine', 'Kontaktaufnahme', 'mit', 'dem', 'Sozialdienst', 'ist', 'nicht', 'notwendig.', ')']
+2024-05-06 16:48:58,051 - INFO - expression_Value: 1 == 1 ? Bitte den Sozialdienst kontaktieren. : ( 0 == 1 ? Eine Beurteilung ist noch nicht möglich. : Eine Kontaktaufnahme mit dem Sozialdienst ist nicht notwendig. )
+2024-05-06 16:48:58,066 - INFO - evaluate expression: 1 == 1 ? Bitte den Sozialdienst kontaktieren. : ( 0 == 1 ? Eine Beurteilung ist noch nicht möglich. : Eine Kontaktaufnahme mit dem Sozialdienst ist nicht notwendig. )
+2024-05-06 16:48:58,066 - INFO - evaluate expression: 1 == 1 ? Bitte den Sozialdienst kontaktieren. : Eine Kontaktaufnahme mit dem Sozialdienst ist nicht notwendig.
+2024-05-06 16:48:58,066 - INFO - expression_result: Bitte den Sozialdienst kontaktieren.
+2024-05-06 16:48:58,066 - INFO - C.SCR_PSM_26_expression: ['!', '(', 'F.SCR_PSM_16-IG.SCR_PSM_16-I.SCR_PSM_57', '>=', '70', ')']
+2024-05-06 16:48:58,066 - INFO - expression_Value: ! ( 47 >= 70 )
+2024-05-06 16:48:58,066 - INFO - evaluate expression: not ( 47 >= 70 )
+2024-05-06 16:48:58,066 - INFO - evaluate expression: not 0
+2024-05-06 16:48:58,066 - INFO - expression_result: 1
+2024-05-06 16:48:58,066 - INFO - C.SCR_PSM_26_expression: ['!', '(', 'F.SCR_PSM_16-IG.SCR_PSM_16-I.SCR_PSM_57', '>=', '70', ')']
+2024-05-06 16:48:58,066 - INFO - expression_Value: ! ( 47 >= 70 )
+2024-05-06 16:48:58,066 - INFO - evaluate expression: not ( 47 >= 70 )
+2024-05-06 16:48:58,066 - INFO - evaluate expression: not 0
+2024-05-06 16:48:58,066 - INFO - expression_result: 1
+2024-05-06 16:48:58,066 - INFO - C.SCR_PSM_26_expression: ['!', '(', 'F.SCR_PSM_16-IG.SCR_PSM_16-I.SCR_PSM_57', '>=', '70', ')']
+2024-05-06 16:48:58,083 - INFO - expression_Value: ! ( 47 >= 70 )
+2024-05-06 16:48:58,083 - INFO - evaluate expression: not ( 47 >= 70 )
+2024-05-06 16:48:58,083 - INFO - evaluate expression: not 0
+2024-05-06 16:48:58,083 - INFO - expression_result: 1
+2024-05-06 16:48:58,083 - INFO - C.SCR_PSM_26_expression: ['!', '(', 'F.SCR_PSM_16-IG.SCR_PSM_16-I.SCR_PSM_57', '>=', '70', ')']
+2024-05-06 16:48:58,083 - INFO - expression_Value: ! ( 47 >= 70 )
+2024-05-06 16:48:58,083 - INFO - evaluate expression: not ( 47 >= 70 )
+2024-05-06 16:48:58,083 - INFO - evaluate expression: not 0
+2024-05-06 16:48:58,083 - INFO - expression_result: 1
+2024-05-06 16:48:58,098 - INFO - C.SCR_PSM_26_expression: ['!', '(', 'F.SCR_PSM_16-IG.SCR_PSM_16-I.SCR_PSM_57', '>=', '70', ')']
+2024-05-06 16:48:58,098 - INFO - expression_Value: ! ( 47 >= 70 )
+2024-05-06 16:48:58,098 - INFO - evaluate expression: not ( 47 >= 70 )
+2024-05-06 16:48:58,098 - INFO - evaluate expression: not 0
+2024-05-06 16:48:58,098 - INFO - expression_result: 1
+2024-05-06 16:48:58,098 - INFO - C.SCR_PSM_26_expression: ['!', '(', 'F.SCR_PSM_16-IG.SCR_PSM_16-I.SCR_PSM_57', '>=', '70', ')']
+2024-05-06 16:48:58,098 - INFO - expression_Value: ! ( 47 >= 70 )
+2024-05-06 16:48:58,098 - INFO - evaluate expression: not ( 47 >= 70 )
+2024-05-06 16:48:58,098 - INFO - evaluate expression: not 0
+2024-05-06 16:48:58,098 - INFO - expression_result: 1
+2024-05-06 16:48:58,098 - INFO - C.SCR_PSM_26_expression: ['!', '(', 'F.SCR_PSM_16-IG.SCR_PSM_16-I.SCR_PSM_57', '>=', '70', ')']
+2024-05-06 16:48:58,098 - INFO - expression_Value: ! ( 47 >= 70 )
+2024-05-06 16:48:58,098 - INFO - evaluate expression: not ( 47 >= 70 )
+2024-05-06 16:48:58,098 - INFO - evaluate expression: not 0
+2024-05-06 16:48:58,098 - INFO - expression_result: 1
+2024-05-06 16:48:58,098 - INFO - C.SCR_PSM_26_expression: ['!', '(', 'F.SCR_PSM_16-IG.SCR_PSM_16-I.SCR_PSM_57', '>=', '70', ')']
+2024-05-06 16:48:58,114 - INFO - expression_Value: ! ( 47 >= 70 )
+2024-05-06 16:48:58,114 - INFO - evaluate expression: not ( 47 >= 70 )
+2024-05-06 16:48:58,114 - INFO - evaluate expression: not 0
+2024-05-06 16:48:58,114 - INFO - expression_result: 1
+2024-05-06 16:48:58,114 - INFO - C.SCR_PSM_25_expression: ['!', '(', 'false', ')']
+2024-05-06 16:48:58,114 - INFO - expression_Value: ! ( false )
+2024-05-06 16:48:58,114 - INFO - evaluate expression: not ( false )
+2024-05-06 16:48:58,114 - INFO - evaluate expression: not false
+2024-05-06 16:48:58,114 - INFO - expression_result: not false
+2024-05-06 16:48:58,114 - INFO - C.SCR_PSM_25_expression: ['!', '(', 'false', ')']
+2024-05-06 16:48:58,114 - INFO - expression_Value: ! ( false )
+2024-05-06 16:48:58,114 - INFO - evaluate expression: not ( false )
+2024-05-06 16:48:58,114 - INFO - evaluate expression: not false
+2024-05-06 16:48:58,114 - INFO - expression_result: not false
+2024-05-06 16:48:58,114 - INFO - C.SCR_PSM_25_expression: ['!', '(', 'false', ')']
+2024-05-06 16:48:58,114 - INFO - expression_Value: ! ( false )
+2024-05-06 16:48:58,114 - INFO - evaluate expression: not ( false )
+2024-05-06 16:48:58,114 - INFO - evaluate expression: not false
+2024-05-06 16:48:58,129 - INFO - expression_result: not false
+2024-05-06 16:48:58,129 - INFO - C.SCR_PSM_25_expression: ['!', '(', 'false', ')']
+2024-05-06 16:48:58,129 - INFO - expression_Value: ! ( false )
+2024-05-06 16:48:58,129 - INFO - evaluate expression: not ( false )
+2024-05-06 16:48:58,129 - INFO - evaluate expression: not false
+2024-05-06 16:48:58,129 - INFO - expression_result: not false
+2024-05-06 16:48:58,129 - INFO - C.SCR_PSM_25_expression: ['!', '(', 'false', ')']
+2024-05-06 16:48:58,129 - INFO - expression_Value: ! ( false )
+2024-05-06 16:48:58,129 - INFO - evaluate expression: not ( false )
+2024-05-06 16:48:58,129 - INFO - evaluate expression: not false
+2024-05-06 16:48:58,129 - INFO - expression_result: not false
+2024-05-06 16:48:58,129 - INFO - C.SCR_PSM_25_expression: ['!', '(', 'false', ')']
+2024-05-06 16:48:58,129 - INFO - expression_Value: ! ( false )
+2024-05-06 16:48:58,129 - INFO - evaluate expression: not ( false )
+2024-05-06 16:48:58,129 - INFO - evaluate expression: not false
+2024-05-06 16:48:58,129 - INFO - expression_result: not false
+2024-05-06 16:48:58,129 - INFO - C.SCR_PSM_25_expression: ['!', '(', 'false', ')']
+2024-05-06 16:48:58,145 - INFO - expression_Value: ! ( false )
+2024-05-06 16:48:58,145 - INFO - evaluate expression: not ( false )
+2024-05-06 16:48:58,145 - INFO - evaluate expression: not false
+2024-05-06 16:48:58,145 - INFO - expression_result: not false
+2024-05-06 16:48:58,145 - INFO - C.SCR_PSM_25_expression: ['!', '(', 'false', ')']
+2024-05-06 16:48:58,145 - INFO - expression_Value: ! ( false )
+2024-05-06 16:48:58,145 - INFO - evaluate expression: not ( false )
+2024-05-06 16:48:58,145 - INFO - evaluate expression: not false
+2024-05-06 16:48:58,145 - INFO - expression_result: not false
+2024-05-06 16:48:58,145 - INFO - C.SCR_PSM_25_expression: ['!', '(', 'false', ')']
+2024-05-06 16:48:58,145 - INFO - expression_Value: ! ( false )
+2024-05-06 16:48:58,145 - INFO - evaluate expression: not ( false )
+2024-05-06 16:48:58,145 - INFO - evaluate expression: not false
+2024-05-06 16:48:58,145 - INFO - expression_result: not false
+2024-05-06 16:48:58,145 - INFO - C.SCR_PSM_28_expression: ['!', '(', 'IG.SCR_PSM_35-I.SCR_PSM_90', '>=', '1', ')']
+2024-05-06 16:48:58,145 - INFO - expression_Value: ! ( 1 >= 1 )
+2024-05-06 16:48:58,145 - INFO - evaluate expression: not ( 1 >= 1 )
+2024-05-06 16:48:58,145 - INFO - evaluate expression: not 1
+2024-05-06 16:48:58,145 - INFO - expression_result: 0
+2024-05-06 16:48:58,145 - INFO - C.SCR_PSM_25_expression: ['!', '(', 'false', ')']
+2024-05-06 16:48:58,161 - INFO - expression_Value: ! ( false )
+2024-05-06 16:48:58,161 - INFO - evaluate expression: not ( false )
+2024-05-06 16:48:58,161 - INFO - evaluate expression: not false
+2024-05-06 16:48:58,161 - INFO - expression_result: not false
+2024-05-06 16:48:58,161 - INFO - C.SCR_PSM_25_expression: ['!', '(', 'false', ')']
+2024-05-06 16:48:58,161 - INFO - expression_Value: ! ( false )
+2024-05-06 16:48:58,161 - INFO - evaluate expression: not ( false )
+2024-05-06 16:48:58,161 - INFO - evaluate expression: not false
+2024-05-06 16:48:58,161 - INFO - expression_result: not false
+2024-05-06 16:48:58,161 - INFO - C.SCR_PSM_25_expression: ['!', '(', 'false', ')']
+2024-05-06 16:48:58,161 - INFO - expression_Value: ! ( false )
+2024-05-06 16:48:58,161 - INFO - evaluate expression: not ( false )
+2024-05-06 16:48:58,161 - INFO - evaluate expression: not false
+2024-05-06 16:48:58,161 - INFO - expression_result: not false
+2024-05-06 16:48:58,161 - INFO - CD.SCR_PSM_1_expression: ['!', '(', 'I.SCR_PSM_66', '==', '1', ')']
+2024-05-06 16:48:58,161 - INFO - expression_Value: ! ( 0 == 1 )
+2024-05-06 16:48:58,176 - INFO - evaluate expression: not ( 0 == 1 )
+2024-05-06 16:48:58,176 - INFO - evaluate expression: not 0
+2024-05-06 16:48:58,176 - INFO - expression_result: 1
+2024-05-06 16:48:58,176 - INFO - CD.SCR_PSM_2_expression: ['!', '(', 'I.SCR_PSM_68', '>', '0', ')']
+2024-05-06 16:48:58,182 - INFO - expression_Value: ! ( 2 > 0 )
+2024-05-06 16:48:58,182 - INFO - evaluate expression: not ( 2 > 0 )
+2024-05-06 16:48:58,182 - INFO - evaluate expression: not 1
+2024-05-06 16:48:58,182 - INFO - expression_result: 0
+2024-05-06 16:48:58,182 - INFO - CD.SCR_PSM_3_expression: ['!', '(', 'I.SCR_PSM_68', '>', '0', ')']
+2024-05-06 16:48:58,182 - INFO - expression_Value: ! ( 2 > 0 )
+2024-05-06 16:48:58,182 - INFO - evaluate expression: not ( 2 > 0 )
+2024-05-06 16:48:58,182 - INFO - evaluate expression: not 1
+2024-05-06 16:48:58,182 - INFO - expression_result: 0
+2024-05-06 16:48:58,182 - INFO - C.1_expression: ['!', '(', 'I.SCR_PSM_72', '==', '1', ')']
+2024-05-06 16:48:58,182 - INFO - expression_Value: ! ( 1 == 1 )
+2024-05-06 16:48:58,182 - INFO - evaluate expression: not ( 1 == 1 )
+2024-05-06 16:48:58,182 - INFO - evaluate expression: not 1
+2024-05-06 16:48:58,192 - INFO - expression_result: 0
+2024-05-06 16:48:58,192 - INFO - C.1_expression: ['!', '(', 'I.SCR_PSM_72', '==', '1', ')']
+2024-05-06 16:48:58,192 - INFO - expression_Value: ! ( 1 == 1 )
+2024-05-06 16:48:58,192 - INFO - evaluate expression: not ( 1 == 1 )
+2024-05-06 16:48:58,192 - INFO - evaluate expression: not 1
+2024-05-06 16:48:58,192 - INFO - expression_result: 0
+2024-05-06 16:48:58,192 - INFO - C.1_expression: ['!', '(', 'I.SCR_PSM_72', '==', '1', ')']
+2024-05-06 16:48:58,192 - INFO - expression_Value: ! ( 1 == 1 )
+2024-05-06 16:48:58,192 - INFO - evaluate expression: not ( 1 == 1 )
+2024-05-06 16:48:58,192 - INFO - evaluate expression: not 1
+2024-05-06 16:48:58,192 - INFO - expression_result: 0
+2024-05-06 16:48:58,192 - INFO - C.SCR_PSM_29_expression: ['!', '(', 'I.SCR_PSM_102', '==', '1', ')']
+2024-05-06 16:48:58,192 - INFO - expression_Value: ! ( 1 == 1 )
+2024-05-06 16:48:58,192 - INFO - evaluate expression: not ( 1 == 1 )
+2024-05-06 16:48:58,192 - INFO - evaluate expression: not 1
+2024-05-06 16:48:58,192 - INFO - expression_result: 0
+2024-05-06 16:48:58,192 - INFO - M.SCR_PSM_40_expression: ['(', 'isSet', '(', 'F.SCR_PSM_16-IG.SCR_PSM_16-I.SCR_PSM_54', ')', 'AND', 'isSet', '(', 'F.SCR_PSM_16-IG.SCR_PSM_16-I.SCR_PSM_55', ')', ')', '?', '(', '(', 'F.SCR_PSM_16-IG.SCR_PSM_16-I.SCR_PSM_54', '+', 'F.SCR_PSM_16-IG.SCR_PSM_16-I.SCR_PSM_55', ')', '>=', '3', '?', '1', ':', '0', ')', ':', 'undefined']
+2024-05-06 16:48:58,208 - INFO - expression_Value: ( isSet ( 1 ) AND isSet ( 1 ) ) ? ( ( 1 + 1 ) >= 3 ? 1 : 0 ) : undefined
+2024-05-06 16:48:58,208 - INFO - evaluate expression: ( 1 and 1 ) ? ( ( 1 + 1 ) >= 3 ? 1 : 0 ) : undefined
+2024-05-06 16:48:58,208 - INFO - evaluate expression: ( 1 and 1 ) ? ( 2 >= 3 ? 1 : 0 ) : undefined
+2024-05-06 16:48:58,208 - INFO - evaluate expression: ( 1 and 1 ) ? 0 : undefined
+2024-05-06 16:48:58,208 - INFO - evaluate expression: 1 ? 0 : undefined
+2024-05-06 16:48:58,208 - INFO - expression_result: 0
+2024-05-06 16:48:58,208 - INFO - M.SCR_PSM_41_expression: ['(', 'isSet', '(', 'F.SCR_PSM_17-IG.SCR_PSM_17-I.SCR_PSM_58', ')', 'AND', 'isSet', '(', 'F.SCR_PSM_17-IG.SCR_PSM_17-I.SCR_PSM_59', ')', ')', '?', '(', '(', 'F.SCR_PSM_17-IG.SCR_PSM_17-I.SCR_PSM_58', '+', 'F.SCR_PSM_17-IG.SCR_PSM_17-I.SCR_PSM_59', ')', '>=', '3', '?', '1', ':', '0', ')', ':', 'undefined']
+2024-05-06 16:48:58,208 - INFO - expression_Value: ( isSet ( 0 ) AND isSet ( 0 ) ) ? ( ( 0 + 0 ) >= 3 ? 1 : 0 ) : undefined
+2024-05-06 16:48:58,208 - INFO - evaluate expression: ( 1 and 1 ) ? ( ( 0 + 0 ) >= 3 ? 1 : 0 ) : undefined
+2024-05-06 16:48:58,208 - INFO - evaluate expression: ( 1 and 1 ) ? ( 0 >= 3 ? 1 : 0 ) : undefined
+2024-05-06 16:48:58,208 - INFO - evaluate expression: ( 1 and 1 ) ? 0 : undefined
+2024-05-06 16:48:58,208 - INFO - evaluate expression: 1 ? 0 : undefined
+2024-05-06 16:48:58,208 - INFO - expression_result: 0
+2024-05-06 16:48:58,208 - INFO - M.SCR_PSM_42_expression: ['(', 'isSet', '(', 'F.SCR_PSM_17-IG.SCR_PSM_17-I.SCR_PSM_60', ')', 'AND', 'isSet', '(', 'F.SCR_PSM_17-IG.SCR_PSM_17-I.SCR_PSM_61', ')', ')', '?', '(', '(', 'F.SCR_PSM_17-IG.SCR_PSM_17-I.SCR_PSM_60', '+', 'F.SCR_PSM_17-IG.SCR_PSM_17-I.SCR_PSM_61', ')', '>=', '3', '?', '1', ':', '0', ')', ':', 'undefined']
+2024-05-06 16:48:58,208 - INFO - expression_Value: ( isSet ( 3 ) AND isSet ( 2 ) ) ? ( ( 3 + 2 ) >= 3 ? 1 : 0 ) : undefined
+2024-05-06 16:48:58,208 - INFO - evaluate expression: ( 1 and 1 ) ? ( ( 3 + 2 ) >= 3 ? 1 : 0 ) : undefined
+2024-05-06 16:48:58,224 - INFO - evaluate expression: ( 1 and 1 ) ? ( 5 >= 3 ? 1 : 0 ) : undefined
+2024-05-06 16:48:58,224 - INFO - evaluate expression: ( 1 and 1 ) ? 1 : undefined
+2024-05-06 16:48:58,224 - INFO - evaluate expression: 1 ? 1 : undefined
+2024-05-06 16:48:58,224 - INFO - expression_result: 1
+2024-05-06 16:48:58,224 - INFO - M.SCR_PSM_43_expression: ['isSet', '(', 'F.SCR_PSM_18-IG.SCR_PSM_18-I.SCR_PSM_62', ')', '?', '(', 'F.SCR_PSM_18-IG.SCR_PSM_18-I.SCR_PSM_62', '>=', '7', '?', '1', ':', '0', ')', ':', 'undefined']
+2024-05-06 16:48:58,224 - INFO - expression_Value: isSet ( 9 ) ? ( 9 >= 7 ? 1 : 0 ) : undefined
+2024-05-06 16:48:58,224 - INFO - evaluate expression: 1 ? ( 9 >= 7 ? 1 : 0 ) : undefined
+2024-05-06 16:48:58,224 - INFO - evaluate expression: 1 ? 1 : undefined
+2024-05-06 16:48:58,224 - INFO - expression_result: 1
+2024-05-06 16:48:58,224 - INFO - M.SCR_PSM_47_expression: ['isSet', '(', 'F.SCR_PSM_23-IG.SCR_PSM_23-I.SCR_PSM_68', ')', '?', '(', '(', 'F.SCR_PSM_23-IG.SCR_PSM_23-I.SCR_PSM_68', '==', '0', '?', 'F.SCR_PSM_23-IG.SCR_PSM_23-I.SCR_PSM_68', ':', '(', 'F.SCR_PSM_23-IG.SCR_PSM_23-I.SCR_PSM_68', '+', 'F.SCR_PSM_23-IG.SCR_PSM_23-I.SCR_PSM_69', '+', 'F.SCR_PSM_23-IG.SCR_PSM_23-I.SCR_PSM_70', ')', ')', '>=', '(', 'F.SCR_PSM_16-IG.SCR_PSM_16-I.SCR_PSM_56', '==', '1', '?', '4', ':', '3', ')', '?', '1', ':', '0', ')', ':', 'undefined']
+2024-05-06 16:48:58,224 - INFO - expression_Value: isSet ( 2 ) ? ( ( 2 == 0 ? 2 : ( 2 + 0 + 4 ) ) >= ( 1 == 1 ? 4 : 3 ) ? 1 : 0 ) : undefined
+2024-05-06 16:48:58,239 - INFO - evaluate expression: 1 ? ( ( 2 == 0 ? 2 : ( 2 + 0 + 4 ) ) >= ( 1 == 1 ? 4 : 3 ) ? 1 : 0 ) : undefined
+2024-05-06 16:48:58,239 - INFO - evaluate expression: 1 ? ( ( 2 == 0 ? 2 : ( 2 + 0 + 4 ) ) >= 4 ? 1 : 0 ) : undefined
+2024-05-06 16:48:58,239 - INFO - evaluate expression: 1 ? ( ( 2 == 0 ? 2 : 6 ) >= 4 ? 1 : 0 ) : undefined
+2024-05-06 16:48:58,239 - INFO - evaluate expression: 1 ? ( 6 >= 4 ? 1 : 0 ) : undefined
+2024-05-06 16:48:58,239 - INFO - evaluate expression: 1 ? 1 : undefined
+2024-05-06 16:48:58,239 - INFO - expression_result: 1
+2024-05-06 16:48:58,239 - INFO - C.SCR_PSM_26_expression: ['!', '(', 'F.SCR_PSM_16-IG.SCR_PSM_16-I.SCR_PSM_57', '>=', '70', ')']
+2024-05-06 16:48:58,239 - INFO - expression_Value: ! ( 91 >= 70 )
+2024-05-06 16:48:58,239 - INFO - evaluate expression: not ( 91 >= 70 )
+2024-05-06 16:48:58,239 - INFO - evaluate expression: not 1
+2024-05-06 16:48:58,239 - INFO - expression_result: 0
+2024-05-06 16:48:58,239 - INFO - M.SCR_PSM_44_expression: ['isSet', '(', 'F.SCR_PSM_24-IG.SCR_PSM_24-I.SCR_PSM_71', ')', '?', '(', 'F.SCR_PSM_24-IG.SCR_PSM_24-I.SCR_PSM_71', '>=', '5', '?', '1', ':', '0', ')', ':', 'undefined']
+2024-05-06 16:48:58,239 - INFO - expression_Value: isSet ( 2 ) ? ( 2 >= 5 ? 1 : 0 ) : undefined
+2024-05-06 16:48:58,239 - INFO - evaluate expression: 1 ? ( 2 >= 5 ? 1 : 0 ) : undefined
+2024-05-06 16:48:58,239 - INFO - evaluate expression: 1 ? 0 : undefined
+2024-05-06 16:48:58,239 - INFO - expression_result: 0
+2024-05-06 16:48:58,239 - INFO - C.SCR_PSM_26_expression: ['!', '(', 'F.SCR_PSM_16-IG.SCR_PSM_16-I.SCR_PSM_57', '>=', '70', ')']
+2024-05-06 16:48:58,255 - INFO - expression_Value: ! ( 91 >= 70 )
+2024-05-06 16:48:58,255 - INFO - evaluate expression: not ( 91 >= 70 )
+2024-05-06 16:48:58,255 - INFO - evaluate expression: not 1
+2024-05-06 16:48:58,255 - INFO - expression_result: 0
+2024-05-06 16:48:58,255 - INFO - M.SCR_PSM_45_expression: ['F.SCR_PSM_25-IG.SCR_PSM_25-I.SCR_PSM_72', '==', '1', '?', '(', 'allItemsSet', '(', 'F.SCR_PSM_25-IG.SCR_PSM_25-I.SCR_PSM_73', 'F.SCR_PSM_25-IG.SCR_PSM_25-I.SCR_PSM_74', 'F.SCR_PSM_25-IG.SCR_PSM_25-I.SCR_PSM_75', 'F.SCR_PSM_25-IG.SCR_PSM_25-I.SCR_PSM_76', 'F.SCR_PSM_25-IG.SCR_PSM_25-I.SCR_PSM_77', 'F.SCR_PSM_25-IG.SCR_PSM_25-I.SCR_PSM_78', ')', '?', '(', '(', 'F.SCR_PSM_25-IG.SCR_PSM_25-I.SCR_PSM_73', '+', 'F.SCR_PSM_25-IG.SCR_PSM_25-I.SCR_PSM_74', '+', 'F.SCR_PSM_25-IG.SCR_PSM_25-I.SCR_PSM_75', '+', 'F.SCR_PSM_25-IG.SCR_PSM_25-I.SCR_PSM_76', '+', 'F.SCR_PSM_25-IG.SCR_PSM_25-I.SCR_PSM_77', '+', 'F.SCR_PSM_25-IG.SCR_PSM_25-I.SCR_PSM_78', ')', '>=', '5', '?', '0', ':', '1', ')', ':', 'undefined', ')', ':', '(', 'allItemsSet', '(', 'F.SCR_PSM_25-IG.SCR_PSM_25-I.SCR_PSM_73', 'F.SCR_PSM_25-IG.SCR_PSM_25-I.SCR_PSM_74', 'F.SCR_PSM_25-IG.SCR_PSM_25-I.SCR_PSM_75', ')', '?', '(', '(', 'F.SCR_PSM_25-IG.SCR_PSM_25-I.SCR_PSM_73', '+', 'F.SCR_PSM_25-IG.SCR_PSM_25-I.SCR_PSM_74', '+', 'F.SCR_PSM_25-IG.SCR_PSM_25-I.SCR_PSM_75', ')', '>=', '5', '?', '0', ':', '1', ')', ':', 'undefined', ')']
+2024-05-06 16:48:58,255 - INFO - expression_Value: 1 == 1 ? ( allItemsSet ( 0 1 1 0 0 0 ) ? ( ( 0 + 1 + 1 + 0 + 0 + 0 ) >= 5 ? 0 : 1 ) : undefined ) : ( allItemsSet ( 0 1 1 ) ? ( ( 0 + 1 + 1 ) >= 5 ? 0 : 1 ) : undefined )
+2024-05-06 16:48:58,255 - INFO - evaluate expression: 1 == 1 ? ( 1 ? ( ( 0 + 1 + 1 + 0 + 0 + 0 ) >= 5 ? 0 : 1 ) : undefined ) : ( 1 ? ( ( 0 + 1 + 1 ) >= 5 ? 0 : 1 ) : undefined )
+2024-05-06 16:48:58,255 - INFO - evaluate expression: 1 == 1 ? ( 1 ? ( ( 0 + 1 + 1 + 0 + 0 + 0 ) >= 5 ? 0 : 1 ) : undefined ) : ( 1 ? ( 2 >= 5 ? 0 : 1 ) : undefined )
+2024-05-06 16:48:58,255 - INFO - evaluate expression: 1 == 1 ? ( 1 ? ( ( 0 + 1 + 1 + 0 + 0 + 0 ) >= 5 ? 0 : 1 ) : undefined ) : ( 1 ? 1 : undefined )
+2024-05-06 16:48:58,255 - INFO - evaluate expression: 1 == 1 ? ( 1 ? ( ( 0 + 1 + 1 + 0 + 0 + 0 ) >= 5 ? 0 : 1 ) : undefined ) : 1
+2024-05-06 16:48:58,255 - INFO - evaluate expression: 1 == 1 ? ( 1 ? ( 2 >= 5 ? 0 : 1 ) : undefined ) : 1
+2024-05-06 16:48:58,255 - INFO - evaluate expression: 1 == 1 ? ( 1 ? 1 : undefined ) : 1
+2024-05-06 16:48:58,255 - INFO - evaluate expression: 1 == 1 ? 1 : 1
+2024-05-06 16:48:58,270 - INFO - expression_result: 1
+2024-05-06 16:48:58,270 - INFO - M.SCR_PSM_39_expression: ['F.SCR_PSM_16-IG.SCR_PSM_16-I.SCR_PSM_57', '>=', '70', '?', '(', '1', 'in', 'I.SCR_PSM_95', 'I.SCR_PSM_96', 'I.SCR_PSM_97', 'I.SCR_PSM_112', 'I.SCR_PSM_113', 'I.SCR_PSM_114', 'I.SCR_PSM_115', '?', '1', ':', '0', ')', ':', '(', '1', 'in', 'I.SCR_PSM_95', 'I.SCR_PSM_96', 'I.SCR_PSM_97', 'I.SCR_PSM_112', 'I.SCR_PSM_113', '?', '1', ':', '0', ')']
+2024-05-06 16:48:58,270 - INFO - expression_Value: 91 >= 70 ? ( 1 in 0 0 1 1 1 0 1 ? 1 : 0 ) : ( 1 in 0 0 1 1 1 ? 1 : 0 )
+2024-05-06 16:48:58,270 - INFO - evaluate expression: 91 >= 70 ? ( 1 in 0 0 1 1 1 0 1 ? 1 : 0 ) : ( 1 in 0 0 1 1 1 ? 1 : 0 )
+2024-05-06 16:48:58,270 - INFO - evaluate expression: 91 >= 70 ? ( 1 in 0 0 1 1 1 0 1 ? 1 : 0 ) : 1
+2024-05-06 16:48:58,270 - INFO - evaluate expression: 91 >= 70 ? 1 : 1
+2024-05-06 16:48:58,270 - INFO - expression_result: 1
+2024-05-06 16:48:58,270 - INFO - M.SCR_PSM_51_expression: ['(', 'F.SCR_PSM_16-IG.SCR_PSM_16-I.SCR_PSM_57', '>=', '70', '?', 'allItemsSet', '(', 'I.SCR_PSM_95', 'I.SCR_PSM_96', 'I.SCR_PSM_97', 'I.SCR_PSM_112', 'I.SCR_PSM_113', 'I.SCR_PSM_114', 'I.SCR_PSM_115', ')', ':', 'allItemsSet', '(', 'I.SCR_PSM_95', 'I.SCR_PSM_96', 'I.SCR_PSM_97', 'I.SCR_PSM_112', 'I.SCR_PSM_113', ')', ')', '?', '0', ':', '1']
+2024-05-06 16:48:58,270 - INFO - expression_Value: ( 91 >= 70 ? allItemsSet ( 0 0 1 1 1 0 1 ) : allItemsSet ( 0 0 1 1 1 ) ) ? 0 : 1
+2024-05-06 16:48:58,270 - INFO - evaluate expression: ( 91 >= 70 ? 1 : 1 ) ? 0 : 1
+2024-05-06 16:48:58,282 - INFO - evaluate expression: 1 ? 0 : 1
+2024-05-06 16:48:58,282 - INFO - expression_result: 0
+2024-05-06 16:48:58,282 - INFO - M.SCR_PSM_25_expression: ['F.SCR_PSM_29-IG.SCR_PSM_35-I.SCR_PSM_90', '==', '1', '?', 'Auffällig', ':', '(', 'F.SCR_PSM_29-IG.SCR_PSM_35-I.SCR_PSM_1', '==', '1', '?', 'Unvollständig', ':', 'Unauffällig', ')']
+2024-05-06 16:48:58,282 - INFO - expression_Value: 1 == 1 ? Auffällig : ( 0 == 1 ? Unvollständig : Unauffällig )
+2024-05-06 16:48:58,282 - INFO - evaluate expression: 1 == 1 ? Auffällig : ( 0 == 1 ? Unvollständig : Unauffällig )
+2024-05-06 16:48:58,287 - INFO - evaluate expression: 1 == 1 ? Auffällig : "Unauffällig"
+2024-05-06 16:48:58,287 - INFO - expression_result: "Auffällig"
+2024-05-06 16:48:58,287 - INFO - M.SCR_PSM_16_expression: ['isSet', '(', 'F.SCR_PSM_29-IG.SCR_PSM_35-I.SCR_PSM_95', ')', '?', '(', 'F.SCR_PSM_29-IG.SCR_PSM_35-I.SCR_PSM_95', '>=', '1', '?', 'Ja', ':', 'Nein', ')', ':', 'Unvollständig']
+2024-05-06 16:48:58,287 - INFO - expression_Value: isSet ( 0 ) ? ( 0 >= 1 ? Ja : Nein ) : Unvollständig
+2024-05-06 16:48:58,287 - INFO - evaluate expression: 1 ? ( 0 >= 1 ? Ja : Nein ) : Unvollständig
+2024-05-06 16:48:58,287 - INFO - evaluate expression: 1 ? "Nein" : Unvollständig
+2024-05-06 16:48:58,287 - INFO - expression_result: "Nein"
+2024-05-06 16:48:58,287 - INFO - M.SCR_PSM_17_expression: ['isSet', '(', 'F.SCR_PSM_29-IG.SCR_PSM_35-I.SCR_PSM_96', ')', '?', '(', 'F.SCR_PSM_29-IG.SCR_PSM_35-I.SCR_PSM_96', '>=', '1', '?', 'Ja', ':', 'Nein', ')', ':', 'Unvollständig']
+2024-05-06 16:48:58,287 - INFO - expression_Value: isSet ( 0 ) ? ( 0 >= 1 ? Ja : Nein ) : Unvollständig
+2024-05-06 16:48:58,287 - INFO - evaluate expression: 1 ? ( 0 >= 1 ? Ja : Nein ) : Unvollständig
+2024-05-06 16:48:58,287 - INFO - evaluate expression: 1 ? "Nein" : Unvollständig
+2024-05-06 16:48:58,287 - INFO - expression_result: "Nein"
+2024-05-06 16:48:58,287 - INFO - M.SCR_PSM_18_expression: ['isSet', '(', 'F.SCR_PSM_29-IG.SCR_PSM_35-I.SCR_PSM_97', ')', '?', '(', 'F.SCR_PSM_29-IG.SCR_PSM_35-I.SCR_PSM_97', '>=', '1', '?', 'Ja', ':', 'Nein', ')', ':', 'Unvollständig']
+2024-05-06 16:48:58,287 - INFO - expression_Value: isSet ( 1 ) ? ( 1 >= 1 ? Ja : Nein ) : Unvollständig
+2024-05-06 16:48:58,287 - INFO - evaluate expression: 1 ? ( 1 >= 1 ? Ja : Nein ) : Unvollständig
+2024-05-06 16:48:58,302 - INFO - evaluate expression: 1 ? "Ja" : Unvollständig
+2024-05-06 16:48:58,302 - INFO - expression_result: "Ja"
+2024-05-06 16:48:58,302 - INFO - M.SCR_PSM_19_expression: ['isSet', '(', 'F.SCR_PSM_29-IG.SCR_PSM_35-I.SCR_PSM_112', ')', '?', '(', 'F.SCR_PSM_29-IG.SCR_PSM_35-I.SCR_PSM_112', '>=', '1', '?', 'Ja', ':', 'Nein', ')', ':', 'Unvollständig']
+2024-05-06 16:48:58,302 - INFO - expression_Value: isSet ( 1 ) ? ( 1 >= 1 ? Ja : Nein ) : Unvollständig
+2024-05-06 16:48:58,302 - INFO - evaluate expression: 1 ? ( 1 >= 1 ? Ja : Nein ) : Unvollständig
+2024-05-06 16:48:58,302 - INFO - evaluate expression: 1 ? "Ja" : Unvollständig
+2024-05-06 16:48:58,302 - INFO - expression_result: "Ja"
+2024-05-06 16:48:58,302 - INFO - M.SCR_PSM_20_expression: ['isSet', '(', 'F.SCR_PSM_29-IG.SCR_PSM_35-I.SCR_PSM_113', ')', '?', '(', 'F.SCR_PSM_29-IG.SCR_PSM_35-I.SCR_PSM_113', '>=', '1', '?', 'Ja', ':', 'Nein', ')', ':', 'Unvollständig']
+2024-05-06 16:48:58,302 - INFO - expression_Value: isSet ( 1 ) ? ( 1 >= 1 ? Ja : Nein ) : Unvollständig
+2024-05-06 16:48:58,302 - INFO - evaluate expression: 1 ? ( 1 >= 1 ? Ja : Nein ) : Unvollständig
+2024-05-06 16:48:58,302 - INFO - evaluate expression: 1 ? "Ja" : Unvollständig
+2024-05-06 16:48:58,302 - INFO - expression_result: "Ja"
+2024-05-06 16:48:58,302 - INFO - C.SCR_PSM_26_expression: ['!', '(', 'F.SCR_PSM_16-IG.SCR_PSM_16-I.SCR_PSM_57', '>=', '70', ')']
+2024-05-06 16:48:58,302 - INFO - expression_Value: ! ( 91 >= 70 )
+2024-05-06 16:48:58,302 - INFO - evaluate expression: not ( 91 >= 70 )
+2024-05-06 16:48:58,302 - INFO - evaluate expression: not 1
+2024-05-06 16:48:58,302 - INFO - expression_result: 0
+2024-05-06 16:48:58,318 - INFO - M.SCR_PSM_22_expression: ['isSet', '(', 'F.SCR_PSM_29-IG.SCR_PSM_35-I.SCR_PSM_114', ')', '?', '(', 'F.SCR_PSM_29-IG.SCR_PSM_35-I.SCR_PSM_114', '>=', '1', '?', 'Ja', ':', 'Nein', ')', ':', 'Unvollständig']
+2024-05-06 16:48:58,318 - INFO - expression_Value: isSet ( 0 ) ? ( 0 >= 1 ? Ja : Nein ) : Unvollständig
+2024-05-06 16:48:58,318 - INFO - evaluate expression: 1 ? ( 0 >= 1 ? Ja : Nein ) : Unvollständig
+2024-05-06 16:48:58,318 - INFO - evaluate expression: 1 ? "Nein" : Unvollständig
+2024-05-06 16:48:58,318 - INFO - expression_result: "Nein"
+2024-05-06 16:48:58,318 - INFO - C.SCR_PSM_26_expression: ['!', '(', 'F.SCR_PSM_16-IG.SCR_PSM_16-I.SCR_PSM_57', '>=', '70', ')']
+2024-05-06 16:48:58,318 - INFO - expression_Value: ! ( 91 >= 70 )
+2024-05-06 16:48:58,318 - INFO - evaluate expression: not ( 91 >= 70 )
+2024-05-06 16:48:58,318 - INFO - evaluate expression: not 1
+2024-05-06 16:48:58,318 - INFO - expression_result: 0
+2024-05-06 16:48:58,318 - INFO - M.SCR_PSM_23_expression: ['isSet', '(', 'F.SCR_PSM_29-IG.SCR_PSM_35-I.SCR_PSM_115', ')', '?', '(', 'F.SCR_PSM_29-IG.SCR_PSM_35-I.SCR_PSM_115', '>=', '1', '?', 'Ja', ':', 'Nein', ')', ':', 'Unvollständig']
+2024-05-06 16:48:58,318 - INFO - expression_Value: isSet ( 1 ) ? ( 1 >= 1 ? Ja : Nein ) : Unvollständig
+2024-05-06 16:48:58,318 - INFO - evaluate expression: 1 ? ( 1 >= 1 ? Ja : Nein ) : Unvollständig
+2024-05-06 16:48:58,318 - INFO - evaluate expression: 1 ? "Ja" : Unvollständig
+2024-05-06 16:48:58,318 - INFO - expression_result: "Ja"
+2024-05-06 16:48:58,318 - INFO - C.SCR_PSM_16_expression: ['!', '(', 'IG.SCR_PSM_35-I.SCR_PSM_90', '==', '1', ')']
+2024-05-06 16:48:58,318 - INFO - expression_Value: ! ( 1 == 1 )
+2024-05-06 16:48:58,333 - INFO - evaluate expression: not ( 1 == 1 )
+2024-05-06 16:48:58,333 - INFO - evaluate expression: not 1
+2024-05-06 16:48:58,333 - INFO - expression_result: 0
+2024-05-06 16:48:58,336 - INFO - M.SCR_PSM_28_expression: ['F.SCR_PSM_29-IG.SCR_PSM_35-I.SCR_PSM_1', '==', '0', 'AND', 'isSet', '(', 'IG.SCR_PSM_32-I.SCR_PSM_100', ')', '?', '(', 'F.SCR_PSM_29-IG.SCR_PSM_35-I.SCR_PSM_90', '==', '1', 'AND', 'F.SCR_PSM_29-IG.SCR_PSM_32-I.SCR_PSM_100', '==', '1', '?', 'Bitte', 'melden', 'Sie', 'ein', 'Psychosomatisches', 'Konsil', 'an.', ':', 'Aktuell', 'besteht', 'kein', 'Bedarf', 'für', 'ein', 'Psychosomatisches', 'Konsil.', ')', ':', 'Eine', 'Beurteilung', 'ist', 'noch', 'nicht', 'möglich.']
+2024-05-06 16:48:58,340 - INFO - expression_Value: 0 == 0 AND isSet ( 1 ) ? ( 1 == 1 AND 1 == 1 ? Bitte melden Sie ein Psychosomatisches Konsil an. : Aktuell besteht kein Bedarf für ein Psychosomatisches Konsil. ) : Eine Beurteilung ist noch nicht möglich.
+2024-05-06 16:48:58,341 - INFO - evaluate expression: 0 == 0 and 1 ? ( 1 == 1 and 1 == 1 ? Bitte melden Sie ein Psychosomatisches Konsil an. : Aktuell besteht kein Bedarf für ein Psychosomatisches Konsil. ) : Eine Beurteilung ist noch nicht möglich.
+2024-05-06 16:48:58,342 - INFO - evaluate expression: 0 == 0 and 1 ? Bitte melden Sie ein Psychosomatisches Konsil an. : Eine Beurteilung ist noch nicht möglich.
+2024-05-06 16:48:58,342 - INFO - expression_result: Bitte melden Sie ein Psychosomatisches Konsil an.
+2024-05-06 16:48:58,343 - INFO - M.SCR_PSM_50_expression: ['isSet', '(', 'F.SCR_PSM_16-IG.SCR_PSM_16-I.SCR_PSM_50', ')', '?', '(', 'F.SCR_PSM_16-IG.SCR_PSM_16-I.SCR_PSM_50', '>=', '3', '?', '1', ':', '0', ')', ':', 'undefined']
+2024-05-06 16:48:58,345 - INFO - expression_Value: isSet ( 3 ) ? ( 3 >= 3 ? 1 : 0 ) : undefined
+2024-05-06 16:48:58,346 - INFO - evaluate expression: 1 ? ( 3 >= 3 ? 1 : 0 ) : undefined
+2024-05-06 16:48:58,346 - INFO - evaluate expression: 1 ? 1 : undefined
+2024-05-06 16:48:58,347 - INFO - expression_result: 1
+2024-05-06 16:48:58,349 - INFO - M.SCR_PSM_37_expression: ['1', 'in', 'I.SCR_PSM_119', 'F.SCR_PSM_27-IG.SCR_PSM_34-I.SCR_PSM_80', 'F.SCR_PSM_27-IG.SCR_PSM_34-I.SCR_PSM_81', 'F.SCR_PSM_27-IG.SCR_PSM_34-I.SCR_PSM_82', 'F.SCR_PSM_27-IG.SCR_PSM_34-I.SCR_PSM_83', 'F.SCR_PSM_27-IG.SCR_PSM_34-I.SCR_PSM_84', 'F.SCR_PSM_27-IG.SCR_PSM_34-I.SCR_PSM_102', 'F.SCR_PSM_27-IG.SCR_PSM_34-I.SCR_PSM_103', '?', '1', ':', '0']
+2024-05-06 16:48:58,350 - INFO - expression_Value: 1 in 1 0 0 0 0 1 1 0 ? 1 : 0
+2024-05-06 16:48:58,351 - INFO - evaluate expression: 1 in 1 0 0 0 0 1 1 0 ? 1 : 0
+2024-05-06 16:48:58,352 - INFO - expression_result: 1
+2024-05-06 16:48:58,353 - INFO - M.SCR_PSM_52_expression: ['allItemsSet', '(', 'I.SCR_PSM_119', 'F.SCR_PSM_27-IG.SCR_PSM_34-I.SCR_PSM_80', 'F.SCR_PSM_27-IG.SCR_PSM_34-I.SCR_PSM_81', 'F.SCR_PSM_27-IG.SCR_PSM_34-I.SCR_PSM_82', 'F.SCR_PSM_27-IG.SCR_PSM_34-I.SCR_PSM_83', 'F.SCR_PSM_27-IG.SCR_PSM_34-I.SCR_PSM_84', 'F.SCR_PSM_27-IG.SCR_PSM_34-I.SCR_PSM_102', 'F.SCR_PSM_27-IG.SCR_PSM_34-I.SCR_PSM_103', ')', '?', '0', ':', '1']
+2024-05-06 16:48:58,355 - INFO - expression_Value: allItemsSet ( 1 0 0 0 0 1 1 0 ) ? 0 : 1
+2024-05-06 16:48:58,355 - INFO - evaluate expression: 1 ? 0 : 1
+2024-05-06 16:48:58,356 - INFO - expression_result: 0
+2024-05-06 16:48:58,357 - INFO - M.SCR_PSM_48_expression: ['F.SCR_PSM_30-IG.SCR_PSM_36-I.SCR_PSM_117', '==', '1', '?', 'Auffällig', ':', '(', 'F.SCR_PSM_30-IG.SCR_PSM_36-I.SCR_PSM_2', '==', '1', '?', 'Unvollständig', ':', 'Unauffällig', ')']
+2024-05-06 16:48:58,360 - INFO - expression_Value: 1 == 1 ? Auffällig : ( 0 == 1 ? Unvollständig : Unauffällig )
+2024-05-06 16:48:58,361 - INFO - evaluate expression: 1 == 1 ? Auffällig : ( 0 == 1 ? Unvollständig : Unauffällig )
+2024-05-06 16:48:58,362 - INFO - evaluate expression: 1 == 1 ? Auffällig : "Unauffällig"
+2024-05-06 16:48:58,362 - INFO - expression_result: "Auffällig"
+2024-05-06 16:48:58,363 - INFO - M.SCR_PSM_38_expression: ['isSet', '(', 'F.SCR_PSM_16-IG.SCR_PSM_16-I.SCR_PSM_50', ')', '?', '(', 'F.SCR_PSM_16-IG.SCR_PSM_16-I.SCR_PSM_50', '==', '3', '?', 'Ja', ':', 'Nein', ')', ':', 'Unvollständig']
+2024-05-06 16:48:58,365 - INFO - expression_Value: isSet ( 3 ) ? ( 3 == 3 ? Ja : Nein ) : Unvollständig
+2024-05-06 16:48:58,366 - INFO - evaluate expression: 1 ? ( 3 == 3 ? Ja : Nein ) : Unvollständig
+2024-05-06 16:48:58,366 - INFO - evaluate expression: 1 ? "Ja" : Unvollständig
+2024-05-06 16:48:58,367 - INFO - expression_result: "Ja"
+2024-05-06 16:48:58,368 - INFO - M.SCR_PSM_29_expression: ['isSet', '(', 'F.SCR_PSM_16-IG.SCR_PSM_16-I.SCR_PSM_50', ')', '?', '(', 'F.SCR_PSM_16-IG.SCR_PSM_16-I.SCR_PSM_50', '==', '4', '?', 'Ja', ':', 'Nein', ')', ':', 'Unvollständig']
+2024-05-06 16:48:58,369 - INFO - expression_Value: isSet ( 3 ) ? ( 3 == 4 ? Ja : Nein ) : Unvollständig
+2024-05-06 16:48:58,370 - INFO - evaluate expression: 1 ? ( 3 == 4 ? Ja : Nein ) : Unvollständig
+2024-05-06 16:48:58,371 - INFO - evaluate expression: 1 ? "Nein" : Unvollständig
+2024-05-06 16:48:58,371 - INFO - expression_result: "Nein"
+2024-05-06 16:48:58,372 - INFO - M.SCR_PSM_30_expression: ['isSet', '(', 'F.SCR_PSM_27-IG.SCR_PSM_34-I.SCR_PSM_80', ')', '?', '(', 'F.SCR_PSM_27-IG.SCR_PSM_34-I.SCR_PSM_80', '>=', '1', '?', 'Ja', ':', 'Nein', ')', ':', 'Unvollständig']
+2024-05-06 16:48:58,376 - INFO - expression_Value: isSet ( 0 ) ? ( 0 >= 1 ? Ja : Nein ) : Unvollständig
+2024-05-06 16:48:58,377 - INFO - evaluate expression: 1 ? ( 0 >= 1 ? Ja : Nein ) : Unvollständig
+2024-05-06 16:48:58,377 - INFO - evaluate expression: 1 ? "Nein" : Unvollständig
+2024-05-06 16:48:58,379 - INFO - expression_result: "Nein"
+2024-05-06 16:48:58,380 - INFO - M.SCR_PSM_31_expression: ['isSet', '(', 'F.SCR_PSM_27-IG.SCR_PSM_34-I.SCR_PSM_81', ')', '?', '(', 'F.SCR_PSM_27-IG.SCR_PSM_34-I.SCR_PSM_81', '>=', '1', '?', 'Ja', ':', 'Nein', ')', ':', 'Unvollständig']
+2024-05-06 16:48:58,381 - INFO - expression_Value: isSet ( 0 ) ? ( 0 >= 1 ? Ja : Nein ) : Unvollständig
+2024-05-06 16:48:58,382 - INFO - evaluate expression: 1 ? ( 0 >= 1 ? Ja : Nein ) : Unvollständig
+2024-05-06 16:48:58,382 - INFO - evaluate expression: 1 ? "Nein" : Unvollständig
+2024-05-06 16:48:58,383 - INFO - expression_result: "Nein"
+2024-05-06 16:48:58,384 - INFO - M.SCR_PSM_32_expression: ['isSet', '(', 'F.SCR_PSM_27-IG.SCR_PSM_34-I.SCR_PSM_82', ')', '?', '(', 'F.SCR_PSM_27-IG.SCR_PSM_34-I.SCR_PSM_82', '>=', '1', '?', 'Ja', ':', 'Nein', ')', ':', 'Unvollständig']
+2024-05-06 16:48:58,385 - INFO - expression_Value: isSet ( 0 ) ? ( 0 >= 1 ? Ja : Nein ) : Unvollständig
+2024-05-06 16:48:58,386 - INFO - evaluate expression: 1 ? ( 0 >= 1 ? Ja : Nein ) : Unvollständig
+2024-05-06 16:48:58,387 - INFO - evaluate expression: 1 ? "Nein" : Unvollständig
+2024-05-06 16:48:58,387 - INFO - expression_result: "Nein"
+2024-05-06 16:48:58,389 - INFO - M.SCR_PSM_33_expression: ['isSet', '(', 'F.SCR_PSM_27-IG.SCR_PSM_34-I.SCR_PSM_83', ')', '?', '(', 'F.SCR_PSM_27-IG.SCR_PSM_34-I.SCR_PSM_83', '>=', '1', '?', 'Ja', ':', 'Nein', ')', ':', 'Unvollständig']
+2024-05-06 16:48:58,390 - INFO - expression_Value: isSet ( 0 ) ? ( 0 >= 1 ? Ja : Nein ) : Unvollständig
+2024-05-06 16:48:58,392 - INFO - evaluate expression: 1 ? ( 0 >= 1 ? Ja : Nein ) : Unvollständig
+2024-05-06 16:48:58,392 - INFO - evaluate expression: 1 ? "Nein" : Unvollständig
+2024-05-06 16:48:58,393 - INFO - expression_result: "Nein"
+2024-05-06 16:48:58,394 - INFO - M.SCR_PSM_34_expression: ['isSet', '(', 'F.SCR_PSM_27-IG.SCR_PSM_34-I.SCR_PSM_84', ')', '?', '(', 'F.SCR_PSM_27-IG.SCR_PSM_34-I.SCR_PSM_84', '>=', '1', '?', 'Ja', ':', 'Nein', ')', ':', 'Unvollständig']
+2024-05-06 16:48:58,396 - INFO - expression_Value: isSet ( 1 ) ? ( 1 >= 1 ? Ja : Nein ) : Unvollständig
+2024-05-06 16:48:58,397 - INFO - evaluate expression: 1 ? ( 1 >= 1 ? Ja : Nein ) : Unvollständig
+2024-05-06 16:48:58,397 - INFO - evaluate expression: 1 ? "Ja" : Unvollständig
+2024-05-06 16:48:58,398 - INFO - expression_result: "Ja"
+2024-05-06 16:48:58,399 - INFO - M.SCR_PSM_35_expression: ['isSet', '(', 'F.SCR_PSM_27-IG.SCR_PSM_34-I.SCR_PSM_102', ')', '?', '(', 'F.SCR_PSM_27-IG.SCR_PSM_34-I.SCR_PSM_102', '>=', '1', '?', 'Ja', ':', 'Nein', ')', ':', 'Unvollständig']
+2024-05-06 16:48:58,401 - INFO - expression_Value: isSet ( 1 ) ? ( 1 >= 1 ? Ja : Nein ) : Unvollständig
+2024-05-06 16:48:58,401 - INFO - evaluate expression: 1 ? ( 1 >= 1 ? Ja : Nein ) : Unvollständig
+2024-05-06 16:48:58,402 - INFO - evaluate expression: 1 ? "Ja" : Unvollständig
+2024-05-06 16:48:58,403 - INFO - expression_result: "Ja"
+2024-05-06 16:48:58,404 - INFO - M.SCR_PSM_36_expression: ['isSet', '(', 'F.SCR_PSM_27-IG.SCR_PSM_34-I.SCR_PSM_103', ')', '?', '(', 'F.SCR_PSM_27-IG.SCR_PSM_34-I.SCR_PSM_103', '>=', '1', '?', 'Ja', ':', 'Nein', ')', ':', 'Unvollständig']
+2024-05-06 16:48:58,404 - INFO - expression_Value: isSet ( 0 ) ? ( 0 >= 1 ? Ja : Nein ) : Unvollständig
+2024-05-06 16:48:58,404 - INFO - evaluate expression: 1 ? ( 0 >= 1 ? Ja : Nein ) : Unvollständig
+2024-05-06 16:48:58,404 - INFO - evaluate expression: 1 ? "Nein" : Unvollständig
+2024-05-06 16:48:58,404 - INFO - expression_result: "Nein"
+2024-05-06 16:48:58,409 - INFO - M.SCR_PSM_49_expression: ['F.SCR_PSM_30-IG.SCR_PSM_36-I.SCR_PSM_117', '==', '1', '?', 'Bitte', 'den', 'Sozialdienst', 'kontaktieren.', ':', '(', 'F.SCR_PSM_30-IG.SCR_PSM_36-I.SCR_PSM_2', '==', '1', '?', 'Eine', 'Beurteilung', 'ist', 'noch', 'nicht', 'möglich.', ':', 'Eine', 'Kontaktaufnahme', 'mit', 'dem', 'Sozialdienst', 'ist', 'nicht', 'notwendig.', ')']
+2024-05-06 16:48:58,413 - INFO - expression_Value: 1 == 1 ? Bitte den Sozialdienst kontaktieren. : ( 0 == 1 ? Eine Beurteilung ist noch nicht möglich. : Eine Kontaktaufnahme mit dem Sozialdienst ist nicht notwendig. )
+2024-05-06 16:48:58,413 - INFO - evaluate expression: 1 == 1 ? Bitte den Sozialdienst kontaktieren. : ( 0 == 1 ? Eine Beurteilung ist noch nicht möglich. : Eine Kontaktaufnahme mit dem Sozialdienst ist nicht notwendig. )
+2024-05-06 16:48:58,414 - INFO - evaluate expression: 1 == 1 ? Bitte den Sozialdienst kontaktieren. : Eine Kontaktaufnahme mit dem Sozialdienst ist nicht notwendig.
+2024-05-06 16:48:58,415 - INFO - expression_result: Bitte den Sozialdienst kontaktieren.
+2024-05-06 16:48:58,416 - INFO - C.SCR_PSM_26_expression: ['!', '(', 'F.SCR_PSM_16-IG.SCR_PSM_16-I.SCR_PSM_57', '>=', '70', ')']
+2024-05-06 16:48:58,417 - INFO - expression_Value: ! ( 91 >= 70 )
+2024-05-06 16:48:58,418 - INFO - evaluate expression: not ( 91 >= 70 )
+2024-05-06 16:48:58,418 - INFO - evaluate expression: not 1
+2024-05-06 16:48:58,419 - INFO - expression_result: 0
+2024-05-06 16:48:58,419 - INFO - C.SCR_PSM_26_expression: ['!', '(', 'F.SCR_PSM_16-IG.SCR_PSM_16-I.SCR_PSM_57', '>=', '70', ')']
+2024-05-06 16:48:58,419 - INFO - expression_Value: ! ( 91 >= 70 )
+2024-05-06 16:48:58,419 - INFO - evaluate expression: not ( 91 >= 70 )
+2024-05-06 16:48:58,419 - INFO - evaluate expression: not 1
+2024-05-06 16:48:58,419 - INFO - expression_result: 0
+2024-05-06 16:48:58,419 - INFO - C.SCR_PSM_26_expression: ['!', '(', 'F.SCR_PSM_16-IG.SCR_PSM_16-I.SCR_PSM_57', '>=', '70', ')']
+2024-05-06 16:48:58,425 - INFO - expression_Value: ! ( 91 >= 70 )
+2024-05-06 16:48:58,426 - INFO - evaluate expression: not ( 91 >= 70 )
+2024-05-06 16:48:58,426 - INFO - evaluate expression: not 1
+2024-05-06 16:48:58,427 - INFO - expression_result: 0
+2024-05-06 16:48:58,428 - INFO - C.SCR_PSM_26_expression: ['!', '(', 'F.SCR_PSM_16-IG.SCR_PSM_16-I.SCR_PSM_57', '>=', '70', ')']
+2024-05-06 16:48:58,429 - INFO - expression_Value: ! ( 91 >= 70 )
+2024-05-06 16:48:58,430 - INFO - evaluate expression: not ( 91 >= 70 )
+2024-05-06 16:48:58,430 - INFO - evaluate expression: not 1
+2024-05-06 16:48:58,430 - INFO - expression_result: 0
+2024-05-06 16:48:58,430 - INFO - C.SCR_PSM_26_expression: ['!', '(', 'F.SCR_PSM_16-IG.SCR_PSM_16-I.SCR_PSM_57', '>=', '70', ')']
+2024-05-06 16:48:58,430 - INFO - expression_Value: ! ( 91 >= 70 )
+2024-05-06 16:48:58,430 - INFO - evaluate expression: not ( 91 >= 70 )
+2024-05-06 16:48:58,430 - INFO - evaluate expression: not 1
+2024-05-06 16:48:58,430 - INFO - expression_result: 0
+2024-05-06 16:48:58,430 - INFO - C.SCR_PSM_26_expression: ['!', '(', 'F.SCR_PSM_16-IG.SCR_PSM_16-I.SCR_PSM_57', '>=', '70', ')']
+2024-05-06 16:48:58,430 - INFO - expression_Value: ! ( 91 >= 70 )
+2024-05-06 16:48:58,430 - INFO - evaluate expression: not ( 91 >= 70 )
+2024-05-06 16:48:58,430 - INFO - evaluate expression: not 1
+2024-05-06 16:48:58,430 - INFO - expression_result: 0
+2024-05-06 16:48:58,430 - INFO - C.SCR_PSM_26_expression: ['!', '(', 'F.SCR_PSM_16-IG.SCR_PSM_16-I.SCR_PSM_57', '>=', '70', ')']
+2024-05-06 16:48:58,430 - INFO - expression_Value: ! ( 91 >= 70 )
+2024-05-06 16:48:58,430 - INFO - evaluate expression: not ( 91 >= 70 )
+2024-05-06 16:48:58,442 - INFO - evaluate expression: not 1
+2024-05-06 16:48:58,442 - INFO - expression_result: 0
+2024-05-06 16:48:58,443 - INFO - C.SCR_PSM_26_expression: ['!', '(', 'F.SCR_PSM_16-IG.SCR_PSM_16-I.SCR_PSM_57', '>=', '70', ')']
+2024-05-06 16:48:58,445 - INFO - expression_Value: ! ( 91 >= 70 )
+2024-05-06 16:48:58,446 - INFO - evaluate expression: not ( 91 >= 70 )
+2024-05-06 16:48:58,447 - INFO - evaluate expression: not 1
+2024-05-06 16:48:58,447 - INFO - expression_result: 0
+2024-05-06 16:48:58,447 - INFO - C.SCR_PSM_25_expression: ['!', '(', 'false', ')']
+2024-05-06 16:48:58,447 - INFO - expression_Value: ! ( false )
+2024-05-06 16:48:58,447 - INFO - evaluate expression: not ( false )
+2024-05-06 16:48:58,447 - INFO - evaluate expression: not false
+2024-05-06 16:48:58,447 - INFO - expression_result: not false
+2024-05-06 16:48:58,447 - INFO - C.SCR_PSM_25_expression: ['!', '(', 'false', ')']
+2024-05-06 16:48:58,447 - INFO - expression_Value: ! ( false )
+2024-05-06 16:48:58,447 - INFO - evaluate expression: not ( false )
+2024-05-06 16:48:58,447 - INFO - evaluate expression: not false
+2024-05-06 16:48:58,447 - INFO - expression_result: not false
+2024-05-06 16:48:58,447 - INFO - C.SCR_PSM_25_expression: ['!', '(', 'false', ')']
+2024-05-06 16:48:58,447 - INFO - expression_Value: ! ( false )
+2024-05-06 16:48:58,447 - INFO - evaluate expression: not ( false )
+2024-05-06 16:48:58,447 - INFO - evaluate expression: not false
+2024-05-06 16:48:58,459 - INFO - expression_result: not false
+2024-05-06 16:48:58,460 - INFO - C.SCR_PSM_25_expression: ['!', '(', 'false', ')']
+2024-05-06 16:48:58,461 - INFO - expression_Value: ! ( false )
+2024-05-06 16:48:58,461 - INFO - evaluate expression: not ( false )
+2024-05-06 16:48:58,463 - INFO - evaluate expression: not false
+2024-05-06 16:48:58,464 - INFO - expression_result: not false
+2024-05-06 16:48:58,464 - INFO - C.SCR_PSM_25_expression: ['!', '(', 'false', ')']
+2024-05-06 16:48:58,464 - INFO - expression_Value: ! ( false )
+2024-05-06 16:48:58,464 - INFO - evaluate expression: not ( false )
+2024-05-06 16:48:58,464 - INFO - evaluate expression: not false
+2024-05-06 16:48:58,464 - INFO - expression_result: not false
+2024-05-06 16:48:58,464 - INFO - C.SCR_PSM_25_expression: ['!', '(', 'false', ')']
+2024-05-06 16:48:58,464 - INFO - expression_Value: ! ( false )
+2024-05-06 16:48:58,464 - INFO - evaluate expression: not ( false )
+2024-05-06 16:48:58,464 - INFO - evaluate expression: not false
+2024-05-06 16:48:58,464 - INFO - expression_result: not false
+2024-05-06 16:48:58,464 - INFO - C.SCR_PSM_25_expression: ['!', '(', 'false', ')']
+2024-05-06 16:48:58,464 - INFO - expression_Value: ! ( false )
+2024-05-06 16:48:58,464 - INFO - evaluate expression: not ( false )
+2024-05-06 16:48:58,475 - INFO - evaluate expression: not false
+2024-05-06 16:48:58,475 - INFO - expression_result: not false
+2024-05-06 16:48:58,476 - INFO - C.SCR_PSM_25_expression: ['!', '(', 'false', ')']
+2024-05-06 16:48:58,477 - INFO - expression_Value: ! ( false )
+2024-05-06 16:48:58,478 - INFO - evaluate expression: not ( false )
+2024-05-06 16:48:58,479 - INFO - evaluate expression: not false
+2024-05-06 16:48:58,479 - INFO - expression_result: not false
+2024-05-06 16:48:58,480 - INFO - C.SCR_PSM_25_expression: ['!', '(', 'false', ')']
+2024-05-06 16:48:58,480 - INFO - expression_Value: ! ( false )
+2024-05-06 16:48:58,482 - INFO - evaluate expression: not ( false )
+2024-05-06 16:48:58,482 - INFO - evaluate expression: not false
+2024-05-06 16:48:58,482 - INFO - expression_result: not false
+2024-05-06 16:48:58,482 - INFO - C.SCR_PSM_28_expression: ['!', '(', 'IG.SCR_PSM_35-I.SCR_PSM_90', '>=', '1', ')']
+2024-05-06 16:48:58,482 - INFO - expression_Value: ! ( 1 >= 1 )
+2024-05-06 16:48:58,482 - INFO - evaluate expression: not ( 1 >= 1 )
+2024-05-06 16:48:58,482 - INFO - evaluate expression: not 1
+2024-05-06 16:48:58,482 - INFO - expression_result: 0
+2024-05-06 16:48:58,482 - INFO - C.SCR_PSM_25_expression: ['!', '(', 'false', ')']
+2024-05-06 16:48:58,482 - INFO - expression_Value: ! ( false )
+2024-05-06 16:48:58,482 - INFO - evaluate expression: not ( false )
+2024-05-06 16:48:58,482 - INFO - evaluate expression: not false
+2024-05-06 16:48:58,482 - INFO - expression_result: not false
+2024-05-06 16:48:58,482 - INFO - C.SCR_PSM_25_expression: ['!', '(', 'false', ')']
+2024-05-06 16:48:58,492 - INFO - expression_Value: ! ( false )
+2024-05-06 16:48:58,493 - INFO - evaluate expression: not ( false )
+2024-05-06 16:48:58,493 - INFO - evaluate expression: not false
+2024-05-06 16:48:58,494 - INFO - expression_result: not false
+2024-05-06 16:48:58,495 - INFO - C.SCR_PSM_25_expression: ['!', '(', 'false', ')']
+2024-05-06 16:48:58,497 - INFO - expression_Value: ! ( false )
+2024-05-06 16:48:58,498 - INFO - evaluate expression: not ( false )
+2024-05-06 16:48:58,498 - INFO - evaluate expression: not false
+2024-05-06 16:48:58,499 - INFO - expression_result: not false

@@ -14,7 +14,7 @@ describe('Start Modal Page controls', () => {
     beforeAll(async () => {
         startModalPage = new StartModalPage(global.driver);
         await startModalPage.openPage(); // Öffnen der Seite vor allen Tests
-        await new Promise(resolve => setTimeout(resolve, 5000)); // Warten für 5 Sekunden
+        await new Promise(resolve => setTimeout(resolve, 3000)); // Warten für 5 Sekunden
         await driver.manage().window().maximize();
         await driver.executeScript("document.body.style.zoom = 'scale(0.7)'");
     });
@@ -46,7 +46,7 @@ describe('Navigation bar menu controls', () => {
    
     beforeAll(async () => {
         navBarMenu = new NavBarMenu(global.driver);
-        await new Promise(resolve => setTimeout(resolve, 3000)); // Warten für 5 Sekunden
+        await new Promise(resolve => setTimeout(resolve, 2000)); // Warten für 5 Sekunden
     });
 
     beforeEach(async () => {
@@ -65,3 +65,4 @@ describe('Navigation bar menu controls', () => {
 
 
 generateTests(global.driver);
+//interactWithMessageModal(global.driver);

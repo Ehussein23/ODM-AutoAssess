@@ -20,7 +20,7 @@ class NavBarMenu {
         await aboutButton.click();
 
         // Warten Sie, bis das About-Modal angezeigt wird
-        const aboutModal = await this.driver.wait(until.elementLocated(By.id(this.aboutModalId)), 2000);
+        const aboutModal = await this.driver.wait(until.elementLocated(By.id(this.aboutModalId)), 1000);
 
         // Finden Sie das Element mit der Versionsnummer im About-Modal
         const versionElement = await aboutModal.findElement(By.xpath(this.aboutModalVersionXPath));
@@ -52,7 +52,7 @@ class NavBarMenu {
                 await languageDropdown.click(); // Clicking twice to ensure the dropdown opens
         
                 // Wait until the dropdown with available languages is displayed
-                await driver.wait(until.elementLocated(By.css('#language-dropdown')), 2000);
+                await driver.wait(until.elementLocated(By.css('#language-dropdown')), 1000);
         
                 // Find the element for the German language option and click on it
                 const germanLanguageOption = await driver.findElement(By.css('#language-dropdown .navbar-item[i18n="de"]'));
@@ -60,7 +60,7 @@ class NavBarMenu {
             }
         
             // Check the current language again to ensure it has been changed to German
-            await driver.wait(until.elementTextIs(currentLanguageElement, 'Deutsch'), 2000);
+            await driver.wait(until.elementTextIs(currentLanguageElement, 'Deutsch'), 1000);
         } catch (error) {
             throw error;
         }        

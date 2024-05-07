@@ -11,4 +11,11 @@ module.exports = {
    testEnvironmentOptions: {
     url: "https://mdm.mi.uni-heidelberg.de/openedc/",
   },
+
+  reporters: [
+    "default",
+    ["jest-html-reporter", {
+      pageTitle: "Test Report"
+    }]
+  ],
 };

@@ -1,0 +1,1347 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ODM xmlns="http://www.cdisc.org/ns/odm/v1.3" FileType="Snapshot" FileOID="Screener Psychosomatisches Konsil" CreationDateTime="2024-03-26T22:01:49.158Z" ODMVersion="1.3.2" SourceSystem="OpenEDC">
+    <Study OID="S.SCR_PSM_1">
+        <GlobalVariables>
+            <StudyName>Screener Psychosomatisches Konsil</StudyName>
+            <StudyDescription>Erste Version / Screening Pilotierung</StudyDescription>
+            <ProtocolName>Psychosomatik_Screener</ProtocolName>
+        </GlobalVariables>
+        <BasicDefinitions>
+        </BasicDefinitions>
+        <MetaDataVersion OID="MDV.SCR_PSM_1" Name="MetaDataVersion">
+            <Protocol>
+                <StudyEventRef StudyEventOID="SE.SCR_PSM_2" Mandatory="No"/>
+            </Protocol>
+            <StudyEventDef OID="SE.SCR_PSM_2" Name="SE.SCR_PSM_2" Repeating="No" Type="Common">
+                <Description>
+                    <TranslatedText xml:lang="de">Screening Psychosomatik</TranslatedText>
+                </Description>
+                <FormRef FormOID="F.SCR_PSM_16" Mandatory="No"/>
+                <FormRef FormOID="F.SCR_PSM_17" Mandatory="No"/>
+                <FormRef FormOID="F.SCR_PSM_18" Mandatory="No"/>
+                <FormRef FormOID="F.SCR_PSM_19" Mandatory="No"/>
+                <FormRef FormOID="F.SCR_PSM_20" Mandatory="No"/>
+                <FormRef FormOID="F.SCR_PSM_21" Mandatory="No"/>
+                <FormRef FormOID="F.SCR_PSM_22" Mandatory="No"/>
+                <FormRef FormOID="F.SCR_PSM_23" Mandatory="No"/>
+                <FormRef FormOID="F.SCR_PSM_24" Mandatory="No" CollectionExceptionConditionOID="C.SCR_PSM_26"/>
+                <FormRef FormOID="F.SCR_PSM_25" Mandatory="No" CollectionExceptionConditionOID="C.SCR_PSM_26"/>
+                <FormRef FormOID="F.SCR_PSM_26" Mandatory="No"/>
+                <FormRef FormOID="F.SCR_PSM_27" Mandatory="No"/>
+                <FormRef FormOID="F.SCR_PSM_29" Mandatory="No"/>
+                <FormRef FormOID="F.SCR_PSM_30" Mandatory="No"/>
+                <Alias Context="openedc-settings" Name="{&quot;OpenEDC&quot;:{&quot;event-disabled&quot;:false},&quot;PDF Plugin&quot;:{}}"/>
+            </StudyEventDef>
+            <FormDef OID="F.SCR_PSM_16" Name="Soziodemographische Daten" Repeating="No">
+                <Description>
+                    <TranslatedText xml:lang="de">Soziodemographische Daten</TranslatedText>
+                </Description>
+                <ItemGroupRef ItemGroupOID="IG.SCR_PSM_16" Mandatory="No"/>
+                <Alias Context="openedc-settings" Name="{&quot;OpenEDC&quot;:{},&quot;PDF Plugin&quot;:{&quot;exclude-from-pdf-setting&quot;:true}}"/>
+            </FormDef>
+            <FormDef OID="F.SCR_PSM_17" Name="Screening Depression und Angst" Repeating="No">
+                <Description>
+                    <TranslatedText xml:lang="de">Screening Depression und Angst (PHQ-4)</TranslatedText>
+                </Description>
+                <ItemGroupRef ItemGroupOID="IG.SCR_PSM_17" Mandatory="No"/>
+                <Alias Context="openedc-settings" Name="{&quot;OpenEDC&quot;:{},&quot;PDF Plugin&quot;:{&quot;exclude-from-pdf-setting&quot;:true}}"/>
+            </FormDef>
+            <FormDef OID="F.SCR_PSM_18" Name="Screening Krankheitsbelastung" Repeating="No">
+                <Description>
+                    <TranslatedText xml:lang="de">Screening Krankheitsbelastung</TranslatedText>
+                </Description>
+                <ItemGroupRef ItemGroupOID="IG.SCR_PSM_18" Mandatory="No"/>
+                <Alias Context="openedc-settings" Name="{&quot;OpenEDC&quot;:{},&quot;PDF Plugin&quot;:{&quot;exclude-from-pdf-setting&quot;:true}}"/>
+            </FormDef>
+            <FormDef OID="F.SCR_PSM_21" Name="Screening Gewichtsverlust" Repeating="No">
+                <Description>
+                    <TranslatedText xml:lang="de">Screening Gewichtsverlust</TranslatedText>
+                </Description>
+                <ItemGroupRef ItemGroupOID="IG.SCR_PSM_21" Mandatory="No"/>
+                <Alias Context="openedc-settings" Name="{&quot;OpenEDC&quot;:{},&quot;PDF Plugin&quot;:{&quot;exclude-from-pdf-setting&quot;:true}}"/>
+            </FormDef>
+            <FormDef OID="F.SCR_PSM_22" Name="Screening Rauchen" Repeating="No">
+                <Description>
+                    <TranslatedText xml:lang="de">Screening Rauchen</TranslatedText>
+                </Description>
+                <ItemGroupRef ItemGroupOID="IG.SCR_PSM_22" Mandatory="No"/>
+                <Alias Context="openedc-settings" Name="{&quot;OpenEDC&quot;:{},&quot;PDF Plugin&quot;:{&quot;exclude-from-pdf-setting&quot;:true}}"/>
+            </FormDef>
+            <FormDef OID="F.SCR_PSM_23" Name="Screening Alkohol" Repeating="No">
+                <Description>
+                    <TranslatedText xml:lang="de">Screening Alkohol</TranslatedText>
+                </Description>
+                <ItemGroupRef ItemGroupOID="IG.SCR_PSM_23" Mandatory="No"/>
+                <Alias Context="openedc-settings" Name="{&quot;OpenEDC&quot;:{},&quot;PDF Plugin&quot;:{&quot;exclude-from-pdf-setting&quot;:true}}"/>
+            </FormDef>
+            <FormDef OID="F.SCR_PSM_24" Name="Screening Frailty" Repeating="No">
+                <Description>
+                    <TranslatedText xml:lang="de">Screening Frailty</TranslatedText>
+                </Description>
+                <ItemGroupRef ItemGroupOID="IG.SCR_PSM_24" Mandatory="No" CollectionExceptionConditionOID="C.SCR_PSM_26"/>
+                <Alias Context="openedc-settings" Name="{&quot;OpenEDC&quot;:{},&quot;PDF Plugin&quot;:{&quot;exclude-from-pdf-setting&quot;:true}}"/>
+            </FormDef>
+            <FormDef OID="F.SCR_PSM_25" Name="Screening Kognition" Repeating="No">
+                <Description>
+                    <TranslatedText xml:lang="de">Screening Kognition</TranslatedText>
+                </Description>
+                <ItemGroupRef ItemGroupOID="IG.SCR_PSM_25" Mandatory="No"/>
+                <Alias Context="openedc-settings" Name="{&quot;OpenEDC&quot;:{},&quot;PDF Plugin&quot;:{&quot;exclude-from-pdf-setting&quot;:true}}"/>
+            </FormDef>
+            <FormDef OID="F.SCR_PSM_26" Name="Screening Polypharmazie" Repeating="No">
+                <Description>
+                    <TranslatedText xml:lang="de">Screening Polypharmazie</TranslatedText>
+                </Description>
+                <ItemGroupRef ItemGroupOID="IG.SCR_PSM_26" Mandatory="No"/>
+                <Alias Context="openedc-settings" Name="{&quot;OpenEDC&quot;:{},&quot;PDF Plugin&quot;:{&quot;exclude-from-pdf-setting&quot;:true}}"/>
+            </FormDef>
+            <FormDef OID="F.SCR_PSM_30" Name="Screening Sozialdienst" Repeating="No">
+                <Description>
+                    <TranslatedText xml:lang="de">Screening Sozialdienst</TranslatedText>
+                </Description>
+                <ItemGroupRef ItemGroupOID="IG.SCR_PSM_36" Mandatory="No" CollectionExceptionConditionOID="C.SCR_PSM_25"/>
+                <ItemGroupRef ItemGroupOID="IG.SCR_PSM_27" Mandatory="No"/>
+                <ItemGroupRef ItemGroupOID="IG.SCR_PSM_30" Mandatory="No"/>
+                <ItemGroupRef ItemGroupOID="IG.SCR_PSM_28" Mandatory="No"/>
+                <Alias Context="openedc-settings" Name="{&quot;OpenEDC&quot;:{},&quot;PDF Plugin&quot;:{&quot;exclude-from-pdf-setting&quot;:false}}"/>
+            </FormDef>
+            <FormDef OID="F.SCR_PSM_19" Name="Screening Schmerzen" Repeating="No">
+                <Description>
+                    <TranslatedText xml:lang="de">Screening Schmerzen</TranslatedText>
+                </Description>
+                <ItemGroupRef ItemGroupOID="IG.SCR_PSM_19" Mandatory="No"/>
+                <Alias Context="openedc-settings" Name="{&quot;OpenEDC&quot;:{},&quot;PDF Plugin&quot;:{&quot;exclude-from-pdf-setting&quot;:true}}"/>
+            </FormDef>
+            <FormDef OID="F.SCR_PSM_20" Name="Screening Müdigkeit" Repeating="No">
+                <Description>
+                    <TranslatedText xml:lang="de">Screening Müdigkeit</TranslatedText>
+                </Description>
+                <ItemGroupRef ItemGroupOID="IG.SCR_PSM_20" Mandatory="No"/>
+                <Alias Context="openedc-settings" Name="{&quot;OpenEDC&quot;:{},&quot;PDF Plugin&quot;:{&quot;exclude-from-pdf-setting&quot;:true}}"/>
+            </FormDef>
+            <FormDef OID="F.SCR_PSM_29" Name="Screening Psychosomatisches Konsil" Repeating="No">
+                <Description>
+                    <TranslatedText xml:lang="de">Screening Psychosomatisches Konsil</TranslatedText>
+                </Description>
+                <ItemGroupRef ItemGroupOID="IG.SCR_PSM_35" Mandatory="No" CollectionExceptionConditionOID="C.SCR_PSM_25"/>
+                <ItemGroupRef ItemGroupOID="IG.SCR_PSM_31" Mandatory="No"/>
+                <ItemGroupRef ItemGroupOID="IG.SCR_PSM_29" Mandatory="No"/>
+                <ItemGroupRef ItemGroupOID="IG.SCR_PSM_32" Mandatory="No" CollectionExceptionConditionOID="C.SCR_PSM_28"/>
+                <ItemGroupRef ItemGroupOID="IG.SCR_PSM_33" Mandatory="No"/>
+                <Alias Context="openedc-settings" Name="{&quot;OpenEDC&quot;:{},&quot;PDF Plugin&quot;:{&quot;exclude-from-pdf-setting&quot;:false}}"/>
+            </FormDef>
+            <FormDef OID="F.SCR_PSM_27" Name="Sozialdienstliche Fragestellungen" Repeating="No">
+                <Description>
+                    <TranslatedText xml:lang="de">Sozialdienstliche Fragestellungen</TranslatedText>
+                </Description>
+                <ItemGroupRef ItemGroupOID="IG.SCR_PSM_34" Mandatory="No"/>
+                <Alias Context="openedc-settings" Name="{&quot;OpenEDC&quot;:{},&quot;PDF Plugin&quot;:{&quot;exclude-from-pdf-setting&quot;:true}}"/>
+            </FormDef>
+            <ItemGroupDef OID="IG.SCR_PSM_16" Name="Soziodemographische Daten" Repeating="No">
+                <Description>
+                    <TranslatedText xml:lang="de">Soziodemographische Daten</TranslatedText>
+                </Description>
+                <ItemRef ItemOID="I.SCR_PSM_50" Mandatory="No"/>
+                <ItemRef ItemOID="I.SCR_PSM_51" Mandatory="No"/>
+                <ItemRef ItemOID="I.SCR_PSM_52" Mandatory="No"/>
+                <ItemRef ItemOID="I.SCR_PSM_53" Mandatory="No"/>
+                <ItemRef ItemOID="I.SCR_PSM_54" Mandatory="No"/>
+                <ItemRef ItemOID="I.SCR_PSM_55" Mandatory="No"/>
+                <ItemRef ItemOID="I.SCR_PSM_56" Mandatory="No"/>
+                <ItemRef ItemOID="I.SCR_PSM_57" Mandatory="No"/>
+            </ItemGroupDef>
+            <ItemGroupDef OID="IG.SCR_PSM_17" Name="Wie oft fühlten Sie sich im Verlauf der letzten zwei Wochen durch die folgenden Beschwerden beeinträchtigt" Repeating="No">
+                <Description>
+                    <TranslatedText xml:lang="de">Wie oft fühlten Sie sich im Verlauf der letzten 2 Wochen durch die folgenden Beschwerden beeinträchtigt?</TranslatedText>
+                </Description>
+                <ItemRef ItemOID="I.SCR_PSM_58" Mandatory="Yes"/>
+                <ItemRef ItemOID="I.SCR_PSM_59" Mandatory="Yes"/>
+                <ItemRef ItemOID="I.SCR_PSM_60" Mandatory="Yes"/>
+                <ItemRef ItemOID="I.SCR_PSM_61" Mandatory="Yes"/>
+            </ItemGroupDef>
+            <ItemGroupDef OID="IG.SCR_PSM_18" Name="Angabe auf der Numerischen Rating Skala" Repeating="No">
+                <Description>
+                    <TranslatedText xml:lang="de">Angabe auf der Numerischen Rating Skala</TranslatedText>
+                </Description>
+                <ItemRef ItemOID="I.SCR_PSM_62" Mandatory="Yes"/>
+            </ItemGroupDef>
+            <ItemGroupDef OID="IG.SCR_PSM_21" Name="Ungewollte Gewichtsabnahme" Repeating="No">
+                <Description>
+                    <TranslatedText xml:lang="de">Ungewollte Gewichtsabnahme</TranslatedText>
+                </Description>
+                <ItemRef ItemOID="I.SCR_PSM_65" Mandatory="Yes"/>
+            </ItemGroupDef>
+            <ItemGroupDef OID="IG.SCR_PSM_22" Name="Screening Rauchen" Repeating="No">
+                <Description>
+                    <TranslatedText xml:lang="de">Screening Rauchen</TranslatedText>
+                </Description>
+                <ItemRef ItemOID="I.SCR_PSM_66" Mandatory="Yes"/>
+                <ItemRef ItemOID="I.SCR_PSM_67" Mandatory="No" CollectionExceptionConditionOID="CD.SCR_PSM_1"/>
+            </ItemGroupDef>
+            <ItemGroupDef OID="IG.SCR_PSM_23" Name="AUDIT C" Repeating="No">
+                <Description>
+                    <TranslatedText xml:lang="de">AUDIT C</TranslatedText>
+                </Description>
+                <ItemRef ItemOID="I.SCR_PSM_68" Mandatory="Yes"/>
+                <ItemRef ItemOID="I.SCR_PSM_69" Mandatory="No" CollectionExceptionConditionOID="CD.SCR_PSM_2"/>
+                <ItemRef ItemOID="I.SCR_PSM_70" Mandatory="No" CollectionExceptionConditionOID="CD.SCR_PSM_3"/>
+            </ItemGroupDef>
+            <ItemGroupDef OID="IG.SCR_PSM_24" Name="Clinical Frailty Scale bei Patientinnen über 70 Jahre" Repeating="No">
+                <Description>
+                    <TranslatedText xml:lang="de">Clinical Frailty Scale bei Patientinnen über 70 Jahre</TranslatedText>
+                </Description>
+                <ItemRef ItemOID="I.SCR_PSM_71" Mandatory="No"/>
+            </ItemGroupDef>
+            <ItemGroupDef OID="IG.SCR_PSM_25" Name="Six Item Screener" Repeating="No">
+                <Description>
+                    <TranslatedText xml:lang="de">Six Item Screener</TranslatedText>
+                </Description>
+                <ItemRef ItemOID="I.SCR_PSM_72" Mandatory="No"/>
+                <ItemRef ItemOID="I.SCR_PSM_73" Mandatory="No"/>
+                <ItemRef ItemOID="I.SCR_PSM_74" Mandatory="No"/>
+                <ItemRef ItemOID="I.SCR_PSM_75" Mandatory="No"/>
+                <ItemRef ItemOID="I.SCR_PSM_76" Mandatory="No" CollectionExceptionConditionOID="C.1"/>
+                <ItemRef ItemOID="I.SCR_PSM_77" Mandatory="No" CollectionExceptionConditionOID="C.1"/>
+                <ItemRef ItemOID="I.SCR_PSM_78" Mandatory="No" CollectionExceptionConditionOID="C.1"/>
+            </ItemGroupDef>
+            <ItemGroupDef OID="IG.SCR_PSM_26" Name="Anzahl der Medikamente" Repeating="No">
+                <Description>
+                    <TranslatedText xml:lang="de">Anzahl der Medikamente</TranslatedText>
+                </Description>
+                <ItemRef ItemOID="I.SCR_PSM_79" Mandatory="Yes"/>
+            </ItemGroupDef>
+            <ItemGroupDef OID="IG.SCR_PSM_30" Name="Wegen nachfolgender Aspekte ist eine Kontaktaufnahme mit dem Sozialdienst sinnvoll" Repeating="No">
+                <Description>
+                    <TranslatedText xml:lang="de">Wegen nachfolgender Aspekte ist eine Kontaktaufnahme mit dem Sozialdienst sinnvoll:</TranslatedText>
+                </Description>
+                <ItemRef ItemOID="I.SCR_PSM_94" Mandatory="No" MethodOID="M.SCR_PSM_38"/>
+                <ItemRef ItemOID="I.SCR_PSM_98" Mandatory="No" MethodOID="M.SCR_PSM_29"/>
+                <ItemRef ItemOID="I.SCR_PSM_105" Mandatory="No" MethodOID="M.SCR_PSM_30"/>
+                <ItemRef ItemOID="I.SCR_PSM_106" Mandatory="No" MethodOID="M.SCR_PSM_31"/>
+                <ItemRef ItemOID="I.SCR_PSM_107" Mandatory="No" MethodOID="M.SCR_PSM_32"/>
+                <ItemRef ItemOID="I.SCR_PSM_108" Mandatory="No" MethodOID="M.SCR_PSM_33"/>
+                <ItemRef ItemOID="I.SCR_PSM_109" Mandatory="No" MethodOID="M.SCR_PSM_34"/>
+                <ItemRef ItemOID="I.SCR_PSM_110" Mandatory="No" MethodOID="M.SCR_PSM_35"/>
+                <ItemRef ItemOID="I.SCR_PSM_111" Mandatory="No" MethodOID="M.SCR_PSM_36"/>
+            </ItemGroupDef>
+            <ItemGroupDef OID="IG.SCR_PSM_19" Name="Angabe auf der Numerischen Rating Skala" Repeating="No">
+                <Description>
+                    <TranslatedText xml:lang="de">Angabe auf der Numerischen Rating Skala</TranslatedText>
+                </Description>
+                <ItemRef ItemOID="I.SCR_PSM_63" Mandatory="Yes"/>
+            </ItemGroupDef>
+            <ItemGroupDef OID="IG.SCR_PSM_20" Name="Angabe auf der Numerischen Rating Skala" Repeating="No">
+                <Description>
+                    <TranslatedText xml:lang="de">Angabe auf der Numerischen Rating Skala</TranslatedText>
+                </Description>
+                <ItemRef ItemOID="I.SCR_PSM_64" Mandatory="Yes"/>
+            </ItemGroupDef>
+            <ItemGroupDef OID="IG.SCR_PSM_29" Name="Wegen nachfolgender Aspekte ist die Anmeldung eines psychosomatischen Konsils sinnvoll" Repeating="No">
+                <Description>
+                    <TranslatedText xml:lang="de">Wegen nachfolgender Aspekte ist die Anmeldung eines psychosomatischen Konsils sinnvoll:</TranslatedText>
+                </Description>
+                <ItemRef ItemOID="I.SCR_PSM_85" Mandatory="No" MethodOID="M.SCR_PSM_16"/>
+                <ItemRef ItemOID="I.SCR_PSM_86" Mandatory="No" MethodOID="M.SCR_PSM_17"/>
+                <ItemRef ItemOID="I.SCR_PSM_87" Mandatory="No" MethodOID="M.SCR_PSM_18"/>
+                <ItemRef ItemOID="I.SCR_PSM_88" Mandatory="No" MethodOID="M.SCR_PSM_19"/>
+                <ItemRef ItemOID="I.SCR_PSM_89" Mandatory="No" MethodOID="M.SCR_PSM_20"/>
+                <ItemRef ItemOID="I.SCR_PSM_91" Mandatory="No" MethodOID="M.SCR_PSM_22" CollectionExceptionConditionOID="C.SCR_PSM_26"/>
+                <ItemRef ItemOID="I.SCR_PSM_92" Mandatory="No" CollectionExceptionConditionOID="C.SCR_PSM_26" MethodOID="M.SCR_PSM_23"/>
+            </ItemGroupDef>
+            <ItemGroupDef OID="IG.SCR_PSM_31" Name="Auswertung des Psychosomatischen Screenings" Repeating="No">
+                <Description>
+                    <TranslatedText xml:lang="de">Auswertung des Psychosomatischen Screenings:</TranslatedText>
+                </Description>
+                <ItemRef ItemOID="I.SCR_PSM_99" Mandatory="No" MethodOID="M.SCR_PSM_25"/>
+            </ItemGroupDef>
+            <ItemGroupDef OID="IG.SCR_PSM_32" Name="Zustimmung PatientIn" Repeating="No">
+                <Description>
+                    <TranslatedText xml:lang="de">Zustimmung PatientIn</TranslatedText>
+                </Description>
+                <ItemRef ItemOID="I.SCR_PSM_100" Mandatory="No" CollectionExceptionConditionOID="C.SCR_PSM_16"/>
+            </ItemGroupDef>
+            <ItemGroupDef OID="IG.SCR_PSM_33" Name="Anmeldung Psychosomatisches Konsil" Repeating="No">
+                <Description>
+                    <TranslatedText xml:lang="de">Anmeldung Psychosomatisches Konsil</TranslatedText>
+                </Description>
+                <ItemRef ItemOID="I.SCR_PSM_101" Mandatory="No" MethodOID="M.SCR_PSM_28"/>
+            </ItemGroupDef>
+            <ItemGroupDef OID="IG.SCR_PSM_34" Name="Bedarf einer sozialdienstlichen Vorstellung" Repeating="No">
+                <Description>
+                    <TranslatedText xml:lang="de">Aufgelistet finden Sie mögliche Gründe für eine sozialdienstliche Vorstellung:</TranslatedText>
+                </Description>
+                <ItemRef ItemOID="I.SCR_PSM_80" Mandatory="Yes"/>
+                <ItemRef ItemOID="I.SCR_PSM_81" Mandatory="Yes"/>
+                <ItemRef ItemOID="I.SCR_PSM_82" Mandatory="Yes"/>
+                <ItemRef ItemOID="I.SCR_PSM_83" Mandatory="Yes"/>
+                <ItemRef ItemOID="I.SCR_PSM_84" Mandatory="Yes"/>
+                <ItemRef ItemOID="I.SCR_PSM_102" Mandatory="Yes"/>
+                <ItemRef ItemOID="I.SCR_PSM_93" Mandatory="No" CollectionExceptionConditionOID="C.SCR_PSM_29"/>
+                <ItemRef ItemOID="I.SCR_PSM_103" Mandatory="Yes"/>
+            </ItemGroupDef>
+            <ItemGroupDef OID="IG.SCR_PSM_27" Name="Auswertung des Screenings zum Sozialdienstlichen Bedarf" Repeating="No">
+                <Description>
+                    <TranslatedText xml:lang="de">Auswertung des Screenings zum Sozialdienstlichen Bedarf:</TranslatedText>
+                </Description>
+                <ItemRef ItemOID="I.SCR_PSM_104" Mandatory="No" MethodOID="M.SCR_PSM_48"/>
+            </ItemGroupDef>
+            <ItemGroupDef OID="IG.SCR_PSM_28" Name="Kontaktaufnahme mit dem Sozialdienst" Repeating="No">
+                <Description>
+                    <TranslatedText xml:lang="de">Kontaktaufnahme mit dem Sozialdienst:</TranslatedText>
+                </Description>
+                <ItemRef ItemOID="I.SCR_PSM_118" Mandatory="No" MethodOID="M.SCR_PSM_49"/>
+            </ItemGroupDef>
+            <ItemGroupDef OID="IG.SCR_PSM_35" Name="invis" Repeating="No">
+                <Description>
+                    <TranslatedText xml:lang="de">invis</TranslatedText>
+                </Description>
+                <ItemRef ItemOID="I.SCR_PSM_95" Mandatory="No" MethodOID="M.SCR_PSM_40"/>
+                <ItemRef ItemOID="I.SCR_PSM_96" Mandatory="No" MethodOID="M.SCR_PSM_41"/>
+                <ItemRef ItemOID="I.SCR_PSM_97" Mandatory="No" MethodOID="M.SCR_PSM_42"/>
+                <ItemRef ItemOID="I.SCR_PSM_112" Mandatory="No" MethodOID="M.SCR_PSM_43"/>
+                <ItemRef ItemOID="I.SCR_PSM_113" Mandatory="No" MethodOID="M.SCR_PSM_47"/>
+                <ItemRef ItemOID="I.SCR_PSM_114" Mandatory="No" MethodOID="M.SCR_PSM_44" CollectionExceptionConditionOID="C.SCR_PSM_26"/>
+                <ItemRef ItemOID="I.SCR_PSM_115" Mandatory="No" MethodOID="M.SCR_PSM_45" CollectionExceptionConditionOID="C.SCR_PSM_26"/>
+                <ItemRef ItemOID="I.SCR_PSM_90" Mandatory="No" MethodOID="M.SCR_PSM_39"/>
+                <ItemRef ItemOID="I.SCR_PSM_1" Mandatory="No" MethodOID="M.SCR_PSM_51"/>
+                <Alias Context="openedc-settings" Name="{&quot;OpenEDC&quot;:{},&quot;PDF Plugin&quot;:{&quot;exclude-from-pdf-setting&quot;:true}}"/>
+            </ItemGroupDef>
+            <ItemGroupDef OID="IG.SCR_PSM_36" Name="invis" Repeating="No">
+                <Description>
+                    <TranslatedText xml:lang="de">invis</TranslatedText>
+                </Description>
+                <ItemRef ItemOID="I.SCR_PSM_119" Mandatory="No" MethodOID="M.SCR_PSM_50"/>
+                <ItemRef ItemOID="I.SCR_PSM_117" Mandatory="No" MethodOID="M.SCR_PSM_37"/>
+                <ItemRef ItemOID="I.SCR_PSM_2" Mandatory="No" MethodOID="M.SCR_PSM_52"/>
+                <Alias Context="openedc-settings" Name="{&quot;OpenEDC&quot;:{},&quot;PDF Plugin&quot;:{&quot;exclude-from-pdf-setting&quot;:true}}"/>
+            </ItemGroupDef>
+            <ItemDef OID="I.SCR_PSM_50" Name="Haushalt" DataType="text">
+                <Question>
+                    <TranslatedText xml:lang="de">Haushalt</TranslatedText>
+                </Question>
+                <CodeListRef CodeListOID="CL.SCR_PSM_25"/>
+            </ItemDef>
+            <ItemDef OID="I.SCR_PSM_51" Name="Partner" DataType="boolean">
+                <Question>
+                    <TranslatedText xml:lang="de">Partner</TranslatedText>
+                </Question>
+            </ItemDef>
+            <ItemDef OID="I.SCR_PSM_52" Name="Kinder" DataType="boolean">
+                <Question>
+                    <TranslatedText xml:lang="de">Kinder</TranslatedText>
+                </Question>
+            </ItemDef>
+            <ItemDef OID="I.SCR_PSM_53" Name="Berufstätigkeit" DataType="boolean">
+                <Question>
+                    <TranslatedText xml:lang="de">Berufstätigkeit</TranslatedText>
+                </Question>
+            </ItemDef>
+            <ItemDef OID="I.SCR_PSM_54" Name="Psychopharmaka oder Schlafmittel" DataType="integer">
+                <Question>
+                    <TranslatedText xml:lang="de">Psychopharmaka oder Schlafmittel</TranslatedText>
+                </Question>
+                <CodeListRef CodeListOID="CL.SCR_PSM_26"/>
+            </ItemDef>
+            <ItemDef OID="I.SCR_PSM_55" Name="Schlafstörung" DataType="integer">
+                <Question>
+                    <TranslatedText xml:lang="de">Schlafstörung</TranslatedText>
+                </Question>
+                <CodeListRef CodeListOID="CL.SCR_PSM_27"/>
+            </ItemDef>
+            <ItemDef OID="I.SCR_PSM_58" Name="Wenig Interesse oder Freude" DataType="integer">
+                <Question>
+                    <TranslatedText xml:lang="de">Wenig Interesse oder Freude an Ihren Tätigkeiten </TranslatedText>
+                </Question>
+                <CodeListRef CodeListOID="CL.SCR_PSM_29"/>
+            </ItemDef>
+            <ItemDef OID="I.SCR_PSM_59" Name="Niedergeschlagenheit Schwermut oder Hoffnungslosigkeit " DataType="integer">
+                <Question>
+                    <TranslatedText xml:lang="de">Niedergeschlagenheit, Schwermut oder Hoffnungslosigkeit </TranslatedText>
+                </Question>
+                <CodeListRef CodeListOID="CL.SCR_PSM_29"/>
+            </ItemDef>
+            <ItemDef OID="I.SCR_PSM_60" Name="Nervosität Ängstlichkeit oder Anspannung " DataType="text">
+                <Question>
+                    <TranslatedText xml:lang="de">Nervosität, Ängstlichkeit oder Anspannung </TranslatedText>
+                </Question>
+                <CodeListRef CodeListOID="CL.SCR_PSM_29"/>
+            </ItemDef>
+            <ItemDef OID="I.SCR_PSM_61" Name="Sorgen nicht kontrollierbar" DataType="text">
+                <Question>
+                    <TranslatedText xml:lang="de">Nicht in der Lage sein, Sorgen zu stoppen oder zu kontrollieren </TranslatedText>
+                </Question>
+                <CodeListRef CodeListOID="CL.SCR_PSM_29"/>
+            </ItemDef>
+            <ItemDef OID="I.SCR_PSM_62" Name="Krankheitsbelastung" DataType="integer">
+                <Question>
+                    <TranslatedText xml:lang="de">Bitte wählen Sie auf einer Skala von 0 bis 10 aus, wie stark Sie sich in der letzten Woche einschließlich heute belastet gefühlt haben (0 = gar nicht belastet, 10 = extrem belastet).</TranslatedText>
+                </Question>
+                <RangeCheck Comparator="GE" SoftHard="Hard">
+                    <CheckValue>0</CheckValue>
+                </RangeCheck>
+                <RangeCheck Comparator="LE" SoftHard="Hard">
+                    <CheckValue>10</CheckValue>
+                </RangeCheck>
+            </ItemDef>
+            <ItemDef OID="I.SCR_PSM_65" Name="Gewichtsverlust" DataType="integer">
+                <Question>
+                    <TranslatedText xml:lang="de">Innerhalb des letzten Jahres haben Sie ungewollt mehr als 4,5 kg abgenommen (z. B. nicht durch eine Diät oder Training).</TranslatedText>
+                </Question>
+                <CodeListRef CodeListOID="CL.SCR_PSM_33"/>
+            </ItemDef>
+            <ItemDef OID="I.SCR_PSM_66" Name="Raucherstatus" DataType="float">
+                <Question>
+                    <TranslatedText xml:lang="de">Rauchen Sie (einschließlich E-Zigaretten)?</TranslatedText>
+                </Question>
+                <CodeListRef CodeListOID="CL.SCR_PSM_34"/>
+            </ItemDef>
+            <ItemDef OID="I.SCR_PSM_67" Name="Packyears" DataType="integer">
+                <Question>
+                    <TranslatedText xml:lang="de">Falls Sie Rauchen, bitte Packyears angeben</TranslatedText>
+                </Question>
+                <RangeCheck Comparator="GE" SoftHard="Hard">
+                    <CheckValue>0</CheckValue>
+                </RangeCheck>
+                <RangeCheck Comparator="LE" SoftHard="Hard">
+                    <CheckValue>100</CheckValue>
+                </RangeCheck>
+            </ItemDef>
+            <ItemDef OID="I.SCR_PSM_68" Name="Häufigkeit Alkoholkonsum" DataType="text">
+                <Question>
+                    <TranslatedText xml:lang="de">Wie oft trinken Sie Alkohol?</TranslatedText>
+                </Question>
+                <CodeListRef CodeListOID="CL.SCR_PSM_35"/>
+            </ItemDef>
+            <ItemDef OID="I.SCR_PSM_69" Name="Menge Alkoholkonsum" DataType="text">
+                <Question>
+                    <TranslatedText xml:lang="de">Wenn Sie Alkohol trinken, wie viele Gläser trinken Sie dann an einem Tag? (ein Glas entspricht 0,33L Bier, 0,25L Wein oder 0,02L Schnaps)</TranslatedText>
+                </Question>
+                <CodeListRef CodeListOID="CL.SCR_PSM_36"/>
+            </ItemDef>
+            <ItemDef OID="I.SCR_PSM_70" Name="Mehr als sechs alkoholische Getränke" DataType="text">
+                <Question>
+                    <TranslatedText xml:lang="de">Wie oft trinken Sie an einem Tag sechs oder mehr alkoholische Getränke?</TranslatedText>
+                </Question>
+                <CodeListRef CodeListOID="CL.SCR_PSM_37"/>
+            </ItemDef>
+            <ItemDef OID="I.SCR_PSM_71" Name="Fähigkeiten vor zwei Wochen" DataType="integer">
+                <Question>
+                    <TranslatedText xml:lang="de">Bitte auswählen welche Fähigkeiten die betreffende Person vor ZWEI Wochen hatte:</TranslatedText>
+                </Question>
+                <CodeListRef CodeListOID="CL.SCR_PSM_38"/>
+            </ItemDef>
+            <ItemDef OID="I.SCR_PSM_72" Name="Direkte Wortwiederholung möglich" DataType="text">
+                <Question>
+                    <TranslatedText xml:lang="de">"Ich nenne Ihnen 3 Dinge. Bitte warten Sie, bis ich alle 3 Wörter gesagt habe, und wiederholen Sie sie dann. Merken Sie sich die Wörter, denn ich frage Sie demnächst noch einmal danach. Bitte wiederholen Sie: (1. Wort) - (2. Wort) - (3. Wort) z. B. Auto - Blume - Ball"
+Information für den Untersucher: Es gibt maximal 3 Lernversuche. Gelingt es nicht, die 3 Wörter richtig zu wiederholen, so werden Sie später nicht mehr abgefragt. Wurden die Wörter richtig wiederholt?</TranslatedText>
+                </Question>
+                <CodeListRef CodeListOID="CL.SCR_PSM_30"/>
+            </ItemDef>
+            <ItemDef OID="I.SCR_PSM_79" Name="Wie viele Medikamente werden regelmäßig eingenommen" DataType="integer">
+                <Question>
+                    <TranslatedText xml:lang="de">Wie viele Medikamente werden regelmäßig eingenommen?</TranslatedText>
+                </Question>
+                <RangeCheck Comparator="GE" SoftHard="Hard">
+                    <CheckValue>0</CheckValue>
+                </RangeCheck>
+                <RangeCheck Comparator="LE" SoftHard="Hard">
+                    <CheckValue>30</CheckValue>
+                </RangeCheck>
+            </ItemDef>
+            <ItemDef OID="I.SCR_PSM_73" Name="Jahr korrekt" DataType="text">
+                <Question>
+                    <TranslatedText xml:lang="de">Jetzt stelle ich Ihnen 3 Fragen:
+Welches Jahr haben wir?
+</TranslatedText>
+                </Question>
+                <CodeListRef CodeListOID="CL.SCR_PSM_39"/>
+            </ItemDef>
+            <ItemDef OID="I.SCR_PSM_74" Name="Monat korrekt" DataType="text">
+                <Question>
+                    <TranslatedText xml:lang="de">Welchen Monat haben wir?</TranslatedText>
+                </Question>
+                <CodeListRef CodeListOID="CL.SCR_PSM_40"/>
+            </ItemDef>
+            <ItemDef OID="I.SCR_PSM_75" Name="Wochentag korrekt" DataType="text">
+                <Question>
+                    <TranslatedText xml:lang="de">Welchen Wochentag haben wir?</TranslatedText>
+                </Question>
+                <CodeListRef CodeListOID="CL.SCR_PSM_41"/>
+            </ItemDef>
+            <ItemDef OID="I.SCR_PSM_76" Name="Erstes Wort korrekt" DataType="text">
+                <Question>
+                    <TranslatedText xml:lang="de">Wie hießen die 3 Dinge, die Sie sich merken sollten?
+(1. Wort)</TranslatedText>
+                </Question>
+                <CodeListRef CodeListOID="CL.SCR_PSM_42"/>
+            </ItemDef>
+            <ItemDef OID="I.SCR_PSM_77" Name="Zweites Wort korrekt" DataType="text">
+                <Question>
+                    <TranslatedText xml:lang="de">(2. Wort)</TranslatedText>
+                </Question>
+                <CodeListRef CodeListOID="CL.SCR_PSM_43"/>
+            </ItemDef>
+            <ItemDef OID="I.SCR_PSM_78" Name="Drittes Wort korrekt" DataType="text">
+                <Question>
+                    <TranslatedText xml:lang="de">(3. Wort)</TranslatedText>
+                </Question>
+                <CodeListRef CodeListOID="CL.SCR_PSM_44"/>
+            </ItemDef>
+            <ItemDef OID="I.SCR_PSM_57" Name="Alter" DataType="integer">
+                <Question>
+                    <TranslatedText xml:lang="de">Alter</TranslatedText>
+                </Question>
+                <RangeCheck Comparator="GE" SoftHard="Hard">
+                    <CheckValue>18</CheckValue>
+                </RangeCheck>
+                <RangeCheck Comparator="LE" SoftHard="Hard">
+                    <CheckValue>120</CheckValue>
+                </RangeCheck>
+            </ItemDef>
+            <ItemDef OID="I.SCR_PSM_56" Name="Geschlecht" DataType="integer">
+                <Question>
+                    <TranslatedText xml:lang="de">Geschlecht</TranslatedText>
+                </Question>
+                <CodeListRef CodeListOID="CL.SCR_PSM_28"/>
+            </ItemDef>
+            <ItemDef OID="I.SCR_PSM_98" Name="Kein fester Wohnsitz" DataType="text">
+                <Question>
+                    <TranslatedText xml:lang="de">Kein fester Wohnsitz</TranslatedText>
+                </Question>
+                <Alias Context="openedc-settings" Name="{&quot;OpenEDC&quot;:{}}"/>
+            </ItemDef>
+            <ItemDef OID="I.SCR_PSM_63" Name="Subjektives Schmerzempfinden" DataType="integer">
+                <Question>
+                    <TranslatedText xml:lang="de">Bitte geben Sie Ihre durchschnittliche Schmerzstärke während der letzten 4 Wochen an (0 = kein Schmerz, 10 = stärkster vorstellbarer Schmerz).</TranslatedText>
+                </Question>
+                <RangeCheck Comparator="GE" SoftHard="Hard">
+                    <CheckValue>0</CheckValue>
+                </RangeCheck>
+                <RangeCheck Comparator="LE" SoftHard="Hard">
+                    <CheckValue>10</CheckValue>
+                </RangeCheck>
+            </ItemDef>
+            <ItemDef OID="I.SCR_PSM_64" Name="Subjektives Müdigkeitsempfinden" DataType="integer">
+                <Question>
+                    <TranslatedText xml:lang="de">Wie stark haben Sie sich in den letzten 4 Wochen durch Müdigkeit oder Erschöpfung beeinträchtigt gefühlt (0=gar nicht müde bzw. erschöpft; 10= stärkste Müdigkeit bzw. Erschöpfung)?</TranslatedText>
+                </Question>
+                <RangeCheck Comparator="GE" SoftHard="Hard">
+                    <CheckValue>0</CheckValue>
+                </RangeCheck>
+                <RangeCheck Comparator="LE" SoftHard="Hard">
+                    <CheckValue>10</CheckValue>
+                </RangeCheck>
+            </ItemDef>
+            <ItemDef OID="I.SCR_PSM_86" Name="Hinweis auf Depression" DataType="text">
+                <Question>
+                    <TranslatedText xml:lang="de">Hinweis auf Depression</TranslatedText>
+                </Question>
+            </ItemDef>
+            <ItemDef OID="I.SCR_PSM_85" Name="Täglicher Gebrauch von Psychopharmaka und Schlafstörung" DataType="text">
+                <Question>
+                    <TranslatedText xml:lang="de">Täglicher Gebrauch von Psychopharmaka und Schlafstörung</TranslatedText>
+                </Question>
+            </ItemDef>
+            <ItemDef OID="I.SCR_PSM_87" Name="Hinweis auf Angststörung" DataType="text">
+                <Question>
+                    <TranslatedText xml:lang="de">Hinweis auf Angststörung</TranslatedText>
+                </Question>
+            </ItemDef>
+            <ItemDef OID="I.SCR_PSM_88" Name="Hinweis auf erhöhte subjektive Belastung" DataType="text">
+                <Question>
+                    <TranslatedText xml:lang="de">Hinweis auf erhöhte subjektive Belastung</TranslatedText>
+                </Question>
+            </ItemDef>
+            <ItemDef OID="I.SCR_PSM_89" Name="Alkoholscreening auffällig" DataType="text">
+                <Question>
+                    <TranslatedText xml:lang="de">Risiko für eine alkoholbezogene Störung</TranslatedText>
+                </Question>
+            </ItemDef>
+            <ItemDef OID="I.SCR_PSM_91" Name="Frailty auffällig" DataType="text">
+                <Question>
+                    <TranslatedText xml:lang="de">Hinweis auf Frailty (Gebrechlichkeit)</TranslatedText>
+                </Question>
+            </ItemDef>
+            <ItemDef OID="I.SCR_PSM_92" Name="Kognitives Screening auffällig" DataType="text">
+                <Question>
+                    <TranslatedText xml:lang="de">Hinweis auf eine kognitive Störung</TranslatedText>
+                </Question>
+            </ItemDef>
+            <ItemDef OID="I.SCR_PSM_99" Name="Insgesamt ergibt sich aus dem Screening folgender Befund" DataType="text">
+                <Question>
+                    <TranslatedText xml:lang="de">Insgesamt ergibt sich aus dem Screening folgender Befund</TranslatedText>
+                </Question>
+            </ItemDef>
+            <ItemDef OID="I.SCR_PSM_100" Name="Ist PatientIn mit der Durchführung eines Psychosomatischen Konsils einverstanden" DataType="integer">
+                <Question>
+                    <TranslatedText xml:lang="de">Ist PatientIn mit der Durchführung eines Psychosomatischen Konsils einverstanden?</TranslatedText>
+                </Question>
+                <CodeListRef CodeListOID="CL.SCR_PSM_46"/>
+            </ItemDef>
+            <ItemDef OID="I.SCR_PSM_101" Name="Besteht der Bedarf eines Psychosomatischen Konsils" DataType="text">
+                <Question>
+                    <TranslatedText xml:lang="de">Besteht der Bedarf eines Psychosomatischen Konsils</TranslatedText>
+                </Question>
+            </ItemDef>
+            <ItemDef OID="I.SCR_PSM_80" Name="Aufklärungsbedarf sozialrechtliche Themen" DataType="integer">
+                <Question>
+                    <TranslatedText xml:lang="de">Bestehen Fragen zu beispielswiese Krankengeld, Arbeitsunfähigkeit, Schwerbehinderung oder anderen Themen im sozialen Bereich?</TranslatedText>
+                </Question>
+                <CodeListRef CodeListOID="CL.SCR_PSM_45"/>
+            </ItemDef>
+            <ItemDef OID="I.SCR_PSM_81" Name="Fehlende Krankenversicherung" DataType="integer">
+                <Question>
+                    <TranslatedText xml:lang="de">Fehlt eine Krankenversicherung?</TranslatedText>
+                </Question>
+                <CodeListRef CodeListOID="CL.SCR_PSM_45"/>
+            </ItemDef>
+            <ItemDef OID="I.SCR_PSM_82" Name="Finanzielle Absicherung gefährdet" DataType="integer">
+                <Question>
+                    <TranslatedText xml:lang="de">Ist die finanzielle Absicherung gefährdet? Bsp. Bürgergeld läuft während Aufenthalt ab und ist nicht weiter beantragt, Krankengeld wurde (noch) nicht ausbezahlt etc.</TranslatedText>
+                </Question>
+                <CodeListRef CodeListOID="CL.SCR_PSM_45"/>
+            </ItemDef>
+            <ItemDef OID="I.SCR_PSM_83" Name="Gesetzliche Betreuung vorhanden" DataType="integer">
+                <Question>
+                    <TranslatedText xml:lang="de">Ist eine gesetzliche Betreuung vorhanden und Absprachen müssen getätigt werden?</TranslatedText>
+                </Question>
+                <CodeListRef CodeListOID="CL.SCR_PSM_45"/>
+            </ItemDef>
+            <ItemDef OID="I.SCR_PSM_84" Name="Häusliche Versorgung" DataType="integer">
+                <Question>
+                    <TranslatedText xml:lang="de">Gab es bisher (un)regelmäßig Unterstützung zu Hause, z. B. Pflegedienst, Haushaltshilfe, Nachbarschaftshilfe, Versorgung durch Angehörige? Besteht weiterer Unterstützungsbedarf?</TranslatedText>
+                </Question>
+                <CodeListRef CodeListOID="CL.SCR_PSM_45"/>
+            </ItemDef>
+            <ItemDef OID="I.SCR_PSM_102" Name="Bestehender oder zu erhöhender Pflegegrad" DataType="integer">
+                <Question>
+                    <TranslatedText xml:lang="de">Ein Pflegegrad ist vorhanden bzw. muss ggf. erhöht werden</TranslatedText>
+                </Question>
+                <CodeListRef CodeListOID="CL.SCR_PSM_45"/>
+            </ItemDef>
+            <ItemDef OID="I.SCR_PSM_103" Name="Organisation einer Anschlussheilbehandlung" DataType="integer">
+                <Question>
+                    <TranslatedText xml:lang="de">Besteht Interesse an einer Anschlussheilbehandlung/Reha, falls möglich?</TranslatedText>
+                </Question>
+                <CodeListRef CodeListOID="CL.SCR_PSM_45"/>
+            </ItemDef>
+            <ItemDef OID="I.SCR_PSM_104" Name="Insgesamt ergibt sich aus dem Screening folgender Befund" DataType="text">
+                <Question>
+                    <TranslatedText xml:lang="de">Insgesamt ergibt sich aus dem Screening folgender Befund</TranslatedText>
+                </Question>
+            </ItemDef>
+            <ItemDef OID="I.SCR_PSM_105" Name="Aufklärungsbedarf zu Krankengeld oder anderen sozialrechtlichen Themen" DataType="text">
+                <Question>
+                    <TranslatedText xml:lang="de">Aufklärungsbedarf zu Krankengeld oder anderen sozialrechtlichen Themen</TranslatedText>
+                </Question>
+            </ItemDef>
+            <ItemDef OID="I.SCR_PSM_106" Name="Fehlende Krankenversicherung" DataType="text">
+                <Question>
+                    <TranslatedText xml:lang="de">Fehlende Krankenversicherung</TranslatedText>
+                </Question>
+            </ItemDef>
+            <ItemDef OID="I.SCR_PSM_107" Name="Finanzielle Absicherung gefährdet" DataType="text">
+                <Question>
+                    <TranslatedText xml:lang="de">Finanzielle Absicherung gefährdet</TranslatedText>
+                </Question>
+            </ItemDef>
+            <ItemDef OID="I.SCR_PSM_108" Name="Gesetzliche Betreuung vorhanden" DataType="text">
+                <Question>
+                    <TranslatedText xml:lang="de">Gesetzliche Betreuung vorhanden</TranslatedText>
+                </Question>
+            </ItemDef>
+            <ItemDef OID="I.SCR_PSM_109" Name="Versorgung zu Hause ist nicht gesichert" DataType="text">
+                <Question>
+                    <TranslatedText xml:lang="de">Versorgung zu Hause ist nicht gesichert</TranslatedText>
+                </Question>
+            </ItemDef>
+            <ItemDef OID="I.SCR_PSM_110" Name="Pflegegrad ist vorhanden oder muss erhöht oder ggf beantragt werden" DataType="text">
+                <Question>
+                    <TranslatedText xml:lang="de">Pflegegrad ist vorhanden oder muss erhöht oder ggf. beantragt werden</TranslatedText>
+                </Question>
+            </ItemDef>
+            <ItemDef OID="I.SCR_PSM_111" Name="Interesse an Anschlussheilbehandlung" DataType="text">
+                <Question>
+                    <TranslatedText xml:lang="de">Interesse an Anschlussheilbehandlung/Reha, falls möglich</TranslatedText>
+                </Question>
+            </ItemDef>
+            <ItemDef OID="I.SCR_PSM_94" Name="Lebt im Pflegeheim Wohnheim Einrichtung etc" DataType="text">
+                <Question>
+                    <TranslatedText xml:lang="de">Lebt im Pflegeheim, Wohnheim, Einrichtung, etc.</TranslatedText>
+                </Question>
+            </ItemDef>
+            <ItemDef OID="I.SCR_PSM_95" Name="Psychopharmaka und Schlafstörungen" DataType="integer">
+                <Question>
+                    <TranslatedText xml:lang="de">Psychopharmaka und Schlafstörungen</TranslatedText>
+                </Question>
+            </ItemDef>
+            <ItemDef OID="I.SCR_PSM_96" Name="Depression" DataType="integer">
+                <Question>
+                    <TranslatedText xml:lang="de">Depression</TranslatedText>
+                </Question>
+            </ItemDef>
+            <ItemDef OID="I.SCR_PSM_97" Name="Angststörung" DataType="integer">
+                <Question>
+                    <TranslatedText xml:lang="de">Angststörung</TranslatedText>
+                </Question>
+            </ItemDef>
+            <ItemDef OID="I.SCR_PSM_112" Name="subjektive Belastung" DataType="integer">
+                <Question>
+                    <TranslatedText xml:lang="de">subjektive Belastung</TranslatedText>
+                </Question>
+            </ItemDef>
+            <ItemDef OID="I.SCR_PSM_113" Name="alkoholbezogene Störung" DataType="integer">
+                <Question>
+                    <TranslatedText xml:lang="de">alkoholbezogene Störung</TranslatedText>
+                </Question>
+            </ItemDef>
+            <ItemDef OID="I.SCR_PSM_114" Name="Frailty" DataType="integer">
+                <Question>
+                    <TranslatedText xml:lang="de">Frailty</TranslatedText>
+                </Question>
+            </ItemDef>
+            <ItemDef OID="I.SCR_PSM_115" Name="kognitive Störung" DataType="integer">
+                <Question>
+                    <TranslatedText xml:lang="de">kognitive Störung</TranslatedText>
+                </Question>
+            </ItemDef>
+            <ItemDef OID="I.SCR_PSM_90" Name="Auffällige Kategorie" DataType="integer">
+                <Question>
+                    <TranslatedText xml:lang="de">Auffällige Kategorie</TranslatedText>
+                </Question>
+            </ItemDef>
+            <ItemDef OID="I.SCR_PSM_117" Name="Auffällige Kategorie" DataType="integer">
+                <Question>
+                    <TranslatedText xml:lang="de">Auffällige Kategorie</TranslatedText>
+                </Question>
+            </ItemDef>
+            <ItemDef OID="I.SCR_PSM_118" Name="Besteht der Bedarf einer sozialdienstlichen Vorstellung" DataType="text">
+                <Question>
+                    <TranslatedText xml:lang="de">Besteht der Bedarf einer sozialdienstlichen Vorstellung</TranslatedText>
+                </Question>
+            </ItemDef>
+            <ItemDef OID="I.SCR_PSM_119" Name="Wohnsitz" DataType="integer">
+                <Question>
+                    <TranslatedText xml:lang="de">Wohnsitz</TranslatedText>
+                </Question>
+            </ItemDef>
+            <ItemDef OID="I.SCR_PSM_93" Name="Pflegegrad exakt" DataType="integer">
+                <Question>
+                    <TranslatedText xml:lang="de">Welcher Pflegegrad liegt vor?</TranslatedText>
+                </Question>
+                <RangeCheck Comparator="GE" SoftHard="Hard">
+                    <CheckValue>1</CheckValue>
+                </RangeCheck>
+                <RangeCheck Comparator="LE" SoftHard="Hard">
+                    <CheckValue>5</CheckValue>
+                </RangeCheck>
+            </ItemDef>
+            <ItemDef OID="I.SCR_PSM_1" Name="Unvollständige Kategorie" DataType="integer">
+                <Question>
+                    <TranslatedText xml:lang="de">Unvollständige Kategorie</TranslatedText>
+                </Question>
+            </ItemDef>
+            <ItemDef OID="I.SCR_PSM_2" Name="Unvollständige Kategorie" DataType="integer">
+                <Question>
+                    <TranslatedText xml:lang="de">Unvollständige Kategorie</TranslatedText>
+                </Question>
+            </ItemDef>
+            <CodeList OID="CL.SCR_PSM_25" Name="CL.1" DataType="text">
+                <CodeListItem CodedValue="1">
+                    <Decode>
+                        <TranslatedText xml:lang="de">lebt allein</TranslatedText>
+                    </Decode>
+                </CodeListItem>
+                <CodeListItem CodedValue="2">
+                    <Decode>
+                        <TranslatedText xml:lang="de">lebt mit Partner, Kindern, Freunden, Eltern, etc</TranslatedText>
+                    </Decode>
+                </CodeListItem>
+                <CodeListItem CodedValue="3">
+                    <Decode>
+                        <TranslatedText xml:lang="de">lebt im Pflegeheim, Wohnheim, etc</TranslatedText>
+                    </Decode>
+                </CodeListItem>
+                <CodeListItem CodedValue="4">
+                    <Decode>
+                        <TranslatedText xml:lang="de">keinen festen Wohnsitz</TranslatedText>
+                    </Decode>
+                </CodeListItem>
+            </CodeList>
+            <CodeList OID="CL.SCR_PSM_26" Name="CL.2" DataType="integer">
+                <CodeListItem CodedValue="0">
+                    <Decode>
+                        <TranslatedText xml:lang="de">Nein</TranslatedText>
+                    </Decode>
+                </CodeListItem>
+                <CodeListItem CodedValue="1">
+                    <Decode>
+                        <TranslatedText xml:lang="de">ja, gelegentlich</TranslatedText>
+                    </Decode>
+                </CodeListItem>
+                <CodeListItem CodedValue="2">
+                    <Decode>
+                        <TranslatedText xml:lang="de">ja, täglich</TranslatedText>
+                    </Decode>
+                </CodeListItem>
+            </CodeList>
+            <CodeList OID="CL.SCR_PSM_29" Name="CL.3" DataType="text">
+                <CodeListItem CodedValue="0">
+                    <Decode>
+                        <TranslatedText xml:lang="de">Überhaupt nicht</TranslatedText>
+                    </Decode>
+                </CodeListItem>
+                <CodeListItem CodedValue="1">
+                    <Decode>
+                        <TranslatedText xml:lang="de">An einzelnen Tagen</TranslatedText>
+                    </Decode>
+                </CodeListItem>
+                <CodeListItem CodedValue="2">
+                    <Decode>
+                        <TranslatedText xml:lang="de">An mehr als der Hälfte der Tage</TranslatedText>
+                    </Decode>
+                </CodeListItem>
+                <CodeListItem CodedValue="3">
+                    <Decode>
+                        <TranslatedText xml:lang="de">Beinahe jeden Tag</TranslatedText>
+                    </Decode>
+                </CodeListItem>
+            </CodeList>
+            <CodeList OID="CL.SCR_PSM_35" Name="CL.7" DataType="text">
+                <CodeListItem CodedValue="0">
+                    <Decode>
+                        <TranslatedText xml:lang="de">Nie</TranslatedText>
+                    </Decode>
+                </CodeListItem>
+                <CodeListItem CodedValue="1">
+                    <Decode>
+                        <TranslatedText xml:lang="de">Einmal im Monat oder seltener</TranslatedText>
+                    </Decode>
+                </CodeListItem>
+                <CodeListItem CodedValue="2">
+                    <Decode>
+                        <TranslatedText xml:lang="de">Zwei- bis viermal im Monat</TranslatedText>
+                    </Decode>
+                </CodeListItem>
+                <CodeListItem CodedValue="3">
+                    <Decode>
+                        <TranslatedText xml:lang="de">Zwei- bis dreimal die Woche</TranslatedText>
+                    </Decode>
+                </CodeListItem>
+                <CodeListItem CodedValue="4">
+                    <Decode>
+                        <TranslatedText xml:lang="de">Viermal die Woche oder öfter</TranslatedText>
+                    </Decode>
+                </CodeListItem>
+            </CodeList>
+            <CodeList OID="CL.SCR_PSM_36" Name="CL.8" DataType="text">
+                <CodeListItem CodedValue="0">
+                    <Decode>
+                        <TranslatedText xml:lang="de">1 bis 2 Gläser pro Tag</TranslatedText>
+                    </Decode>
+                </CodeListItem>
+                <CodeListItem CodedValue="1">
+                    <Decode>
+                        <TranslatedText xml:lang="de">3 bis 4 Gläser pro Tag</TranslatedText>
+                    </Decode>
+                </CodeListItem>
+                <CodeListItem CodedValue="2">
+                    <Decode>
+                        <TranslatedText xml:lang="de">5 bis 6 Gläser pro Tag</TranslatedText>
+                    </Decode>
+                </CodeListItem>
+                <CodeListItem CodedValue="3">
+                    <Decode>
+                        <TranslatedText xml:lang="de">7 bis 9 Gläser pro Tag</TranslatedText>
+                    </Decode>
+                </CodeListItem>
+                <CodeListItem CodedValue="4">
+                    <Decode>
+                        <TranslatedText xml:lang="de">10 oder mehr Gläser pro Tag</TranslatedText>
+                    </Decode>
+                </CodeListItem>
+            </CodeList>
+            <CodeList OID="CL.SCR_PSM_37" Name="CL.9" DataType="text">
+                <CodeListItem CodedValue="0">
+                    <Decode>
+                        <TranslatedText xml:lang="de">Nie</TranslatedText>
+                    </Decode>
+                </CodeListItem>
+                <CodeListItem CodedValue="1">
+                    <Decode>
+                        <TranslatedText xml:lang="de">Seltener als einmal im Monat</TranslatedText>
+                    </Decode>
+                </CodeListItem>
+                <CodeListItem CodedValue="2">
+                    <Decode>
+                        <TranslatedText xml:lang="de">Jeden Monat</TranslatedText>
+                    </Decode>
+                </CodeListItem>
+                <CodeListItem CodedValue="3">
+                    <Decode>
+                        <TranslatedText xml:lang="de">Jede Woche</TranslatedText>
+                    </Decode>
+                </CodeListItem>
+                <CodeListItem CodedValue="4">
+                    <Decode>
+                        <TranslatedText xml:lang="de">Jeden oder fast jeden Tag</TranslatedText>
+                    </Decode>
+                </CodeListItem>
+            </CodeList>
+            <CodeList OID="CL.SCR_PSM_38" Name="CL.10" DataType="integer">
+                <CodeListItem CodedValue="1">
+                    <Decode>
+                        <TranslatedText xml:lang="de">Sehr fit: Personen in dieser Kategorie sind robust, aktiv, voller Energie und motiviert. Sie trainieren üblicherweise regelmäßig und sind mit die Fittesten innerhalb ihrer Altersgruppe.</TranslatedText>
+                    </Decode>
+                </CodeListItem>
+                <CodeListItem CodedValue="2">
+                    <Decode>
+                        <TranslatedText xml:lang="de">Durchschnittlich aktiv: Personen in dieser Kategorie zeigen keine aktiven Krankheitssymptome, sind aber nicht so fit wie Personen in Kategorie 1. Sie sind durchschnittlich aktiv oder zeitweilig sehr aktiv, z.B. saisonal.</TranslatedText>
+                    </Decode>
+                </CodeListItem>
+                <CodeListItem CodedValue="3">
+                    <Decode>
+                        <TranslatedText xml:lang="de">Gut zurechtkommend: Die Krankheitssymptome dieser Personengruppe sind gut kontrolliert, aber außer Gehen im Rahmen von Alltagsaktivitäten bewegen sie sich nicht regelmäßig.</TranslatedText>
+                    </Decode>
+                </CodeListItem>
+                <CodeListItem CodedValue="4">
+                    <Decode>
+                        <TranslatedText xml:lang="de">Vulnerabel: Auch wenn sie nicht auf externe Hilfen im Alltag angewiesen sind, sind Personen in dieser Kategorie aufgrund ihrer Krankheitssymptome oft in ihren Aktivitäten eingeschränkt. Häufig klagen sie über Tagesmüdigkeit und/oder berichten, dass Alltagsaktivitäten mehr Zeit benötigen.</TranslatedText>
+                    </Decode>
+                </CodeListItem>
+                <CodeListItem CodedValue="5">
+                    <Decode>
+                        <TranslatedText xml:lang="de">Geringgradig frail: Personen in dieser Kategorie sind offensichtlich in ihren Aktivitäten verlangsamt und benötigen Hilfe bei anspruchsvollen Alltagsaktivitäten, wie finanziellen Angelegenheiten, Transport, schwerer Hausarbeit und im Umgang mit Medikamenten. Geringgradige Frailty beeinträchtigt das selbständige Einkaufen, Spazierengehen sowie die Essenszubereitung und Haushaltstätigkeiten.</TranslatedText>
+                    </Decode>
+                </CodeListItem>
+                <CodeListItem CodedValue="6">
+                    <Decode>
+                        <TranslatedText xml:lang="de">Mittelgradig frail: Personen in dieser Kategorie benötigen Hilfe bei allen außerhäuslichen Tätigkeiten und bei der Haushaltsführung. Im Haus haben sie oft Schwierigkeiten mit Treppen, benötigen Hilfe beim Baden/Duschen und eventuell Anleitung oder minimale Unterstützung beim Ankleiden.</TranslatedText>
+                    </Decode>
+                </CodeListItem>
+                <CodeListItem CodedValue="7">
+                    <Decode>
+                        <TranslatedText xml:lang="de">Ausgeprägt frail: Personen in dieser Kategorie sind aufgrund körperlicher oder kognitiver Einschränkungen bei der Körperpflege komplett auf externe Hilfe angewiesen. Dennoch sind sie gesundheitlich stabil. Die Wahrscheinlichkeit, dass sie innerhalb der nächsten 6 Monate sterben, ist gering.</TranslatedText>
+                    </Decode>
+                </CodeListItem>
+                <CodeListItem CodedValue="8">
+                    <Decode>
+                        <TranslatedText xml:lang="de">Extrem frail: Komplett von Unterstützung ab hängig und sich ihrem Lebensende nähernd. Oft erholen sich Personen in dieser Kategorie auch von leichten Erkrankungen nicht.</TranslatedText>
+                    </Decode>
+                </CodeListItem>
+                <CodeListItem CodedValue="9">
+                    <Decode>
+                        <TranslatedText xml:lang="de">Terminal erkrankt: Personen in dieser Kategorie haben eine Lebenserwartung &lt;6 Monate. Die Kategorie bezieht sich auf Personen, die anderweitig keine Zeichen von Frailty aufweisen.</TranslatedText>
+                    </Decode>
+                </CodeListItem>
+            </CodeList>
+            <CodeList OID="CL.SCR_PSM_39" Name="CL.12" DataType="text">
+                <CodeListItem CodedValue="1">
+                    <Decode>
+                        <TranslatedText xml:lang="de">Korrekt</TranslatedText>
+                    </Decode>
+                </CodeListItem>
+                <CodeListItem CodedValue="0">
+                    <Decode>
+                        <TranslatedText xml:lang="de">Nicht Korrekt</TranslatedText>
+                    </Decode>
+                </CodeListItem>
+            </CodeList>
+            <CodeList OID="CL.SCR_PSM_40" Name="CL.13" DataType="text">
+                <CodeListItem CodedValue="1">
+                    <Decode>
+                        <TranslatedText xml:lang="de">Korrekt</TranslatedText>
+                    </Decode>
+                </CodeListItem>
+                <CodeListItem CodedValue="0">
+                    <Decode>
+                        <TranslatedText xml:lang="de">Nicht korrekt</TranslatedText>
+                    </Decode>
+                </CodeListItem>
+            </CodeList>
+            <CodeList OID="CL.SCR_PSM_41" Name="CL.14" DataType="text">
+                <CodeListItem CodedValue="1">
+                    <Decode>
+                        <TranslatedText xml:lang="de">Korrekt</TranslatedText>
+                    </Decode>
+                </CodeListItem>
+                <CodeListItem CodedValue="0">
+                    <Decode>
+                        <TranslatedText xml:lang="de">Nicht Korrekt</TranslatedText>
+                    </Decode>
+                </CodeListItem>
+            </CodeList>
+            <CodeList OID="CL.SCR_PSM_42" Name="CL.11" DataType="text">
+                <CodeListItem CodedValue="1">
+                    <Decode>
+                        <TranslatedText xml:lang="de">Korrekt</TranslatedText>
+                    </Decode>
+                </CodeListItem>
+                <CodeListItem CodedValue="0">
+                    <Decode>
+                        <TranslatedText xml:lang="de">Nicht korrekt</TranslatedText>
+                    </Decode>
+                </CodeListItem>
+            </CodeList>
+            <CodeList OID="CL.SCR_PSM_43" Name="CL.15" DataType="text">
+                <CodeListItem CodedValue="1">
+                    <Decode>
+                        <TranslatedText xml:lang="de">Korrekt</TranslatedText>
+                    </Decode>
+                </CodeListItem>
+                <CodeListItem CodedValue="0">
+                    <Decode>
+                        <TranslatedText xml:lang="de">Nicht korrekt</TranslatedText>
+                    </Decode>
+                </CodeListItem>
+            </CodeList>
+            <CodeList OID="CL.SCR_PSM_44" Name="CL.16" DataType="text">
+                <CodeListItem CodedValue="1">
+                    <Decode>
+                        <TranslatedText xml:lang="de">Korrekt</TranslatedText>
+                    </Decode>
+                </CodeListItem>
+                <CodeListItem CodedValue="0">
+                    <Decode>
+                        <TranslatedText xml:lang="de">Nicht korrekt</TranslatedText>
+                    </Decode>
+                </CodeListItem>
+            </CodeList>
+            <CodeList OID="CL.SCR_PSM_28" Name="CL.17" DataType="integer">
+                <CodeListItem CodedValue="1">
+                    <Decode>
+                        <TranslatedText xml:lang="de">Männlich</TranslatedText>
+                    </Decode>
+                </CodeListItem>
+                <CodeListItem CodedValue="2">
+                    <Decode>
+                        <TranslatedText xml:lang="de">Weiblich</TranslatedText>
+                    </Decode>
+                </CodeListItem>
+                <CodeListItem CodedValue="3">
+                    <Decode>
+                        <TranslatedText xml:lang="de">Divers</TranslatedText>
+                    </Decode>
+                </CodeListItem>
+            </CodeList>
+            <CodeList OID="CL.SCR_PSM_27" Name="CL.21" DataType="integer">
+                <CodeListItem CodedValue="1">
+                    <Decode>
+                        <TranslatedText xml:lang="de">"Ja"</TranslatedText>
+                    </Decode>
+                </CodeListItem>
+                <CodeListItem CodedValue="0">
+                    <Decode>
+                        <TranslatedText xml:lang="de">"Nein"</TranslatedText>
+                    </Decode>
+                </CodeListItem>
+            </CodeList>
+            <CodeList OID="CL.SCR_PSM_33" Name="CL.22" DataType="integer">
+                <CodeListItem CodedValue="1">
+                    <Decode>
+                        <TranslatedText xml:lang="de">"Ja"</TranslatedText>
+                    </Decode>
+                </CodeListItem>
+                <CodeListItem CodedValue="0">
+                    <Decode>
+                        <TranslatedText xml:lang="de">"Nein"</TranslatedText>
+                    </Decode>
+                </CodeListItem>
+            </CodeList>
+            <CodeList OID="CL.SCR_PSM_34" Name="CL.23" DataType="float">
+                <CodeListItem CodedValue="1">
+                    <Decode>
+                        <TranslatedText xml:lang="de">"Ja"</TranslatedText>
+                    </Decode>
+                </CodeListItem>
+                <CodeListItem CodedValue="0">
+                    <Decode>
+                        <TranslatedText xml:lang="de">"Nein"</TranslatedText>
+                    </Decode>
+                </CodeListItem>
+            </CodeList>
+            <CodeList OID="CL.SCR_PSM_45" Name="CL.45" DataType="integer">
+                <CodeListItem CodedValue="1">
+                    <Decode>
+                        <TranslatedText xml:lang="de">Ja</TranslatedText>
+                    </Decode>
+                </CodeListItem>
+                <CodeListItem CodedValue="0">
+                    <Decode>
+                        <TranslatedText xml:lang="de">Nein</TranslatedText>
+                    </Decode>
+                </CodeListItem>
+            </CodeList>
+            <CodeList OID="CL.SCR_PSM_46" Name="CL.46" DataType="integer">
+                <CodeListItem CodedValue="1">
+                    <Decode>
+                        <TranslatedText xml:lang="de">Ja</TranslatedText>
+                    </Decode>
+                </CodeListItem>
+                <CodeListItem CodedValue="0">
+                    <Decode>
+                        <TranslatedText xml:lang="de">Nein</TranslatedText>
+                    </Decode>
+                </CodeListItem>
+            </CodeList>
+            <CodeList OID="CL.SCR_PSM_30" Name="CL.30" DataType="text">
+                <CodeListItem CodedValue="1">
+                    <Decode>
+                        <TranslatedText xml:lang="de">"Ja"</TranslatedText>
+                    </Decode>
+                </CodeListItem>
+                <CodeListItem CodedValue="0">
+                    <Decode>
+                        <TranslatedText xml:lang="de">"Nein"</TranslatedText>
+                    </Decode>
+                </CodeListItem>
+            </CodeList>
+            <ConditionDef OID="CD.SCR_PSM_1" Name="C.14">
+                <Description>
+                    <TranslatedText xml:lang="de">C.14</TranslatedText>
+                </Description>
+                <FormalExpression Context="OpenEDC">!(I.SCR_PSM_66 == "1")</FormalExpression>
+            </ConditionDef>
+            <ConditionDef OID="CD.SCR_PSM_3" Name="C.15">
+                <Description>
+                    <TranslatedText xml:lang="de">C.15</TranslatedText>
+                </Description>
+                <FormalExpression Context="OpenEDC">!(I.SCR_PSM_68 &gt; "0")</FormalExpression>
+            </ConditionDef>
+            <ConditionDef OID="CD.SCR_PSM_2" Name="C.15">
+                <Description>
+                    <TranslatedText xml:lang="de">C.15</TranslatedText>
+                </Description>
+                <FormalExpression Context="OpenEDC">!(I.SCR_PSM_68 &gt; "0")</FormalExpression>
+            </ConditionDef>
+            <ConditionDef OID="C.SCR_PSM_16" Name="C.16">
+                <Description>
+                    <TranslatedText xml:lang="de">C.16</TranslatedText>
+                </Description>
+                <FormalExpression Context="OpenEDC">!(IG.SCR_PSM_35-I.SCR_PSM_90 == "1")</FormalExpression>
+            </ConditionDef>
+            <ConditionDef OID="C.SCR_PSM_25" Name="C.25">
+                <Description>
+                    <TranslatedText xml:lang="de">C.25</TranslatedText>
+                </Description>
+                <FormalExpression Context="OpenEDC">!(false)</FormalExpression>
+            </ConditionDef>
+            <ConditionDef OID="C.SCR_PSM_28" Name="C.28">
+                <Description>
+                    <TranslatedText xml:lang="de">C.28</TranslatedText>
+                </Description>
+                <FormalExpression Context="OpenEDC">!(IG.SCR_PSM_35-I.SCR_PSM_90 &gt;= 1)</FormalExpression>
+            </ConditionDef>
+            <ConditionDef OID="C.SCR_PSM_26" Name="C.26">
+                <Description>
+                    <TranslatedText xml:lang="de">C.26</TranslatedText>
+                </Description>
+                <FormalExpression Context="OpenEDC">!(F.SCR_PSM_16-IG.SCR_PSM_16-I.SCR_PSM_57 &gt;= 70)</FormalExpression>
+            </ConditionDef>
+            <ConditionDef OID="C.SCR_PSM_29" Name="C.29">
+                <Description>
+                    <TranslatedText xml:lang="de">C.29</TranslatedText>
+                </Description>
+                <FormalExpression Context="OpenEDC">!(I.SCR_PSM_102 == "1")</FormalExpression>
+            </ConditionDef>
+            <ConditionDef OID="C.1" Name="C.1">
+                <Description>
+                    <TranslatedText xml:lang="de">C.1</TranslatedText>
+                </Description>
+                <FormalExpression Context="OpenEDC">!(I.SCR_PSM_72 == "1")</FormalExpression>
+            </ConditionDef>
+            <MethodDef OID="M.SCR_PSM_17" Name="M.2" Type="Computation">
+                <Description>
+                    <TranslatedText xml:lang="de">M.2</TranslatedText>
+                </Description>
+                <FormalExpression Context="OpenEDC">isSet (F.SCR_PSM_29-IG.SCR_PSM_35-I.SCR_PSM_96) ? (F.SCR_PSM_29-IG.SCR_PSM_35-I.SCR_PSM_96 &gt;= 1 ? "Ja" : "Nein") : "Unvollständig"</FormalExpression>
+            </MethodDef>
+            <MethodDef OID="M.SCR_PSM_20" Name="M.6" Type="Computation">
+                <Description>
+                    <TranslatedText xml:lang="de">M.6</TranslatedText>
+                </Description>
+                <FormalExpression Context="OpenEDC">isSet (F.SCR_PSM_29-IG.SCR_PSM_35-I.SCR_PSM_113) ? (F.SCR_PSM_29-IG.SCR_PSM_35-I.SCR_PSM_113 &gt;= 1 ? "Ja" : "Nein") : "Unvollständig"</FormalExpression>
+            </MethodDef>
+            <MethodDef OID="M.SCR_PSM_29" Name="M.12" Type="Computation">
+                <Description>
+                    <TranslatedText xml:lang="de">M.12</TranslatedText>
+                </Description>
+                <FormalExpression Context="OpenEDC">isSet (F.SCR_PSM_16-IG.SCR_PSM_16-I.SCR_PSM_50) ? (F.SCR_PSM_16-IG.SCR_PSM_16-I.SCR_PSM_50 == "4" ? "Ja" : "Nein") : "Unvollständig"</FormalExpression>
+            </MethodDef>
+            <MethodDef OID="M.SCR_PSM_30" Name="M.30" Type="Computation">
+                <Description>
+                    <TranslatedText xml:lang="de">M.30</TranslatedText>
+                </Description>
+                <FormalExpression Context="OpenEDC">isSet (F.SCR_PSM_27-IG.SCR_PSM_34-I.SCR_PSM_80) ? (F.SCR_PSM_27-IG.SCR_PSM_34-I.SCR_PSM_80 &gt;= 1 ? "Ja" : "Nein") : "Unvollständig"</FormalExpression>
+            </MethodDef>
+            <MethodDef OID="M.SCR_PSM_31" Name="M.31" Type="Computation">
+                <Description>
+                    <TranslatedText xml:lang="de">M.31</TranslatedText>
+                </Description>
+                <FormalExpression Context="OpenEDC">isSet (F.SCR_PSM_27-IG.SCR_PSM_34-I.SCR_PSM_81) ? (F.SCR_PSM_27-IG.SCR_PSM_34-I.SCR_PSM_81 &gt;= 1 ? "Ja" : "Nein") : "Unvollständig"</FormalExpression>
+            </MethodDef>
+            <MethodDef OID="M.SCR_PSM_32" Name="M.32" Type="Computation">
+                <Description>
+                    <TranslatedText xml:lang="de">M.32</TranslatedText>
+                </Description>
+                <FormalExpression Context="OpenEDC">isSet (F.SCR_PSM_27-IG.SCR_PSM_34-I.SCR_PSM_82) ? (F.SCR_PSM_27-IG.SCR_PSM_34-I.SCR_PSM_82 &gt;= 1 ? "Ja" : "Nein") : "Unvollständig"</FormalExpression>
+            </MethodDef>
+            <MethodDef OID="M.SCR_PSM_33" Name="M.33" Type="Computation">
+                <Description>
+                    <TranslatedText xml:lang="de">M.33</TranslatedText>
+                </Description>
+                <FormalExpression Context="OpenEDC">isSet (F.SCR_PSM_27-IG.SCR_PSM_34-I.SCR_PSM_83) ? (F.SCR_PSM_27-IG.SCR_PSM_34-I.SCR_PSM_83 &gt;= 1 ? "Ja" : "Nein") : "Unvollständig"</FormalExpression>
+            </MethodDef>
+            <MethodDef OID="M.SCR_PSM_34" Name="M.34" Type="Computation">
+                <Description>
+                    <TranslatedText xml:lang="de">M.34</TranslatedText>
+                </Description>
+                <FormalExpression Context="OpenEDC">isSet (F.SCR_PSM_27-IG.SCR_PSM_34-I.SCR_PSM_84) ? (F.SCR_PSM_27-IG.SCR_PSM_34-I.SCR_PSM_84 &gt;= 1 ? "Ja" : "Nein") : "Unvollständig"</FormalExpression>
+            </MethodDef>
+            <MethodDef OID="M.SCR_PSM_35" Name="M.35" Type="Computation">
+                <Description>
+                    <TranslatedText xml:lang="de">M.35</TranslatedText>
+                </Description>
+                <FormalExpression Context="OpenEDC">isSet (F.SCR_PSM_27-IG.SCR_PSM_34-I.SCR_PSM_102) ? (F.SCR_PSM_27-IG.SCR_PSM_34-I.SCR_PSM_102 &gt;= 1 ? "Ja" : "Nein") : "Unvollständig"</FormalExpression>
+            </MethodDef>
+            <MethodDef OID="M.SCR_PSM_36" Name="M.36" Type="Computation">
+                <Description>
+                    <TranslatedText xml:lang="de">M.36</TranslatedText>
+                </Description>
+                <FormalExpression Context="OpenEDC">isSet (F.SCR_PSM_27-IG.SCR_PSM_34-I.SCR_PSM_103) ? (F.SCR_PSM_27-IG.SCR_PSM_34-I.SCR_PSM_103 &gt;= 1 ? "Ja" : "Nein") : "Unvollständig"</FormalExpression>
+            </MethodDef>
+            <MethodDef OID="M.SCR_PSM_38" Name="M.38" Type="Computation">
+                <Description>
+                    <TranslatedText xml:lang="de">M.38</TranslatedText>
+                </Description>
+                <FormalExpression Context="OpenEDC">isSet (F.SCR_PSM_16-IG.SCR_PSM_16-I.SCR_PSM_50) ? (F.SCR_PSM_16-IG.SCR_PSM_16-I.SCR_PSM_50 == "3" ? "Ja" : "Nein") : "Unvollständig"</FormalExpression>
+            </MethodDef>
+            <MethodDef OID="M.SCR_PSM_41" Name="M.41" Type="Computation">
+                <Description>
+                    <TranslatedText xml:lang="de">M.41</TranslatedText>
+                </Description>
+                <FormalExpression Context="OpenEDC">(isSet (F.SCR_PSM_17-IG.SCR_PSM_17-I.SCR_PSM_58) AND isSet (F.SCR_PSM_17-IG.SCR_PSM_17-I.SCR_PSM_59)) ? ((F.SCR_PSM_17-IG.SCR_PSM_17-I.SCR_PSM_58 + F.SCR_PSM_17-IG.SCR_PSM_17-I.SCR_PSM_59) &gt;= 3 ? 1 : 0) : undefined</FormalExpression>
+            </MethodDef>
+            <MethodDef OID="M.SCR_PSM_43" Name="M.43" Type="Computation">
+                <Description>
+                    <TranslatedText xml:lang="de">M.43</TranslatedText>
+                </Description>
+                <FormalExpression Context="OpenEDC">isSet (F.SCR_PSM_18-IG.SCR_PSM_18-I.SCR_PSM_62)  ? (F.SCR_PSM_18-IG.SCR_PSM_18-I.SCR_PSM_62  &gt;= 7 ? 1 : 0) : undefined</FormalExpression>
+            </MethodDef>
+            <MethodDef OID="M.SCR_PSM_44" Name="M.44" Type="Computation">
+                <Description>
+                    <TranslatedText xml:lang="de">M.44</TranslatedText>
+                </Description>
+                <FormalExpression Context="OpenEDC">isSet (F.SCR_PSM_24-IG.SCR_PSM_24-I.SCR_PSM_71) ? (F.SCR_PSM_24-IG.SCR_PSM_24-I.SCR_PSM_71  &gt;= 5 ? 1 : 0) : undefined</FormalExpression>
+            </MethodDef>
+            <MethodDef OID="M.SCR_PSM_45" Name="M.45" Type="Computation">
+                <Description>
+                    <TranslatedText xml:lang="de">M.45</TranslatedText>
+                </Description>
+                <FormalExpression Context="OpenEDC">F.SCR_PSM_25-IG.SCR_PSM_25-I.SCR_PSM_72 == "1" ? (allItemsSet ([F.SCR_PSM_25-IG.SCR_PSM_25-I.SCR_PSM_73, F.SCR_PSM_25-IG.SCR_PSM_25-I.SCR_PSM_74, F.SCR_PSM_25-IG.SCR_PSM_25-I.SCR_PSM_75, F.SCR_PSM_25-IG.SCR_PSM_25-I.SCR_PSM_76, F.SCR_PSM_25-IG.SCR_PSM_25-I.SCR_PSM_77, F.SCR_PSM_25-IG.SCR_PSM_25-I.SCR_PSM_78]) ? ((F.SCR_PSM_25-IG.SCR_PSM_25-I.SCR_PSM_73 + F.SCR_PSM_25-IG.SCR_PSM_25-I.SCR_PSM_74 + F.SCR_PSM_25-IG.SCR_PSM_25-I.SCR_PSM_75 + F.SCR_PSM_25-IG.SCR_PSM_25-I.SCR_PSM_76 + F.SCR_PSM_25-IG.SCR_PSM_25-I.SCR_PSM_77 + F.SCR_PSM_25-IG.SCR_PSM_25-I.SCR_PSM_78) &gt;=  5 ? 0 : 1) : undefined) : (allItemsSet ([F.SCR_PSM_25-IG.SCR_PSM_25-I.SCR_PSM_73, F.SCR_PSM_25-IG.SCR_PSM_25-I.SCR_PSM_74, F.SCR_PSM_25-IG.SCR_PSM_25-I.SCR_PSM_75]) ? ((F.SCR_PSM_25-IG.SCR_PSM_25-I.SCR_PSM_73 + F.SCR_PSM_25-IG.SCR_PSM_25-I.SCR_PSM_74 + F.SCR_PSM_25-IG.SCR_PSM_25-I.SCR_PSM_75) &gt;=  5 ? 0 : 1) : undefined)</FormalExpression>
+            </MethodDef>
+            <MethodDef OID="M.SCR_PSM_48" Name="M.48" Type="Computation">
+                <Description>
+                    <TranslatedText xml:lang="de">M.48</TranslatedText>
+                </Description>
+                <FormalExpression Context="OpenEDC">F.SCR_PSM_30-IG.SCR_PSM_36-I.SCR_PSM_117 == "1" ? "Auffällig" : (F.SCR_PSM_30-IG.SCR_PSM_36-I.SCR_PSM_2 == "1" ?  "Unvollständig" : "Unauffällig")</FormalExpression>
+            </MethodDef>
+            <MethodDef OID="M.SCR_PSM_37" Name="M.37" Type="Computation">
+                <Description>
+                    <TranslatedText xml:lang="de">M.37</TranslatedText>
+                </Description>
+                <FormalExpression Context="OpenEDC">"1" in [I.SCR_PSM_119, F.SCR_PSM_27-IG.SCR_PSM_34-I.SCR_PSM_80, F.SCR_PSM_27-IG.SCR_PSM_34-I.SCR_PSM_81, F.SCR_PSM_27-IG.SCR_PSM_34-I.SCR_PSM_82, F.SCR_PSM_27-IG.SCR_PSM_34-I.SCR_PSM_83, F.SCR_PSM_27-IG.SCR_PSM_34-I.SCR_PSM_84, F.SCR_PSM_27-IG.SCR_PSM_34-I.SCR_PSM_102, F.SCR_PSM_27-IG.SCR_PSM_34-I.SCR_PSM_103] ? 1 : 0</FormalExpression>
+            </MethodDef>
+            <MethodDef OID="M.SCR_PSM_50" Name="M.50" Type="Computation">
+                <Description>
+                    <TranslatedText xml:lang="de">M.50</TranslatedText>
+                </Description>
+                <FormalExpression Context="OpenEDC">isSet (F.SCR_PSM_16-IG.SCR_PSM_16-I.SCR_PSM_50) ? (F.SCR_PSM_16-IG.SCR_PSM_16-I.SCR_PSM_50 &gt;= 3 ? 1 : 0) : undefined</FormalExpression>
+            </MethodDef>
+            <MethodDef OID="M.SCR_PSM_42" Name="M.42" Type="Computation">
+                <Description>
+                    <TranslatedText xml:lang="de">M.42</TranslatedText>
+                </Description>
+                <FormalExpression Context="OpenEDC">(isSet (F.SCR_PSM_17-IG.SCR_PSM_17-I.SCR_PSM_60) AND isSet (F.SCR_PSM_17-IG.SCR_PSM_17-I.SCR_PSM_61)) ? ((F.SCR_PSM_17-IG.SCR_PSM_17-I.SCR_PSM_60 + F.SCR_PSM_17-IG.SCR_PSM_17-I.SCR_PSM_61) &gt;= 3 ? 1 : 0) : undefined</FormalExpression>
+            </MethodDef>
+            <MethodDef OID="M.SCR_PSM_18" Name="M.18" Type="Computation">
+                <Description>
+                    <TranslatedText xml:lang="de">M.18</TranslatedText>
+                </Description>
+                <FormalExpression Context="OpenEDC">isSet (F.SCR_PSM_29-IG.SCR_PSM_35-I.SCR_PSM_97) ? (F.SCR_PSM_29-IG.SCR_PSM_35-I.SCR_PSM_97 &gt;= 1 ? "Ja" : "Nein") : "Unvollständig"</FormalExpression>
+            </MethodDef>
+            <MethodDef OID="M.SCR_PSM_40" Name="M.40" Type="Computation">
+                <Description>
+                    <TranslatedText xml:lang="de">M.40</TranslatedText>
+                </Description>
+                <FormalExpression Context="OpenEDC">(isSet (F.SCR_PSM_16-IG.SCR_PSM_16-I.SCR_PSM_54) AND isSet (F.SCR_PSM_16-IG.SCR_PSM_16-I.SCR_PSM_55)) ? ((F.SCR_PSM_16-IG.SCR_PSM_16-I.SCR_PSM_54 + F.SCR_PSM_16-IG.SCR_PSM_16-I.SCR_PSM_55) &gt;= 3 ? 1 : 0) : undefined</FormalExpression>
+            </MethodDef>
+            <MethodDef OID="M.SCR_PSM_16" Name="M.16" Type="Computation">
+                <Description>
+                    <TranslatedText xml:lang="de">M.16</TranslatedText>
+                </Description>
+                <FormalExpression Context="OpenEDC">isSet (F.SCR_PSM_29-IG.SCR_PSM_35-I.SCR_PSM_95) ? (F.SCR_PSM_29-IG.SCR_PSM_35-I.SCR_PSM_95 &gt;= 1 ? "Ja" : "Nein") : "Unvollständig"</FormalExpression>
+            </MethodDef>
+            <MethodDef OID="M.SCR_PSM_19" Name="M.19" Type="Computation">
+                <Description>
+                    <TranslatedText xml:lang="de">M.19</TranslatedText>
+                </Description>
+                <FormalExpression Context="OpenEDC">isSet (F.SCR_PSM_29-IG.SCR_PSM_35-I.SCR_PSM_112) ? (F.SCR_PSM_29-IG.SCR_PSM_35-I.SCR_PSM_112 &gt;= 1 ? "Ja" : "Nein") : "Unvollständig"</FormalExpression>
+            </MethodDef>
+            <MethodDef OID="M.SCR_PSM_22" Name="M.22" Type="Computation">
+                <Description>
+                    <TranslatedText xml:lang="de">M.22</TranslatedText>
+                </Description>
+                <FormalExpression Context="OpenEDC">isSet (F.SCR_PSM_29-IG.SCR_PSM_35-I.SCR_PSM_114) ? (F.SCR_PSM_29-IG.SCR_PSM_35-I.SCR_PSM_114 &gt;= 1 ? "Ja" : "Nein") : "Unvollständig"</FormalExpression>
+            </MethodDef>
+            <MethodDef OID="M.SCR_PSM_23" Name="M.23" Type="Computation">
+                <Description>
+                    <TranslatedText xml:lang="de">M.23</TranslatedText>
+                </Description>
+                <FormalExpression Context="OpenEDC">isSet (F.SCR_PSM_29-IG.SCR_PSM_35-I.SCR_PSM_115) ? (F.SCR_PSM_29-IG.SCR_PSM_35-I.SCR_PSM_115 &gt;= 1 ? "Ja" : "Nein") : "Unvollständig"</FormalExpression>
+            </MethodDef>
+            <MethodDef OID="M.SCR_PSM_47" Name="M.47" Type="Computation">
+                <Description>
+                    <TranslatedText xml:lang="de">M.47</TranslatedText>
+                </Description>
+                <FormalExpression Context="OpenEDC">isSet (F.SCR_PSM_23-IG.SCR_PSM_23-I.SCR_PSM_68) ? ((F.SCR_PSM_23-IG.SCR_PSM_23-I.SCR_PSM_68 == "0" ? F.SCR_PSM_23-IG.SCR_PSM_23-I.SCR_PSM_68 : (F.SCR_PSM_23-IG.SCR_PSM_23-I.SCR_PSM_68 + F.SCR_PSM_23-IG.SCR_PSM_23-I.SCR_PSM_69 + F.SCR_PSM_23-IG.SCR_PSM_23-I.SCR_PSM_70)) &gt;= (F.SCR_PSM_16-IG.SCR_PSM_16-I.SCR_PSM_56 == "1" ? 4 : 3) ? 1 : 0) : undefined</FormalExpression>
+            </MethodDef>
+            <MethodDef OID="M.SCR_PSM_51" Name="M.51" Type="Computation">
+                <Description>
+                    <TranslatedText xml:lang="de">M.51</TranslatedText>
+                </Description>
+                <FormalExpression Context="OpenEDC">(F.SCR_PSM_16-IG.SCR_PSM_16-I.SCR_PSM_57 &gt;= 70 ? allItemsSet ([I.SCR_PSM_95, I.SCR_PSM_96, I.SCR_PSM_97, I.SCR_PSM_112, I.SCR_PSM_113, I.SCR_PSM_114, I.SCR_PSM_115]) : allItemsSet ([I.SCR_PSM_95, I.SCR_PSM_96, I.SCR_PSM_97, I.SCR_PSM_112, I.SCR_PSM_113])) ? 0 : 1</FormalExpression>
+            </MethodDef>
+            <MethodDef OID="M.SCR_PSM_39" Name="M.39" Type="Computation">
+                <Description>
+                    <TranslatedText xml:lang="de">M.39</TranslatedText>
+                </Description>
+                <FormalExpression Context="OpenEDC">F.SCR_PSM_16-IG.SCR_PSM_16-I.SCR_PSM_57 &gt;= 70 ? ("1" in [I.SCR_PSM_95, I.SCR_PSM_96, I.SCR_PSM_97, I.SCR_PSM_112, I.SCR_PSM_113, I.SCR_PSM_114, I.SCR_PSM_115] ? 1 : 0) : ("1" in [I.SCR_PSM_95, I.SCR_PSM_96, I.SCR_PSM_97, I.SCR_PSM_112, I.SCR_PSM_113] ? 1 : 0)</FormalExpression>
+            </MethodDef>
+            <MethodDef OID="M.SCR_PSM_52" Name="M.52" Type="Computation">
+                <Description>
+                    <TranslatedText xml:lang="de">M.52</TranslatedText>
+                </Description>
+                <FormalExpression Context="OpenEDC">allItemsSet ([I.SCR_PSM_119, F.SCR_PSM_27-IG.SCR_PSM_34-I.SCR_PSM_80, F.SCR_PSM_27-IG.SCR_PSM_34-I.SCR_PSM_81, F.SCR_PSM_27-IG.SCR_PSM_34-I.SCR_PSM_82, F.SCR_PSM_27-IG.SCR_PSM_34-I.SCR_PSM_83, F.SCR_PSM_27-IG.SCR_PSM_34-I.SCR_PSM_84, F.SCR_PSM_27-IG.SCR_PSM_34-I.SCR_PSM_102, F.SCR_PSM_27-IG.SCR_PSM_34-I.SCR_PSM_103]) ? 0 : 1</FormalExpression>
+            </MethodDef>
+            <MethodDef OID="M.SCR_PSM_49" Name="M.49" Type="Computation">
+                <Description>
+                    <TranslatedText xml:lang="de">M.49</TranslatedText>
+                </Description>
+                <FormalExpression Context="OpenEDC">F.SCR_PSM_30-IG.SCR_PSM_36-I.SCR_PSM_117 == "1" ? "Bitte den Sozialdienst kontaktieren." : (F.SCR_PSM_30-IG.SCR_PSM_36-I.SCR_PSM_2 == "1" ?  "Eine Beurteilung ist noch nicht möglich." : "Eine Kontaktaufnahme mit dem Sozialdienst ist nicht notwendig.")</FormalExpression>
+            </MethodDef>
+            <MethodDef OID="M.SCR_PSM_25" Name="M.25" Type="Computation">
+                <Description>
+                    <TranslatedText xml:lang="de">M.25</TranslatedText>
+                </Description>
+                <FormalExpression Context="OpenEDC">F.SCR_PSM_29-IG.SCR_PSM_35-I.SCR_PSM_90 == "1" ? "Auffällig" : (F.SCR_PSM_29-IG.SCR_PSM_35-I.SCR_PSM_1 == "1" ?  "Unvollständig" : "Unauffällig")</FormalExpression>
+            </MethodDef>
+            <MethodDef OID="M.SCR_PSM_28" Name="M.28" Type="Computation">
+                <Description>
+                    <TranslatedText xml:lang="de">M.28</TranslatedText>
+                </Description>
+                <FormalExpression Context="OpenEDC">F.SCR_PSM_29-IG.SCR_PSM_35-I.SCR_PSM_1 == "0" AND isSet(IG.SCR_PSM_32-I.SCR_PSM_100) ? (F.SCR_PSM_29-IG.SCR_PSM_35-I.SCR_PSM_90 == "1" AND F.SCR_PSM_29-IG.SCR_PSM_32-I.SCR_PSM_100 == "1" ? "Bitte melden Sie ein Psychosomatisches Konsil an." : "Aktuell besteht kein Bedarf für ein Psychosomatisches Konsil.") : "Eine Beurteilung ist noch nicht möglich."</FormalExpression>
+            </MethodDef>
+        </MetaDataVersion>
+    </Study>
+</ODM>
