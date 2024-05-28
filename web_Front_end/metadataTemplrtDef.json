@@ -1,0 +1,458 @@
+{
+    "Study": {
+        "Body": {
+            "GlobalVariables": {
+                "Body": {
+                    "StudyName": {
+                        "Body": "name",
+                        "Attributes": "NONE"
+                    },
+                    "StudyDescription": {
+                        "Body": "text",
+                        "Attributes": "NONE"
+                    },
+                    "ProtocolName": {
+                        "Body": "name",
+                        "Attributes": "NONE"
+                    }
+                },
+                "Attributes": "NONE"
+            },
+            "BasicDefinitions": {
+                "Body": {
+                    "MeasurementUnit": {
+                        "Body": {
+                            "Symbol": {
+                                "Body": {
+                                    "TranslatedText": {
+                                        "Body": "text",
+                                        "Attributes": {
+                                            "xml:lang": "languageTag (optional)"
+                                        }
+                                    }
+                                },
+                                "Attributes": "NONE"
+                            },
+                            "Alias": {
+                                "Body": "EMPTY",
+                                "Attributes": {
+                                    "Context": "text",
+                                    "Name": "text"
+                                }
+                            }
+                        },
+                        "Attributes": {
+                            "OID": "oid",
+                            "Name": "text"
+                        }
+                    }
+                },
+                "Attributes": "NONE"
+            },
+            "MetaDataVersion": {
+                "Body": {
+                    "Include": {
+                        "Body": "EMPTY",
+                        "Attributes": {
+                            "StudyOID": "oidref",
+                            "MetaDataVersionOID": "oidref"
+                        }
+                    },
+                    "Protocol": {
+                        "Body": {
+                            "Description": {
+                                "Body": {
+                                    "TranslatedText": {
+                                        "Body": "text",
+                                        "Attributes": {
+                                            "xml:lang": "languageTag (optional)"
+                                        }
+                                    }
+                                },
+                                "Attributes": "NONE"
+                            },
+                            "StudyEventRef": {
+                                "Body": "EMPTY",
+                                "Attributes": {
+                                    "StudyEventOID": "oidref",
+                                    "OrderNumber": "integer (optional)",
+                                    "Mandatory": "(Yes | No)",
+                                    "CollectionExceptionConditionOID": "oidref (optional)"
+                                }
+                            },
+                            "Alias": {
+                                "Body": "EMPTY",
+                                "Attributes": {
+                                    "Context": "text",
+                                    "Name": "text"
+                                }
+                            }
+                        },
+                        "Attributes": "NONE"
+                    },
+                    "StudyEventDef": {
+                        "Body": {
+                            "Description": {
+                                "Body": {
+                                    "TranslatedText": {
+                                        "Body": "text",
+                                        "Attributes": {
+                                            "xml:lang": "languageTag (optional)"
+                                        }
+                                    }
+                                },
+                                "Attributes": "NONE"
+                            },
+                            "FormRef": {
+                                "Body": "EMPTY",
+                                "Attributes": {
+                                    "FormOID": "oidref",
+                                    "OrderNumber": "integer (optional)",
+                                    "Mandatory": "(Yes | No)",
+                                    "CollectionExceptionConditionOID": "oidref (optional)"
+                                }
+                            },
+                            "Alias": {
+                                "Body": "EMPTY",
+                                "Attributes": {
+                                    "Context": "text",
+                                    "Name": "text"
+                                }
+                            }
+                        },
+                        "Attributes": {
+                            "OID": "oid",
+                            "Name": "name",
+                            "Repeating": "(Yes | No)",
+                            "Type": "(Scheduled | Unscheduled | Common)",
+                            "Category": "text (optional)"
+                        }
+                    },
+                    "FormDef": {
+                        "Body": {
+                            "Description": {
+                                "Body": {
+                                    "TranslatedText": {
+                                        "Body": "text",
+                                        "Attributes": {
+                                            "xml:lang": "languageTag (optional)"
+                                        }
+                                    }
+                                },
+                                "Attributes": "NONE"
+                            },
+                            "ItemGroupRef": {
+                                "Body": "EMPTY",
+                                "Attributes": {
+                                    "ItemGroupOID": "oidref",
+                                    "OrderNumber": "integer (optional)",
+                                    "Mandatory": "(Yes | No)",
+                                    "CollectionExceptionConditionOID": "oidref (optional)"
+                                }
+                            },
+                            "ArchiveLayout": {
+                                "Body": "EMPTY",
+                                "Attributes": {
+                                    "OID": "oid",
+                                    "PdfFileName": "fileName",
+                                    "PresentationOID": {
+                                        "type": "oidref",
+                                        "optional": true
+                                    }
+                                }
+                            },
+                            "Alias": {
+                                "Body": "EMPTY",
+                                "Attributes": {
+                                    "Context": "text",
+                                    "Name": "text"
+                                }
+                            }
+                        },
+                        "Attributes": {
+                            "OID": "oid",
+                            "Name": "name",
+                            "Repeating": "(Yes | No)"
+                        }
+                    },
+                    "ItemGroupDef": {
+                        "Body": {
+                            "Description": {
+                                "Body": {
+                                    "TranslatedText": {
+                                        "Body": "text",
+                                        "Attributes": {
+                                            "xml:lang": "languageTag (optional)"
+                                        }
+                                    }
+                                },
+                                "Attributes": "NONE"
+                            },
+                            "ItemRef": {
+                                "Body": "EMPTY",
+                                "Attributes": {
+                                    "ItemOID": "oidref",
+                                    "OrderNumber": "integer (optional)",
+                                    "Mandatory": "(Yes | No)",
+                                    "KeySequence": "integer (optional)",
+                                    "MethodOID": "oidref (optional)",
+                                    "CollectionExceptionConditionOID": "oidref (optional)"
+                                }
+                            },
+                            "Alias": {
+                                "Body": "EMPTY",
+                                "Attributes": {
+                                    "Context": "text",
+                                    "Name": "text"
+                                }
+                            }
+                        },
+                        "Attributes": {
+                            "OID": "oid",
+                            "Name": "name",
+                            "Repeating": "(Yes | No)",
+                            "IsReferenceData": "(Yes | No) (optional)",
+                            "SASDatasetName": "sasName (optional)",
+                            "Domain": "text (optional)",
+                            "Origin": "text (optional)",
+                            "Role": "name (optional) Deprecated",
+                            "Purpose": "text (optional)",
+                            "Comment": "text (optional)"
+                        }
+                    },
+                    "ItemDef": {
+                        "Body": {
+                            "Description": {
+                                "Body": {
+                                    "TranslatedText": {
+                                        "Body": "text",
+                                        "Attributes": {
+                                            "xml:lang": "languageTag (optional)"
+                                        }
+                                    }
+                                },
+                                "Attributes": "NONE"
+                            },
+                            "Question": {
+                                "Body": {
+                                    "TranslatedText": {
+                                        "Body": "text",
+                                        "Attributes": {
+                                            "xml:lang": "languageTag (optional)"
+                                        }
+                                    }
+                                },
+                                "Attributes": {
+                                    "NONE": null
+                                }
+                            },
+                            "ExternalQuestion": {
+                                "Body": "EMPTY",
+                                "Attributes": {
+                                    "Dictionary": "text",
+                                    "Version": "text",
+                                    "Code": "text",
+                                    "optional": true
+                                }
+                            },
+                            "MeasurementUnitRef": {
+                                "Body": "EMPTY",
+                                "Attributes": {
+                                    "MeasurementUnitOID": "oidref"
+                                }
+                            },
+                            "RangeCheck": {
+                                "Body": {
+                                    "CheckValue": {
+                                        "Body": "value",
+                                        "Attributes": {
+                                            "NONE": null
+                                        }
+                                    },
+                                    "FormalExpression": {
+                                        "Body": "(PCDATA)",
+                                        "Attributes": {
+                                            "Context": "text"
+                                        }
+                                    },
+                                    "MeasurementUnitRef": {
+                                        "Body": "EMPTY",
+                                        "Attributes": {
+                                            "MeasurementUnitOID": "oidref"
+                                        }
+                                    },
+                                    "ErrorMessage": {
+                                        "Body": "(TranslatedText+)",
+                                        "Attributes": {
+                                            "NONE": null
+                                        }
+                                    }
+                                },
+                                "Attributes": {
+                                    "Comparator": "(LT | LE | GT | GE | EQ | NE | IN | NOTIN)",
+                                    "SoftHard": "(Soft | Hard)",
+                                    "optional": true
+                                }
+                            },
+                            "CodeListRef": {
+                                "Body": "EMPTY",
+                                "Attributes": {
+                                    "CodeListOID": "oidref",
+                                    "OrderNumber": "integer (optional)",
+                                    "Mandatory": "(Yes | No)",
+                                    "CollectionExceptionConditionOID": "oidref (optional)"
+                                }
+                            },
+                            "Alias": {
+                                "Body": "EMPTY",
+                                "Attributes": {
+                                    "Context": "text",
+                                    "Name": "text"
+                                }
+                            }
+                        },
+                        "Attributes": {
+                            "OID": "oid",
+                            "Name": "name",
+                            "SASFieldName": "sasName (optional)",
+                            "DataType": "(integer | float | double | string | date | time | datetime | text)",
+                            "Length": "integer (optional)",
+                            "SignificantDigits": "integer (optional)",
+                            "Origin": "text (optional)",
+                            "Comment": "text (optional)"
+                        }
+                    },
+                    "CodeList": {
+                        "Body": {
+                            "Description": {
+                                "Body": {
+                                    "TranslatedText": {
+                                        "Body": "text",
+                                        "Attributes": {
+                                            "xml:lang": "languageTag (optional)"
+                                        }
+                                    }
+                                },
+                                "Attributes": "NONE"
+                            },
+                            "CodeListItem": {
+                                "Body": {
+                                    "Decode": {
+                                        "Body": "(TranslatedText+)",
+                                        "Attributes": "NONE",
+                                        "ContainedIn": "CodeListItem",
+                                        "Description": "The displayed value relating to the CodedValue."
+                                    },
+                                    "Alias": {
+                                        "Body": "EMPTY",
+                                        "Attributes": {
+                                            "Context": "text",
+                                            "Name": "text"
+                                        }
+                                    }
+                                },
+                                "Attributes": {
+                                    "CodedValue": "text",
+                                    "Rank": "float (optional)",
+                                    "OrderNumber": "integer (optional)"
+                                }
+                            },
+                            "Alias": {
+                                "Body": "EMPTY",
+                                "Attributes": {
+                                    "Context": "text",
+                                    "Name": "text"
+                                }
+                            }
+                        },
+                        "Attributes": {
+                            "OID": "oid",
+                            "Name": "name",
+                            "DataType": "(integer | float | double | string | date | time | datetime | text)"
+                        }
+                    },
+                    "Presentation": {
+                        "Body": "text",
+                        "Attributes": {
+                            "OID": "oid",
+                            "xml:lang": "languageTag (optional)"
+                        }
+                    },
+                    "ConditionDef": {
+                        "Body": {
+                            "Description": {
+                                "Body": {
+                                    "TranslatedText": {
+                                        "Body": "text",
+                                        "Attributes": {
+                                            "xml:lang": "languageTag (optional)"
+                                        }
+                                    }
+                                },
+                                "Attributes": "NONE"
+                            },
+                            "FormalExpression": {
+                                "Body": "(PCDATA)",
+                                "Attributes": {
+                                    "Context": "text"
+                                }
+                            },
+                            "Alias": {
+                                "Body": "EMPTY",
+                                "Attributes": {
+                                    "Context": "text",
+                                    "Name": "text"
+                                }
+                            }
+                        },
+                        "Attributes": {
+                            "OID": "oid",
+                            "Name": "name"
+                        }
+                    },
+                    "MethodDef": {
+                        "Body": {
+                            "Description": {
+                                "Body": {
+                                    "TranslatedText": {
+                                        "Body": "text",
+                                        "Attributes": {
+                                            "xml:lang": "languageTag (optional)"
+                                        }
+                                    }
+                                },
+                                "Attributes": "NONE"
+                            },
+                            "FormalExpression": {
+                                "Body": "(PCDATA)",
+                                "Attributes": {
+                                    "Context": "text"
+                                }
+                            },
+                            "Alias": {
+                                "Body": "EMPTY",
+                                "Attributes": {
+                                    "Context": "text",
+                                    "Name": "text"
+                                }
+                            }
+                        },
+                        "Attributes": {
+                            "OID": "oid",
+                            "Name": "name",
+                            "Type": "(Computation | Imputation | Transpose | Other)"
+                        }
+                    }
+                },
+                "Attributes": {
+                    "OID": "oid",
+                    "Name": "name",
+                    "Description": "text (optional)"
+                }
+            }
+        },
+        "Attributes": {
+            "OID": "oid"
+        }
+    }
+}

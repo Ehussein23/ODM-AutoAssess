@@ -1,4 +1,3 @@
-const { By } = require('selenium-webdriver');
 const cheerio = require('cheerio');
 const fs = require('fs');
 

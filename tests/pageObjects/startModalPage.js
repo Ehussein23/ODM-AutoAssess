@@ -82,7 +82,9 @@ class StartModalPage {
 
     }
 
-    
+    /**
+     * @see test
+     */    
     async openPage() {
         const url = "https://mdm.mi.uni-heidelberg.de/openedc/";
         await this.driver.get(url);

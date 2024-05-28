@@ -27,6 +27,8 @@ async function interactWithMessageModal(driver) {
                     console.log('Button "Schließen mit Speichern" wurde geklickt.');
                 } else {
                     //console.log('Unbekannte Nachricht. Keine Interaktion durchgeführt.');
+                    const okayButton = await modal.findElement(By.xpath('.//button[contains(text(), "Okay")]'));
+                    await okayButton.click();
                 }
             }
         }

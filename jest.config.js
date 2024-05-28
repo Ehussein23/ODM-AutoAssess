@@ -1,6 +1,6 @@
 module.exports = {
   // Testumgebung für die Ausführung von Tests
-  testEnvironment: 'node',
+  testEnvironment: 'allure-jest/node',
   
   testTimeout: 1000000,
 
@@ -12,10 +12,9 @@ module.exports = {
     url: "https://mdm.mi.uni-heidelberg.de/openedc/",
   },
 
+  // Verwendung von beiden Reportern
   reporters: [
-    "default",
-    ["jest-html-reporter", {
-      pageTitle: "Test Report"
-    }]
+    'default',
+    ['jest-allure', { outputDir: './allure-results' }]
   ],
 };

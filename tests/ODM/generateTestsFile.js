@@ -1,13 +1,13 @@
 const extractTestCases = require('./extractTestCases.js');
 const ClinicalDataSection = require('../pageObjects/clinicalDataSection');
 const interactWithMessageModal = require('./alertHandler');
+const {selectAnswer, checkAnswer} = require('./chooesCheckAnswers');
 const { By } = require('selenium-webdriver');
 const fs = require('fs');
 
 let previousForm = null; // Globale Variable für das aktuelle Formular
 
 async function generateTests(driver) {
-    const Driver = driver;
     const testGenerator = new extractTestCases();
     const clinicalDataSection = new ClinicalDataSection(global.driver);
     //const testCases = testGenerator.extractTestCasesFromHTML('./tests/spec/utils/ODM_testCases_Screener_3_10Cases.html');
@@ -32,26 +32,26 @@ async function generateTests(driver) {
 
             beforeAll( async () => {         
                 await clinicalDataSection.enterSubjectInSubjectsColumn(`${testCaseID}`);
-                await driver.sleep(1000);   
+                await driver.sleep(500);   
             });
 
             afterEach(async () => {
                 // Überprüfen, ob das Nachrichtenmodal sichtbar ist, bevor der Alert Handler aufgerufen wird
-                /*const modalElement = await isModalVisible( Driver,'#message-modal');
+                /*const modalElement = await isModalVisible( driver,'#message-modal');
                 if (modalElement) {
-                    await interactWithMessageModal(Driver);
+                    await interactWithMessageModal(driver);
                 }*/
                 console.log("Jetzt after each .................................................");
                 try {
-                    await interactWithMessageModal(Driver);
+                    await interactWithMessageModal(driver);
                 } catch (info) {
                     console.info('No interacting with message modal:', info.message);
                 }
             });
 
             afterAll( async () => {
-                await pressNextButton(Driver);
-                await driver.sleep(1000);
+                await pressNextButton(driver);
+                await driver.sleep(500);
                 console.log("Jetzt after all .................................................");
 
             });
@@ -77,7 +77,7 @@ async function generateTests(driver) {
                     if (testItemsCounter !== 0 && previousForm !== currentForm){
                         // Wenn sich die Form-ID geändert hat, navigieren Sie zur nächsten Form
                         console.log(previousForm, currentForm,"pressNextButton: pressed  testItemsCounter = ", testItemsCounter);
-                        await pressNextButton(Driver);
+                        await pressNextButton(driver);
                         // Aktualisieren Sie die aktuelle Form-ID
                     }
 
@@ -88,14 +88,8 @@ async function generateTests(driver) {
 
                     //await monitorFormChanges(formSelector);
 
-                    const isVisible = await checkVisibilityAndClick(Driver, studyEventSelector, formSelector, itemFieldSelector, conditionOID);
+                    const isVisible = await checkVisibilityAndClick(driver, studyEventSelector, formSelector, itemFieldSelector, conditionOID);
                     
-                    /*if (!answersText.includes('not visible') ){
-                        expect(isVisible).toBeFalsy();
-                    }*/
-
-                    //await interactWithMessageModal(Driver);
-
                     if (isVisible) {
                         await driver.sleep(500);
 
@@ -103,15 +97,16 @@ async function generateTests(driver) {
                         console.log(`Element: "${questionText}" ist sichtbar:`);
                     
                         if (methodOID === 'None') {
+                            await driver.sleep(50);
                             // Wenn eine CodeList vorhanden ist, wählen Sie eine Antwort aus, die mit answersText übereinstimmt
-                            await selectAnswer(Driver, itemFieldSelector, testItem);
-                            //await driver.sleep(1000);
+                            await selectAnswer(driver, itemFieldSelector, testItem);
+                            await driver.sleep(500);
 
                         } else {
                             await driver.sleep(500);
                             //expect(htmlElementText).toMatch(regex);
                             // Hier wird der Text im HTML-Element abgerufen und mit dem answersText verglichen
-                            const htmlElementText = await checkAnswer(Driver, itemFieldSelector, testItem);
+                            const htmlElementText = await checkAnswer(driver, itemFieldSelector, testItem);
                             // Remove double quotes from htmlElementText and escapedAnswersText
                             const cleanHtmlElementText = htmlElementText.replace(/"/g, '');
                             const cleanAnswersText = answersText.replace(/"/g, '');
@@ -140,8 +135,6 @@ async function generateTests(driver) {
         testCaseCounter++;
     }
 }
-
-
 
 async function checkVisibilityAndClick( driver, studyEventSelector, formSelector, itemFieldSelector, conditionOID) {
     try {
@@ -207,144 +200,6 @@ async function pressNextButton(driver) {
 // Funktion zum Warten für eine bestimmte Zeit
 function sleep(ms) {
     return new Promise(resolve => setTimeout(resolve, ms));
-}
-
-async function selectAnswer(driver, itemFieldSelector, testItem) {
-    const { rootOID, questionText, answersText, codedValue } = testItem;
-    const itemFieldOID = rootOID.split('-')[3];
-    const itemFieldElement = await driver.findElement(By.css(itemFieldSelector));
-
-    // Finden des Frageelements innerhalb des Elternelements
-    const questionTextSelector = '.item-question label';
-    const questionElement = await itemFieldElement.findElement(By.css(questionTextSelector));
-
-    // Klicken auf das Frageelement
-    await questionElement.click();
-
-    if (questionElement) {
-        // CSS-Selektoren für die verschiedenen Antworttypen
-        const radioTypSelector = `.field input[type="radio"][item-oid="${itemFieldOID}"]`;
-        const selectTypSelector = `.field select[type="select"][item-oid="${itemFieldOID}"]`;
-        const inputTypSelector = `.field input[type="text"][item-oid="${itemFieldOID}"]`;
-
-        // Elemente für die verschiedenen Antworttypen finden
-        const radioElements = await itemFieldElement.findElements(By.css(radioTypSelector));
-        const selectElements = await itemFieldElement.findElements(By.css(selectTypSelector));
-        const inputElements = await itemFieldElement.findElements(By.css(inputTypSelector));
-
-        // Überprüfen, welcher Antworttyp vorhanden ist und entsprechend handeln
-        if (radioElements.length > 0) {
-            // Radio-Buttons vorhanden
-            await clickRadioButton(radioElements, codedValue);
-        } else if (selectElements.length > 0) {
-            // Dropdown-Menü vorhanden
-            await selectDropdownOption(selectElements, codedValue);
-        } else if (inputElements.length == 1) {
-            // Texteingabefeld vorhanden
-            await fillInput(inputElements, answersText);
-        } else {
-            console.error(`No answer options found for question "${questionText}"`);
-        }
-    } else {
-        console.error(`Question "${questionText}" not found`);
-    }
-}
-
-async function checkAnswer (driver, itemFieldSelector, testItem){
-
-    console.log(`checkAnswer started ........................................................ label`);
-
-    const { rootOID } = testItem;
-    const itemFieldOID = rootOID.split('-')[3];
-
-    const itemFieldElement = await driver.findElement(By.css(itemFieldSelector));
-    if (itemFieldElement){
-    await itemFieldElement.click();
-    }
-    
-    // Find the question element within the parent element
-    const questionTextSelector = '.item-question label';
-    const questionElement = await itemFieldElement.findElement(By.css(questionTextSelector));
-
-    if (itemFieldElement) {
-
-        // Click on the question element
-        await questionElement.click();
-
-        const inputTypeSelector = `.field input[type="text"][item-oid="${itemFieldOID}"]`;
-        const inputElement = await itemFieldElement.findElement(By.css(inputTypeSelector));
-        
-        // Get the value and text of the input element
-        const elementValue = await inputElement.getAttribute('value');
-        const receivedString = elementValue.replace(/&quot;/g, '');
-        console.log(`Web-Element value: ${elementValue}`);
-
-        return receivedString;
-
-    } else{
-        return ;
-    }
-
-}
-
-async function clickRadioButton(radioElements, value) {
-    //expect(radioElements).toContain(value);
-    for (const radioElement of radioElements) {
-        const radioValue = await radioElement.getAttribute('value');
-        if (radioValue === value) {
-            await radioElement.click();
-            break;
-        }
-    }
-}
-
-async function selectDropdownOption(selectElements, value) {
-    for (const selectElement of selectElements) {
-
-        // Find all option elements within the dropdown
-        const optionElements = await selectElement.findElements(By.css('option'));
-
-        // Iterate over each option element to find the one with the desired value
-        for (const optionElement of optionElements) {
-            const optionValue = await optionElement.getAttribute('value');
-            const optionText = await optionElement.getText();
-
-            // If the option value matches the desired value, select it and break the loop
-            if (optionValue === value) {
-                await selectElement.sendKeys(optionText);
-                return; // Exit the function once the option is selected
-            }
-        }
-
-        // Click the dropdown to open it
-        await selectElement.click();
-    }
-}
-
-async function fillInput(inputElements, text) {
-    for (const inputElement of inputElements) {
-        await inputElement.sendKeys(text);
-    }
-}
-
-async function isModalVisible(driver, modalSelector) {
-    try {
-        // Überprüfen, ob das Element im DOM vorhanden ist
-        const modalElement = await driver.wait(until.elementLocated(By.css('#message-modal')), 1000);
-        
-        // Überprüfen, ob das Element die CSS-Klasse is-active hat
-        const isActiveClass = await modalElement.getAttribute('class').includes('is-active');
-        
-        // Überprüfen, ob das übergeordnete Element sichtbar ist
-        const parentElement = await modalElement.findElement(By.xpath('..'));
-        const isParentVisible = await parentElement.isDisplayed();
-        
-        // Das Modal ist sichtbar, wenn es im DOM ist, die Klasse is-active hat und das übergeordnete Element sichtbar ist
-        return isActiveClass && isParentVisible;
-    } catch (error) {
-        // Wenn das Element nicht gefunden wird, ist es nicht sichtbar
-        return false;
-    }
 }
 
 module.exports = generateTests;
