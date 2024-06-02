@@ -61,7 +61,7 @@ class NavBarMenu {
         
             // Check the current language again to ensure it has been changed to German
             await driver.wait(until.elementTextIs(currentLanguageElement, 'Deutsch'), 1000);
-        } catch (error) {
+         } catch (error) {
             throw error;
         }        
     }

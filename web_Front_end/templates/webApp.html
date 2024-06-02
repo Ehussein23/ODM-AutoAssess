@@ -174,7 +174,7 @@
         <label for="num_test_cases">Number of Test Cases:</label>
         <input type="number" id="num_test_cases" name="num_test_cases" required>
         <br>
-        <button type="submit">Ok</button>
+        <button type="submit" id="ok-button">Ok</button>
     </form>
 
     {% if upload_success %}
@@ -212,10 +212,53 @@
         <form>
             <button style="background-color: rgb(238, 87, 87); font-size: 16px;" type="button" onclick="runSeleniumTests()">Tests in IMI-EDC durchführen</button>
         </form>
+        <form>
+            <button style="background-color: rgb(68, 152, 173); background-color: #ccc;" id="generate-allure-btn" onclick="runAllureServer()" type="button" class="download-button" disabled>Generate Test Reports</button>
+        </form>        
     </div>
 
     <!-- JavaScript-Funktionen -->
     <script>
+        function runAllureServer() {
+            // AJAX-Anfrage senden, um den Allure-Bericht zu generieren und den Webserver zu starten
+            var xhr = new XMLHttpRequest();
+            xhr.open("POST", "/run_allure_server", true);
+            xhr.setRequestHeader("Content-Type", "application/json");
+            xhr.onreadystatechange = function () {
+                if (xhr.readyState === 4 && xhr.status === 200) {
+                    // Erfolgreiche Antwort erhalten
+                    showNotification("Test reports are executed in a new window.");
+                }
+            };
+            xhr.send(JSON.stringify({}));
+        }
+
+        function enableAllureButton() {
+            // Aktiviere den "Generate Allure Report" Button
+            var allureButton = document.getElementById('generate-allure-btn');
+            allureButton.disabled = false;
+            allureButton.style.backgroundColor = 'rgb(68, 152, 173)';
+        }
+        function disableAllureButton() {
+            // Deaktiviere den "Generate Allure Report" Button
+            var allureButton = document.getElementById('generate-allure-btn');
+            allureButton.disabled = true;
+            allureButton.style.backgroundColor = '#ccc';  // Grauer Hintergrund für deaktivierten Button
+        }
+        function emptyFolder() {
+            var folderPath = 'allure-results';
+            $.allure-results({
+                url: '/empty_folder',  // Die Flask-Route zum Leeren des Ordners
+                type: 'POST',
+                data: { folder_path: folderPath },
+                success: function(response) {
+                    console.log('Ordner erfolgreich geleert');
+                },
+                error: function(xhr, status, error) {
+                    console.error('Fehler beim Leeren des Ordners:', error);
+                }
+            });
+        }
         function runSeleniumTests() {
             // AJAX-Anfrage senden, um die Tests auszuführen
             var xhr = new XMLHttpRequest();
@@ -228,6 +271,7 @@
                 }
             };
             xhr.send(JSON.stringify({}));
+            enableAllureButton();
         }
 
         function showNotification(message) {
@@ -241,6 +285,16 @@
         setTimeout(function() {
             document.body.removeChild(notification);
         }, 3000);
+
+        document.getElementById('ok-button').addEventListener('click', onOkButtonClick);
+        
+        function onOkButtonClick() {
+            // Rufe die verschiedenen Funktionen auf
+            disableAllureButton();
+            emptyFolder();
+        }
+
+
     }
     </script>
 

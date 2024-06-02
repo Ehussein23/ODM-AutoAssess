@@ -1,0 +1,5 @@
+"Status","Start Time","Stop Time","Duration in ms","Parent Suite","Suite","Sub Suite","Test Class","Test Method","Name","Description"
+"unknown","Fri May 31 15:32:27 CEST 2024","Fri May 31 15:32:28 CEST 2024","1733","Start Modal Page controls","","","","","Check if start modal is open",""
+"failed","Fri May 31 15:32:27 CEST 2024","Fri May 31 15:32:30 CEST 2024","3747","Navigation bar menu controls","","","","","Get IMI-EDC Version",""
+"failed","Fri May 31 15:32:27 CEST 2024","Fri May 31 15:32:30 CEST 2024","3746","Navigation bar menu controls","","","","","Change language to German",""
+"unknown","Fri May 31 15:32:27 CEST 2024","Fri May 31 15:32:28 CEST 2024","1734","Start Modal Page controls","","","","","Click on open button",""

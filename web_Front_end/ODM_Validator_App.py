@@ -1,4 +1,4 @@
-from flask import Flask, render_template, request, send_file, redirect, url_for, render_template_string
+from flask import Flask, jsonify, render_template, request, send_file, redirect, url_for, render_template_string
 from Analyze_ODM import extract_metadata, delete_all_files_in_folder
 from docx import Document
 from docx.shared import Pt
@@ -15,9 +15,11 @@ global_ODMFileName = None
 app = Flask(__name__)
 
 UPLOAD_FOLDER = 'web_Front_end/generated_files'  # Der Ordner für hochgeladene Dateien
+ALLURE_RESULTS_FOLDER = 'allure-results'  # Der Ordner für Testresults 
 ALLOWED_EXTENSIONS = {'xml'}  # Erlaubte Dateierweiterungen
 
 app.config['UPLOAD_FOLDER'] = UPLOAD_FOLDER
+app.config['ALLURE_RESULTS_FOLDER'] = ALLURE_RESULTS_FOLDER
 
 def allowed_file(filename):
     # Überprüfen, ob die Dateierweiterung erlaubt ist
@@ -32,6 +34,7 @@ def index():
         testCases_html = None
         ODMFileName = None 
         delete_all_files_in_folder(UPLOAD_FOLDER)
+        delete_all_files_in_folder(ALLURE_RESULTS_FOLDER)
 
         if request.method == 'POST':
             # Assuming extract_metadata generates metadata_html and testCases_html
@@ -136,6 +139,35 @@ def run_selenium_tests():
         # HTML-Code, um das Popup anzuzeigen
         return render_template_string('<hx>ODM Validator</hx>' + popup_script)
 
+    except Exception as e:
+        # Fehlerbehandlung, falls ein Fehler auftritt
+        return str(e)
+    
+@app.route('/run_allure_server', methods=['POST'])
+def run_allure_server():
+    try:
+        # Allure serve command ausführen und die Befehlsausgabe erfassen
+        subprocess.Popen(['cmd', '/c', 'start', 'cmd', '/k','allure', 'serve', 'allure-results'])
+        # JavaScript-Code, um das Popup anzuzeigen
+        popup_script = '''
+        <script>
+            // Benachrichtigung erstellen
+            var notification = document.createElement('div');
+            notification.textContent = 'Test reports are executed in a new window.';
+            notification.style.cssText = 'position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); padding: 20px; background-color: #4498AD; color: #fff; border-radius: 5px; box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2); z-index: 9999;';
+
+            // Benachrichtigung zum Dokument hinzufügen
+            document.body.appendChild(notification);
+
+            // Nach 3 Sekunden die Benachrichtigung ausblenden
+            setTimeout(function() {
+                document.body.removeChild(notification);
+            }, 3000);
+        </script>
+        '''
+
+        # HTML-Code, um das Popup anzuzeigen
+        return render_template_string('<hx>ODM Validator</hx>' + popup_script)
     except Exception as e:
         # Fehlerbehandlung, falls ein Fehler auftritt
         return str(e)
