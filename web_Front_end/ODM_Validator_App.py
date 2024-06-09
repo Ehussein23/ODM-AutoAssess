@@ -15,6 +15,7 @@ global_ODMFileName = None
 app = Flask(__name__)
 
 UPLOAD_FOLDER = 'web_Front_end/generated_files'  # Der Ordner für hochgeladene Dateien
+LOG_FOLDER = 'web_Front_end/logs'
 ALLURE_RESULTS_FOLDER = 'allure-results'  # Der Ordner für Testresults 
 ALLOWED_EXTENSIONS = {'xml'}  # Erlaubte Dateierweiterungen
 
@@ -75,6 +76,10 @@ def index():
                 with open(rf"web_Front_end\generated_files\{ODMFileName}.html", 'w', encoding='utf-8') as file:
                     file.write(combined_html_content)
 
+                # Laden des Log-Files
+                #log_file_path = rf"web_Front_end\logs\{ODMFileName}.log"
+                #log_file = read_content_from_file(log_file_path)   
+
         # Render the webApp.html template and pass the HTML contents as variables
         return render_template('webApp.html', html_content_1=metadata_html, html_content_2=testCases_html, ODMFileName=ODMFileName)
     
@@ -103,6 +108,17 @@ def download_file():
             save_to_word(rf"web_Front_end\generated_files\{global_ODMFileName}.html", word_name)
             # Word-Datei als Anhang zurücksenden
             return send_file(rf"generated_files\{global_ODMFileName}.docx", as_attachment=True)
+        elif file_type == 'onlyMetaDataPdf':
+            # PDF speichern
+            pdf_name = rf"web_Front_end\generated_files\{global_ODMFileName}_metadata.pdf"
+            save_to_pdf(rf"web_Front_end\generated_files\{global_ODMFileName}_metadata.html", pdf_name)
+            # PDF-Datei als Anhang zurücksenden
+            return send_file(rf"generated_files\{global_ODMFileName}_metadata.pdf", as_attachment=True)     
+        elif file_type == 'onlyMetaDataWord':             # Word-Datei speichern
+            word_name = rf"web_Front_end\generated_files\{global_ODMFileName}_metadata.docx"
+            save_to_word(rf"web_Front_end\generated_files\{global_ODMFileName}_metadata.html", word_name)
+            # Word-Datei als Anhang zurücksenden
+            return send_file(rf"generated_files\{global_ODMFileName}_metadata.docx", as_attachment=True)        
         elif file_type == 'log':
             # Logdatei als Anhang zurücksenden
             return send_file(rf"logs\{global_ODMFileName}.log", as_attachment=True)
@@ -227,6 +243,24 @@ def save_to_word(html_file, word_file):
     # Speichern Sie das Word-Dokument
     doc.save(word_file)
 
+@app.route('/get_logs', methods=['GET'])
+def get_logs():
+    try:
+        # Sicherer Pfad zum Log-Ordner
+        log_file_path = os.path.join("web_Front_end", "logs", f"{global_ODMFileName}.log")
+
+        # Laden des Log-Files
+        if os.path.exists(log_file_path):
+            with open(log_file_path, 'r') as file:
+                log_content = file.read()
+            return jsonify(log_content=log_content), 200
+        else:
+            return jsonify(log_content="Log file not found"), 404
+
+    except Exception as e:
+        # Fehler behandeln
+        return jsonify(error=str(e)), 500
+    
 def read_content_from_file(file_path):
     with open(file_path, 'r', encoding='utf-8') as file:
         content = file.read()

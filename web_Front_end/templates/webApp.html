@@ -3,7 +3,7 @@
     <head>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>ODM AutoAudit</title>
+        <title>ODM-Audit</title>
         <style>
             body {
                 font-family: 'Arial', sans-serif;
@@ -95,7 +95,7 @@
             }
     
             #metadata-frame, #testcases-frame {
-                background-color: #f4f4f4;
+                width: 100%;
                 padding: 20px;
                 border-radius: 8px;
                 box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
@@ -109,7 +109,7 @@
             }
     
             #testcases-frame {
-                background-color: #a4cfff; /* Gelb */
+                background-color: #a4cfff; /* Gelb */               
             }
     
             .table-title {
@@ -137,7 +137,7 @@
             }
     
             .file-type-select {
-                width: 150px;
+                width: 200px;
                 padding: 10px;
                 font-size: 16px;
                 border: 1px solid #ccc;
@@ -150,7 +150,7 @@
                 cursor: pointer;
             }
     
-            .download-button {
+            .download-button, .TestReport-button {
                 background-color: #4caf50;
                 color: #fff;
                 font-size: 16px;
@@ -158,15 +158,28 @@
                 border: none;
                 border-radius: 5px;
                 cursor: pointer;
-            }
-    
+            }    
             .download-button:hover {
                 background-color: #45a049;
+            }
+            .TestReport-button:disabled:hover {
+                cursor: not-allowed;
+            }
+            .TestReport-button:hover {
+                background-color: #36637e;
+            }
+            .scrollable {
+            max-height: 600px;
+            font-size: 16px;
+            background-color: #bad3dd;
+            overflow-y: scroll;
+            border: 10px solid #dad3d3;
+            padding: 10px;
             }
         </style>
     </head>
 <body>
-    <hx>ODM-AutoAudit</hx>
+    <hx>ODM-Audit</hx>
     <form method="post" action="/" enctype="multipart/form-data">
         <label for="xml_file">ODM File:</label>
         <input type="file" id="xml_file" name="xml_file" accept=".xml" required>
@@ -192,10 +205,16 @@
     <div class="frame">
         {% if html_content_2 %}
             <div id="testcases-frame">
-                <h0>Test cases</h0>
+                <h0>Test cases - "{{ ODMFileName }}"</h0>
                 {{ html_content_2 | safe }}
             </div>
         {% endif %}
+    </div>
+    <div class="frame">
+        <div id="testcases-frame">
+            <button type="button"  class="frame" style=" color: black; background-color: #bad3dd;" onclick="loadLogs()">Log Report</button>
+            <div id="log-container" class="scrollable"></div>
+        </div>
     </div>
 
     <!-- Add download button -->
@@ -205,7 +224,9 @@
                 <option value="html">HTML</option>
                 <option value="pdf">PDF</option>
                 <option value="word">Word</option>
-                <option value="log">Logging report</option>
+                <option value="onlyMetaDataPdf">Only MetaData PDF</option>
+                <option value="onlyMetaDataWord">Only MetaData Word</option>
+                <option value="log">Log report</option>
             </select>
             <button type="submit" class="download-button">Download</button>
         </form>
@@ -213,10 +234,10 @@
             <button style="background-color: rgb(238, 87, 87); font-size: 16px;" type="button" onclick="runSeleniumTests()">Tests in IMI-EDC durchführen</button>
         </form>
         <form>
-            <button style="background-color: rgb(68, 152, 173); background-color: #ccc;" id="generate-allure-btn" onclick="runAllureServer()" type="button" class="download-button" disabled>Generate Test Reports</button>
-        </form>        
+            <button style="background-color: rgb(68, 152, 173); background-color: #ccc;" id="generate-allure-btn" onclick="runAllureServer()" type="button" class="TestReport-button" disabled>Generate Test Reports</button>
+        </form>         
     </div>
-
+   
     <!-- JavaScript-Funktionen -->
     <script>
         function runAllureServer() {
@@ -296,6 +317,22 @@
 
 
     }
+    function loadLogs() {
+            var xhr = new XMLHttpRequest();
+            xhr.open("GET", "/get_logs", true);
+            xhr.onreadystatechange = function () {
+                if (xhr.readyState === 4) {
+                    var logContainer = document.getElementById("log-container");
+                    if (xhr.status === 200) {
+                        var response = JSON.parse(xhr.responseText);
+                        logContainer.innerText = response.log_content;
+                    } else {
+                        logContainer.innerText = "Error loading logs: " + xhr.status;
+                    }
+                }
+            };
+            xhr.send();
+        }
     </script>
 
 </body>
