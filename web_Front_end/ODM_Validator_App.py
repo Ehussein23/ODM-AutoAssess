@@ -1,15 +1,16 @@
-from flask import Flask, jsonify, render_template, request, send_file, redirect, url_for, render_template_string
-from Analyze_ODM import extract_metadata, delete_all_files_in_folder
-from docx import Document
-from docx.shared import Pt
-from docx.enum.table import WD_TABLE_ALIGNMENT
-from bs4 import BeautifulSoup
-from werkzeug.utils import secure_filename
-import subprocess
-import pdfkit
 import atexit
 import os
+import subprocess
 
+import pdfkit
+from Analyze_ODM import delete_all_files_in_folder, extract_metadata
+from bs4 import BeautifulSoup
+from docx import Document
+from docx.enum.table import WD_TABLE_ALIGNMENT
+from docx.shared import Pt
+from flask import (Flask, jsonify, redirect, render_template,
+                   render_template_string, request, send_file, url_for)
+from werkzeug.utils import secure_filename
 
 global_ODMFileName = None
 app = Flask(__name__)

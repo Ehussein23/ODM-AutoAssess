@@ -1,19 +1,19 @@
-from ast import Not
-from asyncio.windows_events import NULL
-from msilib import Table
-from uu import Error
-import xml.etree.ElementTree as ET
-from numpy import number
-from prettytable import PrettyTable
-from functools import reduce
-from colorama import Fore, Style
+import datetime
+import logging
 import os
 import random
-import datetime
-import string
 import re
-import logging
+import string
+import xml.etree.ElementTree as ET
+from ast import Not
+from asyncio.windows_events import NULL
+from functools import reduce
+#from msilib import Table
+#from uu import Error
 
+from colorama import Fore, Style
+from numpy import number
+from prettytable import PrettyTable
 from sympy import exp
 
 # Global definierte Variable
