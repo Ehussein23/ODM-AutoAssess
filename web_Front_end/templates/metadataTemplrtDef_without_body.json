@@ -1,0 +1,417 @@
+{
+    "Study": {
+        "GlobalVariables": {
+            "StudyName": {
+                "Attributes": "NONE"
+            },
+            "StudyDescription": {
+                "Attributes": "NONE"
+            },
+            "ProtocolName": {
+                "Attributes": "NONE"
+            }
+        },
+        "BasicDefinitions": {},
+        "MetaDataVersion": {
+            "Include": {
+                "Attributes": {
+                    "StudyOID": "oidref",
+                    "MetaDataVersionOID": "oidref"
+                }
+            },
+            "Protocol": {
+                "Description": {
+                    "TranslatedText": {
+                        "Body": "text",
+                        "Attributes": {
+                            "xml:lang": "languageTag (optional)"
+                        }
+                    }
+                },
+                "StudyEventDefs": [
+                    {
+                        "Description": {
+                            "TranslatedText": {
+                                "Body": "text",
+                                "Attributes": {
+                                    "xml:lang": "languageTag (optional)"
+                                }
+                            }
+                        },
+                        "FormDefs": [
+                            {
+                                "Description": {
+                                    "TranslatedText": {
+                                        "Body": "text",
+                                        "Attributes": {
+                                            "xml:lang": "languageTag (optional)"
+                                        }
+                                    }
+                                },
+                                "ItemGroupDefs": [
+                                    {
+                                        "Description": {
+                                            "TranslatedText": {
+                                                "Body": "text",
+                                                "Attributes": {
+                                                    "xml:lang": "languageTag (optional)"
+                                                }
+                                            }
+                                        },
+                                        "ItemDefs": [
+                                            {
+                                                "Description": {
+                                                    "TranslatedText": {
+                                                        "Body": "text",
+                                                        "Attributes": {
+                                                            "xml:lang": "languageTag (optional)"
+                                                        }
+                                                    }
+                                                },
+                                                "Question": {
+                                                    "TranslatedText": {
+                                                        "Body": "text",
+                                                        "Attributes": {
+                                                            "xml:lang": "languageTag (optional)"
+                                                        }
+                                                    },
+                                                    "Attributes": {
+                                                        "NONE": null
+                                                    }
+                                                },
+                                                "ExternalQuestion": {
+                                                    "Attributes": {
+                                                        "Dictionary": "text",
+                                                        "Version": "text",
+                                                        "Code": "text",
+                                                        "optional": true
+                                                    }
+                                                },
+                                                "MeasurementUnit": {
+                                                    "Symbol": {
+                                                        "TranslatedText": {
+                                                            "Body": "text",
+                                                            "Attributes": {
+                                                                "xml:lang": "languageTag (optional)"
+                                                            }
+                                                        }
+                                                    },
+                                                    "Alias": {
+                                                        "Attributes": {
+                                                            "Context": "text",
+                                                            "Name": "text"
+                                                        }
+                                                    },
+                                                    "Attributes": {
+                                                        "OID": "oid",
+                                                        "Name": "text"
+                                                    }
+                                                },
+                                                "RangeCheck": {
+                                                    "CheckValue": {
+                                                        "Body": "value",
+                                                        "Attributes": {
+                                                            "NONE": null
+                                                        }
+                                                    },
+                                                    "FormalExpression": {
+                                                        "Body": "(PCDATA)",
+                                                        "Attributes": {
+                                                            "Context": "text"
+                                                        }
+                                                    },
+                                                    "MeasurementUnit": {
+                                                        "Symbol": {
+                                                            "TranslatedText": {
+                                                                "Body": "text",
+                                                                "Attributes": {
+                                                                    "xml:lang": "languageTag (optional)"
+                                                                }
+                                                            }
+                                                        },
+                                                        "Alias": {
+                                                            "Attributes": {
+                                                                "Context": "text",
+                                                                "Name": "text"
+                                                            }
+                                                        },
+                                                        "Attributes": {
+                                                            "OID": "oid",
+                                                            "Name": "text"
+                                                        }
+                                                    },
+                                                    "ErrorMessage": {
+                                                        "Body": "(TranslatedText+)",
+                                                        "Attributes": {
+                                                            "NONE": null
+                                                        }
+                                                    },
+                                                    "Attributes": {
+                                                        "Comparator": "(LT | LE | GT | GE | EQ | NE | IN | NOTIN)",
+                                                        "SoftHard": "(Soft | Hard)",
+                                                        "optional": true
+                                                    }
+                                                },
+                                                "CodeListDefs": [
+                                                    {
+                                                        "Description": {
+                                                            "TranslatedText": {
+                                                                "Body": "text",
+                                                                "Attributes": {
+                                                                    "xml:lang": "languageTag (optional)"
+                                                                }
+                                                            }
+                                                        },
+                                                        "CodeListItem": {
+                                                            "Decode": {
+                                                                "Body": "(TranslatedText+)",
+                                                                "Attributes": "NONE",
+                                                                "ContainedIn": "CodeListItem",
+                                                                "Description": "The displayed value relating to the CodedValue."
+                                                            },
+                                                            "Alias": {
+                                                                "Attributes": {
+                                                                    "Context": "text",
+                                                                    "Name": "text"
+                                                                }
+                                                            },
+                                                            "Attributes": {
+                                                                "CodedValue": "text",
+                                                                "Rank": "float (optional)",
+                                                                "OrderNumber": "integer (optional)"
+                                                            }
+                                                        },
+                                                        "Alias": {
+                                                            "Attributes": {
+                                                                "Context": "text",
+                                                                "Name": "text"
+                                                            }
+                                                        },
+                                                        "Attributes": {
+                                                            "OID": "oid",
+                                                            "Name": "name",
+                                                            "DataType": "(integer | float | double | string | date | time | datetime | text)",
+                                                            "OrderNumber": "integer (optional)",
+                                                            "Mandatory": "(Yes | No)"
+                                                        }
+                                                    }
+                                                ],
+                                                "Alias": {
+                                                    "Attributes": {
+                                                        "Context": "text",
+                                                        "Name": "text"
+                                                    }
+                                                },
+                                                "Attributes": {
+                                                    "OID": "oid",
+                                                    "Name": "name",
+                                                    "SASFieldName": "sasName (optional)",
+                                                    "DataType": "(integer | float | double | string | date | time | datetime | text)",
+                                                    "Length": "integer (optional)",
+                                                    "SignificantDigits": "integer (optional)",
+                                                    "Origin": "text (optional)",
+                                                    "Comment": "text (optional)",
+                                                    "OrderNumber": "integer (optional)",
+                                                    "Mandatory": "(Yes | No)",
+                                                    "KeySequence": "integer (optional)",
+                                                    "MethodDef": {
+                                                        "optional": true,
+                                                        "Description": {
+                                                            "TranslatedText": {
+                                                                "Body": "text",
+                                                                "Attributes": {
+                                                                    "xml:lang": "languageTag (optional)"
+                                                                }
+                                                            }
+                                                        },
+                                                        "FormalExpression": {
+                                                            "Body": "(PCDATA)",
+                                                            "Attributes": {
+                                                                "Context": "text"
+                                                            }
+                                                        },
+                                                        "Alias": {
+                                                            "Attributes": {
+                                                                "Context": "text",
+                                                                "Name": "text"
+                                                            }
+                                                        },
+                                                        "Attributes": {
+                                                            "OID": "oid",
+                                                            "Name": "name",
+                                                            "Type": "(Computation | Imputation | Transpose | Other)"
+                                                        }
+                                                    }
+                                                },
+                                                "ConditionDef": {
+                                                    "optional": true,
+                                                    "Description": {
+                                                        "TranslatedText": {
+                                                            "Body": "text",
+                                                            "Attributes": {
+                                                                "xml:lang": "languageTag (optional)"
+                                                            }
+                                                        }
+                                                    },
+                                                    "FormalExpression": {
+                                                        "Body": "(PCDATA)",
+                                                        "Attributes": {
+                                                            "Context": "text"
+                                                        }
+                                                    },
+                                                    "Alias": {
+                                                        "Attributes": {
+                                                            "Context": "text",
+                                                            "Name": "text"
+                                                        }
+                                                    },
+                                                    "Attributes": {
+                                                        "OID": "oid",
+                                                        "Name": "name"
+                                                    }
+                                                }
+                                            }
+                                        ],
+                                        "Alias": {
+                                            "Attributes": {
+                                                "Context": "text",
+                                                "Name": "text"
+                                            }
+                                        },
+                                        "Attributes": {
+                                            "OID": "oid",
+                                            "Name": "name",
+                                            "Repeating": "(Yes | No)",
+                                            "OrderNumber": "integer (optional)",
+                                            "Mandatory": "(Yes | No)",
+                                            "ConditionDef": {
+                                                "optional": true,
+                                                "Description": {
+                                                    "TranslatedText": {
+                                                        "Body": "text",
+                                                        "Attributes": {
+                                                            "xml:lang": "languageTag (optional)"
+                                                        }
+                                                    }
+                                                },
+                                                "FormalExpression": {
+                                                    "Body": "(PCDATA)",
+                                                    "Attributes": {
+                                                        "Context": "text"
+                                                    }
+                                                },
+                                                "Alias": {
+                                                    "Attributes": {
+                                                        "Context": "text",
+                                                        "Name": "text"
+                                                    }
+                                                },
+                                                "Attributes": {
+                                                    "OID": "oid",
+                                                    "Name": "name"
+                                                }
+                                            }
+                                        }
+                                    }
+                                ],
+                                "Alias": {
+                                    "Attributes": {
+                                        "Context": "text",
+                                        "Name": "text"
+                                    }
+                                },
+                                "Attributes": {
+                                    "OID": "oid",
+                                    "Name": "name",
+                                    "Repeating": "(Yes | No)",
+                                    "OrderNumber": "integer (optional)",
+                                    "Mandatory": "(Yes | No)",
+                                    "ConditionDef": {
+                                        "optional": true,
+                                        "Description": {
+                                            "TranslatedText": {
+                                                "Body": "text",
+                                                "Attributes": {
+                                                    "xml:lang": "languageTag (optional)"
+                                                }
+                                            }
+                                        },
+                                        "FormalExpression": {
+                                            "Body": "(PCDATA)",
+                                            "Attributes": {
+                                                "Context": "text"
+                                            }
+                                        },
+                                        "Alias": {
+                                            "Attributes": {
+                                                "Context": "text",
+                                                "Name": "text"
+                                            }
+                                        },
+                                        "Attributes": {
+                                            "OID": "oid",
+                                            "Name": "name"
+                                        }
+                                    }
+                                }
+                            }
+                        ],
+                        "Alias": {
+                            "Attributes": {
+                                "Context": "text",
+                                "Name": "text"
+                            }
+                        },
+                        "Attributes": {
+                            "OID": "oid",
+                            "Name": "name",
+                            "Repeating": "(Yes | No)",
+                            "Type": "(Scheduled | Unscheduled | Common)",
+                            "Category": "text (optional)",
+                            "OrderNumber": "integer (optional)",
+                            "Mandatory": "(Yes | No)",
+                            "ConditionDef": {
+                                "optional": true,
+                                "Description": {
+                                    "TranslatedText": {
+                                        "Body": "text",
+                                        "Attributes": {
+                                            "xml:lang": "languageTag (optional)"
+                                        }
+                                    }
+                                },
+                                "FormalExpression": {
+                                    "Body": "(PCDATA)",
+                                    "Attributes": {
+                                        "Context": "text"
+                                    }
+                                },
+                                "Alias": {
+                                    "Attributes": {
+                                        "Context": "text",
+                                        "Name": "text"
+                                    }
+                                },
+                                "Attributes": {
+                                    "OID": "oid",
+                                    "Name": "name"
+                                }
+                            }
+                        }
+                    }
+                ],
+                "Alias": {
+                    "Attributes": {
+                        "Context": "text",
+                        "Name": "text"
+                    }
+                }
+            }
+        },
+        "Attributes": {
+            "OID": "oid",
+            "Name": "name",
+            "Description": "text (optional)"
+        }
+    }
+}
