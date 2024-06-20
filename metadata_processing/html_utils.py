@@ -1,0 +1,59 @@
+
+from metadata_processing.logging_utils import logging
+from metadata_processing.pretty_table_utils import create_pretty_table, add_data_to_table
+
+def save_test_cases_to_html(test_cases):
+    fields_test_case = ['FormalExpressionOID', 'QuestionText', 'Answers-Text', 'DataType', 'CodedValue', 'CodeList', 'MethodOID', 'ConditionOID']
+    try:
+        with open(r"data\test_cases.html", "w", encoding='utf-8' ) as file:
+            file.write("""
+                <html>
+                <head>
+                    <style>
+                        table {
+                            width: 100%;
+                            max-width: 100%;
+                            border-collapse: collapse;
+                        }
+
+                        th, td {
+                            border: 1px solid #ddd;
+                            padding: 8px;
+                            text-align: left;
+                        }
+
+                        .table-title {
+                            font-size: 1.5em;
+                            margin-top: 20px;
+                        }
+                    </style>
+                    <title>ODM test cases</title>
+                </head>
+                <body>
+            """)
+            
+            # Schreiben Sie den HTML-Code fuer jede Tabelle
+            for i, test_case in enumerate(test_cases, start=1):
+                table_name = f'Test Case {i}'
+                table_test_case = create_pretty_table(fields_test_case, table_name)
+                table_test_case.field_names[table_test_case.field_names.index('FormalExpressionOID')] = 'Item Root OID'
+                table_test_case.field_names[table_test_case.field_names.index('QuestionText')] = 'Question Text'
+                table_test_case.field_names[table_test_case.field_names.index('MethodOID')] = 'Method OID'
+                table_test_case.field_names[table_test_case.field_names.index('ConditionOID')] = 'Item Condition OID'
+                table_test_case.field_names[table_test_case.field_names.index('Answers-Text')] = 'Answers Text'
+                table_test_case.field_names[table_test_case.field_names.index('DataType')] = 'Data Type'
+                table_test_case.field_names[table_test_case.field_names.index('CodedValue')] = 'Coded Value'
+                table_test_case.field_names[table_test_case.field_names.index('CodeList')] = 'Code List'
+                add_data_to_table(table_test_case, fields_test_case, test_case)
+
+                file.write(f"<h2 class='table-title'>{table_name}</h2>")
+                file.write(table_test_case.get_html_string())
+                file.write("<br>")
+
+            file.write("""
+                </body>
+                </html>
+            """)
+    except Exception as e:
+        # Fehlerbehandlung und Protokollierung von Fehlern
+        logging.error(f"Fehler beim Speichern der Testfalltabellen: {e}", exc_info=True)

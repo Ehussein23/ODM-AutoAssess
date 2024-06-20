@@ -21,7 +21,6 @@ keywords_and_operators = {"undefined", "isSet", "itemSet", "allItemsSet","countI
                             '!', '!=', '>=', '<=', '>', '<', '&&', '||', '+', '-', '*', '/', '**',  "OR", "AND", "not", "not in", "in", 
                             '%', '<<', '>>', '&', '|', '^', '~', '==', '!=', '<>', '?','in', 'not in', "and", '(', ')', '=', 'is', 'is not'}
 
-
 def initialize_logging(FileName):
     # Definiere den Dateipfad zum Ordner, in dem das Protokoll gespeichert werden soll
     log_folder = os.path.join("web_Front_end", "logs")

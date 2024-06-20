@@ -1,7 +1,7 @@
 const extractTestCases = require('./extractTestCases.js');
-const ClinicalDataSection = require('../pageObjects/clinicalDataSection');
-const interactWithMessageModal = require('./alertHandler');
-const {selectAnswer, checkAnswer} = require('./chooesCheckAnswers');
+const ClinicalDataSection = require('../pageObjects/clinicalDataSection.js');
+const interactWithMessageModal = require('./alertHandler.js');
+const {selectAnswer, checkAnswer} = require('./chooesCheckAnswers.js');
 const { By } = require('selenium-webdriver');
 const fs = require('fs');
 

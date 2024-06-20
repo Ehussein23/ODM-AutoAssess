@@ -1,9 +1,14 @@
 import atexit
 import os
 import subprocess
-
+import sys
 import pdfkit
-from Analyze_ODM import delete_all_files_in_folder, extract_metadata
+
+# Sicherstellen, dass das Verzeichnis DQM im Python-Pfad ist
+sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), '..')))
+
+from metadata_processing.metadata_utils import extract_metadata
+from metadata_processing.file_utils import delete_all_files_in_folder
 from bs4 import BeautifulSoup
 from docx import Document
 from docx.enum.table import WD_TABLE_ALIGNMENT
@@ -13,13 +18,15 @@ from flask import (Flask, jsonify, redirect, render_template,
 from werkzeug.utils import secure_filename
 
 global_ODMFileName = None
-app = Flask(__name__)
 
-UPLOAD_FOLDER = 'web_Front_end/generated_files'  # Der Ordner für hochgeladene Dateien
-LOG_FOLDER = 'web_Front_end/logs'
-ALLURE_RESULTS_FOLDER = 'allure-results'  # Der Ordner für Testresults 
+# Konfigurieren Sie die Pfade
+BASE_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), '..'))
+UPLOAD_FOLDER = os.path.join(BASE_DIR, 'data')  # Der Ordner für hochgeladene Dateien
+LOG_FOLDER = os.path.join(UPLOAD_FOLDER, 'logs')
+ALLURE_RESULTS_FOLDER = os.path.join(BASE_DIR, 'allure-results')  # Der Ordner für Testresultate
 ALLOWED_EXTENSIONS = {'xml'}  # Erlaubte Dateierweiterungen
 
+app = Flask(__name__)
 app.config['UPLOAD_FOLDER'] = UPLOAD_FOLDER
 app.config['ALLURE_RESULTS_FOLDER'] = ALLURE_RESULTS_FOLDER
 
@@ -30,6 +37,7 @@ def allowed_file(filename):
 @app.route('/', methods=['GET', 'POST'])
 def index():
     global global_ODMFileName
+    global UPLOAD_FOLDER
     try:
 
         metadata_html = None
@@ -65,24 +73,24 @@ def index():
 
                 global_ODMFileName = ODMFileName
 
-                MetaFilePath= rf"web_Front_end\generated_files\{ODMFileName}_metadata.html"
+                MetaFilePath= rf"{UPLOAD_FOLDER}\{ODMFileName}_metadata.html"
                 metadata_html = read_content_from_file(MetaFilePath)
-                testCases_html = read_content_from_file(r"web_Front_end\generated_files\test_cases.html") 
+                testCases_html = read_content_from_file(rf"{UPLOAD_FOLDER}\test_cases.html") 
 
                 # Kombiniere den Inhalt der HTML-Dateien
                 combined_html_content = metadata_html + '\n' + testCases_html
 
                 #combined_html_content = render_template('download_template.html', metadata_html=metadata_html, testCases_html=testCases_html)
                 # HTML-Inhalt in eine Datei schreiben
-                with open(rf"web_Front_end\generated_files\{ODMFileName}.html", 'w', encoding='utf-8') as file:
+                with open(rf"{UPLOAD_FOLDER}\{ODMFileName}.html", 'w', encoding='utf-8') as file:
                     file.write(combined_html_content)
 
                 # Laden des Log-Files
-                #log_file_path = rf"web_Front_end\logs\{ODMFileName}.log"
+                #log_file_path = rf" \data\logs\{ODMFileName}.log"
                 #log_file = read_content_from_file(log_file_path)   
 
         # Render the webApp.html template and pass the HTML contents as variables
-        return render_template('webApp.html', html_content_1=metadata_html, html_content_2=testCases_html, ODMFileName=ODMFileName)
+        return render_template('index.html', html_content_1=metadata_html, html_content_2=testCases_html, ODMFileName=ODMFileName)
     
     except Exception as e:
         # Fehler behandeln  
@@ -96,33 +104,33 @@ def download_file():
 
         if file_type == 'html':
             # HTML-Datei als Anhang zurücksenden
-            return send_file(rf"generated_files\{global_ODMFileName}.html", as_attachment=True)
+            return send_file(rf"{global_ODMFileName}.html", as_attachment=True)
         elif file_type == 'pdf':
             # PDF speichern
-            pdf_name = rf"web_Front_end\generated_files\{global_ODMFileName}.pdf"
-            save_to_pdf(rf"web_Front_end\generated_files\{global_ODMFileName}.html", pdf_name)
+            pdf_name = rf"{UPLOAD_FOLDER}\{global_ODMFileName}.pdf"
+            save_to_pdf(rf" {UPLOAD_FOLDER}\{global_ODMFileName}.html", pdf_name)
             # PDF-Datei als Anhang zurücksenden
-            return send_file(rf"generated_files\{global_ODMFileName}.pdf", as_attachment=True)
+            return send_file(rf"{UPLOAD_FOLDER}\{global_ODMFileName}.pdf", as_attachment=True)
         elif file_type == 'word':
             # Word-Datei speichern
-            word_name = rf"web_Front_end\generated_files\{global_ODMFileName}.docx"
-            save_to_word(rf"web_Front_end\generated_files\{global_ODMFileName}.html", word_name)
+            word_name = rf" {UPLOAD_FOLDER}\{global_ODMFileName}.docx"
+            save_to_word(rf" {UPLOAD_FOLDER}\{global_ODMFileName}.html", word_name)
             # Word-Datei als Anhang zurücksenden
-            return send_file(rf"generated_files\{global_ODMFileName}.docx", as_attachment=True)
+            return send_file(rf"{UPLOAD_FOLDER}\{global_ODMFileName}.docx", as_attachment=True)
         elif file_type == 'onlyMetaDataPdf':
             # PDF speichern
-            pdf_name = rf"web_Front_end\generated_files\{global_ODMFileName}_metadata.pdf"
-            save_to_pdf(rf"web_Front_end\generated_files\{global_ODMFileName}_metadata.html", pdf_name)
+            pdf_name = rf" {UPLOAD_FOLDER}\{global_ODMFileName}_metadata.pdf"
+            save_to_pdf(rf" {UPLOAD_FOLDER}\{global_ODMFileName}_metadata.html", pdf_name)
             # PDF-Datei als Anhang zurücksenden
-            return send_file(rf"generated_files\{global_ODMFileName}_metadata.pdf", as_attachment=True)     
+            return send_file(rf"{UPLOAD_FOLDER}\{global_ODMFileName}_metadata.pdf", as_attachment=True)     
         elif file_type == 'onlyMetaDataWord':             # Word-Datei speichern
-            word_name = rf"web_Front_end\generated_files\{global_ODMFileName}_metadata.docx"
-            save_to_word(rf"web_Front_end\generated_files\{global_ODMFileName}_metadata.html", word_name)
+            word_name = rf" {UPLOAD_FOLDER}\{global_ODMFileName}_metadata.docx"
+            save_to_word(rf" {UPLOAD_FOLDER}\{global_ODMFileName}_metadata.html", word_name)
             # Word-Datei als Anhang zurücksenden
-            return send_file(rf"generated_files\{global_ODMFileName}_metadata.docx", as_attachment=True)        
+            return send_file(rf" {UPLOAD_FOLDER}\{global_ODMFileName}_metadata.docx", as_attachment=True)        
         elif file_type == 'log':
             # Logdatei als Anhang zurücksenden
-            return send_file(rf"logs\{global_ODMFileName}.log", as_attachment=True)
+            return send_file(rf"{LOG_FOLDER}\{global_ODMFileName}.log", as_attachment=True)
         else:
             return 'Invalid file type selected'
     except Exception as e:
@@ -248,7 +256,7 @@ def save_to_word(html_file, word_file):
 def get_logs():
     try:
         # Sicherer Pfad zum Log-Ordner
-        log_file_path = os.path.join("web_Front_end", "logs", f"{global_ODMFileName}.log")
+        log_file_path = os.path.join("{UPLOAD_FOLDER}", "logs", f"{global_ODMFileName}.log")
 
         # Laden des Log-Files
         if os.path.exists(log_file_path):
