@@ -1,11 +1,12 @@
-
+import os
 from metadata_processing.logging_utils import logging
 from metadata_processing.pretty_table_utils import create_pretty_table, add_data_to_table
 
-def save_test_cases_to_html(test_cases):
+def save_test_cases_to_html(test_cases, user_folder):
     fields_test_case = ['FormalExpressionOID', 'QuestionText', 'Answers-Text', 'DataType', 'CodedValue', 'CodeList', 'MethodOID', 'ConditionOID']
     try:
-        with open(r"data\test_cases.html", "w", encoding='utf-8' ) as file:
+        testCasesFilePath = os.path.join(user_folder, "test_cases.html")
+        with open(testCasesFilePath, 'w', encoding='utf-8') as file:
             file.write("""
                 <html>
                 <head>

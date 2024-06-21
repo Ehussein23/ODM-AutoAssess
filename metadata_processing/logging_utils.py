@@ -2,9 +2,9 @@ import os
 import logging
 from metadata_processing.file_utils import delete_all_files_in_folder
 
-def initialize_logging(FileName):
+def initialize_logging(FileName, user_folder):
     # Definiere den Dateipfad zum Ordner, in dem das Protokoll gespeichert werden soll
-    log_folder = os.path.join("data", "logs")
+    log_folder = os.path.join(user_folder, "logs")
 
     # Erstelle den Ordner, wenn er nicht existiert
     os.makedirs(log_folder, exist_ok=True)

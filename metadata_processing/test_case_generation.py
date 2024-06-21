@@ -9,7 +9,7 @@ from metadata_processing.expression_utils import calculate_method_value
 
 
 
-def generate_test_cases(item_defs, code_lists, method_defs, condition_defs, num_test_cases=1):
+def generate_test_cases(item_defs, code_lists, method_defs, condition_defs, user_folder, num_test_cases=1):
     
     try:
         test_cases = []
@@ -268,7 +268,7 @@ def generate_test_cases(item_defs, code_lists, method_defs, condition_defs, num_
             
             test_cases.append(test_case)
 
-        save_test_cases_to_html(test_cases)
+        save_test_cases_to_html(test_cases, user_folder)
 
         return test_cases
     

@@ -1,4 +1,5 @@
 import datetime
+import os
 import xml.etree.ElementTree as ET
 
 
@@ -7,7 +8,7 @@ from metadata_processing.logging_utils import logging, initialize_logging
 from metadata_processing.pretty_table_utils import create_pretty_table, add_data_to_table
 
 
-def extract_metadata(xml_file, num_test_cases):
+def extract_metadata(xml_file, num_test_cases, user_folder):
     try:
 
         tree = ET.parse(xml_file)
@@ -29,7 +30,7 @@ def extract_metadata(xml_file, num_test_cases):
         timestamp = datetime.datetime.now().strftime("%Y-%m-%d_%H-%M")
         FileOID = odm_info.get('FileOID')
         ODMFileName = f"{FileOID}_{timestamp}"
-        initialize_logging(ODMFileName)
+        initialize_logging(ODMFileName, user_folder)
 
         # Extrahiere MeasurementUnits
         measurement_units = []
@@ -463,13 +464,13 @@ def extract_metadata(xml_file, num_test_cases):
         #delete_all_files_in_folder(folder_path)
 
         # Speichere kombinierten HTML-String mit dynamisch generiertem Dateinamen
-        MetaFilePath= rf"data\{ODMFileName}_metadata.html"
+        MetaFilePath = os.path.join(user_folder, f"{ODMFileName}_metadata.html")
         with open(MetaFilePath, 'w', encoding='utf-8') as html_file:
             html_file.write(html_content)
 
     
         num_test_cases = num_test_cases  # Anzahl der gewuenschten Testfaelle
-        generate_test_cases(item_defs, code_lists, method_defs, condition_defs, num_test_cases)
+        generate_test_cases(item_defs, code_lists, method_defs, condition_defs, user_folder, num_test_cases)
         #generate_test_cases(item_defs, num_test_cases)
 
     
