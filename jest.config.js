@@ -1,20 +1,32 @@
+const path = require('path');
+
 module.exports = {
-  // Testumgebung für die Ausführung von Tests
+  // Test environment for running tests
   testEnvironment: 'allure-jest/node',
-  
+
+  // Timeout for test execution
   testTimeout: 1000000,
 
-  // Vor dem Starten von Jest auszuführende Setup-Dateien
+  // Setup files to be executed before starting Jest
   setupFilesAfterEnv: ['./jest.setup.js'],
 
-   // Konfiguration für die Umgebungsvariablen
-   testEnvironmentOptions: {
+  // Configuration for environment variables
+  testEnvironmentOptions: {
     url: "https://mdm.mi.uni-heidelberg.de/openedc/",
+    resultsDir: getOutputDir(),
   },
 
-  // Verwendung von beiden Reportern
+  // Use of Allure reporter and default reporter
   reporters: [
     'default',
-    ['jest-allure', { outputDir: './allure-results' }]
+    ['jest-allure2-adapter', { resultsDir: getOutputDir() }]
   ],
 };
+
+function getOutputDir() {
+  // Logic to generate the dynamic path
+  const userIdentifier = process.env.FILE_PATH || 'default-user';
+  const outputDir = path.join(userIdentifier, 'allure-results');
+  console.log('Output directory:', outputDir);
+  return outputDir;
+}

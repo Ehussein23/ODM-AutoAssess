@@ -1,14 +1,22 @@
 const StartModalPage = require('../pageObjects/startModalPage');
 const NavBarMenu = require('../pageObjects/navBarMenu');
 const  generateTests = require('../ODM/generateTestsFile');
+const path = require('path');
+
+let envFilePath = process.env.FILE_PATH || '';
 
 // Start IMI-EDC and load the ODM-File
 describe('Start Modal Page controls', () => {
     let startModalPage;
+    let odmFilePath
     
-    const path = require('path');
-    //const filePath = path.resolve(__dirname, 'utils', 'ScreenerPsychosomatischesKonsil_metadata_Version2.xml');
-    const filePath = path.join(__dirname, '..', '..', 'web_Front_end', 'generated_files', 'uploaded_ODM_file.xml');
+     // Absoluten Pfad bis zum Verzeichnis, das die Datei enthält, aus Umgebungsvariable lesen
+     //let envFilePath = process.env.FILE_PATH || ''; // Beispiel: '/path/to/directory/'
+     let fileName = 'uploaded_ODM_file.xml'; // Dateiname
+
+     // odmFilePath zusammenstellen
+     odmFilePath = path.join(envFilePath, fileName);
+
 
 
     beforeAll(async () => {
@@ -25,7 +33,7 @@ describe('Start Modal Page controls', () => {
     });
 
     test('Click on open button', async () => {
-        await startModalPage.setODMFilePath(filePath);
+        await startModalPage.setODMFilePath(odmFilePath);
         //await startModalPage.clickOpenButton();
     });
 
@@ -64,5 +72,5 @@ describe('Navigation bar menu controls', () => {
 });
 
 
-generateTests(global.driver);
+generateTests(global.driver, envFilePath );
 //interactWithMessageModal(global.driver);

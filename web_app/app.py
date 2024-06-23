@@ -151,10 +151,11 @@ def download_file():
 def run_selenium_tests():
     try:
         user_folder, log_folder, allure_results_folder, user_id = get_user_folder()
-        jest_config_path = create_jest_config(allure_results_folder, user_id)
+        #jest_config_path = create_jest_config(allure_results_folder, user_id)
 
-        # Run Jest with the generated config file
-        Popen(['cmd', '/c', 'start', 'cmd', '/k','npx', 'jest', '--config', jest_config_path])
+        # Setze den Dateipfad als Umgebungsvariable
+        os.environ['FILE_PATH'] = user_folder
+        Popen(['cmd', '/c', 'start', 'cmd', '/k','npx', 'jest'])
 
         popup_script = '''
         <script>
@@ -176,7 +177,11 @@ def run_selenium_tests():
 @app.route('/run_allure_server', methods=['POST'])
 def run_allure_server():
     try:
-        Popen(['cmd', '/c', 'start', 'cmd', '/k', 'allure', 'serve', 'allure-results'])
+        user_folder, log_folder, allure_results_folder, user_id = get_user_folder()
+
+        command = f"allure serve {allure_results_folder}"
+
+        Popen(['cmd', '/c', 'start', 'cmd', '/k', command])
 
         popup_script = '''
         <script>
@@ -267,30 +272,6 @@ def delete_uploaded_file(filename):
 
 def register_delete_function():
     atexit.register(delete_all_files_in_folder, UPLOAD_FOLDER)
-
-def create_jest_config(allure_results_folder, user_id):
-    jest_config_content = f"""
-    module.exports = {{
-        testEnvironment: 'allure-jest/node',
-        testTimeout: 1000000,
-        setupFilesAfterEnv: ['./jest.setup.js'],
-        testEnvironmentOptions: {{
-            url: "https://mdm.mi.uni-heidelberg.de/openedc/"
-        }},
-        reporters: [
-            'default',
-            ['jest-allure', {{ outputDir: '{allure_results_folder}' }}]
-        ],
-    }};
-    """
-
-    config_filename = f'jest.config.{user_id}.js'
-    config_filepath = os.path.join(allure_results_folder, config_filename)
-
-    with open(config_filepath, 'w') as f:
-        f.write(jest_config_content)
-    
-    return config_filepath
 
 if __name__ == '__main__':
 

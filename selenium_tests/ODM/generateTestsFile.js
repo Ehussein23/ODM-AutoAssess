@@ -4,18 +4,23 @@ const interactWithMessageModal = require('./alertHandler.js');
 const {selectAnswer, checkAnswer} = require('./chooesCheckAnswers.js');
 const { By } = require('selenium-webdriver');
 const fs = require('fs');
+const path = require('path');
 
 let previousForm = null; // Globale Variable für das aktuelle Formular
 
-async function generateTests(driver) {
+async function generateTests(driver, envFilePath) {
+    let testFilePath;
     const testGenerator = new extractTestCases();
     const clinicalDataSection = new ClinicalDataSection(global.driver);
     //const testCases = testGenerator.extractTestCasesFromHTML('./tests/spec/utils/ODM_testCases_Screener_3_10Cases.html');
 
-    const path = require('path');
     //const filePath = path.resolve(__dirname, 'utils', 'ScreenerPsychosomatischesKonsil_metadata_Version2.xml');
-    const filePath = path.join(__dirname, '..', '..', 'web_Front_end', 'generated_files', 'test_cases.html');
-    const testCases = testGenerator.extractTestCasesFromHTML(filePath);
+    //const filePath = path.join(__dirname, '..', '..', 'web_Front_end', 'generated_files', 'test_cases.html');
+    
+    let fileName = 'test_cases.html'; // Dateiname
+    testFilePath = path.join(envFilePath, fileName);
+    
+    const testCases = testGenerator.extractTestCasesFromHTML(testFilePath);
 
     //waitForPopup (driver);
     let testCaseCounter = 0;
