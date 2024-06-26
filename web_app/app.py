@@ -11,6 +11,7 @@ from docx.enum.table import WD_TABLE_ALIGNMENT
 
 import sys
 import os
+# Füge den Pfad zu den externen Modulen hinzu
 sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), '..')))
 from metadata_processing.metadata_utils import extract_metadata
 from metadata_processing.file_utils import delete_all_files_in_folder

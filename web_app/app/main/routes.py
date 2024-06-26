@@ -1,0 +1,206 @@
+# Standard library imports
+import os
+import sys
+from subprocess import Popen
+
+# Third-party imports
+from flask import render_template, request, session, send_file, jsonify, render_template_string
+from flask import current_app  # Example of another flask import
+
+from werkzeug.utils import secure_filename
+
+# Local imports (from within the project)
+from . import main
+sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), '..', 'metadata_processing')))
+from metadata_processing.metadata_utils import extract_metadata
+from metadata_processing.file_utils import delete_all_files_in_folder
+from app.helpers.utils import allowed_file, get_user_folder, read_content_from_file, save_to_pdf, save_to_word
+
+
+ALLOWED_EXTENSIONS = {'xml'}
+UPLOAD_FOLDER = os.path.join(os.path.dirname(__file__), '..', 'data')
+
+@main.route('/', methods=['GET', 'POST'])
+def index():
+    """
+    Index route for the ODM Validator.
+
+    GET: Renders the index.html template with metadata and test cases content.
+    POST: Handles file upload, metadata extraction, and file processing.
+
+    Returns:
+        Rendered HTML template with metadata and test cases content.
+    """
+    try:
+        metadata_html = None
+        testCases_html = None
+        ODMFileName = None
+
+        user_folder, log_folder, allure_results_folder, user_id = get_user_folder(UPLOAD_FOLDER)
+        
+        delete_all_files_in_folder(user_folder)
+        delete_all_files_in_folder(allure_results_folder)
+        delete_all_files_in_folder(log_folder)
+
+        if request.method == 'POST':
+            if 'xml_file' not in request.files:
+                return 'No file part'
+            xml_file = request.files['xml_file']
+
+            if xml_file.filename == '':
+                return 'No selected file'
+
+            if xml_file and allowed_file(xml_file.filename, ALLOWED_EXTENSIONS):
+                filename = secure_filename('uploaded_ODM_file.xml')
+                ODMFilePath = os.path.join(user_folder, filename)
+                xml_file.save(ODMFilePath)
+
+                num_test_cases = int(request.form['num_test_cases'])
+                ODMFileName = extract_metadata(ODMFilePath, num_test_cases, user_folder)
+
+                session['ODMFileName'] = ODMFileName
+
+                MetaFilePath = os.path.join(user_folder, f"{ODMFileName}_metadata.html")
+                metadata_html = read_content_from_file(MetaFilePath)
+                testCases_html = read_content_from_file(os.path.join(user_folder, "test_cases.html"))
+
+                combined_html_content = metadata_html + '\n' + testCases_html
+
+                with open(os.path.join(user_folder, f"{ODMFileName}.html"), 'w', encoding='utf-8') as file:
+                    file.write(combined_html_content)
+
+        return render_template('index.html', html_content_1=metadata_html, html_content_2=testCases_html, ODMFileName=ODMFileName)
+    
+    except Exception as e:
+        return str(e)
+
+@main.route('/download_file', methods=['POST'])
+def download_file():
+    """
+    Endpoint to handle file downloads based on file_type.
+
+    Returns:
+        File download response based on the requested file_type.
+    """
+    try:
+        file_type = request.form['file_type']
+        ODMFileName = session.get('ODMFileName')
+        if not ODMFileName:
+            return 'No ODM file processed for this session'
+        
+        user_folder, log_folder, allure_results_folder, user_id = get_user_folder(UPLOAD_FOLDER)
+
+        file_base_path = os.path.join(user_folder, ODMFileName)
+        log_path = os.path.join(log_folder, f"{ODMFileName}.log")
+
+        if file_type == 'html':
+            return send_file(f"{file_base_path}.html", as_attachment=True)
+        elif file_type == 'pdf':
+            pdf_name = f"{file_base_path}.pdf"
+            save_to_pdf(f"{file_base_path}.html", pdf_name)
+            return send_file(pdf_name, as_attachment=True)
+        elif file_type == 'word':
+            word_name = f"{file_base_path}.docx"
+            save_to_word(f"{file_base_path}.html", word_name)
+            return send_file(word_name, as_attachment=True)
+        elif file_type == 'onlyMetaDataPdf':
+            pdf_name = f"{file_base_path}_metadata.pdf"
+            save_to_pdf(f"{file_base_path}_metadata.html", pdf_name)
+            return send_file(pdf_name, as_attachment=True)
+        elif file_type == 'onlyMetaDataWord':
+            word_name = f"{file_base_path}_metadata.docx"
+            save_to_word(f"{file_base_path}_metadata.html", word_name)
+            return send_file(word_name, as_attachment=True)
+        elif file_type == 'log':
+            return send_file(log_path, as_attachment=True)
+        else:
+            return 'Invalid file type selected'
+    except Exception as e:
+        return str(e)
+
+@main.route('/run_selenium_tests', methods=['POST'])
+def run_selenium_tests():
+    """
+    Endpoint to initiate and run Selenium tests.
+
+    Returns:
+        Rendered HTML with a popup script notifying the tests are running.
+    """
+    try:
+        user_folder, log_folder, allure_results_folder, user_id = get_user_folder(UPLOAD_FOLDER)
+        os.environ['FILE_PATH'] = user_folder
+        Popen(['cmd', '/c', 'start', 'cmd', '/k','npx', 'jest'])
+
+        popup_script = '''
+        <script>
+            var notification = document.createElement('div');
+            notification.textContent = 'Selenium tests are running in a new terminal window.';
+            notification.style.cssText = 'position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); padding: 20px; background-color: #4caf50; color: #fff; border-radius: 5px; box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2); z-index: 9999;';
+            document.body.appendChild(notification);
+            setTimeout(function() {
+                document.body.removeChild(notification);
+            }, 3000);
+        </script>
+        '''
+
+        return render_template_string('<h1>ODM Validator</h1>' + popup_script)
+
+    except Exception as e:
+        return str(e)
+
+@main.route('/run_allure_server', methods=['POST'])
+def run_allure_server():
+    """
+    Endpoint to start Allure server for test reports.
+
+    Returns:
+        Rendered HTML with a popup script notifying the server is started.
+    """
+    try:
+        user_folder, log_folder, allure_results_folder, user_id = get_user_folder(UPLOAD_FOLDER)
+
+        command = f"allure serve {allure_results_folder}"
+
+        Popen(['cmd', '/c', 'start', 'cmd', '/k', command])
+
+        popup_script = '''
+        <script>
+            var notification = document.createElement('div');
+            notification.textContent = 'Test reports are executed in a new window.';
+            notification.style.cssText = 'position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); padding: 20px; background-color: #4498AD; color: #fff; border-radius: 5px; box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2); z-index: 9999;';
+            document.body.appendChild(notification);
+            setTimeout(function() {
+                document.body.removeChild(notification);
+            }, 3000);
+        </script>
+        '''
+
+        return render_template_string('<h1>ODM Validator</h1>' + popup_script)
+    except Exception as e:
+        return str(e)
+
+@main.route('/get_logs', methods=['GET'])
+def get_logs():
+    """
+    Endpoint to retrieve logs for the processed ODM file.
+
+    Returns:
+        JSON response with log content or error message.
+    """
+    try:
+        ODMFileName = session.get('ODMFileName')
+        if not ODMFileName:
+            return 'No ODM file processed for this session'
+        
+        user_folder, log_folder, allure_results_folder, user_id = get_user_folder(UPLOAD_FOLDER)
+        log_path = os.path.join(log_folder, f"{ODMFileName}.log")
+
+        if os.path.exists(log_path):
+            with open(log_path, 'r') as file:
+                log_content = file.read()
+            return jsonify(log_content=log_content), 200
+        else:
+            return jsonify(log_content="Log file not found"), 404
+
+    except Exception as e:
+        return jsonify(error=str(e)), 500
