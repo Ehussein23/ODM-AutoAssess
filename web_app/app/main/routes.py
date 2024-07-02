@@ -1,24 +1,20 @@
-# Standard library imports
+from flask import Blueprint, jsonify, render_template, render_template_string, request, send_file, session
+from werkzeug.utils import secure_filename
+from subprocess import Popen
 import os
 import sys
-from subprocess import Popen
-
-# Third-party imports
-from flask import render_template, request, session, send_file, jsonify, render_template_string
-from flask import current_app  # Example of another flask import
-
-from werkzeug.utils import secure_filename
 
 # Local imports (from within the project)
 from . import main
-sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), '..', 'metadata_processing')))
+sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..', 'metadata_processing')))
 from metadata_processing.metadata_utils import extract_metadata
 from metadata_processing.file_utils import delete_all_files_in_folder
-from app.helpers.utils import allowed_file, get_user_folder, read_content_from_file, save_to_pdf, save_to_word
-
+from app.helpers.utils import save_to_pdf, save_to_word, allowed_file, get_user_folder, read_content_from_file
 
 ALLOWED_EXTENSIONS = {'xml'}
-UPLOAD_FOLDER = os.path.join(os.path.dirname(__file__), '..', 'data')
+UPLOAD_FOLDER = os.path.join(os.path.dirname(__file__), '..', '..', '..', 'data')
+
+#main = Blueprint('main', __name__)
 
 @main.route('/', methods=['GET', 'POST'])
 def index():
@@ -204,3 +200,30 @@ def get_logs():
 
     except Exception as e:
         return jsonify(error=str(e)), 500
+
+@main.route('/formula_editor', methods=['GET', 'POST'])
+def formula_editor():
+    if request.method == 'POST':
+        formula = request.form['formula']
+
+        user_folder, _, _, _ = get_user_folder()
+        formula_path = os.path.join(user_folder, 'user_formula.txt')
+        with open(formula_path, 'w') as f:
+            f.write(formula)
+        
+        # Evaluate the user formula
+        try:
+            user_result = evaluate_expression(formula)
+        except Exception as e:
+            return render_template('formula_editor.html', message=f"Error evaluating user formula: {e}")
+        
+        # Assume tool_result is obtained from your tool's logic
+        # Placeholder for demonstration
+        tool_result = 68  # You need to replace this with actual tool result
+
+        comparison_result = compare_formulas(user_result, tool_result)
+        message = f"User formula result: {user_result}. Tool result: {tool_result}. Comparison result: {'Match' if comparison_result else 'Mismatch'}"
+
+        return render_template('formula_editor.html', message=message)
+
+    return render_template('formula_editor.html')

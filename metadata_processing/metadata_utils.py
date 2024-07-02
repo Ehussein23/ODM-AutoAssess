@@ -415,7 +415,7 @@ def extract_metadata(xml_file, num_test_cases, user_folder):
                     }}
 
                     .table-title {{
-                        font-size: 1.5em;
+                        font-size: medium;
                         margin-top: 20px;
                     }}
                 </style>
@@ -431,28 +431,28 @@ def extract_metadata(xml_file, num_test_cases, user_folder):
                     {"".join(f"<tr><td>{key}</td><td>{value}</td></tr>" for key, value in odm_info.items())}
                 </table>
 
-                <h1 class="table-title">Study Events (Ereignisse)</h1>
+                <h2 class="table-title">Study Events (Ereignisse)</h2>
                 {table_study_events.get_html_string()}
 
-                <h1 class="table-title">Forms (Formulare)</h1>
+                <h2 class="table-title">Forms (Formulare)</h2>
                 {table_forms.get_html_string()}
 
-                <h1 class="table-title">Item Group Definitions (Itemgruppen)</h1>
+                <h2 class="table-title">Item Group Definitions (Itemgruppen)</h2>
                 {table_item_group_defs.get_html_string()}
 
-                <h1 class="table-title">Item Definitions (Items/Fragen)</h1>
+                <h2 class="table-title">Item Definitions (Items/Fragen)</h2>
                 {table_item_defs.get_html_string()}
 
-                <h1 class="table-title">Code Lists (Antwortmoeglichkeiten)</h1>
+                <h2 class="table-title">Code Lists (Antwortmoeglichkeiten)</h2>
                 {table_code_lists.get_html_string()}
 
-                <h1 class="table-title">Condition Definitions (Konditionen)</h1>
+                <h2 class="table-title">Condition Definitions (Konditionen)</h2>
                 {table_condition_defs.get_html_string()}
 
-                <h1 class="table-title">Method Definitions (Berechnungsmethoden)</h1>
+                <h2 class="table-title">Method Definitions (Berechnungsmethoden)</h2>
                 {table_method_defs.get_html_string()}
 
-                <h1 class="table-title">Measurement Units (Messeinheiten)</h1>
+                <h2 class="table-title">Measurement Units (Messeinheiten)</h2>
                 {table_measurement_units.get_html_string()}
 
             </body>

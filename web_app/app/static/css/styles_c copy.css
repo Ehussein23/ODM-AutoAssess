@@ -1,0 +1,257 @@
+/* Farbpalette */
+:root {
+    --turquoise-50: #E1F5F5;
+    --turquoise-100: #B8EAEA;
+    --turquoise-200: #8FDADA;
+    --turquoise-300: #66CDCD;
+    --turquoise-400: #3DBEBE;
+    --turquoise-500: #14B0B0;
+    --turquoise-600: #119393;
+    --turquoise-700: #0D7575;
+    --turquoise-800: #0A5858;
+    --turquoise-900: #063A3A;
+
+    --green-50: #ABF8BA;
+    --green-100: #98F6AB;
+    --green-150: #85F49B;
+    --green-200: #73F38C;
+    --green-300: #4DEF6D;
+    --green-400: #28EC4F;
+    --green-500: #13D83A;
+    --green-600: #0FAE2F;
+    --green-700: #0C8423;
+    --green-750: #0A6F1E;
+    --green-800: #085918;
+    --green-850: #064412;
+    --green-900: #042F0D;
+
+    --red-50: #F49A9A;
+    --red-100: #F28787;
+    --red-150: #F07575;
+    --red-200: #EE6262;
+    --red-300: #EA3E3E;
+    --red-400: #E61919;
+    --red-500: #C11515;
+    --red-600: #981010;
+    --red-700: #6E0C0C;
+    --red-750: #5A0A0A;
+    --red-800: #450707;
+    --red-850: #300505;
+    --red-900: #1B0303;
+
+    --yellow-50: #F9FAEE;
+    --yellow-100: #F6F8E8;
+    --yellow-150: #F4F6E3;
+    --yellow-200: #F2F4DD;
+    --yellow-300: #EEF0D1;
+    --yellow-400: #E9EDC6;
+    --yellow-500: #E5E9BA;
+    --yellow-600: #DFE4AB;
+    --yellow-700: #D9DF9B;
+    --yellow-750: #D6DD93;
+    --yellow-800: #D4DA8C;
+    --yellow-850: #D1D884;
+    --yellow-900: #CED57C;
+
+    --darkgreen-0: #F4F7F7;
+    --darkgreen-0-5: #E4EAEA;
+    --darkgreen-1: #D3DDDC;
+    --darkgreen-1-5: #C3D0CF;
+    --darkgreen-2: #B2C3C1;
+    --darkgreen-3: #91A8A7;
+    --darkgreen-4: #708E8C;
+    --darkgreen-5: #4F7471;
+    --darkgreen-6: #3F5D5A;
+    --darkgreen-7: #2F4644;
+    --darkgreen-8: #202E2D;
+    --darkgreen-8-5: #182322;
+    --darkgreen-9: #101717;
+    --darkgreen-9-5: #080C0B;
+    --darkgreen-10: #000000;
+
+
+
+    --main-blue: #007bff;
+    --green-1: #4CAF50;
+    --green-2: #6FBF73;
+    --green-3: #9CCC65;
+    --green-4: #B2FF59;
+    --green-5: #C5E1A5;
+    --green-6: #DCE775;
+    --green-7: #E6EE9C;
+    --green-8: #FFEE58;
+    --green-9: #FFD700;
+
+    --main-green: #4CAF50;
+    --blue-1: #007bff;
+    --green-2: #6FBF73;
+    --green-3: #9CCC65;
+    --green-4: #B2FF59;
+    --green-5: #C5E1A5;
+    --green-6: #DCE775;
+    --green-7: #E6EE9C;
+    --green-8: #FFEE58;
+    --green-9: #FFD700;
+
+    --main-blue: #4577b3;
+    --green-1: #4CAF50;
+    --green-2: #6FBF73;
+    --green-3: #9CCC65;
+    --green-4: #b1e066;
+    --green-5: #bccf8c;
+    --green-6: #d4eab0;
+    --green-7: #e6ee9c;
+    --green-8: #f0efaf;
+    --green-9: #f9e8b6;
+}
+
+
+/* Allgemeine Stile */
+body {
+    font-family: 'Arial', sans-serif;
+    background-color: var(--yellow-50); /* Hintergrundfarbe setzen */
+    margin: 0;
+    padding: 0;
+    color: #333;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    height: 100vh;
+}
+
+.container {
+    display: flex;
+    width: 100%;
+    height: 100%;
+}
+
+.sidebar {
+    flex: 1;
+    max-width: 20%;
+    background-color: #fff;
+    padding: 20px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.main-content {
+    flex: 4;
+    background-color: var(--color-100); /* Hintergrundfarbe setzen */
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    overflow-y: auto;
+}
+
+.frame {
+    margin-bottom: 20px;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    background-color: #fff;
+}
+
+.table-frame {
+    background-color: var(--color-200); /* Hintergrundfarbe für Tabellen setzen */
+}
+
+.log-frame {
+    padding: 20px;
+    background-color: var(--color-50); /* Hintergrundfarbe für Log-Bericht setzen */
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    overflow-y: auto;
+    max-height: 300px; /* Höhe des Log-Berichts anpassen */
+    border-radius: 8px;
+}
+
+h1, h2 {
+    margin-bottom: 20px;
+    text-align: center;
+    color: #444;
+}
+
+form {
+    margin-bottom: 20px;
+}
+
+.grouped-form .form-group {
+    margin-bottom: 20px;
+}
+
+label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: bold;
+    color: #555;
+}
+
+input[type="file"], input[type="number"], textarea, select, button {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 10px;
+    box-sizing: border-box;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    transition: border-color 0.3s;
+}
+
+input[type="file"]:focus, input[type="number"]:focus, textarea:focus, select:focus, button:hover {
+    border-color: #007bff;
+    outline: none;
+}
+
+button {
+    background-color: #007bff;
+    color: #fff;
+    padding: 12px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+    font-size: 16px;
+}
+
+button:hover {
+    background-color: #0056b3;
+}
+
+.action-button {
+    margin-bottom: 10px;
+}
+
+.download-form, .test-buttons, .formula-editor, .download-section {
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    background-color: #fff;
+}
+
+.file-type-select {
+    appearance: none;
+    background: url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxNiIgaGVpZ2h0PSIxNiIgdmlld0JveD0iMCAwIDE2IDE2Ij4KICA8cGF0aCBkPSJNMTIgNi43bC02IDUtNi01eiIvPgo8L3N2Zz4=') no-repeat right 10px center;
+    background-color: #fff;
+    background-size: 12px;
+    padding-right: 30px;
+}
+
+.TestReport-button:disabled {
+    background-color: #ccc;
+    cursor: not-allowed;
+}
+
+.message {
+    padding: 10px;
+    margin-bottom: 20px;
+    background-color: #e7f3fe;
+    border-left: 4px solid #007bff;
+    color: #333;
+}
+
+.log-button {
+    background-color: #45a049;
+    margin-bottom: 10px;
+}

@@ -69,3 +69,8 @@ def save_to_word(html_file, word_file):
                         row[j].text = cell.text.strip()
 
     doc.save(word_file)
+
+
+def compare_formulas(user_result, tool_result):
+    """ Function to compare user-defined formula result with the tool's result """
+    return user_result == tool_result

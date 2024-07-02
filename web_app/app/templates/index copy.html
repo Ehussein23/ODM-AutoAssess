@@ -4,7 +4,10 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>ODM-AutoAssess</title>
-    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles_c.css') }}">
+    <style>
+        /* Ihr vorhandener CSS-Stil hier */
+    </style>
 </head>
 <body>
     <hx>ODM-AutoAssess</hx>
@@ -64,7 +67,21 @@
             <button style="background-color: rgb(68, 152, 173); background-color: #ccc;" id="generate-allure-btn" onclick="runAllureServer()" type="button" class="TestReport-button" disabled>Generate Test Reports</button>
         </form>         
     </div>
+    <div>
+        <h1>Formula Editor</h1>
+        {% if message %}
+            <p>{{ message }}</p>
+        {% endif %}
+        <form method="POST" action="/formula_editor">
+            <label for="formula">Enter Formula:</label><br>
+            <textarea id="formula" name="formula" rows="4" cols="50"></textarea><br><br>
+            <input type="submit" value="Submit">
+        </form>
+    </div>
 
-    <script src="{{ url_for('static', filename='js/scripts.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/scripts.js') }}""></script>
+    <script>
+        // Ihre JavaScript-Funktionen hier
+    </script>
 </body>
 </html>

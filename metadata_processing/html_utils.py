@@ -24,7 +24,7 @@ def save_test_cases_to_html(test_cases, user_folder):
                         }
 
                         .table-title {
-                            font-size: 1.5em;
+                            font-size: medium;
                             margin-top: 20px;
                         }
                     </style>

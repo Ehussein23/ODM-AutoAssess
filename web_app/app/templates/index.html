@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ODM-AutoAssess</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles_c.css') }}">
+</head>
+<body>
+    <div class="container">
+        <div class="sidebar">
+            <h1>ODM-AutoAssess</h1>
+            <div class = "header">
+                <form method="post" action="/" enctype="multipart/form-data" class="grouped-form">
+                    <div class="form-group">
+                        <label for="xml_file">ODM File:</label>
+                        <input type="file" id="xml_file" name="xml_file" accept=".xml" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="num_test_cases">Number of Test Cases:</label>
+                        <input type="number" id="num_test_cases" name="num_test_cases" required>
+                    </div>
+                    <button type="submit" id="ok-button" onsubmit= "showMainContent()">Ok</button>
+                </form>
+            </div>
+
+            {% if upload_success %}
+            <div class="message">Datei erfolgreich hochgeladen: {{ uploaded_filename }}</div>
+            {% endif %}
+
+            <div class="test-buttons">
+                <h2>Tests Execution</h2>
+                <button class="action-button run-tests-button" type="button" onclick="runSeleniumTests()">Execution in IMI-EDC</button>
+                <button class="action-button generate-reports-button" id="generate-allure-btn" onclick="runAllureServer()" type="button" disabled>Generate Test Reports</button>
+            </div>
+
+            <div class="formula-editor">
+                <h2>Formula Editor</h2>
+                {% if message %}
+                    <div class="message">{{ message }}</div>
+                {% endif %}
+                <form method="POST" action="/formula_editor" class="grouped-form">
+                    <div class="form-group">
+                        <label for="formula">Enter Formula:</label>
+                        <textarea id="formula" name="formula" rows="4" cols="50"></textarea>
+                    </div>
+                    <button type="submit" class="action-button">Submit</button>
+                </form>
+            </div>
+            <div class="download-section">
+                <h2>Documentation</h2>
+                <form action="/download_file" method="post" class="grouped-form">
+                    <div class="form-group">
+                        <select name="file_type" class="file-type-select">
+                            <option value="html">HTML</option>
+                            <option value="pdf">PDF</option>
+                            <option value="word">Word</option>
+                            <option value="onlyMetaDataPdf">Only MetaData PDF</option>
+                            <option value="onlyMetaDataWord">Only MetaData Word</option>
+                            <option value="log">Log report</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="download-button">Download</button>
+                </form>
+            </div>
+        </div>
+
+        <div id="main-content" class="main-content">
+            <h1>ODM Metadata</h1>
+            <div class="frame table-frame metadata-frame">
+                {% if html_content_1 %}
+                    <div id="metadata-frame">
+                        <h2>Metadata - "{{ ODMFileName }}"</h2>
+                        {{ html_content_1 | safe }}
+                    </div>
+                {% endif %}
+            </div>
+
+            <h1>Test Cases</h1>
+            <div class="frame table-frame testcases-frame">
+                {% if html_content_2 %}
+                    <div id="testcases-frame">
+                        <h2>Test Cases - "{{ ODMFileName }}"</h2>
+                        {{ html_content_2 | safe }}
+                    </div>
+                {% endif %}
+            </div>
+            <div class="log-frame">
+                <div id="log-report">
+                    <button type="button" onclick="loadLogs()" class="log-button">Log Report</button>
+                    <div id="log-container" class="scrollable"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/scripts.js') }}"></script>
+    <script>
+        // Ihre JavaScript-Funktionen hier
+    </script>
+</body>
+</html>
