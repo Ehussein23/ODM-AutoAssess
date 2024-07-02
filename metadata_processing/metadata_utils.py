@@ -422,7 +422,7 @@ def extract_metadata(xml_file, num_test_cases, user_folder):
                 <title>ODM Metadata Tables</title>
             </head>
             <body>
-                <h1 class="table-title">ODM Information</h1>
+                <h2 class="table-title">ODM Information</h2>
                 <table>
                     <tr>
                         <th>Attribute</th>

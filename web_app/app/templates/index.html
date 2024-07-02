@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>ODM-AutoAssess</title>
-    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles_c.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
 </head>
 <body>
     <div class="container">
@@ -66,25 +66,28 @@
         </div>
 
         <div id="main-content" class="main-content">
-            <h1>ODM Metadata</h1>
-            <div class="frame table-frame metadata-frame">
-                {% if html_content_1 %}
-                    <div id="metadata-frame">
-                        <h2>Metadata - "{{ ODMFileName }}"</h2>
-                        {{ html_content_1 | safe }}
-                    </div>
-                {% endif %}
+            <div class="main-content-frame">
+                <h1 class="toggleButton">ODM Metadata<span class="toggle-arrow">&#x25BC;</span></h1>
+                <div class="frame table-frame metadata-frame">
+                    {% if html_content_1 %}
+                        <div id="metadata-frame">
+                            <h2>Metadata - "{{ ODMFileName }}"</h2>
+                            {{ html_content_1 | safe }}
+                        </div>
+                    {% endif %}
+                </div>
             </div>
-
-            <h1>Test Cases</h1>
-            <div class="frame table-frame testcases-frame">
-                {% if html_content_2 %}
-                    <div id="testcases-frame">
-                        <h2>Test Cases - "{{ ODMFileName }}"</h2>
-                        {{ html_content_2 | safe }}
-                    </div>
-                {% endif %}
-            </div>
+            <div class="main-content-frame">
+                <h1 class="toggleButton">Test Cases<span class="toggle-arrow">&#x25BC;</span></h1>
+                <div class="frame table-frame testcases-frame">
+                    {% if html_content_2 %}
+                        <div id="testcases-frame">
+                            <h2>Test Cases - "{{ ODMFileName }}"</h2>
+                            {{ html_content_2 | safe }}
+                        </div>
+                    {% endif %}
+                </div>
+            </div>          
             <div class="log-frame">
                 <div id="log-report">
                     <button type="button" onclick="loadLogs()" class="log-button">Log Report</button>

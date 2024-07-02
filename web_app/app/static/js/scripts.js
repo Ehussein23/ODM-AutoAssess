@@ -92,3 +92,20 @@ function loadLogs() {
     xhr.send();
 }
 
+
+function toggleMainContent(event) {
+    var mainContentFrame = event.target.closest('.main-content-frame');
+    var toggleArrow = mainContentFrame.querySelector('.toggle-arrow');
+    
+    if (mainContentFrame.classList.contains('show')) {
+        mainContentFrame.classList.remove('show');
+        toggleArrow.innerHTML = '&#x25BC;'; // Pfeil nach unten
+    } else {
+        mainContentFrame.classList.add('show');
+        toggleArrow.innerHTML = '&#x25B2;'; // Pfeil nach oben
+    }
+}
+
+document.querySelectorAll('.toggleButton').forEach(button => {
+    button.addEventListener('click', toggleMainContent);
+});
