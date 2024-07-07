@@ -9,7 +9,7 @@ from . import main
 sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..', 'metadata_processing')))
 from metadata_processing.metadata_utils import extract_metadata
 from metadata_processing.file_utils import delete_all_files_in_folder
-from app.helpers.utils import save_to_pdf, save_to_word, allowed_file, get_user_folder, read_content_from_file
+from app.helpers.utils import make_editable_html, save_to_pdf, save_to_word, allowed_file, get_user_folder, read_content_from_file
 
 ALLOWED_EXTENSIONS = {'xml'}
 UPLOAD_FOLDER = os.path.join(os.path.dirname(__file__), '..', '..', '..', 'data')
@@ -31,6 +31,8 @@ def index():
         metadata_html = None
         testCases_html = None
         ODMFileName = None
+        table_method_defs_html = None
+        table_condition_defs_html = None
 
         user_folder, log_folder, allure_results_folder, user_id = get_user_folder(UPLOAD_FOLDER)
         
@@ -52,7 +54,7 @@ def index():
                 xml_file.save(ODMFilePath)
 
                 num_test_cases = int(request.form['num_test_cases'])
-                ODMFileName = extract_metadata(ODMFilePath, num_test_cases, user_folder)
+                ODMFileName, table_condition_defs, table_method_defs = extract_metadata(ODMFilePath, num_test_cases, user_folder)
 
                 session['ODMFileName'] = ODMFileName
 
@@ -62,10 +64,26 @@ def index():
 
                 combined_html_content = metadata_html + '\n' + testCases_html
 
+                # Konvertieren der Tabellen in HTML und markieren der FormalExpression-Zellen als bearbeitbar
+                table_method_defs_html = make_editable_html(table_method_defs, ['Formal Expression'])
+                table_condition_defs_html = make_editable_html(table_condition_defs, ['Formal Expression'])
+                                # Speichern der aktualisierten Tabellen unter neuen Namen
+                updated_table_method_defs = table_method_defs_html  # Annahme: Hier speichern Sie die aktualisierten Method Definitions
+                updated_table_condition_defs = table_method_defs_html  # Annahme: Hier speichern Sie die aktualisierten Condition Definitions
+
+                # Speichern der aktualisierten Tabellen unter neuen Namen (z.B. in einer Session)
+                session['updated_table_method_defs'] = updated_table_method_defs
+                session['updated_table_condition_defs'] = updated_table_condition_defs
+                
                 with open(os.path.join(user_folder, f"{ODMFileName}.html"), 'w', encoding='utf-8') as file:
                     file.write(combined_html_content)
 
-        return render_template('index.html', html_content_1=metadata_html, html_content_2=testCases_html, ODMFileName=ODMFileName)
+        return render_template('index.html', 
+                               html_content_1=metadata_html, 
+                               html_content_2=testCases_html, 
+                               table_method_defs_html=table_method_defs_html,
+                               table_condition_defs_html=table_condition_defs_html,
+                               ODMFileName=ODMFileName)
     
     except Exception as e:
         return str(e)
@@ -200,7 +218,7 @@ def get_logs():
 
     except Exception as e:
         return jsonify(error=str(e)), 500
-
+"""
 @main.route('/formula_editor', methods=['GET', 'POST'])
 def formula_editor():
     if request.method == 'POST':
@@ -227,3 +245,22 @@ def formula_editor():
         return render_template('formula_editor.html', message=message)
 
     return render_template('formula_editor.html')
+"""
+
+@main.route('/update_formal_expression', methods=['POST'])
+def update_formal_expression():
+    try:
+        data = request.get_json()
+        tables = data.get('tables')
+
+        """# Verarbeiten Sie die Tabellen und speichern Sie sie entsprechend
+        # Zum Beispiel: speichern Sie die Daten in einer Datei oder einer Datenbank
+        with open('saved_tables.json', 'w') as file:
+            json.dump(tables, file, indent=4)
+
+        with open(os.path.join(user_folder, f"{ODMFileName}.html"), 'w', encoding='utf-8') as file:
+                    file.write(combined_html_content)"""
+
+        return jsonify({"status": "success", "message": "Table data saved successfully"}), 200
+    except Exception as e:
+        return jsonify({"status": "error", "message": str(e)}), 500

@@ -109,3 +109,49 @@ function toggleMainContent(event) {
 document.querySelectorAll('.toggleButton').forEach(button => {
     button.addEventListener('click', toggleMainContent);
 });
+
+
+// formal expression editor 
+var lastClickedCell;
+var popup = document.getElementById('edit-popup');
+var popupInput = document.getElementById('popup-input');
+
+document.addEventListener('DOMContentLoaded', function () {
+    var cells = document.querySelectorAll('.editable');
+    cells.forEach(function (cell) {
+        cell.addEventListener('click', function () {
+            lastClickedCell = this;
+            var currentText = lastClickedCell.textContent;
+            popupInput.value = currentText;
+            popup.style.display = 'block';
+        });
+    });
+});
+
+function closePopup() {
+    popup.style.display = 'none';
+}
+
+function saveEdit() {
+    var newText = popupInput.value;
+    lastClickedCell.textContent = newText;
+    closePopup();
+    saveToServer();
+}
+
+function saveToServer(updatedRow) {
+    var xhr = new XMLHttpRequest();
+    xhr.open("POST", "/update_formal_expression", true);
+    xhr.setRequestHeader("Content-Type", "application/json;charset=UTF-8");
+    xhr.onreadystatechange = function() {
+        if (xhr.readyState == 4) {
+            if (xhr.status == 200) {
+                console.log("Data saved successfully.");
+            } else {
+                console.error("Error saving data to server:", xhr.status);
+            }
+        }
+    };
+    var data = JSON.stringify(updatedRow);
+    xhr.send(data);
+}

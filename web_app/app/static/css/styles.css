@@ -137,6 +137,7 @@ body {
 }
 
 .main-content-frame h1 {
+    font-size: x-large;
     display: inline;
     cursor: pointer;
     margin: 15px;

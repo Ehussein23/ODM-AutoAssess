@@ -487,7 +487,7 @@ def extract_metadata(xml_file, num_test_cases, user_folder):
             file_handler.close()
             root_logger.removeHandler(file_handler)
    
-        return ODMFileName
+        return ODMFileName, table_condition_defs, table_method_defs
     except Exception as e:
         # Fehlerbehandlung und Protokollierung von Fehlern
         logging.error(f"Fehler beim Ausfuehren des Programms: {e}", exc_info=True)

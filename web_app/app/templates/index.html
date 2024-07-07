@@ -5,6 +5,45 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>ODM-AutoAssess</title>
     <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+    <style>
+        /* Stile für die Tabellen */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 20px;
+        }
+        th, td {
+            border: 1px solid #ddd;
+            padding: 8px;
+            text-align: left;
+        }
+        th {
+            background-color: #f2f2f2;
+        }
+        .editable {
+            cursor: pointer;
+            color: blue;
+            text-decoration: underline;
+        }
+        .popup {
+            display: none;
+            position: fixed;
+            left: 50%;
+            top: 50%;
+            transform: translate(-50%, -50%);
+            padding: 20px;
+            background: white;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        .popup input {
+            width: 100%;
+            padding: 10px;
+            margin: 10px 0;
+        }
+        .popup button {
+            padding: 10px 20px;
+        }
+    </style>
 </head>
 <body>
     <div class="container">
@@ -87,19 +126,46 @@
                         </div>
                     {% endif %}
                 </div>
-            </div>          
+            </div> 
+           <!--  <div class="main-content-frame log-frame">
+                <h1 class="toggleButton" onclick="loadLogs()">Log Report<span class="toggle-arrow">&#x25BC;</span></h1>
+                <div class="frame table-frame log-frame" id="log-frame">
+                    <div id="log-report" class="scrollable">
+                        Hier können Inhalte des Log-Berichts stehen 
+                    </div>
+                </div>
+            </div> -->     
             <div class="log-frame">
                 <div id="log-report">
                     <button type="button" onclick="loadLogs()" class="log-button">Log Report</button>
                     <div id="log-container" class="scrollable"></div>
                 </div>
             </div>
+
+            <!-- Neue Tabellen für Method Definitions und Condition Definitions -->
+            <div class="main-content-frame">
+                <h1 class="toggleButton">Method Definitions<span class="toggle-arrow">&#x25BC;</span></h1>
+                <div class="frame table-frame method-defs-frame">
+                    {{ table_method_defs_html | safe }}
+                </div>
+            </div>
+
+            <div class="main-content-frame">
+                <h1 class="toggleButton">Condition Definitions<span class="toggle-arrow">&#x25BC;</span></h1>
+                <div class="frame table-frame condition-defs-frame">
+                    {{ table_condition_defs_html | safe }}
+                </div>
+            </div>
         </div>
+    </div>
+    <!-- Popup-Formular für die Bearbeitung der Formal Expression -->
+    <div id="edit-popup" class="popup">
+        <h3>Edit FormalExpression</h3>
+        <input type="text" id="popup-input" />
+        <button onclick="saveEdit()">Save</button>
+        <button onclick="closePopup()">Cancel</button>
     </div>
 
     <script src="{{ url_for('static', filename='js/scripts.js') }}"></script>
-    <script>
-        // Ihre JavaScript-Funktionen hier
-    </script>
 </body>
 </html>

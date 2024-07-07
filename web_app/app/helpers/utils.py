@@ -1,6 +1,7 @@
 import os
 import uuid
 import pdfkit
+from prettytable import PrettyTable
 from bs4 import BeautifulSoup
 from docx import Document
 from flask import session
@@ -74,3 +75,21 @@ def save_to_word(html_file, word_file):
 def compare_formulas(user_result, tool_result):
     """ Function to compare user-defined formula result with the tool's result """
     return user_result == tool_result
+
+def make_editable_html(pretty_table, editable_columns):
+    html = pretty_table.get_html_string(attributes={'class': 'table'})
+    soup = BeautifulSoup(html, 'html.parser')
+    
+    # Get column indices for editable columns
+    header_row = soup.find('tr')
+    headers = {th.text.strip(): i for i, th in enumerate(header_row.find_all('th'))}
+    
+    for row in soup.find_all('tr')[1:]:  # Skip the header row
+        cells = row.find_all('td')
+        for col in editable_columns:
+            if col in headers:
+                cell = cells[headers[col]]
+                cell['class'] = cell.get('class', []) + ['editable']
+                cell['data-column'] = col
+
+    return str(soup)
