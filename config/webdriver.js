@@ -2,7 +2,7 @@ const { Builder } = require('selenium-webdriver');
 const chrome = require('selenium-webdriver/chrome');
 
 // Path to the custom Chrome executable
-const customChromePath = 'config/chrome/chrome.exe'; 
+const customChromePath = 'config/Chrome/chrome.exe';
 
 // Path to the ChromeDriver executable
 const chromeDriverPath = 'config/chromeDriver/chromedriver.exe';

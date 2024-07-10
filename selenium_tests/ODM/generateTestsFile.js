@@ -37,7 +37,7 @@ async function generateTests(driver, envFilePath) {
 
             beforeAll( async () => {         
                 await clinicalDataSection.enterSubjectInSubjectsColumn(`${testCaseID}`);
-                await driver.sleep(500);   
+                await driver.sleep(500);
             });
 
             afterEach(async () => {
@@ -93,7 +93,7 @@ async function generateTests(driver, envFilePath) {
 
                     //await monitorFormChanges(formSelector);
 
-                    const isVisible = await checkVisibilityAndClick(driver, studyEventSelector, formSelector, itemFieldSelector, conditionOID);
+                    const isVisible = await checkVisibilityAndClick(driver, studyEventSelector, formSelector, itemFieldSelector, conditionOID, clinicalDataSection, testItemsCounter);
                     
                     if (isVisible) {
                         await driver.sleep(500);
@@ -141,7 +141,7 @@ async function generateTests(driver, envFilePath) {
     }
 }
 
-async function checkVisibilityAndClick( driver, studyEventSelector, formSelector, itemFieldSelector, conditionOID) {
+async function checkVisibilityAndClick( driver, studyEventSelector, formSelector, itemFieldSelector, conditionOID, clinicalDataSection, testItemsCounter) {
     try {
         const studyEventElement = await driver.findElement(By.css(studyEventSelector));
         await ensureVisible(studyEventElement, "study");
@@ -149,6 +149,12 @@ async function checkVisibilityAndClick( driver, studyEventSelector, formSelector
         // Formular wird nur beim ersten Aufruf dieser Funktion aktualisiert
         const formElement = await driver.findElement(By.css(formSelector));
         await ensureVisible(formElement, "Form");
+
+        // Hier Änderung .........
+        if(testItemsCounter === 0){
+            await clinicalDataSection.selectGermanLanguage();
+            await driver.sleep(500);
+        }
         
         //const itemGroupContentElement = await driver.findElement(By.css(itemGroupContentSelector));
         const itemFieldElement = await driver.findElement(By.css(itemFieldSelector));

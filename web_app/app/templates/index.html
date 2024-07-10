@@ -141,8 +141,8 @@
                     <div id="log-container" class="scrollable"></div>
                 </div>
             </div>
-
-            <!-- Neue Tabellen für Method Definitions und Condition Definitions -->
+            
+            <!-- Neue Tabellen für Method Definitions und Condition Definitions 
             <div class="main-content-frame">
                 <h1 class="toggleButton">Method Definitions<span class="toggle-arrow">&#x25BC;</span></h1>
                 <div class="frame table-frame method-defs-frame">
@@ -156,15 +156,17 @@
                     {{ table_condition_defs_html | safe }}
                 </div>
             </div>
-        </div>
+        </div>-->
     </div>
-    <!-- Popup-Formular für die Bearbeitung der Formal Expression -->
+    <!-- Popup-Formular für die Bearbeitung der Formal Expression 
     <div id="edit-popup" class="popup">
         <h3>Edit FormalExpression</h3>
         <input type="text" id="popup-input" />
         <button onclick="saveEdit()">Save</button>
         <button onclick="closePopup()">Cancel</button>
-    </div>
+    </div> 
+    -->
+    
 
     <script src="{{ url_for('static', filename='js/scripts.js') }}"></script>
 </body>

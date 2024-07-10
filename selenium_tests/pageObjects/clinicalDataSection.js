@@ -15,6 +15,7 @@ class ClinicalDataSection {
         this.nextButtonId = "clinicaldata-next-button";
         this.previousButtonId = "clinicaldata-previous-button";
         this.closeButtonId = "clinicaldata-close-button";
+        this.languageSelectId = "form-language-select-container";
     }
 
     async isSubjectsColumnVisible() {
@@ -64,6 +65,31 @@ class ClinicalDataSection {
         const closeButton = await this.driver.findElement(By.id(this.closeButtonId));
         await closeButton.click();
     }
+
+    async selectGermanLanguage() {
+        const languageSelectElement = await this.driver.findElement(By.id(this.languageSelectId));
+        const selectElement = await languageSelectElement.findElement(By.id("language-select-inner"));
+        //await SelectElement.sendKeys('de'); // 'de' is the value of the German option
+
+        const optionElements = await selectElement.findElements(By.css('option'));
+
+        // Iterate over each option element to find the one with the desired value
+        for (const optionElement of optionElements) {
+            const optionValue = await optionElement.getAttribute('value');
+            const optionText = await optionElement.getText();
+
+            // If the option value matches the desired value, select it and break the loop
+            if (optionValue === 'de') {
+                await selectElement.sendKeys(optionText);
+                return; // Exit the function once the option is selected
+            }
+        }
+
+        // Click the dropdown to open it
+        await selectElement.click();
+    }
+
+
 }
 
 module.exports = ClinicalDataSection;

@@ -12,7 +12,7 @@ from metadata_processing.file_utils import delete_all_files_in_folder
 from app.helpers.utils import make_editable_html, save_to_pdf, save_to_word, allowed_file, get_user_folder, read_content_from_file
 
 ALLOWED_EXTENSIONS = {'xml'}
-UPLOAD_FOLDER = os.path.join(os.path.dirname(__file__), '..', '..', '..', 'data')
+UPLOAD_FOLDER =os.path.abspath( os.path.join(os.path.dirname(__file__), '..', '..', '..', 'data'))
 
 #main = Blueprint('main', __name__)
 
