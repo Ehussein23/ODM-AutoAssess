@@ -136,22 +136,43 @@ function saveEdit() {
     var newText = popupInput.value;
     lastClickedCell.textContent = newText;
     closePopup();
-    saveToServer();
+    saveTableToServer();
 }
 
-function saveToServer(updatedRow) {
+function saveTableToServer() {
+    var allTableData = [];
+
+    // Iteriere durch jede Tabelle in den Containers
+    var tableContainers = document.querySelectorAll('.method-defs-frame, .condition-defs-frame');
+    tableContainers.forEach(function(container) {
+        var tableData = [];
+        var rows = container.querySelectorAll('table tr');
+        rows.forEach(function(row) {
+            var rowData = [];
+            var cells = row.querySelectorAll('td');
+            cells.forEach(function(cell) {
+                rowData.push(cell.textContent.trim()); // Trim whitespace from cell content
+            });
+            if (rowData.length > 0) { // Exclude rows without data (like header rows)
+                tableData.push(rowData);
+            }
+        });
+        
+        allTableData.push(tableData);
+    });
+
+    // Send allTableData to the server
     var xhr = new XMLHttpRequest();
     xhr.open("POST", "/update_formal_expression", true);
     xhr.setRequestHeader("Content-Type", "application/json;charset=UTF-8");
     xhr.onreadystatechange = function() {
         if (xhr.readyState == 4) {
             if (xhr.status == 200) {
-                console.log("Data saved successfully.");
+                console.log("Table data saved successfully.");
             } else {
-                console.error("Error saving data to server:", xhr.status);
+                console.error("Error saving table data:", xhr.statusText);
             }
         }
     };
-    var data = JSON.stringify(updatedRow);
-    xhr.send(data);
+    xhr.send(JSON.stringify({tables: allTableData}));
 }

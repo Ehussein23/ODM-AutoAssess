@@ -9,13 +9,12 @@
     --trusted-blue-400: #4FA3FF;
     --trusted-blue-500: #368AFF;
     --trusted-blue-600: #2A6FCC;
-    --trusted-blue-650: #ffffff;
     --trusted-blue-700: #1E548A;
     --trusted-blue-800: #123A57;
     --trusted-blue-900: #061F25;
 
     --gray-50: #F7F7F7;
-    --gray-100: #e7e6e6;
+    --gray-100: #E7E6E6;
     --gray-200: #C9C9C9;
     --gray-300: #B3B3B3;
     --gray-400: #9C9C9C;
@@ -31,25 +30,32 @@
 /* Allgemeine Stile */
 body {
     font-family: 'Arial', sans-serif;
-    background-color: var(--trusted-blue-100); /* Gelb als Hintergrundfarbe */
+    background-color: var(--trusted-blue-100);
     margin: 0;
     padding: 0;
-    color: var(--gray-900); /* Dunkelgrau für Text */
+    color: var(--gray-900);
     display: flex;
     flex-direction: column;
     align-items: center;
     height: 100vh;
-
-    h1{
-        font-size: xx-large;
-    };
-
-    h2{
-        font-size: x-large;
-    };
 }
 
+/* Überschriften */
+h1, h2 {
+    margin: 25px 0 5px 0;
+    text-align: center;
+    color: var(--trusted-blue-700);
+}
 
+h1 {
+    font-size: xx-large;
+}
+
+h2 {
+    font-size: x-large;
+}
+
+/* Container für den Inhalt */
 .container {
     display: flex;
     overflow-y: auto;
@@ -57,6 +63,7 @@ body {
     height: 100%;
 }
 
+/* Scrollbar-Stile */
 ::-webkit-scrollbar {
     width: 8px;
     height: 4px;
@@ -82,53 +89,50 @@ body {
     background: var(--trusted-blue-700);
 }
 
+/* Sidebar-Stile */
 .sidebar {
     position: sticky;
-    top: 20px; /* Abstand vom oberen Rand */
-    flex: 0 0 20%; /* Sidebar takes up 20% of the width */
-    background-color: var(--trusted-blue-800); /* Dark blue for sidebar */
+    top: 20px;
+    flex: 0 0 20%;
+    background-color: var(--trusted-blue-800);
     padding: 20px;
     box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-    overflow-y: auto; /* Enable vertical scroll */
+    overflow-y: auto;
     display: flex;
     flex-direction: column;
     gap: 15px;
-    max-height: calc(100vh - 40px); /* Ensure sidebar has a max height */
+    max-height: calc(100vh - 40px);
 }
 
 .sidebar::-webkit-scrollbar-thumb {
     border-radius: 5px;
     background-color: var(--trusted-blue-700);
 }
+
 .sidebar::-webkit-scrollbar-track {
     background: var(--trusted-blue-50);
-    border-radius: 0px;
 }
 
+/* Header-Stile */
 .header {
     padding: 20px;
     border-radius: 8px;
     box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-    background-color: var(--white); /* Weiß für Download-Bereich etc. */ 
+    background-color: var(--white);
 }
 
+/* Hauptinhalt-Stile */
 .main-content {
     display: flex;
     flex: 1;
     overflow-y: auto;
     flex-direction: column;
-    background-color: var(--gray-50); /* Hellgrau für Hauptinhalt */
+    background-color: var(--gray-50);
     padding: 20px;
     gap: 20px;
-
-    h1, h2 {
-        margin-bottom: 5px;
-        margin-top: 25px;
-        text-align: center;
-        color: var(--trusted-blue-700); /* Mittelgrau für Überschriften */
-    };
 }
 
+/* Main Content Frame */
 .main-content-frame {
     background-color: var(--trusted-blue-700);
     border-radius: 8px;
@@ -143,7 +147,6 @@ body {
     margin: 15px;
     color: var(--white);
     width: 100%;
-    text-align: center;
 }
 
 .main-content-frame .frame {
@@ -153,9 +156,10 @@ body {
 
 .main-content-frame.show .frame {
     display: block;
-    max-height: 1000px; /* oder eine angemessene maximale Höhe */
+    max-height: 1000px;
 }
 
+/* Toggle Button */
 .toggleButton {
     background: none;
     border: none;
@@ -164,6 +168,7 @@ body {
     margin: 10px;
 }
 
+/* Toggle Arrow */
 .toggle-arrow {
     font-size: large;
     margin: 10px;
@@ -172,6 +177,7 @@ body {
     transform: translateY(-50%);
 }
 
+/* Frame-Stile */
 .frame {
     flex: 4;
     overflow-y: auto;
@@ -180,41 +186,34 @@ body {
     padding: 10px;
     border-radius: 8px;
     box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-    background-color: var(--white); /* Weiß für Rhhahmen */
-    h1, h2 {
-        text-align: left;
-    };
+    background-color: var(--white);
 }
 
+/* Tabellenrahmen */
 .table-frame {
-    background-color: var(--trusted-blue-200); /* Hellblau für Tabellenrahmen */
-    border: 2px solid var(--trusted-blue-300); /* Dunkleres Blau für den Rand, 2px dick */
-    margin-bottom: 5px;
-    margin-top: 5px;
+    background-color: var(--trusted-blue-200);
+    border: 2px solid var(--trusted-blue-300);
+    margin: 5px 0;
 }
 
-
+/* Log Frame */
 .log-frame {
     flex: 1;
+    text-align: left;
     overflow: auto;
-    min-height: 400px;
-    margin-bottom: 10px;
+    min-height: 800px;
+    margin-bottom: 20px;
     padding: 10px;
     border-radius: 8px;
-    background-color: var(--gray-100); /* Hellgrau für Log-Rahmen */
+    background-color: var(--gray-100);
     box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
 }
 
-h1, h2 {
-    margin-bottom: 20px;
-    text-align: center;
-    color: var(--white); /* Mittelgrau für Überschriften */
+.log-frame h1 {
+    font-size: x-large;
 }
 
-h2 {
-    color: var(--trusted-blue-700); /* Mittelgrau für Überschriften */
-}
-
+/* Formular-Stile */
 form {
     margin-bottom: 10px;
 }
@@ -227,27 +226,37 @@ label {
     display: block;
     margin-bottom: 8px;
     font-weight: bold;
-    color: var(--gray-600); /* Dunkelgrau für Labels */
+    color: var(--gray-600);
 }
 
-input[type="file"], input[type="number"], textarea, select, button {
+/* Formular-Eingabeelemente */
+input[type="file"],
+input[type="number"],
+textarea,
+select,
+button {
     width: 100%;
     padding: 10px;
     margin-bottom: 10px;
     box-sizing: border-box;
-    border: 1px solid var(--gray-300); /* Helles Grau für Formularelemente */
+    border: 1px solid var(--gray-300);
     border-radius: 4px;
     transition: border-color 0.3s;
 }
 
-input[type="file"]:focus, input[type="number"]:focus, textarea:focus, select:focus, button:hover {
-    border-color: var(--trusted-blue-300); /* Hellblau bei Fokus/Hover */
+input[type="file"]:focus,
+input[type="number"]:focus,
+textarea:focus,
+select:focus,
+button:hover {
+    border-color: var(--trusted-blue-300);
     outline: none;
 }
 
+/* Button-Stile */
 button {
-    background-color: var(--trusted-blue-300); /* Hellblau für Buttons */
-    color: var(--white); /* Weiß für Text auf Buttons */
+    background-color: var(--trusted-blue-300);
+    color: var(--white);
     padding: 12px;
     border: none;
     border-radius: 4px;
@@ -257,56 +266,55 @@ button {
 }
 
 button:hover {
-    background-color: var(--trusted-blue-700); /* Dunkleres Blau bei Hover */
+    background-color: var(--trusted-blue-700);
 }
 
 button:disabled {
-    background-color: var(--gray-300); /* Helles Grau für deaktivierte Buttons */
+    background-color: var(--gray-300);
     cursor: not-allowed;
 }
 
 button:disabled:hover {
-    background-color: var(--gray-400); /* Hintergrundfarbe bei Hover im deaktivierten Zustand */
+    background-color: var(--gray-400);
 }
 
-
+/* Spezielle Button-Stile */
 .action-button {
     margin-bottom: 10px;
 }
 
-.test-buttons, .formula-editor, .download-section {
+.generate-reports-button {
+    background-color: var(--trusted-blue-200);
+}
+
+.run-tests-button {
+    background-color: var(--trusted-blue-300);
+}
+
+/* Test Buttons, Formula Editor, Download Section */
+.test-buttons,
+.formula-editor,
+.download-section {
     padding: 20px;
     border-radius: 8px;
     box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-    background-color: var(--white); /* Weiß für Download-Bereich etc. */
+    background-color: var(--white);
 }
 
+/* Select Box mit Pfeil */
 .file-type-select {
     appearance: none;
     background: url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxNiIgaGVpZ2h0PSIxNiIgdmlld0JveD0iMCAwIDE2IDE2Ij4KICA8cGF0aCBkPSJNMTIgNi43bC02IDUtNi01eiIvPgo8L3N2Zz4=') no-repeat right 10px center;
-    background-color: var(--white); /* Weiß für Select-Element */
+    background-color: var(--white);
     background-size: 12px;
     padding-right: 30px;
 }
 
-.generate-reports-button {
-    background-color: var(--trusted-blue-200); /* Hellblau für den Button "Generate Test Reports" */
-}
-
-.run-tests-button {
-    background-color: var(--trusted-blue-300); /* Dunkelblau für den Button "Execution in IMI-EDC" */
-}
-
+/* Nachrichten-Stile */
 .message {
     padding: 10px;
     margin-bottom: 20px;
-    background-color: var(--gray-50); /* Hellgrau für Nachrichten */
-    border-left: 4px solid var(--trusted-blue-500); /* Hellblau für linke Border in Nachrichten */
-    color: var(--gray-600); /* Dunkelgrau für Text in Nachrichten */
+    background-color: var(--gray-50);
+    border-left: 4px solid var(--trusted-blue-500);
+    color: var(--gray-600);
 }
-
-.log-button {
-    background-color: var(--trusted-blue-700); /* Dunkles Blau für Log-Button */
-    margin-bottom: 10px;
-}
-

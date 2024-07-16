@@ -3,6 +3,10 @@ from werkzeug.utils import secure_filename
 from subprocess import Popen
 import os
 import sys
+import json  
+    
+from bs4 import BeautifulSoup  # Import BeautifulSoup for HTML parsing
+
 
 # Local imports (from within the project)
 from . import main
@@ -218,6 +222,7 @@ def get_logs():
 
     except Exception as e:
         return jsonify(error=str(e)), 500
+
 """
 @main.route('/formula_editor', methods=['GET', 'POST'])
 def formula_editor():
@@ -247,8 +252,8 @@ def formula_editor():
     return render_template('formula_editor.html')
 """
 
-@main.route('/update_formal_expression', methods=['POST'])
-def update_formal_expression():
+@main.route('/update_formal_expression2', methods=['POST'])
+def update_formal_expression2():
     try:
         data = request.get_json()
         tables = data.get('tables')
@@ -262,5 +267,32 @@ def update_formal_expression():
                     file.write(combined_html_content)"""
 
         return jsonify({"status": "success", "message": "Table data saved successfully"}), 200
+    except Exception as e:
+        return jsonify({"status": "error", "message": str(e)}), 500
+
+@main.route('/update_formal_expression', methods=['POST'])
+def update_formal_expression():
+    try:
+        data = request.get_json()
+        if not data:
+            return jsonify({"status": "error", "message": "Missing data"}), 400
+
+        # Check if 'tables' is in data for JSON or if data is HTML
+        if 'tables' in data:
+            tables = data.get('tables')
+            data_format = 'json'
+        elif 'html' in data:
+            tables = data.get('html')
+            data_format = 'html'
+        else:
+            return jsonify({"status": "error", "message": "Missing 'tables' or 'html' in data"}), 400
+
+        # Print the tables data to console based on the format
+        if data_format == 'json':
+            print("JSON tables data:", tables)
+        elif data_format == 'html':
+            print("HTML tables data:", tables)
+
+        return jsonify({"status": "success", "message": "Table data printed successfully"}), 200
     except Exception as e:
         return jsonify({"status": "error", "message": str(e)}), 500
