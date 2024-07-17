@@ -58,7 +58,7 @@ def index():
                 xml_file.save(ODMFilePath)
 
                 num_test_cases = int(request.form['num_test_cases'])
-                ODMFileName, table_condition_defs, table_method_defs = extract_metadata(ODMFilePath, num_test_cases, user_folder)
+                ODMFileName, table_item_defs, table_condition_defs, table_method_defs = extract_metadata(ODMFilePath, num_test_cases, user_folder)
 
                 session['ODMFileName'] = ODMFileName
 
@@ -71,6 +71,8 @@ def index():
                 # Konvertieren der Tabellen in HTML und markieren der FormalExpression-Zellen als bearbeitbar
                 table_method_defs_html = make_editable_html(table_method_defs, ['Formal Expression'])
                 table_condition_defs_html = make_editable_html(table_condition_defs, ['Formal Expression'])
+                table_item_defs_html = make_editable_html(table_item_defs, ['OID'])
+
                                 # Speichern der aktualisierten Tabellen unter neuen Namen
                 updated_table_method_defs = table_method_defs_html  # Annahme: Hier speichern Sie die aktualisierten Method Definitions
                 updated_table_condition_defs = table_method_defs_html  # Annahme: Hier speichern Sie die aktualisierten Condition Definitions
@@ -85,6 +87,7 @@ def index():
         return render_template('index.html', 
                                html_content_1=metadata_html, 
                                html_content_2=testCases_html, 
+                               table_item_defs=table_item_defs_html,
                                table_method_defs_html=table_method_defs_html,
                                table_condition_defs_html=table_condition_defs_html,
                                ODMFileName=ODMFileName)

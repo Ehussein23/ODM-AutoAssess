@@ -52,3 +52,7 @@
     padding: 20px;
     gap: 20px;
 }
+
+.hidden-div {
+    display: none;
+}

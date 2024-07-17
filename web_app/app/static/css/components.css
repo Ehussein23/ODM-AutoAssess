@@ -2,7 +2,8 @@
 .main-content-frame {
     background-color: var(--trusted-blue-700);
     border-radius: 8px;
-    padding: 10px;
+    padding: 20px;
+    margin-bottom: 5px;
     text-align: center;
 }
 
@@ -17,7 +18,8 @@
 
 .main-content-frame .frame {
     display: none;
-    transition: max-height 0.3s ease-out;
+    padding: 10px;
+    transition: max-height 0.1s ease-out;
 }
 
 .main-content-frame.show .frame {
@@ -25,6 +27,21 @@
     max-height: 1000px;
 }
 
+.frame1 {
+    border: 6px solid var(--trusted-blue-700);
+    padding: 5px 5px 0 5px;
+    border-radius: 8px;
+}
+
+.frame2 {
+    border: 6px solid var(--teal-800);
+    padding: 5px 5px 0 5px;
+    border-radius: 8px;
+}
+
+.formal_editor{
+    background-color: var(--teal-800);
+}
 /* Toggle Button */
 .toggleButton {
     background: none;
@@ -56,15 +73,16 @@
     text-align: left;
     h1, h2 {
         text-align: left;
-    }
-    
-    
+    }  
+}
+.frame .method-defs-frame {
+    background-color: var (--white);
 }
 
 /* Tabellenrahmen */
 .table-frame {
-    background-color: var(--trusted-blue-200);
-    border: 2px solid var(--trusted-blue-300);
+    background-color: var(--white);
+    border: 2px solid var(--gray-300);
     margin: 5px 0;
 }
 .editable {
@@ -75,12 +93,12 @@
 
 table{
     th, td {
-        border: 1px solid var(--gray-100);
+        border: 2px solid var(--gray-100);
         padding: 8px;
         text-align: left;
     }
     th {
-        background-color: var(--gray-50);
+        background-color: var(--gray-100);
     }
 }
 

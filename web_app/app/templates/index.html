@@ -59,49 +59,54 @@
         </div>
 
         <div id="main-content" class="main-content">
-            <div class="main-content-frame">
-                <h1 class="toggleButton">ODM Metadata<span class="toggle-arrow">&#x25BC;</span></h1>
-                <div class="frame table-frame">
-                    {% if html_content_1 %}
-                        <div id="metadata-frame">
-                            <h2>Metadata - "{{ ODMFileName }}"</h2>
-                            {{ html_content_1 | safe }}
-                        </div>
-                    {% endif %}
+            <div class="frame1">
+                <div class="main-content-frame">
+                    <h1 class="toggleButton">ODM Metadata<span class="toggle-arrow">&#x25BC;</span></h1>
+                    <div class="frame table-frame">
+                        {% if html_content_1 %}
+                            <div id="metadata-frame">
+                                <h2>Metadata - "{{ ODMFileName }}"</h2>
+                                {{ html_content_1 | safe }}
+                            </div>
+                        {% endif %}
+                    </div>
                 </div>
-            </div>
-            <div class="main-content-frame">
-                <h1 class="toggleButton">Test Cases<span class="toggle-arrow">&#x25BC;</span></h1>
-                <div class="frame table-frame">
-                    {% if html_content_2 %}
-                        <div id="testcases-frame">
-                            <h2>Test Cases - "{{ ODMFileName }}"</h2>
-                            {{ html_content_2 | safe }}
+                <div class="main-content-frame">
+                    <h1 class="toggleButton">Test Cases<span class="toggle-arrow">&#x25BC;</span></h1>
+                    <div class="frame table-frame">
+                        {% if html_content_2 %}
+                            <div id="testcases-frame">
+                                <h2>Test Cases - "{{ ODMFileName }}"</h2>
+                                {{ html_content_2 | safe }}
+                            </div>
+                        {% endif %}
+                    </div>
+                </div> 
+                <div class="main-content-frame">
+                    <h1 class="toggleButton" onclick="loadLogs()">Log Report<span class="toggle-arrow">&#x25BC;</span></h1>
+                    <div class="frame table-frame log-frame">
+                        <div id="log-report">
+                            <div  id="log-container"></div>
                         </div>
-                    {% endif %}
-                </div>
-            </div> 
-            <div class="main-content-frame">
-                <h1 class="toggleButton" onclick="loadLogs()">Log Report<span class="toggle-arrow">&#x25BC;</span></h1>
-                <div class="frame table-frame log-frame">
-                    <div id="log-report">
-                        <div  id="log-container"></div>
                     </div>
                 </div>
             </div>
-            
-            <!-- Neue Tabellen für Method Definitions und Condition Definitions -->
-            <div class="main-content-frame">
-                <h1 class="toggleButton">Method Definitions<span class="toggle-arrow">&#x25BC;</span></h1>
-                <div class="frame table-frame method-defs-frame">
-                    {{ table_method_defs_html | safe }}
+            <div class="frame2">
+                <!-- Neue Tabellen für Method Definitions und Condition Definitions -->
+                <div class="main-content-frame formal_editor">
+                    <h1 class="toggleButton">Method new Definitions<span class="toggle-arrow">&#x25BC;</span></h1>
+                    <div class="frame table-frame method-defs-frame">
+                        {{ table_method_defs_html | safe }}
+                    </div>
                 </div>
-            </div>
-
-            <div class="main-content-frame">
-                <h1 class="toggleButton">Condition Definitions<span class="toggle-arrow">&#x25BC;</span></h1>
-                <div class="frame table-frame condition-defs-frame">
-                    {{ table_condition_defs_html | safe }}
+                <div class="main-content-frame formal_editor">
+                    <h1 class="toggleButton">Condition new Definitions<span class="toggle-arrow">&#x25BC;</span></h1>
+                    <div class="frame table-frame condition-defs-frame">
+                        {{ table_condition_defs_html | safe }}
+                    </div>
+                </div>
+                <div class="hidden-div table_item_defs">
+                    {{ table_item_defs | safe }}
                 </div>
             </div>
         </div>

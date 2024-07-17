@@ -222,8 +222,14 @@ document.addEventListener('DOMContentLoaded', function() {
 //autocomplete
 document.getElementById('popup-input').addEventListener('input', function() {
     var input = this.value;
-    var operations = ['+', '-', '*', '/'];
-    var operands = ['(', ')', 'a', 'b', 'c', 'x', 'y', 'z'];
+    // Auslesen des Inhalts aus dem hidden-div
+    var hiddenDivContent = document.querySelector('.hidden-div.table_item_defs').textContent;
+    // Annahme: Der Inhalt ist durch Kommas getrennt. Passen Sie das Parsen ggf. an Ihr Format an.
+    var operands = hiddenDivContent.split(',').map(function(item) { return item.trim(); }); // Trimmen, um Leerzeichen zu entfernen
+
+    var operations = ["undefined", "isSet", "itemSet", "allItemsSet","countItemsSet", "meanOfItemsSet", "calcOfItemsSet","if", "else", "or",
+        '!', '!=', '>=', '<=', '>', '<', '&&', '||', '+', '-', '*', '/', '**',  "OR", "AND", "not", "not in", "in", 
+        '%', '<<', '>>', '&', '|', '^', '~', '==', '!=', '<>', '?','in', 'not in', "and", '(', ')', '=', 'is', 'is not'];
 
     // Bereiten Sie die Container für Operanden und Operationen vor
     var operandsContainer = document.getElementById('operands-container');

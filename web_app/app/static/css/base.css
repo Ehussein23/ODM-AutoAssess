@@ -25,6 +25,50 @@
     --gray-900: #2B2B2B;
 
     --white: #FFFFFF;
+
+    --green-50: #EBF7EE;
+    --green-100: #D0F0D0;
+    --green-200: #A1E0A1;
+    --green-300: #73D173;
+    --green-400: #4FC44F;
+    --green-500: #36B536;
+    --green-600: #2A8A2A;
+    --green-700: #1E681E;
+    --green-800: #124512;
+    --green-900: #062306;
+
+    --orange-50: #FFF3E0;
+    --orange-100: #FFE0B2;
+    --orange-200: #FFCC80;
+    --orange-300: #FFB74D;
+    --orange-400: #FFA726;
+    --orange-500: #FF9800;
+    --orange-600: #FB8C00;
+    --orange-700: #F57C00;
+    --orange-800: #EF6C00;
+    --orange-900: #E65100;
+
+    --beige-50: #FAF3E0;
+    --beige-100: #F5E7B2;
+    --beige-200: #F0D980;
+    --beige-300: #EBCB4D;
+    --beige-400: #E6BF26;
+    --beige-500: #E0B200;
+    --beige-600: #CC9E00;
+    --beige-700: #998100;
+    --beige-800: #665700;
+    --beige-900: #332B00;
+
+    --teal-50: #E0F7FA;
+    --teal-100: #B2EBF2;
+    --teal-200: #80DEEA;
+    --teal-300: #4DD0E1;
+    --teal-400: #26C6DA;
+    --teal-500: #00BCD4;
+    --teal-600: #00ACC1;
+    --teal-700: #0097A7;
+    --teal-800: #00838F;
+    --teal-900: #006064;
 }
 
 /* Allgemeine Stile */
