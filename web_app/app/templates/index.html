@@ -10,32 +10,7 @@
     <link rel="stylesheet" href="{{ url_for('static', filename='css/components.css') }}">
     <link rel="stylesheet" href="{{ url_for('static', filename='css/forms.css') }}">
     <link rel="stylesheet" href="{{ url_for('static', filename='css/buttons.css') }}">
-    <style>
-        /* Stile für die Tabellen */
-        .editable {
-            cursor: pointer;
-            color: blue;
-            text-decoration: underline;
-        }
-        .popup {
-            display: none;
-            position: fixed;
-            left: 50%;
-            top: 50%;
-            transform: translate(-50%, -50%);
-            padding: 20px;
-            background: white;
-            box-shadow: 0 0 10px rgba(0,0,0,0.1);
-        }
-        .popup input {
-            width: 100%;
-            padding: 10px;
-            margin: 10px 0;
-        }
-        .popup button {
-            padding: 10px 20px;
-        }
-    </style>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/popup.css') }}">
 </head>
 <body>
     <div class="container">
@@ -59,25 +34,6 @@
             <div class="message">Datei erfolgreich hochgeladen: {{ uploaded_filename }}</div>
             {% endif %}
 
-            <div class="test-buttons">
-                <h2>Tests Execution</h2>
-                <button class="action-button run-tests-button" type="button" onclick="runSeleniumTests()">Execution in IMI-EDC</button>
-                <button class="action-button generate-reports-button" id="generate-allure-btn" onclick="runAllureServer()" type="button" disabled>Generate Test Reports</button>
-            </div>
-
-            <div class="formula-editor">
-                <h2>Formula Editor</h2>
-                {% if message %}
-                    <div class="message">{{ message }}</div>
-                {% endif %}
-                <form method="POST" action="/formula_editor" class="grouped-form">
-                    <div class="form-group">
-                        <label for="formula">Enter Formula:</label>
-                        <textarea id="formula" name="formula" rows="4" cols="50"></textarea>
-                    </div>
-                    <button type="submit" class="action-button">Submit</button>
-                </form>
-            </div>
             <div class="download-section">
                 <h2>Documentation</h2>
                 <form action="/download_file" method="post" class="grouped-form">
@@ -93,6 +49,12 @@
                     </div>
                     <button type="submit" class="download-button">Download</button>
                 </form>
+            </div>
+
+            <div class="test-buttons">
+                <h2>Tests Execution</h2>
+                <button class="action-button run-tests-button" type="button" onclick="runSeleniumTests()">Execution in IMI-EDC</button>
+                <button class="action-button generate-reports-button" id="generate-allure-btn" onclick="runAllureServer()" type="button" disabled>Generate Test Reports</button>
             </div>
         </div>
 
@@ -144,16 +106,26 @@
             </div>
         </div>
     </div>
-    <!-- Popup-Formular für die Bearbeitung der Formal Expression     -->
+    <!-- Popup-Formular für die Bearbeitung der Formal Expression -->
     <div id="edit-popup" class="popup">
-        <h3>Edit FormalExpression</h3>
-        <input type="text" id="popup-input" />
-        <button onclick="saveEdit()">Save</button>
-        <button onclick="closePopup()">Cancel</button>
-    </div> 
-
-    
-
+        <h2>Formal Expression Editor</h2>
+        <div class="drag-handle"></div>
+        <textarea id="popup-input" placeholder="z.B. a + b * c"></textarea>
+        <div id="autocomplete-container">
+            <div class="autocomplete-section">
+                <h4>Operands</h4>
+                <div id="operands-container"></div>
+            </div>
+            <div class="autocomplete-section">
+                <h4>Operations</h4>
+                <div id="operations-container"></div>
+            </div>
+        </div>
+        <div class="button-container">
+            <button onclick="saveEdit()">Save</button>
+            <button onclick="closePopup()">Cancel</button>
+        </div>
+    </div>
     <script src="{{ url_for('static', filename='js/scripts.js') }}"></script>
 </body>
 </html>

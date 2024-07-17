@@ -67,6 +67,12 @@
     border: 2px solid var(--trusted-blue-300);
     margin: 5px 0;
 }
+.editable {
+    cursor: pointer;
+    color: #0026ff;
+    text-decoration: underline;    
+}
+
 table{
     th, td {
         border: 1px solid var(--gray-100);
@@ -77,6 +83,7 @@ table{
         background-color: var(--gray-50);
     }
 }
+
 
 /* Log Frame */
 .log-frame {

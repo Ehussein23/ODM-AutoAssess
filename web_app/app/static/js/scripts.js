@@ -140,28 +140,34 @@ function saveEdit() {
 }
 
 function saveTableToServer() {
-    var allTableData = [];
+    var methodTableData = [];
+    var conditionTableData = [];
 
-    // Iteriere durch jede Tabelle in den Containers
-    var tableContainers = document.querySelectorAll('.method-defs-frame, .condition-defs-frame');
-    tableContainers.forEach(function(container) {
-        var tableData = [];
-        var rows = container.querySelectorAll('table tr');
-        rows.forEach(function(row) {
-            var rowData = [];
-            var cells = row.querySelectorAll('td');
-            cells.forEach(function(cell) {
-                rowData.push(cell.textContent.trim()); // Trim whitespace from cell content
-            });
-            if (rowData.length > 0) { // Exclude rows without data (like header rows)
-                tableData.push(rowData);
-            }
+    // Select and iterate through method table rows
+    var methodTableRows = document.querySelectorAll('.method-defs-frame table tr');
+    methodTableRows.forEach(function(row) {
+        var rowData = [];
+        row.querySelectorAll('td').forEach(function(cell) {
+            rowData.push(cell.textContent.trim());
         });
-        
-        allTableData.push(tableData);
+        if (rowData.length > 0) {
+            methodTableData.push(rowData);
+        }
     });
 
-    // Send allTableData to the server
+    // Select and iterate through condition table rows
+    var conditionTableRows = document.querySelectorAll('.condition-defs-frame table tr');
+    conditionTableRows.forEach(function(row) {
+        var rowData = [];
+        row.querySelectorAll('td').forEach(function(cell) {
+            rowData.push(cell.textContent.trim());
+        });
+        if (rowData.length > 0) {
+            conditionTableData.push(rowData);
+        }
+    });
+
+    // Send methodTableData and conditionTableData to the server
     var xhr = new XMLHttpRequest();
     xhr.open("POST", "/update_formal_expression", true);
     xhr.setRequestHeader("Content-Type", "application/json;charset=UTF-8");
@@ -174,5 +180,105 @@ function saveTableToServer() {
             }
         }
     };
-    xhr.send(JSON.stringify({tables: allTableData}));
+    xhr.send(JSON.stringify({methodTable: methodTableData, conditionTable: conditionTableData}));
 }
+
+
+
+//popup
+document.addEventListener('DOMContentLoaded', function() {
+    var popup = document.querySelector('.popup');
+    var isDragging = false;
+    var offsetX = 0, offsetY = 0;
+
+    popup.addEventListener('mousedown', function(e) {
+        // Check if the target is the popup or a specified drag handle within the popup
+        if (e.target === this || e.target.classList.contains('drag-handle')) {
+            isDragging = true;
+            offsetX = e.clientX - (popup.getBoundingClientRect().left + window.scrollX);
+            offsetY = e.clientY - (popup.getBoundingClientRect().top + window.scrollY);
+            document.addEventListener('mousemove', onMouseMove);
+            document.addEventListener('mouseup', onMouseUp);
+        }
+    });
+
+    function onMouseMove(e) {
+        if (!isDragging) return;
+        var newLeft = e.clientX - offsetX + window.scrollX;
+        var newTop = e.clientY - offsetY + window.scrollY;
+
+        // Update the popup's position
+        popup.style.left = newLeft + 'px';
+        popup.style.top = newTop + 'px';
+    }
+
+    function onMouseUp() {
+        isDragging = false;
+        document.removeEventListener('mousemove', onMouseMove);
+        document.removeEventListener('mouseup', onMouseUp);
+    }
+});
+
+//autocomplete
+document.getElementById('popup-input').addEventListener('input', function() {
+    var input = this.value;
+    var operations = ['+', '-', '*', '/'];
+    var operands = ['(', ')', 'a', 'b', 'c', 'x', 'y', 'z'];
+
+    // Bereiten Sie die Container für Operanden und Operationen vor
+    var operandsContainer = document.getElementById('operands-container');
+    var operationsContainer = document.getElementById('operations-container');
+    operandsContainer.innerHTML = ''; // Löschen Sie vorherige Operanden-Vorschläge
+    operationsContainer.innerHTML = ''; // Löschen Sie vorherige Operations-Vorschläge
+
+    // Fügen Sie Operanden-Vorschläge hinzu
+    operands.forEach(function(operand) {
+        var operandElement = document.createElement('div');
+        operandElement.textContent = operand;
+        operandElement.classList.add('suggestion');
+        
+        operandElement.addEventListener('click', function() {
+            document.getElementById('popup-input').value += operand; // Fügen Sie den Operand zur aktuellen Eingabe hinzu
+            operandsContainer.innerHTML = ''; // Optional: Löschen Sie die Vorschläge, nachdem einer ausgewählt wurde
+            operationsContainer.innerHTML = ''; // Optional: Löschen Sie die Vorschläge, nachdem einer ausgewählt wurde
+        });
+
+        operandsContainer.appendChild(operandElement);
+    });
+
+    // Fügen Sie Operations-Vorschläge hinzu
+    operations.forEach(function(operation) {
+        var operationElement = document.createElement('div');
+        operationElement.textContent = operation;
+        operationElement.classList.add('suggestion');
+        
+        operationElement.addEventListener('click', function() {
+            document.getElementById('popup-input').value += operation; // Fügen Sie die Operation zur aktuellen Eingabe hinzu
+            operandsContainer.innerHTML = ''; // Optional: Löschen Sie die Vorschläge, nachdem einer ausgewählt wurde
+            operationsContainer.innerHTML = ''; // Optional: Löschen Sie die Vorschläge, nachdem einer ausgewählt wurde
+        });
+
+        operationsContainer.appendChild(operationElement);
+    });
+});
+
+
+document.getElementById('popup-input').addEventListener('input', function() {
+    var inputText = this.value;
+    if(inputText.length > 0) {
+        document.getElementById('autocomplete-container').style.display = 'flex';
+    } else {
+        document.getElementById('autocomplete-container').style.display = 'none';
+    }
+});
+
+// Event-Listener, um zu überprüfen, ob außerhalb des Containers geklickt wurde
+document.addEventListener('click', function(event) {
+    var isClickInsideAutocomplete = document.getElementById('autocomplete-container').contains(event.target);
+    var isClickInsideTextarea = document.getElementById('popup-input').contains(event.target);
+
+    if (!isClickInsideAutocomplete && !isClickInsideTextarea) {
+        // Klick erfolgte außerhalb des Containers und des textarea-Elements
+        document.getElementById('autocomplete-container').style.display = 'none';
+    }
+});

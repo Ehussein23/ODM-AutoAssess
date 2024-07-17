@@ -277,19 +277,21 @@ def update_formal_expression():
         if not data:
             return jsonify({"status": "error", "message": "Missing data"}), 400
 
-        # Check if 'tables' is in data for JSON or if data is HTML
-        if 'tables' in data:
-            tables = data.get('tables')
+        # Check if 'methodTable' and 'conditionTable' are in data
+        if 'methodTable' in data and 'conditionTable' in data:
+            methodTable = data.get('methodTable')
+            conditionTable = data.get('conditionTable')
             data_format = 'json'
         elif 'html' in data:
             tables = data.get('html')
             data_format = 'html'
         else:
-            return jsonify({"status": "error", "message": "Missing 'tables' or 'html' in data"}), 400
+            return jsonify({"status": "error", "message": "Missing 'methodTable', 'conditionTable', or 'html' in data"}), 400
 
         # Print the tables data to console based on the format
         if data_format == 'json':
-            print("JSON tables data:", tables)
+            print("Method Table data:", methodTable)
+            print("Condition Table data:", conditionTable)
         elif data_format == 'html':
             print("HTML tables data:", tables)
 

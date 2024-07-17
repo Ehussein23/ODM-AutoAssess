@@ -1,0 +1,95 @@
+.popup {
+    display: none;
+    position: fixed;
+    width: 100%;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    padding: 20px;
+    background: white;
+    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    border-radius: 8px;
+    max-width: 70%;
+    max-height: 70%;
+    cursor: move; /* Suggests the element is movable */
+}
+
+.popup input {
+    width: 100%;
+    padding: 10px;
+    margin: 100px;
+    box-sizing: border-box;
+}
+.popup input, .popup textarea {
+    width: 100%;
+    padding: 20px;
+    margin: 10px 0;
+    box-sizing: border-box;
+    resize: vertical; /* Allows the textarea to be resized vertically */
+}
+
+.popup textarea {
+    height: auto; /* Initial height, will expand with content */
+    min-height: 120px; /* Minimum height before user expands it */
+}
+.button-container {
+    display: flex;
+    justify-content: space-between;
+}
+
+.popup button {
+    padding: 10px 20px;
+    margin: 30px;
+}
+
+
+#autocomplete-container {
+    position: absolute;
+    border: 1px solid #ccc;
+    border-top: none;
+    z-index: 1000;
+}
+
+.suggestion {
+    padding: 10px;
+    cursor: pointer;
+    background-color: #fff;
+}
+
+.suggestion:hover {
+    background-color: #f0f0f0;
+}
+
+#autocomplete-container {
+    display: none; /* Versteckt den Container standardmäßig */
+    position: absolute;
+    border: 1px solid #ccc;
+    border-top: none;
+    z-index: 1000;
+    display: flex;
+    justify-content: space-around;
+    padding: 10px;
+}
+.autocomplete-section {
+    flex: 1;
+    margin: 0 10px;
+}
+
+#operands-container, #operations-container {
+    border: 1px solid #ccc;
+    padding: 5px;
+    min-height: 100px; /* Stellen Sie eine Mindesthöhe ein, um die Container sichtbar zu machen */
+}
+
+.autocomplete-section h4 {
+    font-size: medium;
+    margin-top: 0;
+}
+
+#operands-container, #operations-container {
+    max-height: 150px; /* Definiert eine feste maximale Höhe */
+    overflow-y: auto; /* Ermöglicht das Scrollen, wenn der Inhalt die maximale Höhe überschreitet */
+    border: 1px solid #ccc;
+    padding: 5px;
+    margin-top: 10px; /* Stellt Abstand zum oberen Element sicher */
+}
