@@ -222,10 +222,30 @@ document.addEventListener('DOMContentLoaded', function() {
 //autocomplete
 document.getElementById('popup-input').addEventListener('input', function() {
     var input = this.value;
-    // Auslesen des Inhalts aus dem hidden-div
-    var hiddenDivContent = document.querySelector('.hidden-div.table_item_defs').textContent;
-    // Annahme: Der Inhalt ist durch Kommas getrennt. Passen Sie das Parsen ggf. an Ihr Format an.
-    var operands = hiddenDivContent.split(',').map(function(item) { return item.trim(); }); // Trimmen, um Leerzeichen zu entfernen
+
+    // Auslesen der Inhalte der Zellen aus der Tabelle .table_item_defs
+    var hiddenTableRows = document.querySelectorAll('.hidden-div.table_item_defs tr');
+    var operands = [];
+
+    hiddenTableRows.forEach(function(row) {
+        var cells = row.querySelectorAll('td');
+        if (cells.length >= 5) { // Ensure there are at least 4 cells
+            var operand = [
+                cells[0].textContent.trim(),
+                cells[1].textContent.trim(),
+                cells[2].textContent.trim(),
+                cells[4].textContent.trim(),
+            ].join(` | `);
+            operands.push(operand);
+        }
+    });
+
+    // hiddenTableRows.forEach(function(row) {
+    //     var cells = row.querySelectorAll('td');
+    //     var operand = Array.from(cells).slice(0, 5).map(cell => cell.textContent.trim()).join(' <b>|</b> ');
+    //     //var operand = [cells[0], cells[1], cells[3]].map(cell => cell.textContent.trim()).join(', ');
+    //     operands.push(operand);
+    // });
 
     var operations = ["undefined", "isSet", "itemSet", "allItemsSet","countItemsSet", "meanOfItemsSet", "calcOfItemsSet","if", "else", "or",
         '!', '!=', '>=', '<=', '>', '<', '&&', '||', '+', '-', '*', '/', '**',  "OR", "AND", "not", "not in", "in", 
