@@ -37,6 +37,7 @@ def index():
         ODMFileName = None
         table_method_defs_html = None
         table_condition_defs_html = None
+        table_item_defs_html = None
 
         user_folder, log_folder, allure_results_folder, user_id = get_user_folder(UPLOAD_FOLDER)
         
@@ -73,7 +74,7 @@ def index():
                 table_condition_defs_html = make_editable_html(table_condition_defs, ['Formal Expression'])
                 table_item_defs_html = make_editable_html(table_item_defs, ['OID'])
 
-                                # Speichern der aktualisierten Tabellen unter neuen Namen
+                # Speichern der aktualisierten Tabellen unter neuen Namen
                 updated_table_method_defs = table_method_defs_html  # Annahme: Hier speichern Sie die aktualisierten Method Definitions
                 updated_table_condition_defs = table_method_defs_html  # Annahme: Hier speichern Sie die aktualisierten Condition Definitions
 
