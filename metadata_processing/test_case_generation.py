@@ -268,7 +268,8 @@ def generate_test_cases(item_defs, code_lists, method_defs, condition_defs, user
             
             test_cases.append(test_case)
 
-        save_test_cases_to_html(test_cases, user_folder)
+        file_name = "test_cases.html"
+        save_test_cases_to_html(file_name, test_cases, user_folder)
 
         return test_cases
     

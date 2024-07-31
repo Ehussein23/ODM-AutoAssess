@@ -21,10 +21,13 @@ def get_user_folder(base_folder):
     os.makedirs(user_folder, exist_ok=True)
     log_folder = os.path.join(user_folder, 'logs')
     allure_results_folder = os.path.join(user_folder, 'allure-results')
+    new_methods_coditions_folder = os.path.join(user_folder, 'NewMethods&coditions')
     os.makedirs(log_folder, exist_ok=True)
     os.makedirs(allure_results_folder, exist_ok=True)
+    os.makedirs(new_methods_coditions_folder, exist_ok=True)
+
     
-    return user_folder, log_folder, allure_results_folder, user_id
+    return user_folder, log_folder, allure_results_folder, new_methods_coditions_folder, user_id
 
 def read_content_from_file(file_path):
     with open(file_path, 'r', encoding='utf-8') as file:

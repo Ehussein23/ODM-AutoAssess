@@ -30,6 +30,7 @@ async function generateTests(driver, envFilePath) {
         const testCaseID = testCase.testCaseID;
         const testCaseDescription = `Testcases: ${testCaseID}`;
         let testItemsCounter = 0;
+        let Counter = 0;
 
 
         // Erstelle den `describe`-Block für den aktuellen Testfall
@@ -41,6 +42,7 @@ async function generateTests(driver, envFilePath) {
             });
 
             afterEach(async () => {
+                Counter++;
                 // Überprüfen, ob das Nachrichtenmodal sichtbar ist, bevor der Alert Handler aufgerufen wird
                 /*const modalElement = await isModalVisible( driver,'#message-modal');
                 if (modalElement) {
@@ -93,9 +95,10 @@ async function generateTests(driver, envFilePath) {
 
                     //await monitorFormChanges(formSelector);
 
-                    const isVisible = await checkVisibilityAndClick(driver, studyEventSelector, formSelector, itemFieldSelector, conditionOID, clinicalDataSection, testItemsCounter);
-                    
+                    const isVisible = await checkVisibilityAndClick(driver, studyEventSelector, formSelector, itemFieldSelector, conditionOID, clinicalDataSection, Counter);
+
                     if (isVisible) {
+
                         await driver.sleep(500);
 
                         expect(isVisible).toBeTruthy();
@@ -141,20 +144,19 @@ async function generateTests(driver, envFilePath) {
     }
 }
 
-async function checkVisibilityAndClick( driver, studyEventSelector, formSelector, itemFieldSelector, conditionOID, clinicalDataSection, testItemsCounter) {
+async function checkVisibilityAndClick( driver, studyEventSelector, formSelector, itemFieldSelector, conditionOID, clinicalDataSection, Counter) {
     try {
         const studyEventElement = await driver.findElement(By.css(studyEventSelector));
         await ensureVisible(studyEventElement, "study");
         
         // Formular wird nur beim ersten Aufruf dieser Funktion aktualisiert
         const formElement = await driver.findElement(By.css(formSelector));
-        await ensureVisible(formElement, "Form");
-
-        // Hier Änderung .........
-        if(testItemsCounter === 0){
+        await ensureVisible(formElement, "Form"); 
+        if(Counter === 0){
             await clinicalDataSection.selectGermanLanguage();
-            await driver.sleep(500);
-        }
+            await interactWithMessageModal(driver);
+            console.log(Counter);
+        }   
         
         //const itemGroupContentElement = await driver.findElement(By.css(itemGroupContentSelector));
         const itemFieldElement = await driver.findElement(By.css(itemFieldSelector));
@@ -165,6 +167,7 @@ async function checkVisibilityAndClick( driver, studyEventSelector, formSelector
         if (isDisplayed) {
             // Element is visible, you can proceed with further actions
             console.log('Element is found and Displayed.');
+
         } else {
             // Element is not visible, handle accordingly
             console.log('Element is found but not Displayed.');
@@ -181,6 +184,7 @@ async function checkVisibilityAndClick( driver, studyEventSelector, formSelector
             console.log('Item is not visible probably the condition is not met.');
             return false;
         }
+
     } catch (error) {
         //console.error('Error:', error.message);
         return false;

@@ -11,7 +11,8 @@ from bs4 import BeautifulSoup  # Import BeautifulSoup for HTML parsing
 # Local imports (from within the project)
 from . import main
 sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..', 'metadata_processing')))
-from metadata_processing.metadata_utils import extract_metadata
+from metadata_processing.metadata_utils import extract_metadata 
+from metadata_processing.recalculate_testcases_logic import recalculate_test_cases_logic
 from metadata_processing.file_utils import delete_all_files_in_folder
 from app.helpers.utils import make_editable_html, save_to_pdf, save_to_word, allowed_file, get_user_folder, read_content_from_file
 
@@ -38,12 +39,17 @@ def index():
         table_method_defs_html = None
         table_condition_defs_html = None
         table_item_defs_html = None
-
-        user_folder, log_folder, allure_results_folder, user_id = get_user_folder(UPLOAD_FOLDER)
+    
+        user_folder, log_folder, allure_results_folder, new_methods_coditions_folder, user_id = get_user_folder(UPLOAD_FOLDER)
         
         delete_all_files_in_folder(user_folder)
         delete_all_files_in_folder(allure_results_folder)
         delete_all_files_in_folder(log_folder)
+        delete_all_files_in_folder(new_methods_coditions_folder)
+
+        session['user_folder'] = user_folder 
+        session['log_folder'] = log_folder
+        session['new_methods_coditions_folder'] = new_methods_coditions_folder 
 
         if request.method == 'POST':
             if 'xml_file' not in request.files:
@@ -66,21 +72,14 @@ def index():
                 MetaFilePath = os.path.join(user_folder, f"{ODMFileName}_metadata.html")
                 metadata_html = read_content_from_file(MetaFilePath)
                 testCases_html = read_content_from_file(os.path.join(user_folder, "test_cases.html"))
-
                 combined_html_content = metadata_html + '\n' + testCases_html
+
+                #session['test_cases.html'] = testCases_html
 
                 # Konvertieren der Tabellen in HTML und markieren der FormalExpression-Zellen als bearbeitbar
                 table_method_defs_html = make_editable_html(table_method_defs, ['Formal Expression'])
                 table_condition_defs_html = make_editable_html(table_condition_defs, ['Formal Expression'])
                 table_item_defs_html = make_editable_html(table_item_defs, ['OID'])
-
-                # Speichern der aktualisierten Tabellen unter neuen Namen
-                updated_table_method_defs = table_method_defs_html  # Annahme: Hier speichern Sie die aktualisierten Method Definitions
-                updated_table_condition_defs = table_method_defs_html  # Annahme: Hier speichern Sie die aktualisierten Condition Definitions
-
-                # Speichern der aktualisierten Tabellen unter neuen Namen (z.B. in einer Session)
-                session['updated_table_method_defs'] = updated_table_method_defs
-                session['updated_table_condition_defs'] = updated_table_condition_defs
                 
                 with open(os.path.join(user_folder, f"{ODMFileName}.html"), 'w', encoding='utf-8') as file:
                     file.write(combined_html_content)
@@ -211,72 +210,33 @@ def get_logs():
     """
     try:
         ODMFileName = session.get('ODMFileName')
+        log_folder = session.get('log_folder')
+
         if not ODMFileName:
-            return 'No ODM file processed for this session'
-        
-        user_folder, log_folder, allure_results_folder, user_id = get_user_folder(UPLOAD_FOLDER)
+            return jsonify(error='No ODM file processed for this session'), 400
+
+        if not log_folder:
+            return jsonify(error='Log folder not set for this session'), 400
+
         log_path = os.path.join(log_folder, f"{ODMFileName}.log")
+
+        print(log_path)
 
         if os.path.exists(log_path):
             with open(log_path, 'r') as file:
                 log_content = file.read()
             return jsonify(log_content=log_content), 200
         else:
-            return jsonify(log_content="Log file not found"), 404
+            return jsonify(error="Log file not found"), 404
 
     except Exception as e:
-        return jsonify(error=str(e)), 500
-
-"""
-@main.route('/formula_editor', methods=['GET', 'POST'])
-def formula_editor():
-    if request.method == 'POST':
-        formula = request.form['formula']
-
-        user_folder, _, _, _ = get_user_folder()
-        formula_path = os.path.join(user_folder, 'user_formula.txt')
-        with open(formula_path, 'w') as f:
-            f.write(formula)
-        
-        # Evaluate the user formula
-        try:
-            user_result = evaluate_expression(formula)
-        except Exception as e:
-            return render_template('formula_editor.html', message=f"Error evaluating user formula: {e}")
-        
-        # Assume tool_result is obtained from your tool's logic
-        # Placeholder for demonstration
-        tool_result = 68  # You need to replace this with actual tool result
-
-        comparison_result = compare_formulas(user_result, tool_result)
-        message = f"User formula result: {user_result}. Tool result: {tool_result}. Comparison result: {'Match' if comparison_result else 'Mismatch'}"
-
-        return render_template('formula_editor.html', message=message)
-
-    return render_template('formula_editor.html')
-"""
-
-@main.route('/update_formal_expression2', methods=['POST'])
-def update_formal_expression2():
-    try:
-        data = request.get_json()
-        tables = data.get('tables')
-
-        """# Verarbeiten Sie die Tabellen und speichern Sie sie entsprechend
-        # Zum Beispiel: speichern Sie die Daten in einer Datei oder einer Datenbank
-        with open('saved_tables.json', 'w') as file:
-            json.dump(tables, file, indent=4)
-
-        with open(os.path.join(user_folder, f"{ODMFileName}.html"), 'w', encoding='utf-8') as file:
-                    file.write(combined_html_content)"""
-
-        return jsonify({"status": "success", "message": "Table data saved successfully"}), 200
-    except Exception as e:
-        return jsonify({"status": "error", "message": str(e)}), 500
+        return jsonify(error=f"An unexpected error occurred: {str(e)}"), 500
 
 @main.route('/update_formal_expression', methods=['POST'])
 def update_formal_expression():
     try:
+        new_methods_coditions_folder = session.get('new_methods_coditions_folder')
+        print (new_methods_coditions_folder)
         data = request.get_json()
         if not data:
             return jsonify({"status": "error", "message": "Missing data"}), 400
@@ -296,9 +256,61 @@ def update_formal_expression():
         if data_format == 'json':
             print("Method Table data:", methodTable)
             print("Condition Table data:", conditionTable)
+
+            # Store the tables in the session
+            #session['NewMethodTable'] = methodTable
+            #session['NewConditionTable'] = conditionTable
+
+            # Save the tables in the session folder
+            method_table_path = os.path.join(new_methods_coditions_folder, 'method_table.json')
+            condition_table_path = os.path.join(new_methods_coditions_folder, 'condition_table.json')
+            with open(method_table_path, 'w', encoding='utf-8') as file:
+                json.dump(methodTable, file)
+
+            with open(condition_table_path, 'w', encoding='utf-8') as file:
+                json.dump(conditionTable, file)
+
+            return jsonify({"status": "success", "message": "Tables saved in session folder"}), 200
+
         elif data_format == 'html':
             print("HTML tables data:", tables)
 
         return jsonify({"status": "success", "message": "Table data printed successfully"}), 200
+    except Exception as e:
+        return jsonify({"status": "error", "message": str(e)}), 500
+    
+
+@main.route('/recalculate_test_cases', methods=['POST'])
+def recalculate_test_cases():
+    try:
+        # Holen Sie die bestehenden Tabellen aus der Session oder aus dem Speicherort, wo sie gespeichert sind
+
+        user_folder = session.get('user_folder')
+        new_methods_coditions_folder = session.get('new_methods_coditions_folder')
+        
+        with open(os.path.join(new_methods_coditions_folder, 'method_table.json'), 'r', encoding='utf-8') as file:
+            NewMethodTable = json.load(file)
+
+        with open(os.path.join(new_methods_coditions_folder, 'condition_table.json'), 'r', encoding='utf-8') as file:
+            NewConditionTable = json.load(file)
+
+        with open(os.path.join(user_folder, 'test_cases.html'), 'r', encoding='utf-8') as file:
+            table_testCases = file.read()
+
+        print("RE Method Table data:", NewMethodTable)
+        print("RE Condition Table data:", NewConditionTable)
+        print("RE table_testCases:", table_testCases)
+        
+        if not all([NewMethodTable, NewConditionTable, table_testCases, user_folder]):
+            return jsonify({"status": "error", "message": "Missing table data"}), 400
+
+        # Logic for recalculating test cases
+        recalculate_test_cases_logic(NewMethodTable, NewConditionTable, table_testCases, user_folder)
+        new_test_cases = read_content_from_file(os.path.join(user_folder, "new_test_cases.html"))
+
+        print(new_test_cases)
+
+
+        return jsonify({"status": "success", "new_test_cases_html": new_test_cases}), 200
     except Exception as e:
         return jsonify({"status": "error", "message": str(e)}), 500

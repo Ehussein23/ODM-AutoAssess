@@ -89,7 +89,6 @@ class ClinicalDataSection {
         await selectElement.click();
     }
 
-
 }
 
 module.exports = ClinicalDataSection;

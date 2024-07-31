@@ -12,7 +12,7 @@ def calculate_method_value(Condition_method_def, test_case):
         expression_parts = re.findall(r'[\w.]+|[ - ]|[+\-*/^()<>=:?!&|]', Condition_method_def.get('FormalExpression', ''))
         
         if not expression_parts:
-            print(f"Error: {'keine mathematische Operation'}")
+            print(f"Error: {'keine mathematische Operation vorhanden'}")
             logging.info(f"Error: {'Leerer Berechnugsausdruck!!'}")
             return None
         print (expression_parts)

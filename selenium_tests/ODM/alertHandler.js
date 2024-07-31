@@ -25,10 +25,15 @@ async function interactWithMessageModal(driver) {
                     const saveButton = await modal.findElement(By.css('.buttons.is-centered button:nth-child(1)'));
                     await saveButton.click();
                     console.log('Button "Schließen mit Speichern" wurde geklickt.');
+                }else if (message.includes('Changing the language') || message.includes('Sprache ändern')) {
+                    const continueButton = await modal.findElement(By.css('#content-box > div.buttons.is-centered > button:nth-child(2)'));  
+                    await continueButton.click();
+                    
                 } else {
                     //console.log('Unbekannte Nachricht. Keine Interaktion durchgeführt.');
                     const okayButton = await modal.findElement(By.xpath('.//button[contains(text(), "Okay")]'));
                     await okayButton.click();
+                    
                 }
             }
         }

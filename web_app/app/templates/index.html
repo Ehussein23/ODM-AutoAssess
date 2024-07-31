@@ -105,13 +105,25 @@
                         {{ table_condition_defs_html | safe }}
                     </div>
                 </div>
-                <div class="hidden-div table_item_defs">
-                    {{ table_item_defs | safe }}
+                <button id="recalculate-button">Recalculate Test Cases</button>
+                <div class="main-content-frame formal_editor">
+                    <h1 class="toggleButton">New Test Cases<span class="toggle-arrow">&#x25BC;</span></h1>
+                    <div class="frame table-frame">
+                        <div id="newtestcases-frame">
+                            {% if new_test_cases_html %}
+                                <h2>New Test Cases - "{{ ODMFileName }}"</h2>
+                                {{ new_test_cases_html | safe }}
+                            {% endif %}
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>
     </div>
     <!-- Popup-Formal für die Bearbeitung der Formal Expression -->
+    <div class="hidden-div table_item_defs">
+        {{ table_item_defs | safe }}
+    </div>
     <div id="edit-popup" class="popup">
         <h2>Formal Expression Editor</h2>
         <div class="drag-handle"></div>

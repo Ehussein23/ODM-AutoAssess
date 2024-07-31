@@ -173,6 +173,31 @@ function saveTableToServer() {
         }
     });
 
+    // Map method table data to objects
+    var methodDataObjects = methodTableData.map(function(row) {
+        return {
+            "Item": row[0],
+            "OID": row[1],
+            "Name": row[2],
+            "Type": row[3],
+            "Description": row[4],
+            "FormalExpression": row[5],
+            "InUseStatus": row[6]
+        };
+    });
+
+    // Map condition table data to objects
+    var conditionDataObjects = conditionTableData.map(function(row) {
+        return {
+            "Item": row[0],
+            "OID": row[1],
+            "Name": row[2],
+            "Description": row[3],
+            "FormalExpression": row[4],
+            "InUseStatus": row[5]
+        };
+    });
+
     // Send methodTableData and conditionTableData to the server
     var xhr = new XMLHttpRequest();
     xhr.open("POST", "/update_formal_expression", true);
@@ -186,7 +211,7 @@ function saveTableToServer() {
             }
         }
     };
-    xhr.send(JSON.stringify({methodTable: methodTableData, conditionTable: conditionTableData}));
+    xhr.send(JSON.stringify({methodTable: methodDataObjects, conditionTable: conditionDataObjects}));
 }
 
 
@@ -304,6 +329,26 @@ document.getElementById('popup-input').addEventListener('input', function() {
         });
 
         operationsContainer.appendChild(operationElement);
+    });
+});
+
+document.getElementById('recalculate-button').addEventListener('click', function() {
+    fetch('/recalculate_test_cases', {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json',
+        },
+    })
+    .then(response => response.json())
+    .then(data => {
+        if (data.status === "success") {
+            document.getElementById('newtestcases-frame').innerHTML = data.new_test_cases_html;
+        } else {
+            console.error("Error:", data.message);
+        }
+    })
+    .catch((error) => {
+        console.error("Error:", error);
     });
 });
 

@@ -2,10 +2,10 @@ import os
 from metadata_processing.logging_utils import logging
 from metadata_processing.pretty_table_utils import create_pretty_table, add_data_to_table
 
-def save_test_cases_to_html(test_cases, user_folder):
-    fields_test_case = ['FormalExpressionOID', 'QuestionText', 'Answers-Text', 'DataType', 'CodedValue', 'CodeList', 'MethodOID', 'ConditionOID']
+def save_test_cases_to_html(file_name, test_cases, user_folder):
+    fields_test_case = ['FormalExpressionOID', 'QuestionText', 'Answers-Text', 'DataType', 'CodedValue', 'CodeList', 'MethodOID', 'ConditionOID', 'GroupConditionOID', 'FormConditionOID' ]
     try:
-        testCasesFilePath = os.path.join(user_folder, "test_cases.html")
+        testCasesFilePath = os.path.join(user_folder, file_name)
         with open(testCasesFilePath, 'w', encoding='utf-8') as file:
             file.write("""
                 <html>
@@ -41,6 +41,8 @@ def save_test_cases_to_html(test_cases, user_folder):
                 table_test_case.field_names[table_test_case.field_names.index('QuestionText')] = 'Question Text'
                 table_test_case.field_names[table_test_case.field_names.index('MethodOID')] = 'Method OID'
                 table_test_case.field_names[table_test_case.field_names.index('ConditionOID')] = 'Item Condition OID'
+                table_test_case.field_names[table_test_case.field_names.index('GroupConditionOID')] = 'Group Condition OID'
+                table_test_case.field_names[table_test_case.field_names.index('FormConditionOID')] = 'Form Condition OID'
                 table_test_case.field_names[table_test_case.field_names.index('Answers-Text')] = 'Answers Text'
                 table_test_case.field_names[table_test_case.field_names.index('DataType')] = 'Data Type'
                 table_test_case.field_names[table_test_case.field_names.index('CodedValue')] = 'Coded Value'
