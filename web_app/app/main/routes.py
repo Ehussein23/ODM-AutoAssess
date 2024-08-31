@@ -109,7 +109,7 @@ def download_file():
         if not ODMFileName:
             return 'No ODM file processed for this session'
         
-        user_folder, log_folder, allure_results_folder, user_id = get_user_folder(UPLOAD_FOLDER)
+        user_folder, log_folder, allure_results_folder, new_methods_coditions_folder, user_id = get_user_folder(UPLOAD_FOLDER)
 
         file_base_path = os.path.join(user_folder, ODMFileName)
         log_path = os.path.join(log_folder, f"{ODMFileName}.log")
