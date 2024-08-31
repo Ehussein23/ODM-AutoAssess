@@ -120,30 +120,40 @@
             </div>
         </div>
     </div>
-    <!-- Popup-Formal für die Bearbeitung der Formal Expression -->
+    <!-- Popup for Formal Expression Editing -->
     <div class="hidden-div table_item_defs">
         {{ table_item_defs | safe }}
     </div>
-    <div id="edit-popup" class="popup">
-        <h2>Formal Expression Editor</h2>
-        <div class="drag-handle"></div>
-        <textarea id="popup-input" placeholder="z.B. a + b * c"></textarea>
-        <div id="autocomplete-container">
+
+    <div id="edit-popup" class="popup" role="dialog" aria-labelledby="popup-title" aria-hidden="true">
+        <h2 id="popup-title">Formal Expression Editor</h2>
+        <div class="drag-handle" aria-label="Drag to move">:::</div>
+
+        <textarea id="popup-input" placeholder="e.g. a + b * c" aria-label="Expression input"></textarea>
+
+        <div id="autocomplete-container" aria-live="polite">
             <div class="autocomplete-section">
                 <h4>Operands</h4>
-                <div id="operands-container"></div>
+                <div id="operands-container" role="list"></div>
             </div>
             <div class="autocomplete-section">
                 <h4>Operations</h4>
-                <div id="operations-container"></div>
+                <div id="operations-container" role="list"></div>
             </div>
         </div>
+
         <div class="button-container">
-            <button onclick="saveEdit()">Save</button>
-            <button onclick="closePopup()">Cancel</button>
+            <button id="save-button" aria-label="Save expression">Save</button>
+            <button id="cancel-button" aria-label="Cancel editing">Cancel</button>
         </div>
     </div>
     <script src="{{ url_for('static', filename='js/scripts.js') }}"></script>
-    <script src="{{ url_for('static', filename='js/formal_expression_popup.js') }}"></script>
+    <!-- <script src="{{ url_for('static', filename='js/formal_expression_popup.js') }}"></script>  -->
+
+    <script src="{{ url_for('static', filename='js/popup.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/validation.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/autocomplete.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/tableData.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/recalculate.js') }}"></script>
 </body>
 </html>

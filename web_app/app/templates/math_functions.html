@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Function Summaries</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            line-height: 1.6;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 30px;
+        }
+        th, td {
+            padding: 8px 12px;
+            border: 1px solid #ddd;
+        }
+        th {
+            background-color: #f4f4f4;
+            text-align: left;
+        }
+        td {
+            vertical-align: top;
+        }
+    </style>
+</head>
+<body>
+    <h1>Function Summaries</h1>
+
+    <h2>1. <code>isSet</code></h2>
+    <table>
+        <tr>
+            <th>Attribute</th>
+            <th>Details</th>
+        </tr>
+        <tr>
+            <td><strong>Description</strong></td>
+            <td>Checks if a specific question has been answered.</td>
+        </tr>
+        <tr>
+            <td><strong>Added in</strong></td>
+            <td>v0.9.8</td>
+        </tr>
+        <tr>
+            <td><strong>Parameter</strong></td>
+            <td>
+                <ul>
+                    <li><strong>Name</strong>: <code>item</code></li>
+                    <li><strong>Type</strong>: Item OID</li>
+                    <li><strong>Description</strong>: The ID of the question to be checked.</li>
+                </ul>
+            </td>
+        </tr>
+        <tr>
+            <td><strong>Return Value</strong></td>
+            <td><code>true</code> or <code>false</code></td>
+        </tr>
+        <tr>
+            <td><strong>Examples</strong></td>
+            <td>
+                <ul>
+                    <li><strong>Expression</strong>: <code>isSet(I.1) ? 1 : 0</code></li>
+                    <li><strong>I.1</strong>: <code>5</code> → <strong>Output</strong>: <code>1</code></li>
+                    <li><strong>I.1</strong>: (empty) → <strong>Output</strong>: <code>0</code></li>
+                </ul>
+            </td>
+        </tr>
+    </table>
+
+    <h2>2. <code>itemsSet</code></h2>
+    <table>
+        <tr>
+            <th>Attribute</th>
+            <th>Details</th>
+        </tr>
+        <tr>
+            <td><strong>Description</strong></td>
+            <td>Checks if a specific number of questions have been answered.</td>
+        </tr>
+        <tr>
+            <td><strong>Added in</strong></td>
+            <td>v0.9.8</td>
+        </tr>
+        <tr>
+            <td><strong>Parameters</strong></td>
+            <td>
+                <ul>
+                    <li><strong>Name</strong>: <code>count</code></li>
+                    <li><strong>Type</strong>: Number</li>
+                    <li><strong>Description</strong>: The number of questions that must be answered.</li>
+                </ul>
+                <ul>
+                    <li><strong>Name</strong>: <code>items</code></li>
+                    <li><strong>Type</strong>: Array/List of items</li>
+                    <li><strong>Description</strong>: The questions to be checked.</li>
+                </ul>
+            </td>
+        </tr>
+        <tr>
+            <td><strong>Return Value</strong></td>
+            <td><code>true</code> or <code>false</code></td>
+        </tr>
+        <tr>
+            <td><strong>Examples</strong></td>
+            <td>
+                <ul>
+                    <li><strong>Expression</strong>: <code>itemsSet(2, I.1, I.2, I.3) ? 1 : 0</code></li>
+                    <li><strong>I.1</strong>: <code>5</code>, <strong>I.2</strong>: <code>3</code>, <strong>I.3</strong>: (empty) → <strong>Output</strong>: <code>1</code></li>
+                </ul>
+                <ul>
+                    <li><strong>Expression</strong>: <code>itemsSet(3, I.1, I.2, I.3) ? 1 : 0</code></li>
+                    <li><strong>I.1</strong>: <code>5</code>, <strong>I.2</strong>: <code>3</code>, <strong>I.3</strong>: (empty) → <strong>Output</strong>: <code>0</code></li>
+                </ul>
+            </td>
+        </tr>
+    </table>
+
+    <h2>3. <code>allItemsSet</code></h2>
+    <table>
+        <tr>
+            <th>Attribute</th>
+            <th>Details</th>
+        </tr>
+        <tr>
+            <td><strong>Description</strong></td>
+            <td>Checks if all specified questions have been answered.</td>
+        </tr>
+        <tr>
+            <td><strong>Added in</strong></td>
+            <td>v0.9.8</td>
+        </tr>
+        <tr>
+            <td><strong>Parameter</strong></td>
+            <td>
+                <ul>
+                    <li><strong>Name</strong>: <code>items</code></li>
+                    <li><strong>Type</strong>: Array/List of items</li>
+                    <li><strong>Description</strong>: The questions to be checked.</li>
+                </ul>
+            </td>
+        </tr>
+        <tr>
+            <td><strong>Return Value</strong></td>
+            <td><code>true</code> or <code>false</code></td>
+        </tr>
+        <tr>
+            <td><strong>Examples</strong></td>
+            <td>
+                <ul>
+                    <li><strong>Expression</strong>: <code>allItemsSet(I.1, I.2, I.3) ? 1 : 0</code></li>
+                    <li><strong>I.1</strong>: <code>5</code>, <strong>I.2</strong>: <code>3</code>, <strong>I.3</strong>: (empty) → <strong>Output</strong>: <code>0</code></li>
+                    <li><strong>I.1</strong>: <code>5</code>, <strong>I.2</strong>: <code>3</code>, <strong>I.3</strong>: <code>4</code> → <strong>Output</strong>: <code>1</code></li>
+                </ul>
+            </td>
+        </tr>
+    </table>
+
+    <h2>4. <code>countItemsSet</code></h2>
+    <table>
+        <tr>
+            <th>Attribute</th>
+            <th>Details</th>
+        </tr>
+        <tr>
+            <td><strong>Description</strong></td>
+            <td>Counts how many questions have been answered.</td>
+        </tr>
+        <tr>
+            <td><strong>Added in</strong></td>
+            <td>v0.9.8</td>
+        </tr>
+        <tr>
+            <td><strong>Parameter</strong></td>
+            <td>
+                <ul>
+                    <li><strong>Name</strong>: <code>items</code></li>
+                    <li><strong>Type</strong>: Array/List of items</li>
+                    <li><strong>Description</strong>: The questions to be checked.</li>
+                </ul>
+            </td>
+        </tr>
+        <tr>
+            <td><strong>Return Value</strong></td>
+            <td>Number</td>
+        </tr>
+        <tr>
+            <td><strong>Examples</strong></td>
+            <td>
+                <ul>
+                    <li><strong>Expression</strong>: <code>countItemsSet(I.1, I.2, I.3)</code></li>
+                    <li><strong>I.1</strong>: <code>5</code>, <strong>I.2</strong>: <code>3</code>, <strong>I.3</strong>: (empty) → <strong>Output</strong>: <code>2</code></li>
+                    <li><strong>I.1</strong>: <code>5</code>, <strong>I.2</strong>: <code>3</code>, <strong>I.3</strong>: <code>4</code> → <strong>Output</strong>: <code>3</code></li>
+                </ul>
+            </td>
+        </tr>
+    </table>
+
+    <h2>5. <code>meanOfItemsSet</code></h2>
+    <table>
+        <tr>
+            <th>Attribute</th>
+            <th>Details</th>
+        </tr>
+        <tr>
+            <td><strong>Description</strong></td>
+            <td>Calculates the mean of the answered questions.</td>
+        </tr>
+        <tr>
+            <td><strong>Added in</strong></td>
+            <td>v0.9.8</td>
+        </tr>
+        <tr>
+            <td><strong>Parameter</strong></td>
+            <td>
+                <ul>
+                    <li><strong>Name</strong>: <code>items</code></li>
+                    <li><strong>Type</strong>: Array/List of items</li>
+                    <li><strong>Description</strong>: The questions to be used for the calculation.</li>
+                </ul>
+            </td>
+        </tr>
+        <tr>
+            <td><strong>Return Value</strong></td>
+            <td>Number</td>
+        </tr>
+        <tr>
+            <td><strong>Examples</strong></td>
+            <td>
+                <ul>
+                    <li><strong>Expression</strong>: <code>meanOfItemsSet(I.1, I.2, I.3)</code></li>
+                    <li><strong>I.1</strong>: <code>5</code>, <strong>I.2</strong>: <code>3</code>, <strong>I.3</strong>: (empty) → <strong>Output</strong>: <code>4</code></li>
+                    <li><strong>I.1</strong>: <code>5</code>, <strong>I.2</strong>: <code>3</code>, <strong>I.3</strong>: <code>4</code> → <strong>Output</strong>: <code>4</code></li>
+                </ul>
+            </td>
+        </tr>
+    </table>
+
+    <h2>6. <code>calcOfItemsSet</code></h2>
+    <table>
+        <tr>
+            <th>Attribute</th>
+            <th>Details</th>
+        </tr>
+        <tr>
+            <td><strong>Description</strong></td>
+            <td>Applies a specified mathematical expression to a list of answered questions.</td>
+        </tr>
+        <tr>
+            <td><strong>Added in</strong></td>
+            <td>v0.9.8</td>
+        </tr>
+        <tr>
+            <td><strong>Parameters</strong></td>
+            <td>
+                <ul>
+                    <li><strong>Name</strong>: <code>operator</code></li>
+                    <li><strong>Type</strong>: <code>String</code></li>
+                    <li><strong>Description</strong>: The mathematical expression to be applied to the questions. Allowed operators are <code>+</code>, <code>-</code>, <code>*</code>, and <code>/</code>.</li>
+                </ul>
+                <ul>
+                    <li><strong>Name</strong>: <code>items</code></li>
+                    <li><strong>Type</strong>: <code>Array/List of items</code></li>
+                    <li><strong>Description</strong>: The list of questions to be used for the calculation. Items can be passed as individual arguments or as an array.</li>
+                </ul>
+            </td>
+        </tr>
+        <tr>
+            <td><strong>Return Value</strong></td>
+            <td>Number</td>
+        </tr>
+        <tr>
+            <td><strong>Examples</strong></td>
+            <td>
+                <ul>
+                    <li><strong>Note</strong>: Non-array form</li>
+                    <li><strong>Expression</strong>: <code>calcOfItemsSet('+', I.1, I.2, I.3)</code></li>
+                    <li><strong>Values</strong>: I.1 = 5, I.2 = 3, I.3 = 2 → <strong>Output</strong>: 10</li>
+                </ul>
+                <ul>
+                    <li><strong>Note</strong>: Array form</li>
+                    <li><strong>Expression</strong>: <code>calcOfItemsSet('+', [I.1, I.2, I.3])</code></li>
+                    <li><strong>Values</strong>: I.1 = 5, I.2 = 3, I.3 = 2 → <strong>Output</strong>: 10</li>
+                </ul>
+                <ul>
+                    <li><strong>Note</strong>: Non-array form</li>
+                    <li><strong>Expression</strong>: <code>calcOfItemsSet('*', I.1, I.2, I.3)</code></li>
+                    <li><strong>Values</strong>: I.1 = 5, I.2 = 3, I.3 = 2 → <strong>Output</strong>: 30</li>
+                </ul>
+            </td>
+        </tr>
+    </table>
+
+</body>
+</html>
