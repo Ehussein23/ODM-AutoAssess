@@ -154,6 +154,7 @@ async function checkVisibilityAndClick( driver, studyEventSelector, formSelector
         await ensureVisible(formElement, "Form"); 
         if(Counter === 0){
             await clinicalDataSection.selectGermanLanguage();
+            await driver.sleep(500);
             await interactWithMessageModal(driver);
             console.log(Counter);
         }   
