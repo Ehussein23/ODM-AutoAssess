@@ -1,5 +1,5 @@
-const logicalOperations = ["undefined", "isSet", "itemSet", "allItemsSet", "countItemsSet", "meanOfItemsSet", "calcOfItemsSet", "if", "then", "else", "or", "and", "!", "!=", ">=", "<=", ">", "<", "not", "not-in", "in", "is", "is-not", "=="];
-const mathematicalOperations = ["+", "-", "*", "/", "**", "%", "<<", ">>", "^", "~", "<>"];
+const logicalOperations = ["NULL", "isItemSet", "allItemsSet", "meanOfItems", "calcOfItemsSet", "if", ":", "else", "or", "and", "!", "!=", ">=", "<=", ">", "<", "notIn", "in", "isNot", "=="];
+const mathematicalOperations = ["+", "-", "*", "/", "**", "%", "^", "~"];
 const allowedOperators = new Set(logicalOperations.concat(mathematicalOperations));
 
 function validateText(text) {

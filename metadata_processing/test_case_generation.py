@@ -188,11 +188,10 @@ def generate_test_cases(item_defs, code_lists, method_defs, condition_defs, user
                             elif result and result is not None:
                                 test_item['ConditionOID'] = (f"{item_def['ConditionOID']} Condition is not met")
                                 test_item['Answers-Text'] = ("(Item is not visibel)")
-                                test_item['CodedValue'] = None
-                            
+                                test_item['CodedValue'] = (result)
+                                
                             elif result is None:
                                 test_item['ConditionOID'] = (f"{item_def['ConditionOID']} Condition can not be calculated (!..Please check your definition..!)")
-                                
                                 test_item['Answers-Text'] = ('Condition can not be calculated !')
                                 test_item['CodedValue'] = (result)
                 

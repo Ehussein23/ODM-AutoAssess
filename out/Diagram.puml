@@ -477,3 +477,64 @@ User -> "Flask Web Interface": View Reports
 
 @enduml
 
+
+@startuml
+title Test Cases Generator
+
+' Allgemeine Einstellungen für das Diagramm
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam defaultFontSize 14
+
+' Farbcodierung für Entscheidungsblöcke (Diamanten)
+skinparam activityDiamond {
+  BackgroundColor #FFEB99
+  BorderColor black
+  FontSize 14
+}
+
+' Farbcodierung für Aktionsblöcke (Rechtecke)
+skinparam activity {
+  BackgroundColor #FFEB99
+  BorderColor black
+  FontSize 14
+}
+
+' Farbcodierung für den Endblock
+skinparam end {
+  BackgroundColor #A8E6A3 
+  BorderColor black
+  FontSize 14
+}
+
+start
+
+' Überprüfe, ob eine Bedingung erfüllt ist
+if (Condition met?) then (yes)
+  ' Überprüfe, ob MethodOID vorhanden ist
+  if (MethodOID present?) then (yes) 
+    #A8E6A3 :Calculate method value;
+    #A8E6A3 :Store calculated value;
+  else (no)
+    ' Überprüfe, ob CodeListRef vorhanden ist
+    if (CodeListRef is not None?) then (yes)
+      #A8E6A3 :Select random answer from code list;
+    else (no)
+      #A8E6A3 :Generate random answer based on \nDataType and RangeChecks;
+    endif
+  endif
+else (no)
+  #A8E6A3 :Mark Item as not visible;
+endif
+
+' Überprüfe, ob Form- oder Gruppenkonditionen erfüllt sind
+if (Form or Group Conditions met?) then (no)
+  #A8E6A3 :Mark all Items in Form or Group as not visible;
+else (yes)
+  #A8E6A3 :No action;
+endif
+
+stop
+@enduml
+
+
