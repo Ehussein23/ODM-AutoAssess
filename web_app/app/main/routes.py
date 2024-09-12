@@ -148,7 +148,7 @@ def run_selenium_tests():
         Rendered HTML with a popup script notifying the tests are running.
     """
     try:
-        user_folder, log_folder, allure_results_folder, user_id = get_user_folder(UPLOAD_FOLDER)
+        user_folder, log_folder, allure_results_folder, new_methods_coditions_folder, user_id = get_user_folder(UPLOAD_FOLDER)
         os.environ['FILE_PATH'] = user_folder
         Popen(['cmd', '/c', 'start', 'cmd', '/k','npx', 'jest'])
 
@@ -178,7 +178,7 @@ def run_allure_server():
         Rendered HTML with a popup script notifying the server is started.
     """
     try:
-        user_folder, log_folder, allure_results_folder, user_id = get_user_folder(UPLOAD_FOLDER)
+        user_folder, log_folder, allure_results_folder, new_methods_coditions_folder, user_id = get_user_folder(UPLOAD_FOLDER)
 
         command = f"allure serve {allure_results_folder}"
 

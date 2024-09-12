@@ -79,9 +79,9 @@ class ClinicalDataSection {
             const optionText = await optionElement.getText();
 
             // If the option value matches the desired value, select it and break the loop
-            if (optionValue === 'de') {
-                await selectElement.sendKeys(optionText);
-                return; // Exit the function once the option is selected
+            if (optionText === 'Deutsch' || optionText === 'German') {
+                await selectElement.click();
+                await selectElement.sendKeys(optionValue);
             }
         }
 
