@@ -314,3 +314,20 @@ def recalculate_test_cases():
         return jsonify({"status": "success", "new_test_cases_html": new_test_cases}), 200
     except Exception as e:
         return jsonify({"status": "error", "message": str(e)}), 500
+    
+@main.route('/validate_expression', methods=['POST'])
+def validate_expression():
+    data = request.get_json()
+    expression = data.get('expression')
+    
+    # Verwende deine existierende Validierungslogik oder eine neue Logik zur Syntaxprüfung
+    if is_valid_expression(expression):
+        return jsonify({"valid": True})
+    else:
+        return jsonify({"valid": False, "error": "Invalid syntax"})
+    
+def is_valid_expression(expression):
+    # Deine Validierungslogik hier
+    if "IF" in expression and "THEN" not in expression:
+        return False, "Fehlendes 'THEN' nach 'IF'"
+    return True, None

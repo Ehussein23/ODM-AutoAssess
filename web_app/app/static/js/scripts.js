@@ -120,3 +120,4 @@ function toggleMainContent(event) {
 document.querySelectorAll('.toggleButton').forEach(button => {
     button.addEventListener('click', toggleMainContent);
 });
+

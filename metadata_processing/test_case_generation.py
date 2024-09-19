@@ -179,8 +179,8 @@ def generate_test_cases(item_defs, code_lists, method_defs, condition_defs, user
                                                     test_item['Answers-Text'] = (result)
                                                     test_item['CodedValue'] = (result)
                                                 elif result is None:
-                                                    test_item['Answers-Text'] = ('Insufficient calculation !..Please check your definition..!')
-                                                    test_item['CodedValue'] = ('Insufficient calculation !..Please check your definition..!')
+                                                    test_item['Answers-Text'] = ("Insufficient calculation !..Please check your definition..!")
+                                                    test_item['CodedValue'] = ("Insufficient calculation !..Please check your definition..!")
                                 else:
                                     test_item['Answers-Text'] = ('-')
                                     test_item['CodedValue'] = ('-')
@@ -192,7 +192,7 @@ def generate_test_cases(item_defs, code_lists, method_defs, condition_defs, user
                                 
                             elif result is None:
                                 test_item['ConditionOID'] = (f"{item_def['ConditionOID']} Condition can not be calculated (!..Please check your definition..!)")
-                                test_item['Answers-Text'] = ('Condition can not be calculated !')
+                                test_item['Answers-Text'] = ("Condition can not be calculated !")
                                 test_item['CodedValue'] = (result)
                 
                 test_case.append(test_item)

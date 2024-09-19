@@ -3,30 +3,25 @@
 .popup {
     display: none; /* Startet versteckt */
     position: fixed;
-    width: 100%;
-    left: 50%;
-    top: 50%;
-    transform: translate(-50%, -50%);
-    padding: 20px;
+    margin: 20px;
+    padding: 10px;
     background: white;
-    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    min-width: 70%;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
     border-radius: 8px;
-    max-width: 70%;
-    max-height: 70%;
     cursor: move; /* Suggests the element is movable */
     box-sizing: border-box; /* Ensure padding is included in width/height */
 }
 
-.popup input, .popup textarea {
-    width: 100%;
-    padding: 20px;
-    margin: 10px 0;
+#popup input, #popup textarea {
+    margin: 10px;
+    padding: 10px;
     box-sizing: border-box;
-    resize: vertical; /* Allows the textarea to be resized vertically */
+    /* resize: vertical; Allows the textarea to be resized vertically */
 }
 
 .popup textarea {
-    height: auto; /* Initial height, will expand with content */
+    min-width: 200px; /* Initial height, will expand with content */
     min-height: 120px; /* Minimum height before user expands it */
 }
 
@@ -40,31 +35,37 @@
     margin: 30px;
 }
 
-#autocomplete-container {
+.autocomplete-container {
     display: none; /* Hides the container by default */
     position: absolute;
-    border: 1px solid #ccc;
+    border: 1px solid var(--trusted-blue-600);
     border-top: none;
     z-index: 1000; /* Ensure it's above other elements */
-    display: flex;
+    max-width: 70%;
     justify-content: space-around;
     padding: 10px;
-    background-color: #fff; /* Ensure background is white for suggestions */
+    background-color: var(--trusted-blue-300); /* Ensure background is white for suggestions */
 }
 
 .suggestion {
     padding: 10px;
     cursor: pointer;
-    background-color: #fff;
+    background-color: var(--trusted-blue-100);
 }
 
 .suggestion:hover {
-    background-color: #f0f0f0;
+    background-color: var(--trusted-blue-300);
 }
 
 .autocomplete-section {
-    flex: 1;
-    margin: 0 10px;
+    padding: 10px;
+    margin: 10px;
+    border-radius: 8px;
+    background-color: var(--gray-100);
+}
+.autocomplete-section h4 {
+    font-size: medium;
+    margin-top: 0;
 }
 
 #operands-container, #operations-container {
@@ -75,14 +76,23 @@
     overflow-y: auto; /* Allows scrolling if content exceeds max-height */
     margin-top: 10px; /* Space from the element above */
 }
-
-.autocomplete-section h4 {
-    font-size: medium;
-    margin-top: 0;
+.operand-highlight {
+    color: darkblue; /* Farbe für Operanden */
+}
+.operation-highlight {
+    color: green; /* Farbe für Operationen */
 }
 
 .drag-handle {
     cursor: move;
     text-align: center;
     margin-bottom: 10px;
+}
+
+@media (max-width: 600px) {
+    .popup {
+        width: 90%;
+        max-width: 90%;
+        padding: 15px;
+    }
 }

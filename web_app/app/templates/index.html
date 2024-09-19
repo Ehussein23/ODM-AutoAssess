@@ -4,19 +4,28 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>ODM-AutoAssess</title> 
+
+    <!-- CodeMirror Stylesheets -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.5/codemirror.min.css">
+    <link rel="stylesheet" href="https://codemirror.net/addon/lint/lint.css">
+    <link rel="stylesheet" href="https://codemirror.net/addon/hint/show-hint.css">
+    <link rel="stylesheet" href="https://codemirror.net/theme/monokai.css">
     
+    <!-- Stylesheets -->
     <link rel="stylesheet" href="{{ url_for('static', filename='css/base.css') }}">
     <link rel="stylesheet" href="{{ url_for('static', filename='css/layout.css') }}">
     <link rel="stylesheet" href="{{ url_for('static', filename='css/components.css') }}">
     <link rel="stylesheet" href="{{ url_for('static', filename='css/forms.css') }}">
     <link rel="stylesheet" href="{{ url_for('static', filename='css/buttons.css') }}">
     <link rel="stylesheet" href="{{ url_for('static', filename='css/popup.css') }}">
-</head>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/code_mirror.css') }}">
+
 <body>
     <div class="container">
         <div class="sidebar">
+            <!-- Sidebar Content -->
             <h1>ODM-AutoAssess</h1>
-            <div class = "header">
+            <div class="header">
                 <form method="post" action="/" enctype="multipart/form-data" class="grouped-form">
                     <div class="form-group">
                         <label for="xml_file">ODM File:</label>
@@ -59,6 +68,7 @@
         </div>
 
         <div id="main-content" class="main-content">
+            <!-- Main Content -->
             <div class="frame1">
                 <div class="main-content-frame">
                     <h1 class="toggleButton">ODM Metadata<span class="toggle-arrow">&#x25BC;</span></h1>
@@ -86,7 +96,7 @@
                     <h1 class="toggleButton" onclick="loadLogs()">Log Report<span class="toggle-arrow">&#x25BC;</span></h1>
                     <div class="frame table-frame log-frame">
                         <div id="log-report">
-                            <div  id="log-container"></div>
+                            <div id="log-container"></div>
                         </div>
                     </div>
                 </div>
@@ -120,6 +130,7 @@
             </div>
         </div>
     </div>
+
     <!-- Popup for Formal Expression Editing -->
     <div class="hidden-div table_item_defs">
         {{ table_item_defs | safe }}
@@ -147,13 +158,22 @@
             <button id="cancel-button" aria-label="Cancel editing">Cancel</button>
         </div>
     </div>
+    
+    <!-- JavaScript Files -->
     <script src="{{ url_for('static', filename='js/scripts.js') }}"></script>
-    <!-- <script src="{{ url_for('static', filename='js/formal_expression_popup.js') }}"></script>  -->
-
     <script src="{{ url_for('static', filename='js/popup.js') }}"></script>
     <script src="{{ url_for('static', filename='js/validation.js') }}"></script>
     <script src="{{ url_for('static', filename='js/autocomplete.js') }}"></script>
     <script src="{{ url_for('static', filename='js/tableData.js') }}"></script>
     <script src="{{ url_for('static', filename='js/recalculate.js') }}"></script>
+
+    <!-- CodeMirror JavaScript Files -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.5/codemirror.min.js"></script>
+    <script src="https://codemirror.net/addon/lint/lint.js"></script>
+    <script src="https://codemirror.net/addon/lint/python-lint.js"></script>
+    <script src="https://codemirror.net/addon/hint/show-hint.js"></script>
+    <script src="https://codemirror.net/addon/hint/anyword-hint.js"></script>
+    <script src="https://codemirror.net/mode/python/python.js"></script>
+    
 </body>
 </html>

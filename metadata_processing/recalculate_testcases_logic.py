@@ -3,13 +3,14 @@ import json
 import sys
 import os
 from bs4 import BeautifulSoup
+from sympy import N
 # Füge das Verzeichnis zu `PYTHONPATH` hinzu
 sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), '..')))
-from metadata_processing.expression_utils import calculate_method_value
+from metadata_processing.new_expression_utils import recalculate_method_value
 from metadata_processing.html_utils import save_test_cases_to_html
 
 #import logging
-#from metadata_processing.expression_utils import calculate_method_value
+#from metadata_processing.expression_utils import recalculate_method_value
 
 def recalculate_test_cases_logic(method_defs, condition_defs, item_defs, user_folder):
     try:
@@ -17,6 +18,27 @@ def recalculate_test_cases_logic(method_defs, condition_defs, item_defs, user_fo
         new_test_cases = []
 
         for item_def in item_defs:
+
+            remove_strings = [
+                " (Item is not visibel)",
+                " (Form is not visible)",
+                " (Form Condition can not be calculated !)",
+                " (Item group is not visible)",
+                " (Group Condition can not be calculated !)",
+                " Condition can not be calculated (!..Please check your definition..!)",
+                " Condition is not met",
+                " Condition is met"
+            ]
+            # Überprüfen und Entfernen der unerwünschten Strings
+            for string_to_remove in remove_strings:
+                for item in item_def:
+                    if item.get('Answers Text') is not None:
+                        item['Answers Text'] = item['Answers Text'].replace(string_to_remove, '')
+                    if item.get('Coded Value') is not None:
+                        item['Coded Value'] = item['Coded Value'].replace(string_to_remove, '')
+                    if item.get('Item Condition OID') is not None:
+                        item['Item Condition OID'] = item['Item Condition OID'].replace(string_to_remove, '')
+
             test_case = []
             item_oid_order = [item.get('Item Root OID') for item in item_def]
             items_with_method_oid = [item for item in item_def if item.get('Method OID') != 'None']
@@ -25,6 +47,7 @@ def recalculate_test_cases_logic(method_defs, condition_defs, item_defs, user_fo
                                                     or item.get('Item Condition OID') != 'None']
             for item in item_def:
                 test_item = {
+                    'Item': f"Item{item.get('')}",
                     'FormalExpressionOID': item.get('Item Root OID'),
                     'QuestionText': item.get('Question Text', '-'),
                     'Answers-Text': item.get('Answers Text', '-'),
@@ -37,10 +60,10 @@ def recalculate_test_cases_logic(method_defs, condition_defs, item_defs, user_fo
                     'FormConditionOID': item.get('Form Condition OID', '-'),
                 }
  
-                if item in items_with_method_oid and  item.get('Method OID') != 'None':
+                if item in items_with_method_oid and item.get('Method OID') != 'None':
                     for method_def in method_defs:
                         if method_def['OID'] == item['Method OID']:
-                            result = calculate_method_value(method_def, test_case)
+                            result = recalculate_method_value(method_def, test_case)
                             if result is not None:
                                 test_item['Answers-Text'] = result
                                 test_item['CodedValue'] = result
@@ -52,33 +75,34 @@ def recalculate_test_cases_logic(method_defs, condition_defs, item_defs, user_fo
             for item in items_with_form_group_item_condition_oid:
                 test_items = [test_item for test_item in test_case if test_item.get('FormalExpressionOID') == item.get('Item Root OID')]
                 for test_item in test_items:
-                    if item.get('Item Condition OID') != 'None' and test_item.get('Item Condition OID') == item.get('Item Condition OID'):
+                    if item.get('Item Condition OID') != 'None' and test_item.get('ConditionOID') == item.get('Item Condition OID'):
                         for condition_def in condition_defs:
                             if condition_def['OID'] == item['Item Condition OID']:
-                                result = calculate_method_value(condition_def, test_case)
+                                result = recalculate_method_value(condition_def, test_case)
                                 if not result and result is not None:
-                                    test_item['Item Condition OID'] += " (Item Condition is met)"
+                                    test_item['ConditionOID'] += " (Item Condition is met)"
                                 elif result and result is not None:
+                                    test_item['ConditionOID'] += " (Item Condition is not met)"
                                     test_item['Answers-Text'] += " (Item is not visible)"
                                     test_item['CodedValue'] = None
                                 else:
-                                    test_item['Answers Text'] += " (Item Condition cannot be calculated!)"
+                                    test_item['ConditionOID'] += " (Item Condition cannot be calculated!)"
                     elif item.get('Form Condition OID') != 'None' and test_item.get('FormConditionOID') == item.get('Form Condition OID'):
                         for condition_def in condition_defs:
                             if condition_def['OID'] == item['Form Condition OID']:
-                                result = calculate_method_value(condition_def, test_case)
+                                result = recalculate_method_value(condition_def, test_case)
                                 if result and result is not None:
                                     test_item['Answers-Text'] += " (Form is not visible)"
                                 else:
-                                    test_item['Answers-Text'] += " (Form Condition cannot be calculated!)"
+                                    test_item['FormConditionOID'] += " (Form Condition cannot be calculated!)"
                     elif item.get('Group Condition OID') != 'None' and test_item.get('GroupConditionOID') == item.get('Group Condition OID'):
                         for condition_def in condition_defs:
                             if condition_def['OID'] == item['Group Condition OID']:
-                                result = calculate_method_value(condition_def, test_case)
+                                result = recalculate_method_value(condition_def, test_case)
                                 if result and result is not None:
                                     test_item['Answers-Text'] += " (Item group is not visible)"
                                 else:
-                                    test_item['Answers-Text'] += " (Group Condition cannot be calculated!)"
+                                    test_item['GroupConditionOID'] += " (Group Condition cannot be calculated!)"
                     test_case[test_case.index(test_item)] = test_item
 
             test_case = sorted(test_case, key=lambda x: item_oid_order.index(x['FormalExpressionOID']))

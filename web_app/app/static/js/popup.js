@@ -94,7 +94,7 @@ function setupPopupDrag() {
     var offsetX = 0, offsetY = 0;
 
     popup.addEventListener('mousedown', function (e) {
-        if (e.target === this || e.target.classList.contains('drag-handle')) {
+        if (e.target === this || e.target.classList.contains('.drag-handle')) {
             isDragging = true;
             // Berechne den Offset zwischen dem Mauszeiger und der oberen linken Ecke des Popups
             var popupRect = popup.getBoundingClientRect();

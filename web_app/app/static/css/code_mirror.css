@@ -1,0 +1,31 @@
+.CodeMirror {
+    border: 1px solid #ddd;
+    font-size: 14px;
+    line-height: 1.5;
+    height: auto; /* Höhe automatisch an den Inhalt anpassen */
+    max-height: 100%;
+}
+
+/* Stile für das Linting-Icon */
+.CodeMirror-lint-markers {
+    width: 16px;
+}
+
+/* Stile für Linting-Fehler und Warnungen */
+.CodeMirror-lint-marker-error {
+    background: url('path/to/error-icon.svg') no-repeat; /* Ersetze mit tatsächlichem Pfad */
+    background-size: 100%;
+}
+
+.CodeMirror-lint-marker-warning {
+    background: url('path/to/warning-icon.svg') no-repeat; /* Ersetze mit tatsächlichem Pfad */
+    background-size: 100%;
+}
+
+/* Tooltip-Stile für Linting-Fehler */
+.CodeMirror-lint-tooltip-error {
+    background-color: #ffcccc;
+    border: 1px solid #ff0000;
+    padding: 5px;
+    border-radius: 4px;
+}
