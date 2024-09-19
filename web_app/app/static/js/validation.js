@@ -16,7 +16,7 @@ function validateText(text) {
     return validateExpression(tokens);
 }
 
-function validateExpression3(tokens) {
+function validateExpression(tokens) {
     const operandPattern = /"(.*?)"|Item\d+|(-?\d+(\.\d+)?)/;
     let prevToken = null;
     let openParentheses = 0;
@@ -113,25 +113,6 @@ function findMatchingToken(tokens, startIndex, keyword) {
     return -1;
 }
 
-
-function validateExpression(expression) {
-    fetch('/validate_expression', {
-        method: 'POST',
-        headers: {
-            'Content-Type': 'application/json',
-        },
-        body: JSON.stringify({ expression: expression })
-    })
-    .then(response => response.json())
-    .then(data => {
-        if (data.valid) {
-            console.log("Expression is valid");
-        } else {
-            console.error("Error: ", data.error);
-            // Hier kannst du eine visuelle Warnung oder einen Tooltip im Editor anzeigen
-        }
-    });
-}
 
 // Bei jeder Änderung des Editors
 editor.on("change", function(instance, changeObj) {

@@ -7,9 +7,9 @@
 
     <!-- CodeMirror Stylesheets -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.5/codemirror.min.css">
-    <link rel="stylesheet" href="https://codemirror.net/addon/lint/lint.css">
-    <link rel="stylesheet" href="https://codemirror.net/addon/hint/show-hint.css">
-    <link rel="stylesheet" href="https://codemirror.net/theme/monokai.css">
+    <!-- <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.5/theme/dracula.min.css"> -->
+    <link rel="stylesheet"href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.5/theme/default.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.5/addon/lint/lint.min.css">
     
     <!-- Stylesheets -->
     <link rel="stylesheet" href="{{ url_for('static', filename='css/base.css') }}">
@@ -18,7 +18,7 @@
     <link rel="stylesheet" href="{{ url_for('static', filename='css/forms.css') }}">
     <link rel="stylesheet" href="{{ url_for('static', filename='css/buttons.css') }}">
     <link rel="stylesheet" href="{{ url_for('static', filename='css/popup.css') }}">
-    <link rel="stylesheet" href="{{ url_for('static', filename='css/code_mirror.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/code_mirror.css') }}"> 
 
 <body>
     <div class="container">
@@ -158,7 +158,18 @@
             <button id="cancel-button" aria-label="Cancel editing">Cancel</button>
         </div>
     </div>
+
+    <!-- CodeMirror JavaScript Files -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.5/codemirror.min.js"></script>
+    <!-- <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.5/mode/javascript/javascript.min.js"></script> -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.5/mode/python/python.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.5/addon/edit/closebrackets.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.5/addon/edit/matchbrackets.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.5/addon/lint/lint.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.5/addon/lint/python-lint.min.js"></script>
     
+
+
     <!-- JavaScript Files -->
     <script src="{{ url_for('static', filename='js/scripts.js') }}"></script>
     <script src="{{ url_for('static', filename='js/popup.js') }}"></script>
@@ -166,14 +177,6 @@
     <script src="{{ url_for('static', filename='js/autocomplete.js') }}"></script>
     <script src="{{ url_for('static', filename='js/tableData.js') }}"></script>
     <script src="{{ url_for('static', filename='js/recalculate.js') }}"></script>
-
-    <!-- CodeMirror JavaScript Files -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.5/codemirror.min.js"></script>
-    <script src="https://codemirror.net/addon/lint/lint.js"></script>
-    <script src="https://codemirror.net/addon/lint/python-lint.js"></script>
-    <script src="https://codemirror.net/addon/hint/show-hint.js"></script>
-    <script src="https://codemirror.net/addon/hint/anyword-hint.js"></script>
-    <script src="https://codemirror.net/mode/python/python.js"></script>
-    
+  
 </body>
 </html>
