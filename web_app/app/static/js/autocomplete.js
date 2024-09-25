@@ -19,7 +19,7 @@ document.addEventListener('DOMContentLoaded', function () {
     editor.on('change', function () {
         var inputText = editor.getValue(); // Holen Sie sich den Text aus dem Editor
         var operands = extractOperandsFromTable();
-        var operations = Array.from(allowedOperators);
+        var operations = Array.from(allowedOperations);
 
         updateAutocompleteSuggestions(operands, operations);
         autocompleteContainer.style.display = inputText.length > 0 ? 'flex' : 'none'; // Show or hide autocomplete container based on input
