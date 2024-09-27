@@ -7,6 +7,8 @@
     padding: 10px;
     background: white;
     min-width: 70%;
+    max-width: 90%;
+    max-height: 90%;
     box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
     border-radius: 8px;
     cursor: move; /* Suggests the element is movable */

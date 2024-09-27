@@ -187,13 +187,19 @@ def generate_test_cases(item_defs, code_lists, method_defs, condition_defs, user
                             # Condition is not met 
                             elif result and result is not None:
                                 test_item['ConditionOID'] = (f"{item_def['ConditionOID']} Condition is not met")
-                                test_item['Answers-Text'] = ("(Item is not visibel)")
-                                test_item['CodedValue'] = (result)
+                                test_item['Answers-Text'] += (f" {result} (Item is not visibel)")
+                                if isinstance(result, (int, float)):  # Überprüfen, ob result eine Zahl ist
+                                    test_item['CodedValue'] = result
+                                else:
+                                    test_item['CodedValue'] = None  # Setze auf None, wenn result keine Zahl ist
                                 
                             elif result is None:
                                 test_item['ConditionOID'] = (f"{item_def['ConditionOID']} Condition can not be calculated (!..Please check your definition..!)")
                                 test_item['Answers-Text'] = ("Condition can not be calculated !")
-                                test_item['CodedValue'] = (result)
+                                if isinstance(result, (int, float)):  # Überprüfen, ob result eine Zahl ist
+                                    test_item['CodedValue'] = result
+                                else:
+                                    test_item['CodedValue'] = None  # Setze auf None, wenn result keine Zahl ist
                 
                 test_case.append(test_item)
             '''

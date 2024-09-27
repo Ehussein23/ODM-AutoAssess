@@ -304,9 +304,19 @@ def recalculate_test_cases():
         if not all([NewMethodTable, NewConditionTable, table_testCases, user_folder]):
             return jsonify({"status": "error", "message": "Missing table data"}), 400
 
+
+
+        new_test_cases_path = os.path.join(user_folder, "new_test_cases.html")
+        
+         # Überprüfen, ob die Datei existiert
+        if os.path.exists(new_test_cases_path):
+            # Wenn die Datei existiert, lösche sie
+            os.remove(new_test_cases_path)
+            print(f"Die Datei {new_test_cases_path} wurde gelöscht.")
+
         # Logic for recalculating test cases
         recalculate_test_cases_logic(NewMethodTable, NewConditionTable, table_testCases, user_folder)
-        new_test_cases = read_content_from_file(os.path.join(user_folder, "new_test_cases.html"))
+        new_test_cases = read_content_from_file(new_test_cases_path)
 
         print(new_test_cases)
 

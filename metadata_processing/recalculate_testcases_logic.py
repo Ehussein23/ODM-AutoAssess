@@ -65,7 +65,7 @@ def recalculate_test_cases_logic(method_defs, condition_defs, item_defs, user_fo
                         if method_def['OID'] == item['Method OID']:
                             result = recalculate_method_value(method_def, test_case)
                             if result is not None:
-                                test_item['Answers-Text'] = result
+                                test_item['Answers-Text'] = str (result)
                                 test_item['CodedValue'] = result
                             else:
                                 test_item['Answers-Text'] = 'Insufficient calculation! Please check your definition.'
@@ -79,9 +79,9 @@ def recalculate_test_cases_logic(method_defs, condition_defs, item_defs, user_fo
                         for condition_def in condition_defs:
                             if condition_def['OID'] == item['Item Condition OID']:
                                 result = recalculate_method_value(condition_def, test_case)
-                                if not result and result is not None:
+                                if (result == 1 or result == "True" or result == "true" ) and result is not None:
                                     test_item['ConditionOID'] += " (Item Condition is met)"
-                                elif result and result is not None:
+                                elif (result == 0  or result == "False" or result == "false" ) and result is not None:
                                     test_item['ConditionOID'] += " (Item Condition is not met)"
                                     test_item['Answers-Text'] += " (Item is not visible)"
                                     test_item['CodedValue'] = None
@@ -91,7 +91,7 @@ def recalculate_test_cases_logic(method_defs, condition_defs, item_defs, user_fo
                         for condition_def in condition_defs:
                             if condition_def['OID'] == item['Form Condition OID']:
                                 result = recalculate_method_value(condition_def, test_case)
-                                if result and result is not None:
+                                if (result == 0 or result == "False" or result == "false" ) and result is not None:
                                     test_item['Answers-Text'] += " (Form is not visible)"
                                 else:
                                     test_item['FormConditionOID'] += " (Form Condition cannot be calculated!)"
@@ -99,7 +99,7 @@ def recalculate_test_cases_logic(method_defs, condition_defs, item_defs, user_fo
                         for condition_def in condition_defs:
                             if condition_def['OID'] == item['Group Condition OID']:
                                 result = recalculate_method_value(condition_def, test_case)
-                                if result and result is not None:
+                                if (result == 0 or result == "False" or result == "false" ) and result is not None:
                                     test_item['Answers-Text'] += " (Item group is not visible)"
                                 else:
                                     test_item['GroupConditionOID'] += " (Group Condition cannot be calculated!)"

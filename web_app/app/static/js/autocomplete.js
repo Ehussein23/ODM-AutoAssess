@@ -45,8 +45,8 @@ document.addEventListener('DOMContentLoaded', function () {
 
     // Function to update the autocomplete suggestions
     function updateAutocompleteSuggestions(operands, operations) {
-        operandsContainer.innerHTML = '';
-        operationsContainer.innerHTML = '';
+        //operandsContainer.innerHTML = '';
+        //operationsContainer.innerHTML = '';
 
         operands.forEach(function (operand) {
             var operandElement = document.createElement('div');
@@ -54,7 +54,7 @@ document.addEventListener('DOMContentLoaded', function () {
             operandElement.classList.add('suggestion');
             operandElement.addEventListener('click', function () {
                 editor.replaceRange(operand.split(' | ')[0], editor.getCursor());
-                clearAutocompleteSuggestions();
+                //clearAutocompleteSuggestions();
             });
             operandsContainer.appendChild(operandElement);
         });
@@ -65,7 +65,7 @@ document.addEventListener('DOMContentLoaded', function () {
             operationElement.classList.add('suggestion');
             operationElement.addEventListener('click', function () {
                 editor.replaceRange(operation, editor.getCursor());
-                clearAutocompleteSuggestions();
+                //clearAutocompleteSuggestions();
             });
             operationsContainer.appendChild(operationElement);
         });

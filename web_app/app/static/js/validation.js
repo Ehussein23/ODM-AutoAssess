@@ -1,7 +1,7 @@
 // Definiere die verschiedenen Operationen
 const functionOperations = ["isItemSet ()"]; // Funktionsaufrufe wie isItemSet
-const logicalOperations = ["if", "else", "or", "and", "!", "!=", ">=", "<=", ">", "<", "in", "not", "=="];
-const mathematicalOperations = ["+", "-", "*", "/", "**", "%", "~"];
+const logicalOperations = ["if", "else", "or", "and", "!=", ">=", "<=", ">", "<", "in", "not", "=="];
+const mathematicalOperations = ["+", "-", "*", "/", "**", "%"];
 const allowedOperations = new Set(mathematicalOperations.concat(logicalOperations).concat(functionOperations));
 
 // Funktion zur Erkennung von Funktionsaufrufen (z.B. 'isItemSet')

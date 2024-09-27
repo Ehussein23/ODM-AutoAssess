@@ -3,7 +3,7 @@
     font-size: 14px; /* Adjust font size */
     line-height: 1.6; /* Adjust line height for better readability */
     height: auto; /* Automatically adjust height to content */
-    max-height: 90%; /* Maximum height as a percentage of the container */
+    width: auto;
     background-color: #f9f9f9; /* Light background color */
     border-radius: 6px; /* Rounded corners */
     padding: 10px; /* Padding inside the editor */
