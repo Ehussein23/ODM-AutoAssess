@@ -43,19 +43,38 @@
             <div class="message">Datei erfolgreich hochgeladen: {{ uploaded_filename }}</div>
             {% endif %}
 
-            <div class="download-section">
+            <div class="header form-group download-section">
                 <h2>Documentation</h2>
                 <form action="/download_file" method="post" class="grouped-form">
                     <div class="form-group">
-                        <select name="file_type" class="file-type-select">
-                            <option value="html">HTML</option>
-                            <option value="pdf">PDF</option>
-                            <option value="word">Word</option>
-                            <option value="onlyMetaDataPdf">Only MetaData PDF</option>
-                            <option value="onlyMetaDataWord">Only MetaData Word</option>
-                            <option value="log">Log report</option>
+                        <div class="file-type-options">
+                            <label>
+                                <input type="radio" name="file_type" value="html" required>
+                                HTML
+                            </label>
+                            <label>
+                                <input type="radio" name="file_type" value="pdf" required>
+                                PDF
+                            </label>
+                            <label>
+                                <input type="radio" name="file_type" value="word" required>
+                                WORD
+                            </label>
+                        </div>
+                    </div>      
+                               
+                    <div class="form-group">
+                        <label for="option_type">Select specific option:</label>
+                        <select name="option_type" id="option_type" class="file-option-select" required>
+                            <option value="" disabled selected>Select an option</option>
+                            <option value="Log report">Log Report</option>
+                            <option value="onlyMetadata">Only Metadata</option>
+                            <option value="MataData&TestCases">Metadata & Test Cases</option>
+                            <option value="newDefinition&TestCases">New Definitions & Test Cases</option>
+                            <option value="All above">All Above</option>
                         </select>
-                    </div>
+                    </div>                 
+            
                     <button type="submit" class="download-button">Download</button>
                 </form>
             </div>
@@ -104,18 +123,18 @@
             <div class="frame2">
                 <!-- Neue Tabellen für Method Definitions und Condition Definitions -->
                 <div class="main-content-frame formal_editor">
-                    <h1 class="toggleButton">Method new Definitions<span class="toggle-arrow">&#x25BC;</span></h1>
-                    <div class="frame table-frame method-defs-frame">
-                        {{ table_method_defs_html | safe }}
-                    </div>
-                </div>
-                <div class="main-content-frame formal_editor">
-                    <h1 class="toggleButton">Condition new Definitions<span class="toggle-arrow">&#x25BC;</span></h1>
+                    <h1 class="toggleButton">New Condition Definitions<span class="toggle-arrow">&#x25BC;</span></h1>
                     <div class="frame table-frame condition-defs-frame">
                         {{ table_condition_defs_html | safe }}
                     </div>
                 </div>
-                <button id="recalculate-button">Recalculate Test Cases</button>
+                <div class="main-content-frame formal_editor">
+                    <h1 class="toggleButton">New Method Definitions<span class="toggle-arrow">&#x25BC;</span></h1>
+                    <div class="frame table-frame method-defs-frame">
+                        {{ table_method_defs_html | safe }}
+                    </div>
+                </div>
+                <button id="recalculate-button" style="max-width: 25%; display: block; margin-left: auto; margin-right: auto;">Recalculate Test Cases</button>
                 <div class="main-content-frame formal_editor">
                     <h1 class="toggleButton">New Test Cases<span class="toggle-arrow">&#x25BC;</span></h1>
                     <div class="frame table-frame">

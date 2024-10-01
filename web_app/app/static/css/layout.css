@@ -56,3 +56,19 @@
 .hidden-div {
     display: none;
 }
+
+.file-type-options {
+    display: flex;
+    justify-content: flex-start; /* oder center, wenn zentriert werden soll */
+    gap: 30px; /* Abstand zwischen den Radio-Buttons */
+    margin: 10px 0;
+    max-width: 100%;
+    flex-wrap: wrap; 
+}
+
+.file-type-options label {
+    display: flex;
+    align-items: center; /* vertikale Ausrichtung der Radio-Buttons */
+    margin: 10px 0;
+    max-width: 100%; /* Verhindert, dass das Label breiter als das übergeordnete Element wird */
+}

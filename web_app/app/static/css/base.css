@@ -97,6 +97,8 @@ h1 {
 
 h2 {
     font-size: x-large;
+    max-width: 100%;
+    overflow-wrap: break-word;
 }
 
 /* Scrollbar-Stile */
