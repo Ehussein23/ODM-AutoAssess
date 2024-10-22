@@ -1,0 +1,1 @@
+[{"Item": "1", "OID": "M.1", "Name": "M.1", "Type": "Computation", "Description": "M.1", "FormalExpression": "(F.1-IG.1-I.5 + F.1-IG.1-I.1 + F.1-IG.1-I.2 + F.1-IG.1-I.3 + F.1-IG.1-I.4) * 4", "InUseStatus": "Used"}]

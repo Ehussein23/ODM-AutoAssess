@@ -5,23 +5,14 @@ document.addEventListener('DOMContentLoaded', function () {
     var operationsContainer = document.getElementById('operations-container');
     var editPopup = document.getElementById('edit-popup');
 
-    // // Event listener for input changes
-    // popupInput.addEventListener('input', function () {
-    //     var inputText = this.value;
-    //     var operands = extractOperandsFromTable();
-    //     var operations = Array.from(allowedOperators);
-
-    //     updateAutocompleteSuggestions(operands, operations);
-    //     autocompleteContainer.style.display = inputText.length > 0 ? 'flex' : 'none'; // Show or hide autocomplete container based on input
-    // });
+    var operands = extractOperandsFromTable();
+    var operations = Array.from(allowedOperations);
+    updateAutocompleteSuggestions(operands, operations);
 
     // Event listener for input changes
     editor.on('change', function () {
         var inputText = editor.getValue(); // Holen Sie sich den Text aus dem Editor
-        var operands = extractOperandsFromTable();
-        var operations = Array.from(allowedOperations);
 
-        updateAutocompleteSuggestions(operands, operations);
         autocompleteContainer.style.display = inputText.length > 0 ? 'flex' : 'none'; // Show or hide autocomplete container based on input
     });
 
@@ -45,8 +36,9 @@ document.addEventListener('DOMContentLoaded', function () {
 
     // Function to update the autocomplete suggestions
     function updateAutocompleteSuggestions(operands, operations) {
-        //operandsContainer.innerHTML = '';
-        //operationsContainer.innerHTML = '';
+       // To clear old autocomplete suggestions
+        operandsContainer.innerHTML = '';
+        operationsContainer.innerHTML = '';
 
         operands.forEach(function (operand) {
             var operandElement = document.createElement('div');
@@ -54,7 +46,6 @@ document.addEventListener('DOMContentLoaded', function () {
             operandElement.classList.add('suggestion');
             operandElement.addEventListener('click', function () {
                 editor.replaceRange(operand.split(' | ')[0], editor.getCursor());
-                //clearAutocompleteSuggestions();
             });
             operandsContainer.appendChild(operandElement);
         });
@@ -65,25 +56,18 @@ document.addEventListener('DOMContentLoaded', function () {
             operationElement.classList.add('suggestion');
             operationElement.addEventListener('click', function () {
                 editor.replaceRange(operation, editor.getCursor());
-                //clearAutocompleteSuggestions();
             });
             operationsContainer.appendChild(operationElement);
         });
-    }
 
-    // Function to clear autocomplete suggestions
-    function clearAutocompleteSuggestions() {
-        operandsContainer.innerHTML = '';
-        operationsContainer.innerHTML = '';
+        // Ensure autocomplete container stays visible
+        autocompleteContainer.style.display = 'flex';
     }
 
     // Event listener to hide autocomplete container when clicking outside
     document.addEventListener('click', function (event) {
-        var isClickInsideAutocomplete = autocompleteContainer.contains(event.target);
-        var isClickInsidePopup = editPopup.contains(event.target);
-
-        if (!isClickInsidePopup) {
-            autocompleteContainer.style.display = 'none';
+        if (!editor.contains(event.target) && !autocompleteContainer.contains(event.target)) {
+            autocompleteContainer.style.display = 'none'; // Hide when clicking outside
         }
     });
 });

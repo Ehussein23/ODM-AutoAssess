@@ -1,0 +1,45 @@
+
+            <html>
+            <head>
+                <meta charset="UTF-8">
+                <title>New Condition Definitions</title>
+                <style>
+                    table {
+                        border-collapse: collapse;
+                        width: 100%;
+                    }
+                    th, td {
+                        border: 1px solid #ddd;
+                        padding: 8px;
+                        text-align: left;
+                    }
+                    th {
+                        background-color: #f2f2f2;
+                    }
+                </style>
+            </head>
+            <body>
+                <h2>New Condition Definitions</h2>
+                <table>
+                    <tr>
+                        <th> </th>
+                        <th>OID</th>
+                        <th>Name</th>
+                        <th>Description</th>
+                        <th>Formal Expression</th>
+                        <th>In Use Status</th>
+                    </tr>
+        
+                <tr>
+                    <td>1</td>
+                    <td>C.1</td>
+                    <td>C.1</td>
+                    <td>C.1</td>
+                    <td>!(isSet(I.3) AND isSet(I.4) AND isSet(I.5) AND isSet(I.1) AND isSet(I.2)? (I.3 + I.4 + I.5 + I.1 + I.2)*4 : undefined)</td>
+                    <td>Used</td>
+                </tr>
+            
+                </table>
+            </body>
+            </html>
+        

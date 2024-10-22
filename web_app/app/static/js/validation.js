@@ -1,222 +1,169 @@
 // Definiere die verschiedenen Operationen
-const functionOperations = ["isItemSet ()"]; // Funktionsaufrufe wie isItemSet
-const logicalOperations = ["if", "else", "or", "and", "!=", ">=", "<=", ">", "<", "in", "not", "=="];
-const mathematicalOperations = ["+", "-", "*", "/", "**", "%"];
-const allowedOperations = new Set(mathematicalOperations.concat(logicalOperations).concat(functionOperations));
+const functionOperations = new Set(["isItemSet()"]); // Funktionsaufrufe wie isItemSet
+const logicalOperations = new Set(["if", "else", "or", "and", "!=", ">=", "<=", ">", "<", "in", "not", "=="]);
+const mathematicalOperations = new Set(["+", "-", "*", "/", "**", "%"]);
+
+// Kombiniere alle Operationen in einen Set für die Validierung
+const allowedOperations = new Set([
+    ...mathematicalOperations,
+    ...logicalOperations,
+    ...functionOperations
+]);
 
 // Funktion zur Erkennung von Funktionsaufrufen (z.B. 'isItemSet')
 function isFunctionCall(token) {
-    return functionOperations.includes(token);
+    return functionOperations.has(token); // Verwendung von has statt includes
 }
 
-// Funktion zur Textvalidierung
+// Validierungsfunktion
 function validateText(text) {
+    const tokens = tokenize(text);
+    if (!tokens) return false; // Tokenisierung fehlgeschlagen
+
+    return validateTokens(tokens);
+}
+
+// Tokenisierung des Eingabetexts
+function tokenize(text) {
     const operandPattern = /"(.*?)"|Item\d+|(-?\d+(\.\d+)?)/; // Text, Item, Zahlen
     const operatorPattern = new RegExp(`(${Array.from(allowedOperations).map(op => op.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|')})`);
-    const tokenPattern = new RegExp(`(${operandPattern.source}|${operatorPattern.source}|[(),:])`, 'g'); // Beachte `:` im Pattern
+    const tokenPattern = new RegExp(`(${operandPattern.source}|${operatorPattern.source}|[,():])`, 'g'); // Beachte `,` und `(`, `)` im Pattern
     const tokens = text.match(tokenPattern);
-
     if (!tokens) {
         alert("Tokenization failed. Please check your expression.");
-        return false;
+        return null;
     }
-
-    return validateExpression(tokens);
+    return tokens;
 }
 
-// Hilfsfunktion zur Validierung des Ausdrucks
-function validateExpression(tokens) {
-    const operandPattern = /"(.*?)"|Item\d+|(-?\d+(\.\d+)?)/;
-    let prevToken = null;
-    let openParentheses = 0;
-    let warnings = [];
-    let ifElseDepth = 0;
-    let expectingColon = false;
+// Validierung der Tokens
+function validateTokens(tokens) {
+    const validationRules = [
+        validateIfStatement,
+        validateElseStatement,
+        validateFunctionCalls,
+        validateOperators,
+        validateOperands
+    ];
 
-    for (let i = 0; i < tokens.length; i++) {
-        const token = tokens[i];
-
-        // Überprüfung auf korrektes "if" und "else" in Kleinbuchstaben mit Doppelpunkt
-        if (token.toLowerCase() === 'if') {
-            ifElseDepth++;
-
-            if (tokens[i + 1] !== '(') {
-                alert(`Expected '(' after 'if' at token index ${i}.`);
-                return false;
-            }
-
-            const closingParenIndex = findMatchingClosingParen(tokens, i + 1);
-            if (closingParenIndex === -1) {
-                alert(`Missing closing parenthesis for 'if' condition at token index ${i}.`);
-                return false;
-            }
-
-            if (tokens[closingParenIndex + 1] !== ':') {
-                alert(`Expected ':' after 'if (condition)' at token index ${closingParenIndex + 1}.`);
-                return false;
-            }
-
-            const conditionTokens = tokens.slice(i + 2, closingParenIndex);
-            if (!validateExpression(conditionTokens)) {
-                return false;
-            }
-
-            const statementTokens = tokens.slice(closingParenIndex + 2);
-            if (!validateExpression(statementTokens)) {
-                return false;
-            }
-
-            expectingColon = false;
-            i = closingParenIndex + statementTokens.length;
-            ifElseDepth--;
-        } else if (token.toLowerCase() === 'else') {
-            ifElseDepth++;
-
-            if (tokens[i + 1] !== ':') {
-                alert(`Expected ':' after 'else' at token index ${i + 1}.`);
-                return false;
-            }
-
-            const elseStatementTokens = tokens.slice(i + 2);
-            if (!validateExpression(elseStatementTokens)) {
-                return false;
-            }
-
-            expectingColon = false;
-            i += elseStatementTokens.length;
-            ifElseDepth--;
-        } else if (isFunctionCall(token)) {
-            // Funktionsaufrufe wie isItemSet
-            if (tokens[i + 1] !== '(') {
-                alert(`Expected '(' after function call '${token}' at token index ${i}.`);
-                return false;
-            }
-
-            const closingParenIndex = findMatchingClosingParen(tokens, i + 1);
-            if (closingParenIndex === -1) {
-                alert(`Missing closing parenthesis for function '${token}' at token index ${i}.`);
-                return false;
-            }
-
-            // Funktionsparameter validieren (zwischen den Klammern)
-            const functionParams = tokens.slice(i + 2, closingParenIndex);
-            if (!validateFunctionParams(functionParams)) {
-                alert(`Invalid function parameters for '${token}' at token index ${i}.`);
-                return false;
-            }
-
-            i = closingParenIndex; // Überspringe Funktionsparameter und schließende Klammer
-        } else if (allowedOperations.has(token)) {
-            if (allowedOperations.has(prevToken) || prevToken === null || prevToken === '(') {
-                alert(`Invalid use of operator '${token}' at token index ${i}. Ensure operators are placed correctly.`);
-                return false;
-            }
-        } else if (token.match(operandPattern)) {
-            if (prevToken && (prevToken.match(operandPattern) || prevToken === ')')) {
-                alert(`Missing operator between operands near '${prevToken}' and '${token}' at token index ${i}.`);
-                return false;
-            }
-        } else if (token === '(') {
-            if (prevToken && (prevToken.match(operandPattern) || prevToken === ')')) {
-                alert(`Invalid use of opening parenthesis at token index ${i}.`);
-                return false;
-            }
-            openParentheses++;
-        } else if (token === ')') {
-            if (allowedOperations.has(prevToken) || prevToken === null || prevToken === '(') {
-                alert(`Invalid use of closing parenthesis at token index ${i}.`);
-                return false;
-            }
-            openParentheses--;
-            if (openParentheses < 0) {
-                alert(`Too many closing parentheses at token index ${i}.`);
-                return false;
-            }
-        } else if (token === ':') {
-            if (!expectingColon) {
-                alert(`Unexpected ':' at token index ${i}.`);
-                return false;
-            }
-        } else if (token === ',') {
-            if (prevToken === null || prevToken === '(' || allowedOperations.has(prevToken)) {
-                alert(`Unexpected comma at token index ${i}.`);
-                return false;
-            }
-        } else {
-            alert(`Unknown token detected: '${token}' at token index ${i}.`);
+    for (const rule of validationRules) {
+        const result = rule(tokens);
+        if (result !== true) {
+            alert(result);
             return false;
         }
-
-        prevToken = token;
-    }
-
-    if (openParentheses !== 0) {
-        alert("Unbalanced parentheses detected.");
-        return false;
-    }
-
-    if (allowedOperations.has(prevToken) && prevToken !== 'else') {
-        alert("Expression ends with an operator.");
-        return false;
-    }
-
-    if (warnings.length > 0) {
-        console.warn("Warnings found in the expression:\n" + warnings.join("\n"));
     }
 
     return true;
 }
 
-// // Hilfsfunktion zur Validierung von Funktionsparametern
-// function validateFunctionParams(params) {
-//     if (params.length === 0) return false; // Keine Parameter
+// Regel zur Validierung von 'if'-Bedingungen
+function validateIfStatement(tokens) {
+    let depth = 0;
+    for (let i = 0; i < tokens.length; i++) {
+        if (tokens[i].toLowerCase() === 'if') {
+            depth++;
+            if (tokens[i + 1] !== '(') return `Expected '(' after 'if' at token index ${i}.`;
+            const closingIndex = findMatchingParen(tokens, i + 1);
+            if (closingIndex === -1) return `Missing closing parenthesis for 'if' at token index ${i}.`;
+            if (tokens[closingIndex + 1] !== ':') return `Expected ':' after 'if' condition at token index ${closingIndex + 1}.`;
+            i = closingIndex; // Aktualisiere den Index
+            depth--;
+        }
+    }
+    return depth === 0 ? true : "Unmatched 'if' statements.";
+}
 
-//     let inParams = false; // Parameter-Liste
-//     for (let param of params) {
-//         param = param.trim(); // Leerzeichen entfernen
-
-//         // Zulässige Parameter: Items oder Zahlen
-//         if (!param.match(/^Item\d+$/) && !param.match(/^-?\d+(\.\d+)?$/)) {
-//             return false; // Ungültiger Parameter
-//         }
-
-//         inParams = true;
-//     }
-
-//     return inParams;
-// }
-
-function validateFunctionParams(params) {
-    // Die Parameter sollten hier bereits getrennt und als Array übergeben werden
-    if (params.length === 0) return false; // Keine Parameter
-    for (let param of params) {
-        // Validierung von Funktionsparametern: Erlaube sowohl Items als auch Zahlen
-        if (!param.match(/^Item\d+$/) && !param.match(/^-?\d+(\.\d+)?$/) && !param.match(/^".*"$/)) {
-            return false; // Ungültiger Parameter
+// Regel zur Validierung von 'else'-Bedingungen
+function validateElseStatement(tokens) {
+    for (let i = 0; i < tokens.length; i++) {
+        if (tokens[i].toLowerCase() === 'else') {
+            if (tokens[i + 1] !== ':') return `Expected ':' after 'else' at token index ${i + 1}.`;
         }
     }
     return true;
 }
 
-// Hilfsfunktion, um die schließende Klammer für Funktionsaufrufe zu finden
-function findMatchingClosingParen(tokens, startIndex) {
-    let openParens = 0;
+// Regel zur Validierung von Funktionsaufrufen
+function validateFunctionCalls(tokens) {
+    for (let i = 0; i < tokens.length; i++) {
+        if (isFunctionCall(tokens[i])) {
+            if (tokens[i + 1] !== '(') return `Expected '(' after function call '${tokens[i]}' at token index ${i}.`;
+            const closingIndex = findMatchingParen(tokens, i + 1);
+            if (closingIndex === -1) return `Missing closing parenthesis for function '${tokens[i]}' at token index ${i}.`;
 
-    for (let i = startIndex; i < tokens.length; i++) {
-        if (tokens[i] === '(') {
-            openParens++;
-        } else if (tokens[i] === ')') {
-            openParens--;
-            if (openParens === 0) {
-                return i; // Rückgabe des Index der schließenden Klammer
+            // Ermitteln der Funktionsparameter zwischen der öffnenden und schließenden Klammer
+            const functionParams = tokens.slice(i + 2, closingIndex);
+            if (!validateFunctionParams(functionParams)) return `Invalid function parameters for '${tokens[i]}' at token index ${i}.`;
+            
+            i = closingIndex; // Aktualisiere den Index
+        }
+    }
+    return true;
+}
+
+// Regel zur Validierung von Funktionsparametern
+function validateFunctionParams(params) {
+    const validParamPattern = /^(Item\d+|(-?\d+(\.\d+)?)|"[^"]*")$/; // Gültige Parameter sind Items, Zahlen oder Strings
+    for (const param of params) {
+        if (param !== ',' && !validParamPattern.test(param)) {
+            return `Invalid parameter '${param}' detected.`;
+        }
+    }
+    return true;
+}
+
+// Regel zur Validierung von Operatoren
+function validateOperators(tokens) {
+    const operatorTokens = Array.from(allowedOperations).filter(op => 
+        // Schließe Funktionsaufrufe und Schlüsselwörter (if, else) aus
+        !functionOperations.has(op) && !['if', 'else'].includes(op)
+    );
+
+    for (let i = 0; i < tokens.length; i++) {
+        if (operatorTokens.includes(tokens[i])) {
+            // Überprüfen, ob der Operator am Anfang oder nach einem weiteren Operator steht
+            if (i === 0 || operatorTokens.includes(tokens[i - 1])) {
+                return `Invalid use of operator '${tokens[i]}' at token index ${i}.`;
             }
         }
     }
-
-    return -1; // Schließende Klammer nicht gefunden
+    return true;
 }
 
+// Regel zur Validierung von Operanden
+function validateOperands(tokens) {
+    const operandPattern = /"(.*?)"|Item\d+|(-?\d+(\.\d+)?)/;
 
+    for (let i = 0; i < tokens.length; i++) {
+        // Überprüfen, ob der Token eine Klammer ist
+        if (tokens[i] === '(' || tokens[i] === ')' || tokens[i] === ':' || tokens[i] === ',') {
+            continue; // Klammern sind keine Operanden
+        }
 
-//var str = "if ( Item1+Item2 > Item4): 1 else 0 "
-//validateText (str)
+        // Prüfen, ob der Token in den erlaubten Operationen ist oder einem gültigen Operand entspricht
+        if (!allowedOperations.has(tokens[i])) {
+            if (!tokens[i].match(operandPattern)) {
+                return `Unknown token detected: '${tokens[i]}' at token index ${i}.`;
+            }
+        }
+    }
+    return true;
+}
+
+// Hilfsfunktion zur Suche nach der schließenden Klammer
+function findMatchingParen(tokens, startIndex) {
+    let openParens = 0;
+    for (let i = startIndex; i < tokens.length; i++) {
+        if (tokens[i] === '(') openParens++;
+        if (tokens[i] === ')') {
+            openParens--;
+            if (openParens === 0) return i;
+        }
+    }
+    return -1;
+}
+
+// Beispiel für die Nutzung
+// const str = "if ( Item1 == \"0\" and isItemSet(Item2) ): if ( Item3 == \"1\" and Item4 == \"1\" ): result = \"Bitte melden Sie ein Psychosomatisches Konsil an.\" else: result = \"Aktuell besteht kein Bedarf für ein Psychosomatisches Konsil.\" else: result = \"Eine Beurteilung ist noch nicht möglich.\"";
+// validateText(str);
