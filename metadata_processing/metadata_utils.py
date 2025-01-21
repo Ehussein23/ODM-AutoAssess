@@ -86,7 +86,8 @@ def extract_metadata(xml_file, num_test_cases, user_folder):
                                     for study_event in study_event_info['study_event_ref_info']]
 
         # Sortiere study_events basierend auf der Reihenfolge der StudyEventOIDs in protocol_study_oid_order
-        study_events = sorted(study_events, key=lambda x: protocol_study_oid_order.index(x['OID']))
+        if protocol_study_oid_order:
+            study_events = sorted(study_events, key=lambda x: protocol_study_oid_order.index(x['OID']))
 
         # Extrahiere Forms
         forms = []
@@ -111,7 +112,8 @@ def extract_metadata(xml_file, num_test_cases, user_folder):
         Forms_oid_order = [form_ref['FormOID'] for form_ref in all_form_refs]
 
         # Sortiere die FormsDefs basierend auf der Reihenfolge der ItemOIDs in item_oid_order
-        forms = sorted(forms, key=lambda x: Forms_oid_order.index(x['OID']))
+        if Forms_oid_order:
+            forms = sorted(forms, key=lambda x: Forms_oid_order.index(x['OID']))
 
         # Extrahiere ItemGroupDef
         item_group_defs = []
@@ -151,7 +153,8 @@ def extract_metadata(xml_file, num_test_cases, user_folder):
         group_oid_order = [group_ref['ItemGroupOID'] for group_ref in all_group_refs]
 
         # Sortiere die ItemDefs basierend auf der Reihenfolge der ItemOIDs in item_oid_order
-        item_group_defs = sorted(item_group_defs, key=lambda x: group_oid_order.index(x['OID']))
+        if group_oid_order:
+            item_group_defs = sorted(item_group_defs, key=lambda x: group_oid_order.index(x['OID']))
 
 
         # Extrahiere ItemDef
@@ -243,7 +246,8 @@ def extract_metadata(xml_file, num_test_cases, user_folder):
         item_oid_order = [item_ref['ItemOID'] for item_ref in all_item_refs]
 
         # Sortiere die ItemDefs basierend auf der Reihenfolge der ItemOIDs in item_oid_order
-        item_defs = sorted(item_defs, key=lambda x: item_oid_order.index(x['OID']))
+        if item_oid_order:
+            item_defs = sorted(item_defs, key=lambda x: item_oid_order.index(x['OID']))
 
         # Extrahiere CodeLists
         code_lists = {}
@@ -491,4 +495,5 @@ def extract_metadata(xml_file, num_test_cases, user_folder):
     except Exception as e:
         # Fehlerbehandlung und Protokollierung von Fehlern
         logging.error(f"Fehler beim Ausfuehren des Programms: {e}", exc_info=True)
-  
+
+

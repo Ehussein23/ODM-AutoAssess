@@ -52,7 +52,7 @@ class NavBarMenu {
                 await languageDropdown.click(); // Clicking twice to ensure the dropdown opens
         
                 // Wait until the dropdown with available languages is displayed
-                await driver.wait(until.elementLocated(By.css('#language-dropdown')), 1000);
+                await driver.wait(until.elementLocated(By.css('#language-dropdown')), 100);
         
                 // Find the element for the German language option and click on it
                 const germanLanguageOption = await driver.findElement(By.css('#language-dropdown .navbar-item[i18n="de"]'));

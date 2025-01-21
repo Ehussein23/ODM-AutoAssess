@@ -4,6 +4,7 @@ from subprocess import Popen
 import os
 import sys
 import json
+import subprocess
 
 from bs4 import BeautifulSoup  # Import BeautifulSoup for HTML parsing
 
@@ -30,14 +31,16 @@ def index():
 
         user_folder, log_folder, allure_results_folder, new_methods_coditions_folder, user_id = get_user_folder(UPLOAD_FOLDER)
         
-        delete_all_files_in_folder(user_folder)
-        delete_all_files_in_folder(allure_results_folder)
-        delete_all_files_in_folder(log_folder)
-        delete_all_files_in_folder(new_methods_coditions_folder)
+        if request.method == 'POST' and 'xml_file' in request.files:
+            delete_all_files_in_folder(user_folder)
+            delete_all_files_in_folder(allure_results_folder)
+            delete_all_files_in_folder(log_folder)
+            delete_all_files_in_folder(new_methods_coditions_folder)
 
         session['user_folder'] = user_folder 
         session['log_folder'] = log_folder
         session['new_methods_coditions_folder'] = new_methods_coditions_folder 
+        session['allure_results_folder'] = allure_results_folder 
 
         if request.method == 'POST':
             if 'xml_file' not in request.files:
@@ -114,8 +117,27 @@ def download_file():
 def run_selenium_tests():
     try:
         user_folder, log_folder, allure_results_folder, new_methods_coditions_folder, user_id = get_user_folder(UPLOAD_FOLDER)
+        delete_all_files_in_folder(allure_results_folder)
         os.environ['FILE_PATH'] = user_folder
         Popen(['cmd', '/c', 'start', 'cmd', '/k','npx', 'jest'])
+        
+        # Subprozess ausführen
+        subprocess(
+            [r"C:\Program Files\nodejs\npx.cmd", 'jest'],
+            cwd=r"E:\Git-Repos\DQM-Projekt\DQM",
+            stdout=subprocess.PIPE,
+            stderr=subprocess.PIPE,
+            env=os.environ,  # Umgebungsvariablen des Prozesses
+            text=True
+        )
+
+        # Warte auf die Ausführung und fange die Ausgabe ein
+        # stdout, stderr = process.communicate()
+        # # Logge die Ausgabe
+        # if process.returncode == 0:
+        #     print("Tests erfolgreich ausgeführt:", stdout)
+        # else:
+        #     print("Fehler bei der Testausführung:", stderr)
 
         popup_script = '''
         <script>

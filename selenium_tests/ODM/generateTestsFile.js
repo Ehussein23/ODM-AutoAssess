@@ -38,7 +38,7 @@ async function generateTests(driver, envFilePath) {
 
             beforeAll( async () => {         
                 await clinicalDataSection.enterSubjectInSubjectsColumn(`${testCaseID}`);
-                await driver.sleep(300);
+                await driver.sleep(100);
             });
 
             afterEach(async () => {
@@ -58,7 +58,7 @@ async function generateTests(driver, envFilePath) {
 
             afterAll( async () => {
                 await pressNextButton(driver);
-                await driver.sleep(300);
+                await driver.sleep(100);
                 console.log("Jetzt after all .................................................");
 
             });
@@ -99,7 +99,7 @@ async function generateTests(driver, envFilePath) {
 
                     if (isVisible) {
 
-                        await driver.sleep(300);
+                        await driver.sleep(100);
 
                         expect(isVisible).toBeTruthy();
                         console.log(`Element: "${questionText}" ist sichtbar:`);
@@ -108,10 +108,10 @@ async function generateTests(driver, envFilePath) {
                             await driver.sleep(50);
                             // Wenn eine CodeList vorhanden ist, wählen Sie eine Antwort aus, die mit answersText übereinstimmt
                             await selectAnswer(driver, itemFieldSelector, testItem);
-                            await driver.sleep(300);
+                            await driver.sleep(100);
 
                         } else {
-                            await driver.sleep(300);
+                            await driver.sleep(100);
                             //expect(htmlElementText).toMatch(regex);
                             // Hier wird der Text im HTML-Element abgerufen und mit dem answersText verglichen
                             const htmlElementText = await checkAnswer(driver, itemFieldSelector, testItem);
@@ -122,7 +122,7 @@ async function generateTests(driver, envFilePath) {
                             expect(cleanHtmlElementText).toBe(cleanAnswersText);
 
                             //expect(htmlElementText).toMatch(answersText);
-                            await driver.sleep(300);
+                            await driver.sleep(100);
 
                             if (htmlElementText === answersText) {
                                 console.log(`Output: ${htmlElementText} matches expected text for question: ${answersText}`);
@@ -154,7 +154,7 @@ async function checkVisibilityAndClick( driver, studyEventSelector, formSelector
         await ensureVisible(formElement, "Form"); 
         if(Counter === 0){
             await clinicalDataSection.selectGermanLanguage();
-            await driver.sleep(500);
+            await driver.sleep(100);
             await interactWithMessageModal(driver);
             console.log(Counter);
         }   
@@ -210,7 +210,7 @@ async function pressNextButton(driver) {
     const nextButton = await driver.findElement(By.id(nextButtonId));
     //const nextButton = await driver.findElement(By.id("//button[@id='clinicaldata-next-button' and @onclick='loadNextFormData()']"))
     await nextButton.click();
-    await sleep(800);
+    await sleep(200);
 }
 
 // Funktion zum Warten für eine bestimmte Zeit

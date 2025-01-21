@@ -14,7 +14,8 @@ module.exports.createChromeWebDriver = function() {
     // Set Chrome options to use the custom Chrome executable
     const options = new chrome.Options()
     .setChromeBinaryPath(customChromePath)
-    .windowSize({ width: 1920, height: 1080 }); // Aktivieren Sie den Headless-Modus und setzen Sie die Fenstergröße
+        .windowSize({ width: 1920, height: 1080 }) // Set the window size
+    .addArguments('--headless')
 
     const driver = new Builder()
         .forBrowser('chrome')
