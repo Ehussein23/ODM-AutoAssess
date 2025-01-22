@@ -1,1 +1,0 @@
-[{"Item": "1", "OID": "C.1", "Name": "C.1", "Description": "C.1", "FormalExpression": "!(isSet(I.3) AND isSet(I.4) AND isSet(I.5) AND isSet(I.1) AND isSet(I.2)? (I.3 + I.4 + I.5 + I.1 + I.2)*4 : undefined)", "InUseStatus": "Used"}]
