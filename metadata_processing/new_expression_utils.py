@@ -32,18 +32,26 @@ def recalculate_method_value(Condition_method_def, test_case):
         # Jetzt kannst du auf den Wert von 'result' zugreifen
         result = local_namespace.get('result') 
         
-        #result = exec(expression_string)
+        # Überprüfen, ob das Ergebnis ein float oder ein int ist und entsprechend formatieren
+        if isinstance(result, float):
+            result = round(result, 2)  # Rundet auf 2 Dezimalstellen
       
         return result
-    
+        
     except Exception as e:
         # Handle exceptions here, you can print an error message or log the exception
         logging.error(
             f"{expression_OID}_expression: {expression_parts},\n"
             f"operand_values: {expression_string}\n"
-            f"Fehler bei der Berechnung des Methoden- oder Konditionalwerts: {e}",
+            f"Error in calculating the method or conditional value: {e}",
             exc_info=True
         )
+        with open('error_log.txt', 'a') as log_file:
+            log_file.write(
+            f"{expression_OID}_expression: {expression_parts},\n"
+            f"operand_values: {expression_string}\n"
+            f"Error in calculating the method or conditional value: {e}\n"
+            )
         return None
 
 

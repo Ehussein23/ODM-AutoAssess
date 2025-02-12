@@ -6,6 +6,8 @@ from prettytable import PrettyTable
 from bs4 import BeautifulSoup
 from docx import Document
 from flask import send_file, session
+import time
+import requests
 
 def allowed_file(filename, allowed_extensions):
     """Check if the file extension is allowed."""
@@ -97,7 +99,7 @@ def make_editable_html(pretty_table, editable_columns):
 
     return str(soup)
 
-def convert_json_to_html(json_file_path):
+def convert_json_to_html(json_file_path, with_title=False):
     """Converts a JSON file to an HTML table representation."""
     try:
         with open(json_file_path, 'r') as json_file:
@@ -106,63 +108,51 @@ def convert_json_to_html(json_file_path):
         # Bestimme den Titel basierend auf dem Dateinamen
         base_name = os.path.basename(json_file_path)
         if "method" in base_name:
-            title = "New Method Definitions"
+            title = "Method Redefinitions"
         elif "condition" in base_name:
-            title = "New Condition Definitions"
+            title = "Condition Redefinitions"
         else:
             title = "New Definitions"  # Fallback-Titel
 
-        # Erstelle die HTML-Tabelle
-        html_content = f"""
-            <html>
-            <head>
-                <meta charset="UTF-8">
-                <title>{title}</title>
-                <style>
-                    table {{
-                        border-collapse: collapse;
-                        width: 100%;
-                    }}
-                    th, td {{
-                        border: 1px solid #ddd;
-                        padding: 8px;
-                        text-align: left;
-                    }}
-                    th {{
-                        background-color: #f2f2f2;
-                    }}
-                </style>
-            </head>
-            <body>
-                <h2>{title}</h2>
-                <table>
-                    <tr>
-                        <th> </th>
-                        <th>OID</th>
-                        <th>Name</th>
-                        <th>Description</th>
-                        <th>Formal Expression</th>
-                        <th>In Use Status</th>
-                    </tr>
-        """
+        # Start the HTML content
+        html_content = ""
 
+        # Add title if with_title is True
+        if with_title:
+            html_content += f"<h3>{title}</h3>\n"
+
+        # Starte die HTML-Tabelle mit Kopfzeile
+        html_content += f"""
+        <table class="table">
+            <thead>
+                <tr>
+                    <th></th>
+                    <th>OID</th>
+                    <th>Name</th>
+                    <th>Type</th>
+                    <th>Description</th>
+                    <th>Formal Expression</th>
+                    <th>In Use Status</th>
+                </tr>
+            </thead>
+            <tbody>
+        """
         # Füge die Datenzeilen hinzu
-        for item in data:
+        for index, item in enumerate(data, start=1):
             html_content += f"""
                 <tr>
-                    <td>{item.get("Item", "")}</td>
+                    <td>{index}</td>
                     <td>{item.get("OID", "")}</td>
                     <td>{item.get("Name", "")}</td>
+                    <td>{item.get("Type", "Computation")}</td>
                     <td>{item.get("Description", "")}</td>
-                    <td>{item.get("FormalExpression", "")}</td>
-                    <td>{item.get("InUseStatus", "")}</td>
+                    <td class="editable" data-column="Formal Expression">{item.get("FormalExpression", "")}</td>
+                    <td>{item.get("InUseStatus", "Used")}</td>
                 </tr>
             """
-
         html_content += """
-                </table>
-            </body>
-            </html>
+            </tbody>
+        </table>
         """
 
         return html_content
@@ -216,7 +206,8 @@ def convert_all_json_to_html(directory_path):
                 json_file_path = os.path.join(directory_path, filename)
                 
                 # Konvertiere JSON zu HTML
-                html_content = convert_json_to_html(json_file_path)
+                with_title = True
+                html_content = convert_json_to_html(json_file_path, with_title)
                 
                 # Speichern des HTML-Inhalts in einer temporären Datei
                 temp_html_path = os.path.join(directory_path, f"{filename}.html")
@@ -251,62 +242,6 @@ def create_dynamic_handler(file_type, option_type, user_folder, ODMFileName, log
     }
     
     return handlers.get(option_type)
-
-# def handle_file_with_option(file_base_path, ODMFileName, option_suffix, file_type):
-    
-#     if option_suffix == 'newDefinition&TestCases' or option_suffix == 'allFiles':
-#         #newDefinitionTestCases_path = None
-#         new_methods_conditions_path = os.path.join(file_base_path, 'NewMethods&coditions')
-#         new_test_case_path = os.path.join(file_base_path, 'new_test_cases.html')
-        
-#         # Convert all JSON files to HTML and combine them
-#         combined_html_path = convert_all_json_to_html(new_methods_conditions_path)
-        
-#         if os.path.exists(combined_html_path):
-#             # Read the combined HTML content from the file
-#             with open(combined_html_path, 'r', encoding='utf-8') as combined_file:
-#                 new_def_html_content = combined_file.read()
-
-#             with open(new_test_case_path, 'r', encoding='utf-8') as file:
-#                 new_test_cases_content = file.read()
-
-#             newDefinitionTestCases_html_content = new_def_html_content + new_test_cases_content
-#             newDefinitionTestCases_path = os.path.join(file_base_path, 'newDefinition&TestCases.html')
-           
-#             # Save the combined HTML content to a file
-#             with open(newDefinitionTestCases_path, 'w', encoding='utf-8') as newDefinitionTestCases:
-#                 newDefinitionTestCases.write(newDefinitionTestCases_html_content)
-        
-#         if os.path.exists(newDefinitionTestCases_path):
-           
-#            MataData_TestCases_path = os.path.join(file_base_path, ODMFileName)
-#            with open(f"{MataData_TestCases_path}.html", 'r', encoding='utf-8') as file:
-#                 MataData_TestCases = file.read()
-
-#            all_files_content = MataData_TestCases + newDefinitionTestCases_html_content 
-#            all_files_content_path = os.path.join(file_base_path, 'allFiles.html')
-
-#            # Save the combined HTML content to a file
-#            with open(all_files_content_path, 'w', encoding='utf-8') as allFiles:
-#               allFiles.write(all_files_content)
-
-#            file_name = os.path.join(file_base_path, option_suffix)
-#     else:
-#         file_name = os.path.join(file_base_path, option_suffix)
-#         print(file_name)
-#     if file_type == 'html':
-#         return send_file(f"{file_name}.html", as_attachment=True)
-#     elif file_type == 'pdf':
-#         pdf_name = f"{file_name}.pdf"
-#         save_to_pdf(f"{file_name}.html", pdf_name)
-#         return send_file(pdf_name, as_attachment=True)
-#     elif file_type == 'word':
-#         word_name = f"{file_name}.docx"
-#         save_to_word(f"{file_name}.html", word_name)
-#         return send_file(word_name, as_attachment=True)
-#     return 'Invalid file type selected'
-
-
 
 def handle_file_with_option(file_base_path, ODMFileName, option_suffix, file_type):
     try:
@@ -347,7 +282,6 @@ def handle_file_with_option(file_base_path, ODMFileName, option_suffix, file_typ
     except Exception as e:
         return str(e)
 
-
 def create_html_content(file_base_path):
     try:
         new_methods_conditions_path = os.path.join(file_base_path, 'NewMethods&coditions')
@@ -379,3 +313,15 @@ def create_html_content(file_base_path):
         return None
     except Exception as e:
         return str(e)
+
+def wait_for_server(url, timeout=20):
+    import requests
+    start_time = time.time()
+    while time.time() - start_time < timeout:
+        try:
+            response = requests.get(url)
+            if response.status_code == 200:
+                return True
+        except:
+            time.sleep(1)
+    return False

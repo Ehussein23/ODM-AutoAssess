@@ -13,20 +13,13 @@
     border-radius: 8px;
     cursor: move; /* Suggests the element is movable */
     box-sizing: border-box; /* Ensure padding is included in width/height */
+    z-index: 100; /* Sehr hoher z-index */
+    overflow: auto; /* Allows scrolling if content exceeds max-height */
 }
 
-/* #popup input, .popup textarea {
-    margin: 10px;
-    padding: 10px;
-    box-sizing: border-box;
-
+.popup.active {
+    display: block; /* Zeigt das Popup an */
 }
-
-.popup textarea {
-    min-width: 200px; 
-    min-height: 120px; 
-} */
-
 .button-container {
     display: flex;
     justify-content: space-between;
@@ -99,4 +92,86 @@
         max-width: 90%;
         padding: 15px;
     }
+}
+
+
+/* Example Section */
+
+.header {
+    justify-content: center; /* Centers the title */
+    align-items: center;
+    position: relative;
+    padding: 10px;
+    box-shadow: none;
+}
+
+.header-title {
+    font-size: 1.5rem;
+    font-weight: bold;
+    text-align: center;
+    flex-grow: 1; /* Makes sure the title stays centered */
+    margin: 5px;
+}
+
+.example-button {
+    position: absolute;
+    right: 20px; /* Moves button to the right */
+    top: 50%;
+    transform: translateY(-50%);
+    padding: 10px;
+    width: 40px; /* Ensure it's round */
+    height: 40px; /* Ensure it's round */
+    border-radius: 50%; /* Makes it a perfect circle */
+    border: none;
+    background-color: var(--trusted-blue-400); /* Adjust as needed */
+    color: white;
+    font-size: 20px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.example-button:hover {
+    background-color: var(--trusted-blue-700); /* Adjust as needed */
+}
+
+* Scrollable Example Section */
+.example-section {
+    max-height: 100px; /* Adjust height as needed */
+    overflow-y: auto;
+    padding: 10px;
+    background: #f8f8f8;
+    border-radius: 5px;
+    box-shadow: 0 0 5px rgba(0, 0, 0, 0.1);
+}
+
+#example-container {
+    max-height: 200px; /* Set a max height */
+    overflow-y: auto;  /* Enable vertical scrolling */
+    border: 1px solid #ccc;
+    border-radius: 6px; /* Rounded corners */
+    padding: 10px; /* Padding inside the editor */
+    margin: 10px;
+    background: #f9f9f9;
+}
+.example-item {
+    background: #e8e8e8;
+    padding: 6px;
+    border-radius: 4px;
+}
+
+.example-item h5 {
+    margin: 0;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.example-item code {
+    display: block;
+    background: #f0efef;
+    padding: 6px;
+    border-radius: 4px;
+    font-family: monospace;
+    white-space: pre-wrap;
 }

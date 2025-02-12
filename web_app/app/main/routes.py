@@ -5,6 +5,14 @@ import os
 import sys
 import json
 import subprocess
+from threading import Thread
+import time
+import re
+import socket
+
+import signal
+import psutil  # Requires installation: pip install psutil
+
 
 from bs4 import BeautifulSoup  # Import BeautifulSoup for HTML parsing
 
@@ -14,10 +22,11 @@ sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '.
 from metadata_processing.metadata_utils import extract_metadata 
 from metadata_processing.recalculate_testcases_logic import recalculate_test_cases_logic
 from metadata_processing.file_utils import delete_all_files_in_folder
-from app.helpers.utils import make_editable_html, allowed_file, get_user_folder, read_content_from_file, create_dynamic_handler
+from app.helpers.utils import convert_json_to_html, make_editable_html, allowed_file, get_user_folder, read_content_from_file, create_dynamic_handler, wait_for_server
 
 ALLOWED_EXTENSIONS = {'xml'}
 UPLOAD_FOLDER = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..', '..', 'data'))
+
 
 @main.route('/', methods=['GET', 'POST'])
 def index():
@@ -30,27 +39,33 @@ def index():
         table_item_defs_html = None
 
         user_folder, log_folder, allure_results_folder, new_methods_coditions_folder, user_id = get_user_folder(UPLOAD_FOLDER)
+        session['new_methods_coditions_folder'] = new_methods_coditions_folder
         
         if request.method == 'POST' and 'xml_file' in request.files:
-            delete_all_files_in_folder(user_folder)
-            delete_all_files_in_folder(allure_results_folder)
-            delete_all_files_in_folder(log_folder)
-            delete_all_files_in_folder(new_methods_coditions_folder)
+            xml_file = request.files['xml_file']
+            
+            if xml_file.filename:  # Ensure a file is uploaded
+                delete_all_files_in_folder(user_folder)
+                delete_all_files_in_folder(allure_results_folder)
+                delete_all_files_in_folder(log_folder)
+                delete_all_files_in_folder(new_methods_coditions_folder)
 
-        session['user_folder'] = user_folder 
-        session['log_folder'] = log_folder
-        session['new_methods_coditions_folder'] = new_methods_coditions_folder 
-        session['allure_results_folder'] = allure_results_folder 
+            else:
+                flash("No new XML file uploaded. Skipping file deletion.", "warning")
+                return redirect(url_for('main.index'))
+
+        session['user_folder'] = user_folder  
 
         if request.method == 'POST':
             if 'xml_file' not in request.files:
                 flash('No file part', 'error')
-                return redirect(request.url)
+                return redirect(url_for('main.index'))
+
             xml_file = request.files['xml_file']
 
             if xml_file.filename == '':
                 flash('No selected file', 'error')
-                return redirect(request.url)
+                return redirect(url_for('main.index'))
 
             if xml_file and allowed_file(xml_file.filename, ALLOWED_EXTENSIONS):
                 filename = secure_filename('uploaded_ODM_file.xml')
@@ -65,14 +80,49 @@ def index():
                 MetaFilePath = os.path.join(user_folder, f"{ODMFileName}_metadata.html")
                 metadata_html = read_content_from_file(MetaFilePath)
                 testCases_html = read_content_from_file(os.path.join(user_folder, "test_cases.html"))
-                combined_html_content = metadata_html + '\n' + testCases_html
+                MetaDataTestCases = metadata_html + testCases_html
+                with open(os.path.join(user_folder, f"{ODMFileName}.html"), 'w', encoding='utf-8') as file:
+                    file.write(MetaDataTestCases)
+
+                method_defs_html_path = os.path.join(new_methods_coditions_folder, "table_method_defs.html")
+                condition_defs_html_path = os.path.join(new_methods_coditions_folder, "table_condition_defs.html")
+                item_defs_html_path = os.path.join(new_methods_coditions_folder, "table_item_defs.html")
 
                 table_method_defs_html = make_editable_html(table_method_defs, ['Formal Expression'])
                 table_condition_defs_html = make_editable_html(table_condition_defs, ['Formal Expression'])
                 table_item_defs_html = make_editable_html(table_item_defs, ['OID'])
+
+                # Save updated HTML in the new_methods_coditions_folder
+                with open(method_defs_html_path, 'w', encoding='utf-8') as file:
+                    file.write(table_method_defs_html)
+
+                with open(condition_defs_html_path, 'w', encoding='utf-8') as file:
+                    file.write(table_condition_defs_html)
+
+                with open(item_defs_html_path, 'w', encoding='utf-8') as file:
+                    file.write(table_item_defs_html)
+
+                # **🔹 Save paths in session**
+                session['metadata_path'] = MetaFilePath
+                session['testcases_path'] = os.path.join(user_folder, "test_cases.html")
+                session['table_item_defs_path'] = item_defs_html_path
+                session['table_method_defs_path'] = method_defs_html_path
+                session['table_condition_defs_path'] = condition_defs_html_path
+
+                # Redirect to prevent duplicate form submission
+                flash("File uploaded and processed successfully!", "success")
+                return redirect(url_for('main.index'))
                 
-                with open(os.path.join(user_folder, f"{ODMFileName}.html"), 'w', encoding='utf-8') as file:
-                    file.write(combined_html_content)
+        # **Handle GET request - Load data from session paths**
+        def load_file_content(filepath):
+            return read_content_from_file(filepath) if filepath and os.path.exists(filepath) else None
+                
+        metadata_html = load_file_content(session.get('metadata_path'))
+        testCases_html = load_file_content(session.get('testcases_path'))
+        table_item_defs_html = load_file_content(session.get('table_item_defs_path'))
+        table_method_defs_html = load_file_content(session.get('table_method_defs_path'))
+        table_condition_defs_html = load_file_content(session.get('table_condition_defs_path'))
+        ODMFileName = session.get('ODMFileName')
 
         return render_template('index.html', 
                                html_content_1=metadata_html, 
@@ -81,7 +131,7 @@ def index():
                                table_method_defs_html=table_method_defs_html,
                                table_condition_defs_html=table_condition_defs_html,
                                ODMFileName=ODMFileName)
-    
+
     except Exception as e:
         flash(str(e), 'error')
         return redirect(url_for('main.index'))
@@ -119,69 +169,77 @@ def run_selenium_tests():
         user_folder, log_folder, allure_results_folder, new_methods_coditions_folder, user_id = get_user_folder(UPLOAD_FOLDER)
         delete_all_files_in_folder(allure_results_folder)
         os.environ['FILE_PATH'] = user_folder
-        Popen(['cmd', '/c', 'start', 'cmd', '/k','npx', 'jest'])
-        
-        # Subprozess ausführen
-        subprocess(
-            [r"C:\Program Files\nodejs\npx.cmd", 'jest'],
-            cwd=r"E:\Git-Repos\DQM-Projekt\DQM",
+        project_dir = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..', '..'))
+        #Popen(['cmd', '/c', 'start', 'cmd', '/k','npx', 'jest'], cwd=project_dir)
+        # Check if running on Windows
+        if sys.platform == "win32":
+            command = ['npx', '--no-install', 'jest']
+            shell_mode = True  # Windows needs shell=True for npm commands
+        else:
+            command = ['npx', '--no-install', 'jest', '--runInBand']
+            shell_mode = False  # Linux works better without shell=True
+
+        process = subprocess.run(
+            command,
+            cwd=project_dir,
+            shell=shell_mode,
             stdout=subprocess.PIPE,
             stderr=subprocess.PIPE,
-            env=os.environ,  # Umgebungsvariablen des Prozesses
-            text=True
+            text=True,
+            check=False  # Don't raise exception, handle errors manually
         )
 
-        # Warte auf die Ausführung und fange die Ausgabe ein
-        # stdout, stderr = process.communicate()
-        # # Logge die Ausgabe
-        # if process.returncode == 0:
-        #     print("Tests erfolgreich ausgeführt:", stdout)
-        # else:
-        #     print("Fehler bei der Testausführung:", stderr)
-
-        popup_script = '''
-        <script>
-            var notification = document.createElement('div');
-            notification.textContent = 'Selenium tests are running in a new terminal window.';
-            notification.style.cssText = 'position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); padding: 20px; background-color: #4caf50; color: #fff; border-radius: 5px; box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2); z-index: 9999;';
-            document.body.appendChild(notification);
-            setTimeout(function() {
-                document.body.removeChild(notification);
-            }, 3000);
-        </script>
-        '''
-
-        return render_template_string('<h1>ODM Validator</h1>' + popup_script)
+        return jsonify({'status': 'Testing is done in the background'})
 
     except Exception as e:
-        flash(str(e), 'error')
-        return redirect(url_for('main.index'))
+        return jsonify({'error': str(e)}), 500
 
 @main.route('/run_allure_server', methods=['POST'])
 def run_allure_server():
     try:
+        ODMFileName = session.get('ODMFileName')
         user_folder, log_folder, allure_results_folder, new_methods_coditions_folder, user_id = get_user_folder(UPLOAD_FOLDER)
 
-        command = f"allure serve {allure_results_folder}"
+        if not os.path.exists(allure_results_folder):
+            return jsonify({"error": f"Allure results folder '{allure_results_folder}' does not exist"}), 400
 
-        Popen(['cmd', '/c', 'start', 'cmd', '/k', command])
+        free_port = 5002
 
-        popup_script = '''
-        <script>
-            var notification = document.createElement('div');
-            notification.textContent = 'Test reports are executed in a new window.';
-            notification.style.cssText = 'position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); padding: 20px; background-color: #4498AD; color: #fff; border-radius: 5px; box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2); z-index: 9999;';
-            document.body.appendChild(notification);
-            setTimeout(function() {
-                document.body.removeChild(notification);
-            }, 3000);
-        </script>
-        '''
+        # 🔹 Step 1: Kill process using port 5002 (Faster method)
+        for proc in psutil.process_iter(attrs=['pid', 'name']):
+            try:
+                if any(conn.laddr.port == free_port for conn in proc.connections(kind='inet')):
+                    print(f"Killing process {proc.pid} running on port {free_port}")
+                    proc.kill()  # ✅ Faster than terminate() + wait()
+            except (psutil.NoSuchProcess, psutil.AccessDenied, psutil.ZombieProcess):
+                continue  # Skip processes we can't access
 
-        return render_template_string('<h1>ODM Validator</h1>' + popup_script)
+        # 🔹 Step 2: Start Allure Server
+        command = ['allure', 'serve', allure_results_folder, '--name', ODMFileName, '-p', str(free_port)]
+        shell_mode = sys.platform == "win32"  # Windows needs shell=True
+
+        process = subprocess.Popen(
+            command,
+            stdout=subprocess.DEVNULL,
+            stderr=subprocess.DEVNULL,
+            shell=shell_mode,
+            start_new_session=True
+        )
+
+        allure_url = f"http://localhost:{free_port}"
+
+        # 🔹 Step 3: Wait for Allure server to start
+        if not wait_for_server(allure_url, timeout=10):  # ⏩ Reduced timeout for faster feedback
+            return jsonify({"error": "Allure server is taking too long to start."}), 500
+
+        return jsonify({
+            "message": "Allure Server Started",
+            "url": allure_url
+        })
+
     except Exception as e:
-        flash(str(e), 'error')
-        return redirect(url_for('main.index'))
+        return jsonify({"error": str(e)}), 500
+
 
 @main.route('/get_logs', methods=['GET'])
 def get_logs():
@@ -198,50 +256,25 @@ def get_logs():
         log_path = os.path.join(log_folder, f"{ODMFileName}.log")
 
         if os.path.exists(log_path):
-            with open(log_path, 'r') as file:
-                log_content = file.read()
-            return jsonify(log_content=log_content), 200
+            with open(log_path, 'r', encoding='utf-8') as file:
+                lines = file.readlines()
+
+            # Convert log content to HTML with red errors
+            formatted_log = "<pre>"  # Preformatted text for proper line breaks
+            for line in lines:
+                if "ERROR" in line or "Error" in line:
+                    formatted_log += f'<span style="color: red;">{line}</span>'  # Make error lines red
+                else:
+                    formatted_log += line
+            formatted_log += "</pre>"
+
+            return jsonify(log_content=formatted_log), 200
+
         else:
             return jsonify(error="Log file not found"), 404
 
     except Exception as e:
         return jsonify(error=f"An unexpected error occurred: {str(e)}"), 500
-
-@main.route('/update_formal_expression', methods=['POST'])
-def update_formal_expression():
-    try:
-        new_methods_coditions_folder = session.get('new_methods_coditions_folder')
-        data = request.get_json()
-        if not data:
-            return jsonify({"status": "error", "message": "Missing data"}), 400
-
-        if 'methodTable' in data and 'conditionTable' in data:
-            methodTable = data.get('methodTable')
-            conditionTable = data.get('conditionTable')
-            data_format = 'json'
-        elif 'html' in data:
-            tables = data.get('html')
-            data_format = 'html'
-        else:
-            return jsonify({"status": "error", "message": "Missing 'methodTable', 'conditionTable', or 'html' in data"}), 400
-
-        if data_format == 'json':
-            method_table_path = os.path.join(new_methods_coditions_folder, 'method_table.json')
-            condition_table_path = os.path.join(new_methods_coditions_folder, 'condition_table.json')
-            with open(method_table_path, 'w', encoding='utf-8') as file:
-                json.dump(methodTable, file)
-
-            with open(condition_table_path, 'w', encoding='utf-8') as file:
-                json.dump(conditionTable, file)
-
-            return jsonify({"status": "success", "message": "Tables saved in session folder"}), 200
-
-        elif data_format == 'html':
-            print("HTML tables data:", tables)
-
-        return jsonify({"status": "success", "message": "Table data printed successfully"}), 200
-    except Exception as e:
-        return jsonify({"status": "error", "message": str(e)}), 500
 
 @main.route('/recalculate_test_cases', methods=['POST'])
 def recalculate_test_cases():
@@ -263,8 +296,8 @@ def recalculate_test_cases():
 
         new_test_cases_path = os.path.join(user_folder, "new_test_cases.html")
         
-        if os.path.exists(new_test_cases_path):
-            os.remove(new_test_cases_path)
+        # if os.path.exists(new_test_cases_path):
+        #     os.remove(new_test_cases_path)
 
         recalculate_test_cases_logic(NewMethodTable, NewConditionTable, table_testCases, user_folder)
         new_test_cases = read_content_from_file(new_test_cases_path)
@@ -272,3 +305,74 @@ def recalculate_test_cases():
         return jsonify({"status": "success", "new_test_cases_html": new_test_cases}), 200
     except Exception as e:
         return jsonify({"status": "error", "message": str(e)}), 500
+
+@main.route('/update_formal_expression', methods=['POST'])
+def update_formal_expression():
+    """Speichert die neuen Formal Expressions als JSON und erzeugt neue HTML-Dateien."""
+    try:
+        new_methods_coditions_folder = session.get('new_methods_coditions_folder')
+        if not new_methods_coditions_folder:
+            return jsonify({"status": "error", "message": "Session folder path missing"}), 400
+
+        data = request.get_json()
+        if not data:
+            return jsonify({"status": "error", "message": "Missing data"}), 400
+
+        method_table_path = os.path.join(new_methods_coditions_folder, 'method_table.json')
+        condition_table_path = os.path.join(new_methods_coditions_folder, 'condition_table.json')
+        method_defs_html_path = os.path.join(new_methods_coditions_folder, "table_method_defs.html")
+        condition_defs_html_path = os.path.join(new_methods_coditions_folder, "table_condition_defs.html")
+
+        if 'methodTable' in data and 'conditionTable' in data:
+            methodTable = data['methodTable']
+            conditionTable = data['conditionTable']
+
+            # 🔹 Speichere JSON-Dateien
+            with open(method_table_path, 'w', encoding='utf-8') as file:
+                json.dump(methodTable, file, indent=4)
+
+            with open(condition_table_path, 'w', encoding='utf-8') as file:
+                json.dump(conditionTable, file, indent=4)
+
+            print("JSON-Dateien wurden erfolgreich gespeichert.")
+
+            # 🔹 Erzeuge neue HTML-Dateien basierend auf dem JSON
+            table_method_defs_html = convert_json_to_html(method_table_path)
+            table_condition_defs_html = convert_json_to_html(condition_table_path)
+
+            # 🔹 Speichere die neuen HTML-Dateien
+            with open(method_defs_html_path, 'w', encoding='utf-8') as file:
+                file.write(table_method_defs_html)
+
+            with open(condition_defs_html_path, 'w', encoding='utf-8') as file:
+                file.write(table_condition_defs_html)
+
+            print("HTML-Dateien wurden erfolgreich generiert und gespeichert.")
+
+            return jsonify({"status": "success", "message": "Tables updated and saved"}), 200
+
+        return jsonify({"status": "error", "message": "Invalid data format"}), 400
+
+    except Exception as e:
+        print(f"Fehler: {str(e)}")
+        return jsonify({"status": "error", "message": str(e)}), 500
+
+@main.route('/get_svg', methods=['GET'])
+def get_svg():
+    """Liefert eine vorhandene SVG-Datei."""
+    try:
+        ODMFileName = session.get('ODMFileName')
+        user_folder = session.get('user_folder')
+
+        if not ODMFileName:
+            return jsonify({"error": "No ODM file chosen"}), 400
+
+        svg_path = os.path.join(user_folder, f"{ODMFileName}.svg")
+
+        if not os.path.exists(svg_path):
+            return jsonify({"error": "SVG file not found"}), 404
+
+        return send_file(svg_path, mimetype='image/svg+xml')
+
+    except Exception as e:
+        return jsonify({"error": str(e)}), 500

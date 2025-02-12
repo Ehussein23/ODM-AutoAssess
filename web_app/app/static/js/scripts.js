@@ -1,17 +1,29 @@
 // Function to run the Allure server
 function runAllureServer() {
-    // Send an AJAX request to generate the Allure report and start the web server
-    var xhr = new XMLHttpRequest();
-    xhr.open("POST", "/run_allure_server", true);
-    xhr.setRequestHeader("Content-Type", "application/json");
-    xhr.onreadystatechange = function () {
-        if (xhr.readyState === 4 && xhr.status === 200) {
-            // Successful response received
-            showNotification("Test reports are executed in a new window.");
+    // Notify the user immediately before starting the request
+    showNotification("Generating test reports, takes a few seconds...");
+
+    fetch("/run_allure_server", { 
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({})
+    })
+    .then(response => response.json())
+    .then(data => {
+        if (data.url) {
+            console.log("Opening Allure report at:", data.url);
+            window.open(data.url, "_blank");  // Open in a new tab
+            showNotification("Test reports are ready! Opening in a new window.");
+        } else {
+            showNotification("Failed to start Allure server: " + data.error);
         }
-    };
-    xhr.send(JSON.stringify({}));
+    })
+    .catch(error => {
+        console.error("Error:", error);
+        showNotification("Error starting Allure server");
+    });
 }
+
 
 // Function to enable the "Generate Allure Report" button
 function enableAllureButton() {
@@ -27,61 +39,56 @@ function disableAllureButton() {
     allureButton.style.backgroundColor = '#ccc';  // Gray background for disabled button
 }
 
-// Function to empty the allure-results folder
-function emptyFolder() {
-    var folderPath = 'allure-results';
-    $.allure-results({
-        url: '/empty_folder',  // Flask route to empty the folder
-        type: 'POST',
-        data: { folder_path: folderPath },
-        success: function(response) {
-            console.log('Folder successfully emptied');
-        },
-        error: function(xhr, status, error) {
-            console.error('Error emptying folder:', error);
-        }
-    });
-}
-
-// Function to run the Selenium tests
+// Function to run Selenium tests
 function runSeleniumTests() {
+    disableAllureButton();
+    // Show a persistent notification while tests are running
+    let notificationId = showPersistentNotification("Running Selenium tests... This may take some time");
+
     // Send an AJAX request to execute the tests
     var xhr = new XMLHttpRequest();
     xhr.open("POST", "/run_selenium_tests", true);
     xhr.setRequestHeader("Content-Type", "application/json");
     xhr.onreadystatechange = function () {
-        if (xhr.readyState === 4 && xhr.status === 200) {
-            // Successful response received
-            showNotification("Selenium tests are running in a new terminal window.");
+        if (xhr.readyState === 4) {
+            var response = JSON.parse(xhr.responseText);
+            
+            if (xhr.status === 200 && response.status) {
+                updateNotification(notificationId, "Selenium tests completed successfully!");
+                enableAllureButton();
+            } else {
+                updateNotification(notificationId, "Error: " + (response.error || "Unknown error"), true);
+            }
         }
     };
     xhr.send(JSON.stringify({}));
-    enableAllureButton();
+
 }
 
-// Function to show a notification
-function showNotification(message) {
-    // Create a notification element
-    var notification = document.createElement('div');
-    notification.textContent = message;
-    notification.style.cssText = 'position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); padding: 20px; background-color: #4caf50; color: #fff; border-radius: 5px; box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2); z-index: 9999; width: 300px; height: 150px; display: flex; justify-content: center; align-items: center; text-align: center;';
-    // Add the notification to the body
+// Function to show a persistent notification
+function showPersistentNotification(message) {
+    let notification = document.createElement("div");
+    notification.className = "notification persistent";
+    notification.innerText = message;
+    notification.id = "persistentNotification";
+    notification.style.cssText = 'padding: 3px; border: 3px;  background-color: #194f85; color: #fff; border-radius: 4px; box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2); display: flex; justify-content: center; align-items: center; text-align: center;';
     document.body.appendChild(notification);
-
-    // Hide the notification after 3 seconds
-    setTimeout(function() {
-        document.body.removeChild(notification);
-    }, 3000);
+    return "persistentNotification"; // Return the ID for updating later
 }
 
-// Event listener for the "OK" button
-document.getElementById('ok-button').addEventListener('click', onOkButtonClick);
-
-// Function to be called when the "OK" button is clicked
-function onOkButtonClick() {
-    // Call various functions
-    disableAllureButton();
-    emptyFolder();
+// Function to update or remove the notification
+function updateNotification(notificationId, newMessage, isError = false) {
+    let notification = document.getElementById(notificationId);
+    if (notification) {
+        notification.innerText = newMessage;
+        if (isError) {
+            notification.style.backgroundColor = "red"; // Highlight errors in red
+        } else {
+            setTimeout(() => {
+                notification.remove(); // Remove success message after a delay
+            }, 4000);
+        }
+    }
 }
 
 // Function to load logs
@@ -93,31 +100,133 @@ function loadLogs() {
             var logContainer = document.getElementById("log-container");
             if (xhr.status === 200) {
                 var response = JSON.parse(xhr.responseText);
-                logContainer.innerText = response.log_content;
+                logContainer.innerHTML = response.log_content;
             } else {
-                logContainer.innerText = "Error loading logs: " + xhr.status;
+                logContainer.innerHTML = "Error loading logs: " + xhr.status;
             }
         }
     };
     xhr.send();
 }
 
-// Function to toggle the visibility of main content
-function toggleMainContent(event) {
-    var mainContentFrame = event.target.closest('.main-content-frame');
-    var toggleArrow = mainContentFrame.querySelector('.toggle-arrow');
-    
-    if (mainContentFrame.classList.contains('show')) {
-        mainContentFrame.classList.remove('show');
-        toggleArrow.innerHTML = '&#x25BC;'; // Down arrow
-    } else {
-        mainContentFrame.classList.add('show');
-        toggleArrow.innerHTML = '&#x25B2;'; // Up arrow
+document.querySelectorAll('.tab-button').forEach(button => {
+    button.addEventListener('click', () => {
+        document.querySelectorAll('.tab-button').forEach(btn => btn.classList.remove('active'));
+        document.querySelectorAll('.tab-content').forEach(content => content.classList.remove('active'));
+
+        button.classList.add('active');
+        document.getElementById(button.dataset.tab).classList.add('active');
+    });
+});
+
+function loadSVG() {
+    fetch("/get_svg") 
+        .then(response => {
+            if (!response.ok) {
+                throw new Error("Error loading SVG: " + response.status);
+            }
+            return response.text();
+        })
+        .then(svgContent => {
+            let svgContainer = document.getElementById("svg-container");
+            svgContainer.innerHTML = svgContent;
+
+            // Warte, bis das SVG-Element im DOM verfügbar ist
+            setTimeout(() => {
+                let svgElement = svgContainer.querySelector("svg");
+                if (svgElement) {
+                    initializeSvgPanZoom(svgElement);
+                } else {
+                    console.error("SVG-Element nicht gefunden!");
+                }
+            }, 50); // Kurze Verzögerung, um das SVG sicher in den DOM zu laden
+        })
+        .catch(error => {
+            document.getElementById("svg-container").innerHTML = `<p style="color: red;">${error.message}</p>`;
+        });
+}
+
+function initializeSvgPanZoom(svgElement) {
+    try {
+        let panZoomInstance = svgPanZoom(svgElement, {
+            zoomEnabled: true,
+            controlIconsEnabled: true,
+            fit: false, // Verhindert, dass das SVG beim Start die gesamte Fläche einnimmt
+            center: true, // Startet das SVG zentriert
+            minZoom: 0.5, // Mindest-Zoom
+            maxZoom: 5,   // Maximal-Zoom
+            contain: true // Hält das SVG innerhalb des Containers
+        });
+
+        // Optional: Mit Mausrad zoomen (aber nur SVG, nicht das App-Fenster)
+        document.getElementById("svg-container").addEventListener("wheel", function(event) {
+            event.preventDefault(); // Verhindert Scrollen der Seite
+            let zoomFactor = event.deltaY > 0 ? 0.9 : 1.1;
+            panZoomInstance.zoomBy(zoomFactor);
+        });
+
+        // Falls Fenstergröße sich ändert, SVG anpassen
+        window.addEventListener("resize", () => {
+            panZoomInstance.resize();
+        });
+
+    } catch (error) {
+        console.error("Fehler beim Initialisieren von svgPanZoom:", error);
     }
 }
 
-// Add event listeners to toggle buttons
-document.querySelectorAll('.toggleButton').forEach(button => {
-    button.addEventListener('click', toggleMainContent);
+document.addEventListener("DOMContentLoaded", function() {
+    loadSVG();
+});
+
+document.querySelectorAll('.sub-tab-button').forEach(button => {
+    button.addEventListener('click', function () {
+        document.querySelectorAll('.sub-tab-button').forEach(btn => btn.classList.remove('active'));
+        document.querySelectorAll('.sub-tab-content').forEach(content => content.classList.remove('active'));
+
+        this.classList.add('active');
+        document.getElementById(this.getAttribute('data-sub-tab')).classList.add('active');
+    });
+});
+
+// Utility Function: Show Notification
+function showNotification(message, duration = 3000) {
+    var notification = document.createElement('div');
+    notification.textContent = message;
+    notification.style.cssText = 'position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); padding: 20px; background-color: #194f85; color: #fff; border-radius: 5px; box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2); z-index: 9999; width: 300px; height: 150px; display: flex; justify-content: center; align-items: center; text-align: center;';
+    document.body.appendChild(notification);
+    setTimeout(() => document.body.removeChild(notification), duration);
+}
+
+
+document.addEventListener("DOMContentLoaded", function() {
+    // Elemente abrufen
+    const okButton = document.getElementById('ok-button');
+    const confirmButton = document.getElementById('confirm-upload');
+    const cancelButton = document.getElementById('cancel-upload');
+    const confirmationDialog = document.getElementById('confirmation-dialog');
+    const overlay = document.getElementById('overlay');
+    const uploadForm = document.getElementById('upload-form');
+
+    // OK-Button: Zeige Bestätigungsdialog
+    okButton.addEventListener('click', function(event) {
+        event.preventDefault();
+        confirmationDialog.style.display = 'block';
+        overlay.style.display = 'block';
+        disableAllureButton();
+    });
+
+    // Bestätigung: Absenden des Formulars
+    confirmButton.addEventListener('click', function() {
+        confirmationDialog.style.display = 'none';
+        overlay.style.display = 'none';
+        uploadForm.submit(); // Jetzt wird das Formular wirklich abgeschickt
+    });
+
+    // Abbrechen: Dialog ausblenden
+    cancelButton.addEventListener('click', function() {
+        confirmationDialog.style.display = 'none';
+        overlay.style.display = 'none';
+    });
 });
 

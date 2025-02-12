@@ -13,19 +13,24 @@ def save_test_cases_to_html(file_name, test_cases, user_folder):
                     <style>
                         table {
                             width: 100%;
-                            max-width: 100%;
-                            border-collapse: collapse;
+                            max-width: 100%;                     
+                            font-size: small;
+                            border-radius: 10px; /* Added border-radius for the table */
+                            overflow: hidden;
+                            box-shadow: 0 0 10px rgba(0, 0, 0, 0.15);
+                            background: #fff;
                         }
 
                         th, td {
-                            border: 1px solid #ddd;
-                            padding: 8px;
+                            padding: 5px;
                             text-align: left;
+                            border-radius: 0px; /* Added border-radius for table cells */
                         }
 
                         .table-title {
                             font-size: medium;
                             margin-top: 20px;
+                            text-align: left;
                         }
                     </style>
                     <title>ODM test cases</title>

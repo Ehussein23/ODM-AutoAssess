@@ -18,19 +18,6 @@ document.addEventListener('DOMContentLoaded', function () {
         extraKeys: { "Ctrl-Space": "autocomplete" }  // Enable auto-completion
     });
 
-    //    // Event listener for table cell clicks
-    // document.querySelectorAll('.editable').forEach(function (cell) {
-    //     cell.addEventListener('click', function () {
-    //         lastClickedCell = this;
-    //         var cellText = lastClickedCell.textContent.trim();  // Get the text from the clicked cell
-            
-    //         // Set the value of the CodeMirror editor to the text of the clicked cell
-    //         editor.setValue(cellText);
-    //         editor.focus(); 
-    //         popup.style.display = 'block';  // Show the popup
-    //     });
-    // });
-
     // Event listener for table cell clicks
     document.querySelectorAll('.editable').forEach(function (cell) {
         cell.addEventListener('click', function () {
@@ -117,3 +104,32 @@ document.addEventListener('DOMContentLoaded', function () {
         }
     }
 });
+
+
+document.getElementById("toggle-examples").addEventListener("click", function () {
+    const exampleContainer = document.getElementById("example-container");
+    const button = this;
+
+    if (!exampleContainer.innerHTML.trim()) {
+        // Load examples only once
+        fetch('/static/examples.html')
+            .then(response => response.text())
+            .then(html => {
+                exampleContainer.innerHTML = html;  // Insert the HTML
+                exampleContainer.style.display = "block"; // Make it visible
+                button.textContent = "❌";
+            })
+            .catch(error => console.error("Error loading examples:", error));
+    } else {
+        // Toggle visibility
+        if (exampleContainer.style.display === "none" || !exampleContainer.style.display) {
+            exampleContainer.style.display = "block";
+            button.textContent = "❌";
+        } else {
+            exampleContainer.style.display = "none";
+            button.textContent = "Help?";
+        }
+    }
+});
+
+

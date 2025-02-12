@@ -46,7 +46,7 @@
 .toggleButton {
     background: none;
     border: none;
-    font-size: xx-large;
+    font-size: x-large;
     cursor: pointer;
     margin: 10px;
 }
@@ -87,7 +87,7 @@
 }
 .editable {
     cursor: pointer;
-    color: #0026ff;
+    color: var(--trusted-blue-700);
     text-decoration: underline;    
 }
 

@@ -1,6 +1,6 @@
 function saveTableToServer() {
-    var methodTableData = gatherTableData('.method-defs-frame table tr');
-    var conditionTableData = gatherTableData('.condition-defs-frame table tr');
+    var methodTableData = gatherTableData('#method-defs table tr');
+    var conditionTableData = gatherTableData('#condition-defs table tr');
 
     var methodDataObjects = mapTableDataToObjects(methodTableData, ["Item", "OID", "Name", "Type", "Description", "FormalExpression", "InUseStatus"]);
     var conditionDataObjects = mapTableDataToObjects(conditionTableData, ["Item", "OID", "Name", "Description", "FormalExpression", "InUseStatus"]);
@@ -40,7 +40,7 @@ function gatherTableData(tableSelector) {
 function mapTableDataToObjects(tableData, keys) {
     return tableData.map(function (row) {
         return keys.reduce(function (obj, key, index) {
-            obj[key] = row[index];
+            obj[key] = row[index] || "";
             return obj;
         }, {});
     });

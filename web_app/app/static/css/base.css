@@ -8,10 +8,10 @@
     --trusted-blue-300: #73BAFF;
     --trusted-blue-400: #4FA3FF;
     --trusted-blue-500: #368AFF;
-    --trusted-blue-600: #2A6FCC;
-    --trusted-blue-700: #1E548A;
+    --trusted-blue-600: #2f77d6;
+    --trusted-blue-700: #194f85;
     --trusted-blue-800: #123A57;
-    --trusted-blue-900: #061F25;
+    --trusted-blue-900: #0a3742;
 
     --gray-50: #F7F7F7;
     --gray-100: #E7E6E6;
@@ -92,11 +92,11 @@ h1, h2 {
 }
 
 h1 {
-    font-size: xx-large;
+    font-size: x-large;
 }
 
 h2 {
-    font-size: x-large;
+    font-size: large;
     max-width: 100%;
     overflow-wrap: break-word;
 }
@@ -114,15 +114,16 @@ h2 {
 }
 
 ::-webkit-scrollbar-thumb:hover {
-    background-color: var(--trusted-blue-400);
+    background-color: var(--trusted-blue-500);
 }
 
 ::-webkit-scrollbar-track {
     background: var(--trusted-blue-50);
-    border-radius: 5px;
+    border-radius: 0;
     border: 1px solid var(--trusted-blue-100);
 }
 
 ::-webkit-scrollbar-corner {
+    border-radius: 0 5px 5px 0;
     background: var(--trusted-blue-700);
 }

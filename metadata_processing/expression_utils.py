@@ -3,8 +3,6 @@ from metadata_processing.logging_utils import logging
 from metadata_processing.evaluation_utils import evaluate_expression
 from metadata_processing.globals import keywords_and_operators
 
-
-
 def calculate_method_value(Condition_method_def, test_case):
     global keywords_and_operators
     try:
@@ -12,19 +10,19 @@ def calculate_method_value(Condition_method_def, test_case):
         expression_parts = re.findall(r'[\w.]+|[ - ]|[+\-*/^()<>=:?!&|]', Condition_method_def.get('FormalExpression', ''))
         
         if not expression_parts:
-            print(f"Error: {'keine mathematische Operation vorhanden'}")
-            logging.info(f"Error: {'Leerer Berechnugsausdruck!!'}")
+            print(f"Error: {'no mathematical operation present'}")
+            logging.info(f"Error: {'Empty calculation expression!!'}")
             return None
-        print (expression_parts)
+        print(expression_parts)
         
         expression_OID = Condition_method_def.get('OID')
-        # Hier wird das Minuszeichen mit dem vorherigen und nachfolgenden Teil verbunden
+        # Here the minus sign is connected with the previous and subsequent part
         merged_parts = []
         current_part = ''
 
         for part in expression_parts:
             if part == '(' or part == ')':
-                # '(' und ')' werden als separate Teile betrachtet
+                # '(' and ')' are considered as separate parts
                 if current_part is not None and current_part != '':
                     merged_parts.append(current_part) 
                     merged_parts.append(part)
@@ -33,22 +31,22 @@ def calculate_method_value(Condition_method_def, test_case):
                     merged_parts.append(part)
                     current_part = ''
             elif part == '-':
-                # Minuszeichen wird dem vorherigen und nachfolgenden Teil zugefuegt
+                # Minus sign is added to the previous and subsequent part
                 current_part += part
             elif part.isspace():
-                # Wenn ein Leerzeichen gefunden wird, fuege das aktuelle Teil zu den zusammengefuegten Teilen hinzu und setze es zurueck
+                # If a space is found, add the current part to the merged parts and reset it
                 if current_part:
                     merged_parts.append(current_part)
                     current_part = ''
             else:
-                # Fuege den aktuellen Teil zu den zusammengefuegten Teilen hinzu
+                # Add the current part to the merged parts
                 current_part += part
 
-        # Fuege das letzte aktuelle Teil hinzu
+        # Add the last current part
         if current_part:
             merged_parts.append(current_part)
 
-        # Nun enthaelt merged_parts die Teile mit korrekter Zusammenfuehrung
+        # Now merged_parts contains the parts with correct merging
         print(merged_parts)
         logging.info(f"{expression_OID}_expression: {merged_parts}")
 
@@ -75,15 +73,14 @@ def calculate_method_value(Condition_method_def, test_case):
             # Convert the value to float (if not already) and append to operand_values
             operand_values.append(matching_value)
 
-
-        print (operand_values)
+        print(operand_values)
         if "Condition is not met" in operand_values or "Insufficient calculation !..Please check your definition..!" in operand_values:
-            logging.info(f"ungueltige operand values: {operand_values}")
-            logging.error(f"Fehler! Unbeantwortete Frage aufgrund einer nicht erfuellten Bedingung verwendet {e}", exc_info=True)
+            logging.info(f"invalid operand values: {operand_values}")
+            logging.error(f"Error! Unanswered question due to an unmet condition used {e}", exc_info=True)
             return None
         
         if expression_Error and false_IDs:
-            false_IDs_str = ', '.join(false_IDs)  # Wandelt die Liste in eine durch Kommas getrennte Zeichenkette um
+            false_IDs_str = ', '.join(false_IDs)  # Convert the list to a comma-separated string
             logging.error(f"expression_Error: Wrong expression definition [{false_IDs_str}] {'is' if len(false_IDs) == 1 else 'are'} not valid ID{'s' if len(false_IDs) != 1 else ''}")
 
         expression_string = ' '.join(map(str, operand_values))
@@ -100,45 +97,43 @@ def calculate_method_value(Condition_method_def, test_case):
         logging.error(
             f"{expression_OID}_expression: {merged_parts},\n"
             f"operand_values: {expression_string}\n"
-            f"Fehler bei der Berechnung des Methoden- oder Konditionalwerts: {e}",
+            f"Error in calculating the method or conditional value: {e}",
             exc_info=True
         )
         return None
 
-
 def convert_conditional_expression(expression):
-    # Entfernen von Leerzeichen aus dem Ausdruck
+    # Remove spaces from the expression
     try:
-
         if 'allItemsSet' in expression:
             expression = allItemsSet(expression)
 
-        if ('isSet' in expression):            
+        if 'isSet' in expression:            
             def evaluate_isSet(match):
-                    value = int(match.group(1))  # Extrahiere den Wert aus der Klammer
-                    return str(int(value is not None))  # Wandele in True oder False um
+                value = int(match.group(1))  # Extract the value from the parentheses
+                return str(int(value is not None))  # Convert to True or False
 
-            # Ersetze isSet-Ausdruecke durch True oder False abhaengig vom Wert in den Klammern
+            # Replace isSet expressions with True or False depending on the value in the parentheses
             expression = re.sub(r'isSet\s*\((.*?)\)', lambda match: evaluate_isSet(match), expression)
 
         if '! (' in expression or '!(' in expression:
-            # Suche nach '!' innerhalb von Klammern und ersetze es durch 'not'
+            # Replace '!' within parentheses with 'not'
             expression = expression.replace('! (', 'not (') 
-        if 'AND' in expression or '&&' in expression :
+        if 'AND' in expression or '&&' in expression:
             expression = expression.replace("AND", "and")
-        if '&&' in expression :
+        if '&&' in expression:
             expression = expression.replace("&&", "and")
-        if 'OR' in expression or '||' in expression :
+        if 'OR' in expression or '||' in expression:
             expression = expression.replace("OR", "or")
-        if '||' in expression :
+        if '||' in expression:
             expression = expression.replace("||", "or")
-        if '^' in expression :
+        if '^' in expression:
             expression = expression.replace("^", "**")
 
         return expression
     except Exception as e:
-            # Fehlerbehandlung und Protokollierung von Fehlern
-            logging.error(f"Fehler bei der Konvertierung des Berechnungsausdrucks: {e}", exc_info=True)
+        # Error handling and logging of errors
+        logging.error(f"Error in converting the calculation expression: {e}", exc_info=True)
 
 def allItemsSet(expression):
     def allItems(items):

@@ -6,13 +6,14 @@ import xml.etree.ElementTree as ET
 from metadata_processing.test_case_generation import generate_test_cases
 from metadata_processing.logging_utils import logging, initialize_logging
 from metadata_processing.pretty_table_utils import create_pretty_table, add_data_to_table
-
+from metadata_processing.er_diagram import parse_metadata_er_diagram
 
 def extract_metadata(xml_file, num_test_cases, user_folder):
     try:
 
         tree = ET.parse(xml_file)
         root = tree.getroot()
+        user_folder =user_folder
 
         # Namespace
         ns = {'odm': 'http://www.cdisc.org/ns/odm/v1.3', 'xs': 'http://www.w3.org/2001/XMLSchema'}
@@ -435,28 +436,28 @@ def extract_metadata(xml_file, num_test_cases, user_folder):
                     {"".join(f"<tr><td>{key}</td><td>{value}</td></tr>" for key, value in odm_info.items())}
                 </table>
 
-                <h2 class="table-title">Study Events (Ereignisse)</h2>
+                <h2 class="table-title">Study Events</h2>
                 {table_study_events.get_html_string()}
 
-                <h2 class="table-title">Forms (Formulare)</h2>
+                <h2 class="table-title">Forms</h2>
                 {table_forms.get_html_string()}
 
-                <h2 class="table-title">Item Group Definitions (Itemgruppen)</h2>
+                <h2 class="table-title">Item Group Definitions</h2>
                 {table_item_group_defs.get_html_string()}
 
-                <h2 class="table-title">Item Definitions (Items/Fragen)</h2>
+                <h2 class="table-title">Item Definitions</h2>
                 {table_item_defs.get_html_string()}
 
-                <h2 class="table-title">Code Lists (Antwortmoeglichkeiten)</h2>
+                <h2 class="table-title">Code Lists (Choices)</h2>
                 {table_code_lists.get_html_string()}
 
-                <h2 class="table-title">Condition Definitions (Konditionen)</h2>
+                <h2 class="table-title">Condition Definitions</h2>
                 {table_condition_defs.get_html_string()}
 
-                <h2 class="table-title">Method Definitions (Berechnungsmethoden)</h2>
+                <h2 class="table-title">Method Definitions</h2>
                 {table_method_defs.get_html_string()}
 
-                <h2 class="table-title">Measurement Units (Messeinheiten)</h2>
+                <h2 class="table-title">Measurement Units</h2>
                 {table_measurement_units.get_html_string()}
 
             </body>
@@ -475,7 +476,9 @@ def extract_metadata(xml_file, num_test_cases, user_folder):
     
         num_test_cases = num_test_cases  # Anzahl der gewuenschten Testfaelle
         generate_test_cases(item_defs, code_lists, method_defs, condition_defs, user_folder, num_test_cases)
-        #generate_test_cases(item_defs, num_test_cases)
+        
+        svg_path = os.path.join(user_folder, ODMFileName)
+        parse_metadata_er_diagram(xml_file, svg_path)
 
     
         # Identifizieren Sie den Handler

@@ -3,7 +3,7 @@ import json
 import sys
 import os
 from bs4 import BeautifulSoup
-from sympy import N
+
 # Füge das Verzeichnis zu `PYTHONPATH` hinzu
 sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), '..')))
 from metadata_processing.new_expression_utils import recalculate_method_value
@@ -138,20 +138,3 @@ def parse_html_to_item_defs(html_content):
         test_cases.append(test_case)
 
     return test_cases
-
-
-
-# # Öffne die JSON-Datei im Lesemodus ('r')
-# with open(r'C:\VSC_Workspace\DQM\data\0c0015b7-11ab-4b7c-a443-8a8d16db36cf\NewMethods&coditions\condition_table.json', 'r') as file:
-#     coditions = json.load(file)
-
-# with open(r'C:\VSC_Workspace\DQM\data\0c0015b7-11ab-4b7c-a443-8a8d16db36cf\NewMethods&coditions\method_table.json', 'r') as file:
-#     method = json.load(file)
-
-# with open(r'C:\VSC_Workspace\DQM\data\0c0015b7-11ab-4b7c-a443-8a8d16db36cf\test_cases.html', 'r', encoding='utf-8') as file:
-#     # Lese den Inhalt der Datei
-#     html_content = file.read()
-
-# new = recalculate_test_cases_logic (method, coditions, html_content, "C:\VSC_Workspace\DQM\data\0c0015b7-11ab-4b7c-a443-8a8d16db36cf")
-
-# print(new)

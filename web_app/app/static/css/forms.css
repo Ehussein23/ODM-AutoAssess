@@ -10,6 +10,7 @@ form {
 label {
     display: block;
     margin-bottom: 8px;
+    font-size: small;
     font-weight: bold;
     color: var(--gray-600);
 }
