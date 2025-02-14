@@ -117,12 +117,56 @@ python web_app\run.py
 
 ---
 
+## 🐳 Build and Run a Docker Container
+
+To containerize the application, follow these steps:
+
+### Build a Docker Image
+
+Run the following command inside the project directory:
+
+```bash
+docker build -t my-flask-app .
+```
+
+This command:
+- `docker build` instructs Docker to build an image.
+- `-t my-flask-app` assigns the name `my-flask-app` to the image.
+- `.` specifies the current directory as the build context.
+
+### Run the Docker Container
+
+Once the image is built, start a container with:
+
+```bash
+docker run -p 5000:5000 -p 5002:5002 --name flask-container my-flask-app
+```
+
+This command:
+- `docker run` starts a new container.
+- `-p 5000:5000 -p 5002:5002` maps ports 5000 and 5002 of the container to the same ports on the host.
+- `--name flask-container` names the container `flask-container`.
+- `my-flask-app` is the image name to run.
+
+To stop the container:
+
+```bash
+docker stop flask-container
+```
+
+To remove the container:
+
+```bash
+docker rm flask-container
+```
+
+---
+
 ## ℹ️ Additional Notes
 
 - If you encounter issues, check for missing dependencies or environment configurations.
 - Ensure that your Python version matches the required version (check `requirements.txt` or project documentation).
 - Make sure Node.js and **npm** are installed. You can download them from [Node.js Official Site](https://nodejs.org/).
-
 
 
 
