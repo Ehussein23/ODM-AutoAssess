@@ -1,3 +1,132 @@
+# Project Setup Guide
+
+This document provides step-by-step instructions to clone the repository, set up the required virtual environment, and install all necessary dependencies to run the project. Follow the instructions carefully to ensure a smooth setup.
+
+---
+
+## 🚀 Clone the Git Repository
+
+Start by cloning the project repository to your local machine:
+
+```bash
+git clone <repository-url>
+cd <project-directory>
+```
+
+Replace `<repository-url>` with the actual URL of the Git repository, e.g., `https://github.com/username/project.git`.
+
+---
+
+## 🐍 Set Up a Python Virtual Environment (Recommended)
+
+To avoid conflicts with global Python packages, create a virtual environment within the project directory:
+
+```bash
+# For Unix/macOS:
+python3 -m venv .venv
+source .venv/bin/activate
+
+# For Windows:
+python -m venv .venv
+.venv\Scripts\activate
+```
+
+Once activated, the virtual environment will isolate the Python dependencies for this project.
+
+---
+
+## 📦 Install Python Dependencies
+
+Install the necessary Python packages listed in `requirements.txt`:
+
+```bash
+pip install -r requirements.txt
+```
+
+Verify that all dependencies are installed successfully. If any issues occur, ensure `pip` is up to date:
+
+```bash
+pip install --upgrade pip
+```
+
+---
+
+## 🛠 Install Node.js and Dependencies
+
+This project includes a frontend (or Node.js-based components). Install Node.js, restart your IDE, and then install the required packages:
+
+```bash
+# Install dependencies from package-lock.json or package.json
+npm install
+```
+
+---
+
+## 🏗 Install System-Level Dependencies
+
+Certain libraries or applications need to be installed directly on your operating system.
+
+### **Debian-based systems (e.g., Ubuntu, Debian):**
+
+```bash
+sudo apt update
+sudo apt install -y graphviz wkhtmltopdf
+```
+
+### **macOS:**
+
+Use Homebrew:
+
+```bash
+brew install graphviz wkhtmltopdf
+```
+
+### **Windows:**
+
+Download and install the necessary dependencies:
+
+- [Graphviz](https://graphviz.gitlab.io/download/)
+- [wkhtmltopdf](https://wkhtmltopdf.org/downloads.html)
+- **Java:** If not installed, follow [this guide](https://www.java.com/download/ie_manual.jsp)
+
+Follow the installation guides provided on the respective websites.
+
+---
+
+## ▶ Running the Project
+
+Once all dependencies are installed, you can start the application.
+
+### Start the Python Backend:
+
+Activate the virtual environment if it isn’t already active:
+
+```bash
+# For Unix/macOS:
+source .venv/bin/activate
+
+# For Windows:
+.venv\Scripts\activate
+```
+
+Run the application:
+
+```bash
+python web_app\run.py
+```
+
+---
+
+## ℹ️ Additional Notes
+
+- If you encounter issues, check for missing dependencies or environment configurations.
+- Ensure that your Python version matches the required version (check `requirements.txt` or project documentation).
+- Make sure Node.js and **npm** are installed. You can download them from [Node.js Official Site](https://nodejs.org/).
+
+
+
+
+
 # Testautomatisierungsprojekt README
 
 Dieses Projekt enthält automatisierte Tests für die Webanwendung IMI-EDC.
