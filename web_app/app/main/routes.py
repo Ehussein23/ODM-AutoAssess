@@ -40,6 +40,7 @@ def index():
 
         user_folder, log_folder, allure_results_folder, new_methods_coditions_folder, user_id = get_user_folder(UPLOAD_FOLDER)
         session['new_methods_coditions_folder'] = new_methods_coditions_folder
+        session['log_folder'] = log_folder
         
         if request.method == 'POST' and 'xml_file' in request.files:
             xml_file = request.files['xml_file']
@@ -240,7 +241,6 @@ def run_allure_server():
     except Exception as e:
         return jsonify({"error": str(e)}), 500
 
-
 @main.route('/get_logs', methods=['GET'])
 def get_logs():
     try:
@@ -260,12 +260,13 @@ def get_logs():
                 lines = file.readlines()
 
             # Convert log content to HTML with red errors
-            formatted_log = "<pre>"  # Preformatted text for proper line breaks
+            formatted_log = "<pre>"
             for line in lines:
+                safe_line = line.replace("\n", "<br>")  # Ensure proper new lines
                 if "ERROR" in line or "Error" in line:
-                    formatted_log += f'<span style="color: red;">{line}</span>'  # Make error lines red
+                    formatted_log += f'<span style="color: red;">{safe_line}</span>'
                 else:
-                    formatted_log += line
+                    formatted_log += safe_line
             formatted_log += "</pre>"
 
             return jsonify(log_content=formatted_log), 200

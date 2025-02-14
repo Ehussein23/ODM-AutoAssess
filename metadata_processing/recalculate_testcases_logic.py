@@ -114,8 +114,8 @@ def recalculate_test_cases_logic(method_defs, condition_defs, item_defs, user_fo
         return new_test_cases
 
     except Exception as e:
-        logging.error(f"Fehler beim Ausführen des Programms: {e}", exc_info=True)
-        return None
+        logging.error(f"Error executing the calculation. Check the method or conditions: {e}", exc_info=True)
+        return {"Error executing the calculation. Check the method or conditions": str(e)}
 
 
 def parse_html_to_item_defs(html_content):

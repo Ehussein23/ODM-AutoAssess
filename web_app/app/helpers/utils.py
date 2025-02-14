@@ -107,9 +107,12 @@ def convert_json_to_html(json_file_path, with_title=False):
 
         # Bestimme den Titel basierend auf dem Dateinamen
         base_name = os.path.basename(json_file_path)
-        if "method" in base_name:
+        is_method = "method" in base_name
+        is_condition = "condition" in base_name
+
+        if is_method:
             title = "Method Redefinitions"
-        elif "condition" in base_name:
+        elif is_condition:
             title = "Condition Redefinitions"
         else:
             title = "New Definitions"  # Fallback-Titel
@@ -121,15 +124,20 @@ def convert_json_to_html(json_file_path, with_title=False):
         if with_title:
             html_content += f"<h3>{title}</h3>\n"
 
-        # Starte die HTML-Tabelle mit Kopfzeile
-        html_content += f"""
+        # Erstelle die Kopfzeile dynamisch
+        html_content += """
         <table class="table">
             <thead>
                 <tr>
                     <th></th>
                     <th>OID</th>
                     <th>Name</th>
-                    <th>Type</th>
+        """
+        
+        if is_method:
+            html_content += "<th>Type</th>"
+        
+        html_content += """
                     <th>Description</th>
                     <th>Formal Expression</th>
                     <th>In Use Status</th>
@@ -137,6 +145,7 @@ def convert_json_to_html(json_file_path, with_title=False):
             </thead>
             <tbody>
         """
+
         # Füge die Datenzeilen hinzu
         for index, item in enumerate(data, start=1):
             html_content += f"""
@@ -144,17 +153,23 @@ def convert_json_to_html(json_file_path, with_title=False):
                     <td>{index}</td>
                     <td>{item.get("OID", "")}</td>
                     <td>{item.get("Name", "")}</td>
-                    <td>{item.get("Type", "Computation")}</td>
+            """
+            
+            if is_method:
+                html_content += f"<td>{item.get('Type', 'Computation')}</td>"
+            
+            html_content += f"""
                     <td>{item.get("Description", "")}</td>
                     <td class="editable" data-column="Formal Expression">{item.get("FormalExpression", "")}</td>
                     <td>{item.get("InUseStatus", "Used")}</td>
                 </tr>
             """
+        
         html_content += """
             </tbody>
         </table>
         """
-
+        
         return html_content
     except Exception as e:
         return str(e)
@@ -284,7 +299,7 @@ def handle_file_with_option(file_base_path, ODMFileName, option_suffix, file_typ
 
 def create_html_content(file_base_path):
     try:
-        new_methods_conditions_path = os.path.join(file_base_path, 'NewMethods&coditions')
+        new_methods_conditions_path = os.path.join(file_base_path, 'NewMethods&Coditions')
         new_test_case_path = os.path.join(file_base_path, 'new_test_cases.html')
 
         # Konvertiere alle JSON-Dateien in HTML und kombiniere sie

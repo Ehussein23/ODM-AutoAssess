@@ -24,7 +24,6 @@ function runAllureServer() {
     });
 }
 
-
 // Function to enable the "Generate Allure Report" button
 function enableAllureButton() {
     var allureButton = document.getElementById('generate-allure-btn');
@@ -42,6 +41,7 @@ function disableAllureButton() {
 // Function to run Selenium tests
 function runSeleniumTests() {
     disableAllureButton();
+    showNotification("Running Selenium tests without the new test cases will only load the ODM file to OpenEDC", 3000);
     // Show a persistent notification while tests are running
     let notificationId = showPersistentNotification("Running Selenium tests... This may take some time");
 
@@ -91,22 +91,20 @@ function updateNotification(notificationId, newMessage, isError = false) {
     }
 }
 
-// Function to load logs
 function loadLogs() {
-    var xhr = new XMLHttpRequest();
-    xhr.open("GET", "/get_logs", true);
-    xhr.onreadystatechange = function () {
-        if (xhr.readyState === 4) {
-            var logContainer = document.getElementById("log-container");
-            if (xhr.status === 200) {
-                var response = JSON.parse(xhr.responseText);
-                logContainer.innerHTML = response.log_content;
-            } else {
-                logContainer.innerHTML = "Error loading logs: " + xhr.status;
+    fetch("/get_logs")
+        .then(response => {
+            if (!response.ok) {
+                return response.json().then(err => { throw new Error(err.error); });
             }
-        }
-    };
-    xhr.send();
+            return response.json();
+        })
+        .then(data => {
+            document.getElementById("log-container").innerHTML = data.log_content;
+        })
+        .catch(error => {
+            document.getElementById("log-container").innerHTML = "Error loading logs: " + error.message;
+        });
 }
 
 document.querySelectorAll('.tab-button').forEach(button => {

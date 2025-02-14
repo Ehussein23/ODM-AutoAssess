@@ -46,12 +46,12 @@ def recalculate_method_value(Condition_method_def, test_case):
             f"Error in calculating the method or conditional value: {e}",
             exc_info=True
         )
-        with open('error_log.txt', 'a') as log_file:
-            log_file.write(
-            f"{expression_OID}_expression: {expression_parts},\n"
-            f"operand_values: {expression_string}\n"
-            f"Error in calculating the method or conditional value: {e}\n"
-            )
+        # with open('error_log.txt', 'a') as log_file:
+        #     log_file.write(
+        #     f"{expression_OID}_expression: {expression_parts},\n"
+        #     f"operand_values: {expression_string}\n"
+        #     f"Error in calculating the method or conditional value: {e}\n"
+        #     )
         return None
 
 

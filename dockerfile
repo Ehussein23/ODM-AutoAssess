@@ -22,18 +22,16 @@ RUN apt-get update && apt-get install -y \
     libxss1 \
     libgbm1 \
     libasound2 \
+    xvfb \
     python3 \
     python3-pip \
-    python3-venv \ 
-    graphviz \ 
-    && curl -fsSL https://dl.google.com/linux/linux_signing_key.pub | apt-key add - \
-    && echo "deb [arch=amd64] http://dl.google.com/linux/chrome/deb/ stable main" | tee -a /etc/apt/sources.list.d/google-chrome.list \
-    && apt-get update && apt-get install -y google-chrome-stable \
-    && LATEST=$(curl -sSL https://chromedriver.storage.googleapis.com/LATEST_RELEASE) \
-    && wget -N https://chromedriver.storage.googleapis.com/$LATEST/chromedriver_linux64.zip \
-    && unzip chromedriver_linux64.zip -d /usr/local/bin/ \
-    && rm chromedriver_linux64.zip \
-    && rm -rf /var/lib/apt/lists/*
+    python3-venv \
+    graphviz \
+    wkhtmltopdf
+
+# Copy and run ChromeDriver installation script
+COPY install_chromedriver.sh /install_chromedriver.sh
+RUN chmod +x /install_chromedriver.sh && /install_chromedriver.sh
 
 # Copy package.json and package-lock.json to install dependencies
 COPY package.json package-lock.json ./
@@ -68,7 +66,7 @@ RUN npm install
 RUN python3 -m venv .venv && . .venv/bin/activate && pip install -r requirements.txt
 
 # Expose the port your app will run on
-EXPOSE 5000 5001
+EXPOSE 5000 5002
 
 # Start the Flask app
 CMD ["python3", "web_app/run.py"]

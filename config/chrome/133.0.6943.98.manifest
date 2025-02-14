@@ -1,8 +1,8 @@
 <assembly
   xmlns='urn:schemas-microsoft-com:asm.v1' manifestVersion='1.0'>
   <assemblyIdentity
-      name='126.0.6478.126'
-      version='126.0.6478.126'
+      name='133.0.6943.98'
+      version='133.0.6943.98'
       type='win32'/>
   <file name='chrome_elf.dll'/>
 </assembly>

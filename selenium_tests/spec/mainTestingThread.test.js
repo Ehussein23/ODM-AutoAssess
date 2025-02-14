@@ -68,6 +68,7 @@ describe('Navigation bar menu controls', () => {
     test('Get IMI-EDC Version', async () => {
         const version = await navBarMenu.getVersionFromAboutModal();
         console.log(version);
+        expect(version).toBeDefined(); // Ensure the version is defined
     });
 });
 

@@ -17,21 +17,35 @@ module.exports.createChromeWebDriver = function() {
     // Set Chrome options to use the custom Chrome executable
     const options = new chrome.Options()
     .setChromeBinaryPath(customChromePath)
-    .windowSize({ width: 1920, height: 1080 }) // Set the window size
-    //.add_argument('--no-sandbox')
-    //.add_argument('--disable-dev-shm-usage')
-    .addArguments('--headless')
+    .windowSize({ width: 1920, height: 1080 })
+    .addArguments("--headless"); // Set the window size
 
-    const driver = new Builder()
-        .forBrowser('chrome')
-        .setChromeOptions(options)
-        .build();
-    
+if (!isWindows) {
+    options.addArguments("--no-sandbox")
+        .addArguments("--disable-dev-shm-usage")
+        .addArguments("--disable-gpu")
+        .addArguments("--disable-software-rasterizer")
+        .addArguments("--disable-setuid-sandbox")
+        .addArguments("--disable-extensions")
+        .addArguments("--disable-background-networking")
+        .addArguments("--disable-default-apps")
+        .addArguments("--disable-sync")
+        .addArguments("--disable-features=UseDBus")
+        .addArguments("--remote-debugging-port=9222");
+}
+
+    let driverBuilder = new Builder().forBrowser('chrome').setChromeOptions(options);
+
+    if (isWindows) {
+        driverBuilder = driverBuilder.setChromeService(new chrome.ServiceBuilder(chromeDriverPath)); // 👈 Apply only on Windows
+    }
+
+    const driver = driverBuilder.build();
     return driver;
 };
 
 afterAll(async () => {
-   // await global.driver.quit();
+   await global.driver.quit();
 });
 
 

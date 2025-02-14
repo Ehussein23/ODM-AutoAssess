@@ -5,6 +5,7 @@ const {selectAnswer, checkAnswer} = require('./chooesCheckAnswers.js');
 const { By } = require('selenium-webdriver');
 const fs = require('fs');
 const path = require('path');
+const exp = require('constants');
 
 let previousForm = null; // Globale Variable für das aktuelle Formular
 
@@ -96,8 +97,9 @@ async function generateTests(driver, envFilePath) {
                             const cleanAnswersTextAsNumber = Number(cleanAnswersText);
 
                             if (!isNaN(cleanHtmlElementTextAsNumber) && !isNaN(cleanAnswersTextAsNumber)) {
-                                const tolerance = 0.0001;
-                                expect(Math.abs(cleanHtmlElementTextAsNumber - cleanAnswersTextAsNumber) < tolerance).toBe(true);
+                                //const tolerance = 0.0001;
+                                expect(cleanHtmlElementTextAsNumber).toBeCloseTo(cleanAnswersTextAsNumber);
+                                //expect(Math.abs(cleanHtmlElementTextAsNumber - cleanAnswersTextAsNumber) < tolerance).toBe(true);
                             } else {
                                 expect(cleanHtmlElementText).toBe(cleanAnswersText);
                             }
