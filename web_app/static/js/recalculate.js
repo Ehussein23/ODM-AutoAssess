@@ -21,6 +21,11 @@ function recalculateTestCases() {
                 content.classList.remove('active');
             });
             document.getElementById('new-test-cases').classList.add('active');
+
+            // change the Test button color
+            var testButton = document.getElementById('test-btn');
+            testButton.style.backgroundColor = 'rgb(68, 152, 173)';
+
         } else {
             console.error("Error:", data.message);
         }
@@ -29,3 +34,6 @@ function recalculateTestCases() {
         console.error("Error:", error);
     });
 }
+
+
+

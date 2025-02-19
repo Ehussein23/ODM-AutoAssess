@@ -28,8 +28,8 @@ def get_range_from_checks(range_checks, data_type):
             raise ValueError("Unsupported data type. Please use 'integer' or 'float'.")
         
     except Exception as e:
-    # Handle exceptions here, you can print an error message or log the exception
-        logging.error(f"Fehler beim Ausfuehren des Programms: {e}", exc_info=True)
+        # Handle exceptions here, you can print an error message or log the exception
+        logging.error(f"Error executing the program: {e}", exc_info=True)
         return None
 
 def generate_random_number(data_type='float', range_checks=None):
@@ -41,7 +41,7 @@ def generate_random_number(data_type='float', range_checks=None):
         else:
             raise ValueError("Unsupported data type. Please use 'integer' or 'float'.")
 
-        if  range_checks:
+        if range_checks:
             # If range_checks is provided, use it
             min_range, max_range = get_range_from_checks(range_checks, data_type)
             random_answer = generator_func(min_range, max_range)
@@ -52,22 +52,22 @@ def generate_random_number(data_type='float', range_checks=None):
 
         return random_answer
     except Exception as e:
-    # Handle exceptions here, you can print an error message or log the exception
-        logging.error(f"Fehler beim Ausfuehren des Programms: {e}", exc_info=True)
+        # Handle exceptions here, you can print an error message or log the exception
+        logging.error(f"Error executing the program: {e}", exc_info=True)
         return None
+
 def generate_random_integer(min_value, max_value):
     try:
         return random.randint(min_value, max_value)
     except Exception as e:
         # Handle exceptions here, you can print an error message or log the exception
-        logging.error(f"Fehler beim Ausfuehren des Programms: {e}", exc_info=True)
+        logging.error(f"Error executing the program: {e}", exc_info=True)
         return None
     
 def generate_random_float(min_value, max_value, decimal_places=2):
     try:
         return round(random.uniform(min_value, max_value), decimal_places)
-    
     except Exception as e:
-    # Handle exceptions here, you can print an error message or log the exception
-        logging.error(f"Fehler beim Ausfuehren des Programms: {e}", exc_info=True)
+        # Handle exceptions here, you can print an error message or log the exception
+        logging.error(f"Error executing the program: {e}", exc_info=True)
         return None

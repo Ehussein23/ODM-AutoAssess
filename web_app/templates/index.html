@@ -81,7 +81,7 @@
 
             <div class="test-buttons">
                 <h2>Tests Execution</h2>
-                <button class="action-button run-tests-button" type="button" onclick="runSeleniumTests()">Execution in IMI-EDC</button>
+                <button class="action-button run-tests-button" id="test-btn" type="button" onclick="runSeleniumTests()">Execution in IMI-EDC</button>
                 <button class="action-button generate-reports-button" id="generate-allure-btn" onclick="runAllureServer()" type="button" disabled>Generate Test Reports</button>
             </div>
         </div>
@@ -92,11 +92,11 @@
                     <div class="tab-button active" data-tab="odm-metadata">ODM Metadata</div>
                     <div class="tab-button" data-tab="svg-view" onclick="loadSVG()">Metadata Tree View</div>
                     <div class="tab-button" data-tab="test-cases">Test Cases</div>
-                    <div class="tab-button" data-tab="log-report" onclick="loadLogs()">Calculation Report</div>
-                    <!-- <div class="tab-button" data-tab="condition-defs">Condition Redefinitions</div>
+                   <!-- <div class="tab-button" data-tab="condition-defs">Condition Redefinitions</div>
                     <div class="tab-button" data-tab="method-defs">Method Redefinitions</div> -->
                     <div class="tab-button" data-tab="metadata-redef">Metadata Redefinitions</div>
-                    <div class="tab-button" id="recalculate-button" data-tab="new-test-cases" onclick="recalculateTestCases()">New Test Cases</div>
+                    <div class="tab-button" id="recalculate-button" data-tab="new-test-cases" onclick="recalculateTestCases()">Recalculated Test Cases</div>
+                    <div class="tab-button" data-tab="log-report" onclick="loadLogs()">Calculation Report</div>
                 </div>
             
                 <div id="odm-metadata" class="tab-content active">
@@ -128,10 +128,6 @@
                     {% endif %}
                 </div>
             
-                <div id="log-report" class="tab-content">
-                    <div id="log-container"></div>
-                </div>
-
                 <!-- <div id="condition-defs" class="tab-content">
                     {{ table_condition_defs_html | safe }}
                 </div>
@@ -155,7 +151,7 @@
             
                 <div id="new-test-cases" class="tab-content">
                     {% if new_test_cases_html %}
-                        <h2>New Test Cases - "{{ ODMFileName }}"</h2>
+                        <h2>Recalculated Test Cases - "{{ ODMFileName }}"</h2>
                         {{ new_test_cases_html | safe }}
 
                     {% else %}
@@ -164,6 +160,10 @@
                             <p style="font-size: 1.2rem; color: #666;">Please redefine metadata Methods and Conditions</p>
                         </div>
                     {% endif %}
+                </div>
+
+                <div id="log-report" class="tab-content">
+                    <div id="log-container"></div>
                 </div>
             </div>
            

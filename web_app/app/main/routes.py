@@ -19,7 +19,8 @@ from bs4 import BeautifulSoup  # Import BeautifulSoup for HTML parsing
 # Local imports (from within the project)
 from . import main
 sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..', 'metadata_processing')))
-from metadata_processing.metadata_utils import extract_metadata 
+from metadata_processing.metadata_utils import extract_metadata
+from metadata_processing.logging_utils import initialize_logging
 from metadata_processing.recalculate_testcases_logic import recalculate_test_cases_logic
 from metadata_processing.file_utils import delete_all_files_in_folder
 from app.helpers.utils import convert_json_to_html, make_editable_html, allowed_file, get_user_folder, read_content_from_file, create_dynamic_handler, wait_for_server
@@ -74,6 +75,7 @@ def index():
                 xml_file.save(ODMFilePath)
 
                 num_test_cases = int(request.form['num_test_cases'])
+                initialize_logging(log_folder)
                 ODMFileName, table_item_defs, table_condition_defs, table_method_defs = extract_metadata(ODMFilePath, num_test_cases, user_folder)
 
                 session['ODMFileName'] = ODMFileName
@@ -151,7 +153,7 @@ def download_file():
         user_folder, log_folder, allure_results_folder, new_methods_conditions_folder, user_id = get_user_folder(UPLOAD_FOLDER)
 
         file_base_path = os.path.join(user_folder, ODMFileName)
-        log_path = os.path.join(log_folder, f"{ODMFileName}.log")
+        log_path = os.path.join(log_folder, "log_file.log")
 
         handler = create_dynamic_handler(file_type, option_type, user_folder, ODMFileName, log_path)
         
@@ -244,16 +246,12 @@ def run_allure_server():
 @main.route('/get_logs', methods=['GET'])
 def get_logs():
     try:
-        ODMFileName = session.get('ODMFileName')
         log_folder = session.get('log_folder')
-
-        if not ODMFileName:
-            return jsonify(error='No ODM file processed for this session'), 400
 
         if not log_folder:
             return jsonify(error='Log folder not set for this session'), 400
 
-        log_path = os.path.join(log_folder, f"{ODMFileName}.log")
+        log_path = os.path.join(log_folder, "log_file.log")
 
         if os.path.exists(log_path):
             with open(log_path, 'r', encoding='utf-8') as file:
@@ -264,7 +262,7 @@ def get_logs():
             for line in lines:
                 safe_line = line.replace("\n", "<br>")  # Ensure proper new lines
                 if "ERROR" in line or "Error" in line:
-                    formatted_log += f'<span style="color: red;">{safe_line}</span>'
+                    formatted_log += f'<span style="color: red; font-weight: bold;">{safe_line}</span>'
                 else:
                     formatted_log += safe_line
             formatted_log += "</pre>"
@@ -282,6 +280,9 @@ def recalculate_test_cases():
     try:
         user_folder = session.get('user_folder')
         new_methods_coditions_folder = session.get('new_methods_coditions_folder')
+        log_folder = session.get('log_folder')
+
+        initialize_logging(log_folder)
         
         with open(os.path.join(new_methods_coditions_folder, 'method_table.json'), 'r', encoding='utf-8') as file:
             NewMethodTable = json.load(file)

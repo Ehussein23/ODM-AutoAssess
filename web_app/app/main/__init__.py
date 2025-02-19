@@ -1,7 +1,10 @@
 from flask import Blueprint
 
 # Create a Blueprint object
-main = Blueprint('main', __name__, static_folder='static', template_folder='templates')
+main = Blueprint(
+    'main',
+    __name__,
+)
 
 # Import routes and handlers
-from . import routes
+from app.main import routes

@@ -1,4 +1,3 @@
-import logging
 import json
 import sys
 import os
@@ -8,6 +7,7 @@ from bs4 import BeautifulSoup
 sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), '..')))
 from metadata_processing.new_expression_utils import recalculate_method_value
 from metadata_processing.html_utils import save_test_cases_to_html
+from metadata_processing.logging_utils import logging
 
 #import logging
 #from metadata_processing.expression_utils import recalculate_method_value
@@ -16,7 +16,9 @@ def recalculate_test_cases_logic(method_defs, condition_defs, item_defs, user_fo
     try:
         item_defs = parse_html_to_item_defs (item_defs)
         new_test_cases = []
-
+        
+        logging.info(f"\n\n\n...................................................... Recalculation of the Testcases .................................................\n")
+        
         for item_def in item_defs:
 
             remove_strings = [
@@ -63,6 +65,7 @@ def recalculate_test_cases_logic(method_defs, condition_defs, item_defs, user_fo
                 if item in items_with_method_oid and item.get('Method OID') != 'None':
                     for method_def in method_defs:
                         if method_def['OID'] == item['Method OID']:
+                            logging.info(f".........................Recalculation of Testcase ...............................")
                             result = recalculate_method_value(method_def, test_case)
                             if result is not None:
                                 test_item['Answers-Text'] = str (result)
@@ -114,7 +117,7 @@ def recalculate_test_cases_logic(method_defs, condition_defs, item_defs, user_fo
         return new_test_cases
 
     except Exception as e:
-        logging.error(f"Error executing the calculation. Check the method or conditions: {e}", exc_info=True)
+        logging.error(f"Error executing the calculation. Check the method or conditions")
         return {"Error executing the calculation. Check the method or conditions": str(e)}
 
 

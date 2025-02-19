@@ -1,0 +1,1 @@
+# Makes web_app a module

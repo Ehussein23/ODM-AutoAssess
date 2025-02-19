@@ -279,5 +279,5 @@ def generate_test_cases(item_defs, code_lists, method_defs, condition_defs, user
         return test_cases
     
     except Exception as e:
-        # Fehlerbehandlung und Protokollierung von Fehlern
-        logging.error(f"Fehler beim Ausfuehren des Programms: {e}", exc_info=True)
+        # Error handling and logging of errors
+        logging.error(f"Error executing the program: {e}", exc_info=True)

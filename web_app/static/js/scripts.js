@@ -41,7 +41,12 @@ function disableAllureButton() {
 // Function to run Selenium tests
 function runSeleniumTests() {
     disableAllureButton();
-    showNotification("Running Selenium tests without the new test cases will only load the ODM file to OpenEDC", 3000);
+
+    // Check if the test cases are recalculated 
+    var testButton = document.getElementById('test-btn');
+    if (testButton.style.backgroundColor !== 'rgb(68, 152, 173)') {
+        showNotification("Running tests before redefining metadata and generating new test cases only loads the ODM-file to OpenEDCR", 3000);
+    }
     // Show a persistent notification while tests are running
     let notificationId = showPersistentNotification("Running Selenium tests... This may take some time");
 

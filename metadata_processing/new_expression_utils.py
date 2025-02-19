@@ -2,22 +2,20 @@ import re
 from metadata_processing.logging_utils import logging
 from metadata_processing.evaluation_utils import evaluate_expression
 
-
-
 def recalculate_method_value(Condition_method_def, test_case):
     try:
         # Here we split the FormalExpression into parts
         expression_parts = Condition_method_def.get('FormalExpression', '')
         
         if not expression_parts:
-            print(f"Error: {'keine mathematische Operation vorhanden'}")
-            logging.info(f"Error: {'Leerer Berechnugsausdruck!!'}")
+            print(f"Error: {'no mathematical operation present'}")
+            logging.info(f"Error: {'Empty calculation expression!!'}")
             return None
-        print (expression_parts)
+        print(expression_parts)
         
         expression_OID = Condition_method_def.get('OID')
 
-        # Nun enthaelt merged_parts die Teile mit korrekter Zusammenfuehrung
+        # Now merged_parts contains the parts with correct merging
         print(expression_parts)
         logging.info(f"{expression_OID}_expression: {expression_parts}")
 
@@ -27,14 +25,16 @@ def recalculate_method_value(Condition_method_def, test_case):
         expression_string = convert_conditional_expression(expression_string)
         
         local_namespace = {}
-        # Führe den Code aus
+        # Execute the code
+        logging.info(f"Executing the expression: {expression_string}")
         exec(expression_string, {}, local_namespace)
-        # Jetzt kannst du auf den Wert von 'result' zugreifen
-        result = local_namespace.get('result') 
+        # Now you can access the value of 'result'
+        result = local_namespace.get('result')
+        logging.info(f"Result of the expression: {result}")
         
-        # Überprüfen, ob das Ergebnis ein float oder ein int ist und entsprechend formatieren
+        # Check if the result is a float or an int and format accordingly
         if isinstance(result, float):
-            result = round(result, 2)  # Rundet auf 2 Dezimalstellen
+            result = round(result, 2)  # Round to 2 decimal places
       
         return result
         
@@ -44,35 +44,26 @@ def recalculate_method_value(Condition_method_def, test_case):
             f"{expression_OID}_expression: {expression_parts},\n"
             f"operand_values: {expression_string}\n"
             f"Error in calculating the method or conditional value: {e}",
-            exc_info=True
+            exc_info=False
         )
-        # with open('error_log.txt', 'a') as log_file:
-        #     log_file.write(
-        #     f"{expression_OID}_expression: {expression_parts},\n"
-        #     f"operand_values: {expression_string}\n"
-        #     f"Error in calculating the method or conditional value: {e}\n"
-        #     )
         return None
 
-
-
 def convert_conditional_expression(expression):
-    # Entfernen von Leerzeichen aus dem Ausdruck
+    # Remove spaces from the expression
     try:
-
         if 'isItemSet' in expression:
             expression = allItemsSet(expression)
 
         if ('isSet' in expression):            
             def evaluate_isSet(match):
-                    value = int(match.group(1))  # Extrahiere den Wert aus der Klammer
-                    return str(int(value is not None))  # Wandele in True oder False um
+                    value = int(match.group(1))  # Extract the value from the parentheses
+                    return str(int(value is not None))  # Convert to True or False
 
-            # Ersetze isSet-Ausdruecke durch True oder False abhaengig vom Wert in den Klammern
+            # Replace isSet expressions with True or False depending on the value in the parentheses
             expression = re.sub(r'isSet\s*\((.*?)\)', lambda match: evaluate_isSet(match), expression)
 
         if '! (' in expression or '!(' in expression:
-            # Suche nach '!' innerhalb von Klammern und ersetze es durch 'not'
+            # Search for '!' within parentheses and replace it with 'not'
             expression = expression.replace('! (', 'not (') 
         if 'AND' in expression or '&&' in expression :
             expression = expression.replace("AND", "and")
@@ -87,8 +78,8 @@ def convert_conditional_expression(expression):
 
         return expression
     except Exception as e:
-            # Fehlerbehandlung und Protokollierung von Fehlern
-            logging.error(f"Fehler bei der Konvertierung des Berechnungsausdrucks: {e}", exc_info=True)
+        # Error handling and logging of errors
+        logging.error("Error in converting the calculation expression")
 
 def allItemsSet(expression):
     def allItems(items):
@@ -108,35 +99,35 @@ def extract_item_values(test_case):
         value = item.get('CodedValue', None)
 
         if value is None:
-            # Wenn der Wert None ist, speichere ihn einfach als None ab
+            # If the value is None, simply store it as None
             item_values[Item] = None
         else:
             try:
-                # Versuche den Wert als Zahl zu behandeln (falls als String übergeben)
+                # Try to treat the value as a number (if passed as a string)
                 num_value = float(value)
-                item_values[Item] = num_value  # Zahl bleibt unverändert
+                item_values[Item] = num_value  # Number remains unchanged
             except ValueError:
-                # Wenn die Umwandlung fehlschlägt, bleibt der Wert eine Zeichenkette
-                item_values[Item] = value  # Zeichenkette bleibt String
+                # If the conversion fails, the value remains a string
+                item_values[Item] = value  # String remains a string
     
     return item_values
 
-
 def replace_items(expression, item_values):
     """
-    Ersetzt die Items (z.B. Item1, Item2) durch numerische Werte oder Strings.
-    :param expression: Der zu ersetzende Ausdruck (als String)
-    :param item_values: Ein Dictionary mit den Werten für die Items, z.B. {'Item1': 5, 'Item2': "hello"}
-    :return: Ausdruck mit ersetzten Werten
+    Replaces the items (e.g. Item1, Item2) with numeric values or strings.
+    :param expression: The expression to be replaced (as a string)
+    :param item_values: A dictionary with the values for the items, e.g. {'Item1': 5, 'Item2': "hello"}
+    :return: Expression with replaced values
     """
     for item, value in item_values.items():
-        # Überprüfen, ob der Wert eine Zahl ist (int oder float)
+        # Check if the value is a number (int or float)
         if isinstance(value, (int, float)):
-            expression = expression.replace(item, str(value))  # Zahl bleibt unverändert
+            expression = expression.replace(item, str(value))  # Number remains unchanged
         elif isinstance(value, str):
-            # Zeichenkette wird als String (mit Anführungszeichen) ersetzt
+            # String is replaced as a string (with quotes)
             expression = expression.replace(item, f'"{value}"')
         else:
             raise ValueError(f"Unsupported data type for item {item}: {type(value)}")
+            logging.error(f"Unsupported data type for item {item}: {type(value)}")
     
     return expression

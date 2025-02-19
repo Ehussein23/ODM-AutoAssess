@@ -15,7 +15,7 @@
     background-color: var(--trusted-blue-300);
     border-radius: 8px 8px 0 0;
     overflow: hidden;
-    gap: 2px;
+    gap: 5px;
     padding: 12px 22px 13px 22px;
     position: sticky; /* Fixiert die Leiste beim Scrollen */
     top: 0;
@@ -36,15 +36,28 @@
     box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
 }
 
+/* Metadaten & Struktur */
+.tab-button[data-tab="odm-metadata"],
+.tab-button[data-tab="svg-view"],
+.tab-button[data-tab="test-cases"] {
+    background-color: var(--trusted-blue-700); /* Passendes Blau */
+}
+
+/* Berichte & Logs */
+.tab-button[data-tab="log-report"] {
+    background-color: #be5c43; /* Rötliches Orange als Signalton */
+}
+
 .tab-button:hover {
-    background-color: rgb(55, 140, 160);
+    /* background-color: rgb(55, 140, 160); */
     box-shadow: 0 6px 8px rgba(0, 0, 0, 0.15);
+    scale: 1.02;
 }
 
 .tab-button.active {
     background-color: var(--trusted-blue-100);
     color: var(--trusted-blue-700);
-    border: 3px solid var(--trusted-blue-700);
+    border: 2px solid var(--trusted-blue-700);
     transform: translateY(0.5px);
     font-weight: bold;
     z-index: 10;

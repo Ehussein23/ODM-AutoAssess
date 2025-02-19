@@ -31,7 +31,13 @@ def extract_metadata(xml_file, num_test_cases, user_folder):
         timestamp = datetime.datetime.now().strftime("%Y-%m-%d_%H-%M")
         FileOID = odm_info.get('FileOID')
         ODMFileName = f"{FileOID}_{timestamp}"
-        initialize_logging(ODMFileName, user_folder)
+
+        log_folder = os.path.join(user_folder, "logs")
+        log_path = os.path.join(log_folder, "default.log")
+        
+        log_path = os.path.join(log_folder, f"{ODMFileName}.log")
+
+        #initialize_logging(ODMFileName, user_folder)
 
         # Extrahiere MeasurementUnits
         measurement_units = []
