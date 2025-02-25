@@ -41,27 +41,27 @@
 #     - docker build -t $IMAGE_NAME:$IMAGE_TAG .
 #     - docker push $IMAGE_NAME:$IMAGE_TAG
 
+
 deploy:
   stage: deploy
   tags:
     - shell
   before_script:
     # Erstelle das SSH-Verzeichnis, falls nicht vorhanden
-    - powershell New-Item -ItemType Directory -Path $HOME\.ssh -Force
+    - mkdir -p ~/.ssh
 
-    # SSH Private Key aus GitLab CI/CD Variablen speichern (UTF-8 Base64 dekodieren)
-    - powershell "[System.Text.Encoding]::UTF8.GetString([System.Convert]::FromBase64String('$env:SSH_PRIVATE_KEY')) | Out-File -Encoding ascii -FilePath $HOME\.ssh\id_rsa"
+    # Speichere den privaten SSH-Schlüssel aus GitLab Variablen
+    - echo "$SSH_PRIVATE_KEY" | base64 -d > ~/.ssh/id_rsa
 
-    # Setze Berechtigungen auf "Nur Lesen" für den Benutzer
-    - powershell icacls $HOME\.ssh\id_rsa /inheritance:r
-    - powershell icacls $HOME\.ssh\id_rsa /grant:r "$($env:USERNAME):(R)"
+    # Setze die richtigen Berechtigungen für den privaten Schlüssel
+    - chmod 600 ~/.ssh/id_rsa  
 
     # Füge den Server-Fingerprint zur known_hosts Datei hinzu
-    - powershell ssh-keyscan -H odm-auto-assess.mi.intern | Out-File -Append -Encoding ascii $HOME\.ssh\known_hosts
+    - ssh-keyscan -H odm-auto-assess.mi.intern >> ~/.ssh/known_hosts  
 
   script:
     # Teste die SSH-Verbindung zur VM
-    - powershell ssh -o StrictHostKeyChecking=no -i $HOME\.ssh\id_rsa husseinelyas@odm-auto-assess.mi.intern "echo 'Connected successfully!'"
+    - ssh -o StrictHostKeyChecking=no -i ~/.ssh/id_rsa husseinelyas@odm-auto-assess.mi.intern "echo 'Connected successfully!'"
         # docker login -u -u $CI_REGISTRY_USER -p $CI_REGISTRY_PASSWORD $CI_REGISTRY &&
         # cd /path/to/your/app &&
         # docker-compose down &&
