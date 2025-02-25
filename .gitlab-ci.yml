@@ -45,7 +45,7 @@
 deploy:
   stage: deploy
   tags:
-    - imi-runner-shell
+    - imi-runner-container
   before_script:
     # Erstelle das SSH-Verzeichnis, falls nicht vorhanden
     - mkdir -p ~/.ssh
