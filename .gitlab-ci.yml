@@ -46,12 +46,12 @@ deploy:
   tags:
     - shell
   before_script:
-  - mkdir -p ~/.ssh
-  - echo "$SSH_PRIVATE_KEY_BASE64" | base64 -d > ~/.ssh/id_rsa
-  - chmod 600 ~/.ssh/id_rsa #Sets read and write permissions only for the file owner
-  - ssh-keyscan -H your-server-ip >> ~/.ssh/known_hosts  # Securely add server key
+    - mkdir -p ~/.ssh
+    - echo "$SSH_PRIVATE_KEY" > ~/.ssh/id_rsa  # Use plain text variable
+    - chmod 600 ~/.ssh/id_rsa  # Ensure the private key has correct permissions
+    - ssh-keyscan -H odm-auto-assess.mi.intern >> ~/.ssh/known_hosts  # Add server fingerprint
   script:
-    - ssh husseinelyas@odm-auto-assess.mi.intern "echo 'Connected successfully!'"
+    - ssh -o StrictHostKeyChecking=no -i ~/.ssh/id_rsa husseinelyas@odm-auto-assess.mi.intern "echo 'Connected successfully!'"
         # docker login -u -u $CI_REGISTRY_USER -p $CI_REGISTRY_PASSWORD $CI_REGISTRY &&
         # cd /path/to/your/app &&
         # docker-compose down &&
