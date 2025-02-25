@@ -175,7 +175,14 @@ def convert_json_to_html(json_file_path, with_title=False):
         return str(e)
 
 def handle_log(log_path):
-    return send_file(log_path, as_attachment=True)
+    return send_file(log_path, as_attachment=True) 
+    
+def handle_metadataTreeView(svg_path):
+    if not svg_path or not os.path.exists(svg_path):
+        print(f"SVG file missing: {svg_path}")  # Debugging log
+        abort(404)  # Return 404 instead of redirecting
+    return send_file(svg_path, as_attachment=True, mimetype="image/svg+xml")
+
 
 def handle_all_above(file_base_path, user_folder):
     # Implement logic to gather all files and offer them as a zip file or similar
@@ -246,14 +253,15 @@ def convert_all_json_to_html(directory_path):
     except Exception as e:
         return str(e)
     
-def create_dynamic_handler(file_type, option_type, user_folder, ODMFileName, log_path):
-    
+def create_dynamic_handler(file_type, option_type, user_folder, ODMFileName, log_path, svg_path):
+    print(f"Received file_type: {file_type}, option_type: {option_type}")
     handlers = {
         'onlyMetadata': lambda: handle_file_with_option(user_folder, ODMFileName,  f"{ODMFileName}_metadata", file_type),
         'MataData&TestCases': lambda: handle_file_with_option(user_folder, ODMFileName,  f"{ODMFileName}", file_type),
         'newDefinition&TestCases': lambda: handle_file_with_option(user_folder, ODMFileName, 'newDefinition&TestCases', file_type),
-        'Log report': lambda: handle_log(log_path),
         'All above': lambda: handle_file_with_option(user_folder, ODMFileName, 'allFiles', file_type),
+        'Log report': lambda: handle_log(log_path),
+        'metadataTreeView': lambda: handle_metadataTreeView(svg_path),
     }
     
     return handlers.get(option_type)

@@ -1,0 +1,19 @@
+.vscode
+.git
+
+# Ignore virtual Python environment
+.venv
+
+# Ignore Node.js dependencies
+node_modules/
+
+# Ignore Python cache files
+__pycache__/
+
+# Ignore all subfolders in data/, but not the folder itself
+data/*
+!data/.gitkeep
+
+# Ignore all subfolders in config/, but not webdriver.js
+config/*
+!config/webdriver.js

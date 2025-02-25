@@ -26,8 +26,24 @@ RUN apt-get update && apt-get install -y \
     python3 \
     python3-pip \
     python3-venv \
-    graphviz \
-    wkhtmltopdf
+    graphviz 
+
+# Install dependencies
+RUN apt-get update && apt-get install -y \
+    xfonts-75dpi \
+    xfonts-base \
+    fontconfig \
+    libjpeg62-turbo \
+    libxrender1 \
+    libxext6 \
+    curl \
+    && rm -rf /var/lib/apt/lists/*
+
+# Download and install the latest stable wkhtmltopdf
+RUN curl -L -o /tmp/wkhtmltopdf.deb \
+    https://github.com/wkhtmltopdf/packaging/releases/download/0.12.6-1/wkhtmltox_0.12.6-1.buster_amd64.deb && \
+    dpkg -i /tmp/wkhtmltopdf.deb && \
+    rm /tmp/wkhtmltopdf.deb
 
 # Copy and run ChromeDriver installation script
 COPY install_chromedriver.sh /install_chromedriver.sh
@@ -63,10 +79,13 @@ COPY . .
 RUN npm install
 
 # Install Python dependencies (from requirements.txt)
-RUN python3 -m venv .venv && . .venv/bin/activate && pip install -r requirements.txt
+RUN python3 -m venv .venv \
+    && . .venv/bin/activate \
+    && pip install --upgrade pip \
+    && pip install -r requirements.txt
 
 # Expose the port your app will run on
 EXPOSE 5000 5002
 
 # Start the Flask app
-CMD ["python3", "web_app/run.py"]
+CMD ["python3", "web_app/wsgi.py"]

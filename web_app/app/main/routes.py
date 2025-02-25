@@ -111,6 +111,7 @@ def index():
                 session['table_item_defs_path'] = item_defs_html_path
                 session['table_method_defs_path'] = method_defs_html_path
                 session['table_condition_defs_path'] = condition_defs_html_path
+                session['svg_path'] = os.path.join(user_folder, f"{ODMFileName}.svg")
 
                 # Redirect to prevent duplicate form submission
                 flash("File uploaded and processed successfully!", "success")
@@ -126,6 +127,7 @@ def index():
         table_method_defs_html = load_file_content(session.get('table_method_defs_path'))
         table_condition_defs_html = load_file_content(session.get('table_condition_defs_path'))
         ODMFileName = session.get('ODMFileName')
+        
 
         return render_template('index.html', 
                                html_content_1=metadata_html, 
@@ -145,7 +147,8 @@ def download_file():
         file_type = request.form['file_type']
         option_type = request.form['option_type']
         ODMFileName = session.get('ODMFileName')
-
+        svg_path = session.get('svg_path')
+        
         if not ODMFileName:
             flash('No ODM file processed for this session', 'error')
             return redirect(url_for('main.index'))
@@ -154,8 +157,8 @@ def download_file():
 
         file_base_path = os.path.join(user_folder, ODMFileName)
         log_path = os.path.join(log_folder, "log_file.log")
-
-        handler = create_dynamic_handler(file_type, option_type, user_folder, ODMFileName, log_path)
+        
+        handler = create_dynamic_handler(file_type, option_type, user_folder, ODMFileName, log_path, svg_path)
         
         if handler:
             return handler()
@@ -182,16 +185,17 @@ def run_selenium_tests():
             command = ['npx', '--no-install', 'jest', '--runInBand']
             shell_mode = False  # Linux works better without shell=True
 
-        process = subprocess.run(
+        process = subprocess.Popen(
             command,
             cwd=project_dir,
             shell=shell_mode,
-            stdout=subprocess.PIPE,
-            stderr=subprocess.PIPE,
+            stdout=subprocess.DEVNULL,
+            stderr=subprocess.DEVNULL,
             text=True,
-            check=False  # Don't raise exception, handle errors manually
+            #start_new_session=True
         )
-
+               
+        process.wait() 
         return jsonify({'status': 'Testing is done in the background'})
 
     except Exception as e:

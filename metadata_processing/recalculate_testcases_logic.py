@@ -19,7 +19,9 @@ def recalculate_test_cases_logic(method_defs, condition_defs, item_defs, user_fo
         
         logging.info(f"\n\n\n...................................................... Recalculation of the Testcases .................................................\n")
         
-        for item_def in item_defs:
+        for i, item_def in enumerate(item_defs, start=1):
+
+            logging.info(f"......................... Recalculation of Testcase {i} ...............................")
 
             remove_strings = [
                 " (Item is not visibel)",
@@ -65,7 +67,6 @@ def recalculate_test_cases_logic(method_defs, condition_defs, item_defs, user_fo
                 if item in items_with_method_oid and item.get('Method OID') != 'None':
                     for method_def in method_defs:
                         if method_def['OID'] == item['Method OID']:
-                            logging.info(f".........................Recalculation of Testcase ...............................")
                             result = recalculate_method_value(method_def, test_case)
                             if result is not None:
                                 test_item['Answers-Text'] = str (result)
