@@ -53,7 +53,7 @@ RUN chmod +x /install_chromedriver.sh && /install_chromedriver.sh
 COPY package.json package-lock.json ./
 
 # Install Node.js and npm
-RUN curl -sL https://deb.nodesource.com/setup_14.x | bash - \
+RUN curl -sL https://deb.nodesource.com/setup_18.x | bash - \
     && apt-get install -y nodejs \
     && node -v \
     && npm -v

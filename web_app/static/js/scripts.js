@@ -38,17 +38,54 @@ function disableAllureButton() {
     allureButton.style.backgroundColor = '#ccc';  // Gray background for disabled button
 }
 
+// // Function to run Selenium tests
+// function runSeleniumTests() {
+//     disableAllureButton();
+
+//     // Check if the test cases are recalculated 
+//     var testButton = document.getElementById('test-btn');
+//     testButton.disabled = true;
+//     if (testButton.style.backgroundColor !== 'rgb(68, 152, 173)') {
+//         showNotification("Running tests before redefining metadata and generating new test cases only loads the ODM-file to OpenEDC", 3000);
+//     }
+//     // Show a persistent notification while tests are running
+//     let notificationId = showPersistentNotification("Running tests... This may take some time");
+
+//     // Send an AJAX request to execute the tests
+//     var xhr = new XMLHttpRequest();
+//     xhr.open("POST", "/run_selenium_tests", true);
+//     xhr.setRequestHeader("Content-Type", "application/json");
+//     xhr.onreadystatechange = function () {
+//         if (xhr.readyState === 4) {
+//             var response = JSON.parse(xhr.responseText);
+            
+//             if (xhr.status === 200 && response.status) {
+//                 updateNotification(notificationId, "Tests completed successfully!");
+//                 testButton.disabled = false;
+//                 enableAllureButton();
+//             } else {
+//                 updateNotification(notificationId, "Error: " + (response.error || "Unknown error"), true);
+//             }
+//         }
+//     };
+//     xhr.send(JSON.stringify({}));
+
+// }
+
+
 // Function to run Selenium tests
 function runSeleniumTests() {
     disableAllureButton();
 
-    // Check if the test cases are recalculated 
     var testButton = document.getElementById('test-btn');
+    testButton.disabled = true;
+
     if (testButton.style.backgroundColor !== 'rgb(68, 152, 173)') {
-        showNotification("Running tests before redefining metadata and generating new test cases only loads the ODM-file to OpenEDCR", 3000);
+        showNotification("Running tests before redefining metadata and generating new test cases only loads the ODM-file to OpenEDC", 3000);
     }
+
     // Show a persistent notification while tests are running
-    let notificationId = showPersistentNotification("Running Selenium tests... This may take some time");
+    let notificationId = showPersistentNotification("Running tests... This may take some time");
 
     // Send an AJAX request to execute the tests
     var xhr = new XMLHttpRequest();
@@ -57,17 +94,44 @@ function runSeleniumTests() {
     xhr.onreadystatechange = function () {
         if (xhr.readyState === 4) {
             var response = JSON.parse(xhr.responseText);
-            
-            if (xhr.status === 200 && response.status) {
-                updateNotification(notificationId, "Selenium tests completed successfully!");
-                enableAllureButton();
+
+            if (xhr.status === 200 && response.status && response.task_id) {
+                let taskId = response.task_id; // Store the task ID instead of process PID
+                
+                // Check the test status in intervals
+                let checkInterval = setInterval(function() {
+                    checkTestStatus(taskId, notificationId, checkInterval);
+                }, 5000); // Check every 5 seconds
             } else {
                 updateNotification(notificationId, "Error: " + (response.error || "Unknown error"), true);
+                testButton.disabled = false;
             }
         }
     };
     xhr.send(JSON.stringify({}));
+}
 
+// Function to check test status periodically
+function checkTestStatus(taskId, notificationId, interval) {
+    var xhr = new XMLHttpRequest();
+    xhr.open("GET", `/test_status/${taskId}`, true);
+    xhr.onreadystatechange = function () {
+        if (xhr.readyState === 4) {
+            var response = JSON.parse(xhr.responseText);
+
+            if (xhr.status === 200 && response.status === "completed") {
+                clearInterval(interval); // Stoppe die wiederholte Abfrage
+                updateNotification(notificationId, "Tests completed successfully!");
+                enableAllureButton();
+                document.getElementById('test-btn').disabled = false;
+            } else if (xhr.status !== 200 || response.status === "unknown") {
+                clearInterval(interval);
+                updateNotification(notificationId, "Error: Test status unknown or failed!", true);
+                document.getElementById('test-btn').disabled = false;
+            }
+        }
+    };
+    xhr.send();
 }
 
 // Function to show a persistent notification

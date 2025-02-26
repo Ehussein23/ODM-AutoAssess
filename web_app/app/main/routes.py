@@ -1,16 +1,20 @@
+from multiprocessing import process
 from flask import Blueprint, jsonify, render_template, render_template_string, request, send_file, session, flash, redirect, url_for
 from werkzeug.utils import secure_filename
-from subprocess import Popen
 import os
 import sys
 import json
-import subprocess
+import gevent
+import gevent.subprocess as subprocess
+from  gevent.subprocess import Popen
+from gevent import monkey
+monkey.patch_all()
 from threading import Thread
 import time
 import re
 import socket
 
-import signal
+import logging
 import psutil  # Requires installation: pip install psutil
 
 
@@ -28,6 +32,10 @@ from app.helpers.utils import convert_json_to_html, make_editable_html, allowed_
 ALLOWED_EXTENSIONS = {'xml'}
 UPLOAD_FOLDER = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..', '..', 'data'))
 
+STATUS_FOLDER = "/tmp/test_status"  
+os.makedirs(STATUS_FOLDER, exist_ok=True)
+
+task_pid_map = {}
 
 @main.route('/', methods=['GET', 'POST'])
 def index():
@@ -169,37 +177,96 @@ def download_file():
         flash(str(e), 'error')
         return redirect(url_for('main.index'))
 
+logging.basicConfig(level=logging.DEBUG, format="%(asctime)s - %(levelname)s - %(message)s")
+
 @main.route('/run_selenium_tests', methods=['POST'])
 def run_selenium_tests():
     try:
-        user_folder, log_folder, allure_results_folder, new_methods_coditions_folder, user_id = get_user_folder(UPLOAD_FOLDER)
+        user_folder, log_folder, allure_results_folder, new_methods_conditions_folder, user_id = get_user_folder(UPLOAD_FOLDER)
         delete_all_files_in_folder(allure_results_folder)
         os.environ['FILE_PATH'] = user_folder
         project_dir = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..', '..'))
-        #Popen(['cmd', '/c', 'start', 'cmd', '/k','npx', 'jest'], cwd=project_dir)
-        # Check if running on Windows
-        if sys.platform == "win32":
-            command = ['npx', '--no-install', 'jest']
-            shell_mode = True  # Windows needs shell=True for npm commands
-        else:
-            command = ['npx', '--no-install', 'jest', '--runInBand']
-            shell_mode = False  # Linux works better without shell=True
 
-        process = subprocess.Popen(
-            command,
-            cwd=project_dir,
-            shell=shell_mode,
-            stdout=subprocess.DEVNULL,
-            stderr=subprocess.DEVNULL,
-            text=True,
-            #start_new_session=True
-        )
-               
-        process.wait() 
-        return jsonify({'status': 'Testing is done in the background'})
+        is_windows = sys.platform == "win32"
+        command = ['npx', '--no-install', 'jest']
+        if not is_windows:
+            command.append('--runInBand')
+
+        # Generate a unique task ID
+        task_id = str(id(gevent.getcurrent()))
+        status_file = os.path.join(STATUS_FOLDER, f"status_{task_id}.txt")
+
+        def run_tests(task_id):
+            logging.info(f"🚀 run_tests() started for Task ID: {task_id}")
+
+            log_file_path = os.path.join(log_folder, 'selenium_tests.log')
+            logging.info(f"📂 Writing log file to: {log_file_path}")
+
+            try:
+                # Immediately set status to "running"
+                with open(status_file, "w") as f:
+                    f.write("running")
+
+                with open(log_file_path, 'w', encoding='utf-8') as log_file:
+                    process = Popen(
+                        command,
+                        cwd=project_dir,
+                        shell=is_windows,
+                        stdout=log_file,
+                        stderr=log_file,
+                        start_new_session=True
+                    )
+
+                if process.pid is None:
+                    logging.error(f"❌ Process failed to start! Task ID: {task_id}")
+                    return
+
+                logging.info(f"✅ Process started for Task ID: {task_id}")
+
+                # Wait for process completion
+                process.wait()
+
+                # Update status file when done
+                with open(status_file, "w") as f:
+                    f.write("completed")
+
+                logging.info(f"✅ Test completed! Task ID: {task_id}")
+
+            except Exception as e:
+                logging.error(f"❌ Error in run_tests() for Task ID {task_id}: {str(e)}")
+
+        # Spawn Gevent process with the generated task_id
+        gevent.spawn(run_tests, task_id)
+
+        logging.info(f"✅ Gevent task started with Task ID: {task_id}")
+
+        return jsonify({'status': 'Testing started', 'task_id': task_id})  # Return Task ID
 
     except Exception as e:
+        logging.error(f"❌ Error in /run_selenium_tests: {str(e)}")
         return jsonify({'error': str(e)}), 500
+
+@main.route('/test_status/<task_id>', methods=['GET'])
+def test_status(task_id):
+    status_file = os.path.join(STATUS_FOLDER, f"status_{task_id}.txt")
+
+    logging.info(f"🔎 Checking status for Task ID {task_id} in file: {status_file}")
+    
+    # Retry up to 5 seconds if file doesn't exist
+    retries = 5  
+    while not os.path.exists(status_file) and retries > 0:
+        logging.warning(f"⚠️ Status file {status_file} not found! Retrying... ({retries} left)")
+        time.sleep(1)  # Wait 1 second before retrying
+        retries -= 1
+    
+    if os.path.exists(status_file):
+        with open(status_file, "r") as f:
+            status = f.read().strip()
+        logging.info(f"📜 Status found: {status}")
+        return jsonify({'status': status})
+    
+    logging.error(f"❌ Status file {status_file} still not found after retries!")
+    return jsonify({'status': 'unknown'}), 404
 
 @main.route('/run_allure_server', methods=['POST'])
 def run_allure_server():
