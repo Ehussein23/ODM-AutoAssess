@@ -1,5 +1,5 @@
 from multiprocessing import process
-from flask import Blueprint, jsonify, render_template, render_template_string, request, send_file, session, flash, redirect, url_for
+from flask import send_from_directory, Blueprint, jsonify, render_template, render_template_string, request, send_file, session, flash, redirect, url_for
 from werkzeug.utils import secure_filename
 import os
 import sys
@@ -16,6 +16,7 @@ import socket
 
 import logging
 import psutil  # Requires installation: pip install psutil
+import shutil  # Import shutil for file operations
 
 
 from bs4 import BeautifulSoup  # Import BeautifulSoup for HTML parsing
@@ -268,30 +269,68 @@ def test_status(task_id):
     logging.error(f"❌ Status file {status_file} still not found after retries!")
     return jsonify({'status': 'unknown'}), 404
 
+# @main.route('/run_allure_serverxx', methods=['POST'])
+# def run_allure_serverxx():
+#     try:
+#         ODMFileName = session.get('ODMFileName')
+#         user_folder, log_folder, allure_results_folder, new_methods_coditions_folder, user_id = get_user_folder(UPLOAD_FOLDER)
+
+#         if not os.path.exists(allure_results_folder):
+#             return jsonify({"error": f"Allure results folder '{allure_results_folder}' does not exist"}), 400
+
+#         free_port = 5002
+
+#         # 🔹 Step 1: Kill process using port 5002 (Faster method)
+#         for proc in psutil.process_iter(attrs=['pid', 'name']):
+#             try:
+#                 if any(conn.laddr.port == free_port for conn in proc.connections(kind='inet')):
+#                     print(f"Killing process {proc.pid} running on port {free_port}")
+#                     proc.kill()  # ✅ Faster than terminate() + wait()
+#             except (psutil.NoSuchProcess, psutil.AccessDenied, psutil.ZombieProcess):
+#                 continue  # Skip processes we can't access
+
+#         # 🔹 Step 2: Start Allure Server
+#         command = ['allure', 'serve', allure_results_folder, '--name', ODMFileName, '-p', str(free_port)]
+#         shell_mode = sys.platform == "win32"  # Windows needs shell=True
+
+#         process = subprocess.Popen(
+#             command,
+#             stdout=subprocess.DEVNULL,
+#             stderr=subprocess.DEVNULL,
+#             shell=shell_mode,
+#             start_new_session=True
+#         )
+
+#         allure_url = f"http://localhost:{free_port}"
+
+#         # 🔹 Step 3: Wait for Allure server to start
+#         if not wait_for_server(allure_url, timeout=10):  # ⏩ Reduced timeout for faster feedback
+#             return jsonify({"error": "Allure server is taking too long to start."}), 500
+
+#         return jsonify({
+#             "message": "Allure Server Started",
+#             "url": allure_url
+#         })
+
+#     except Exception as e:
+#         return jsonify({"error": str(e)}), 500
+
 @main.route('/run_allure_server', methods=['POST'])
 def run_allure_server():
     try:
+        # 🔹 Ordner vorbereiten
         ODMFileName = session.get('ODMFileName')
         user_folder, log_folder, allure_results_folder, new_methods_coditions_folder, user_id = get_user_folder(UPLOAD_FOLDER)
 
-        if not os.path.exists(allure_results_folder):
-            return jsonify({"error": f"Allure results folder '{allure_results_folder}' does not exist"}), 400
+        allure_report_folder = os.path.join(user_folder, "allure-report")
 
-        free_port = 5002
+        # 🔹 Lösche alten Report (optional)
+        if os.path.exists(allure_report_folder):
+            shutil.rmtree(allure_report_folder)
 
-        # 🔹 Step 1: Kill process using port 5002 (Faster method)
-        for proc in psutil.process_iter(attrs=['pid', 'name']):
-            try:
-                if any(conn.laddr.port == free_port for conn in proc.connections(kind='inet')):
-                    print(f"Killing process {proc.pid} running on port {free_port}")
-                    proc.kill()  # ✅ Faster than terminate() + wait()
-            except (psutil.NoSuchProcess, psutil.AccessDenied, psutil.ZombieProcess):
-                continue  # Skip processes we can't access
-
-        # 🔹 Step 2: Start Allure Server
-        command = ['allure', 'serve', allure_results_folder, '--name', ODMFileName, '-p', str(free_port)]
-        shell_mode = sys.platform == "win32"  # Windows needs shell=True
-
+        # 🔹 Generiere neuen Allure-Report
+        command = ['allure', 'generate', allure_results_folder, '-o', allure_report_folder]
+        shell_mode = sys.platform == "win32"
         process = subprocess.Popen(
             command,
             stdout=subprocess.DEVNULL,
@@ -300,19 +339,26 @@ def run_allure_server():
             start_new_session=True
         )
 
-        allure_url = f"http://localhost:{free_port}"
-
-        # 🔹 Step 3: Wait for Allure server to start
-        if not wait_for_server(allure_url, timeout=10):  # ⏩ Reduced timeout for faster feedback
-            return jsonify({"error": "Allure server is taking too long to start."}), 500
-
-        return jsonify({
-            "message": "Allure Server Started",
-            "url": allure_url
-        })
+        # 🔹 Überprüfe, ob Report existiert
+        #if not os.path.exists(allure_report_folder):
+        #    return jsonify({"error": "Fehler beim Generieren des Allure-Reports"}), 500
+        process.wait()
+        allure_url = url_for('main.serve_allure_report', filename='index.html', _external=True)
+        return jsonify({"message": "Allure Report Generated", "url": allure_url})
 
     except Exception as e:
         return jsonify({"error": str(e)}), 500
+
+@main.route('/test_results/<path:filename>')
+def serve_allure_report(filename):
+    """Liefert generierte Allure-Reports über Flask aus."""
+    user_folder, *_ = get_user_folder(UPLOAD_FOLDER)
+    allure_report_folder = os.path.join(user_folder, "allure-report")
+
+    if not os.path.exists(allure_report_folder):
+        return jsonify({"error": "Allure Report wurde noch nicht generiert"}), 404
+
+    return send_from_directory(allure_report_folder, filename)
 
 @main.route('/get_logs', methods=['GET'])
 def get_logs():

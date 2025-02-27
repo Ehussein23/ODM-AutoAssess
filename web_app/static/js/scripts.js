@@ -1,28 +1,52 @@
-// Function to run the Allure server
+// // Function to run the Allure server
+// function runAllureServerxx() {
+//     // Notify the user immediately before starting the request
+//     showNotification("Generating test reports, takes a few seconds...");
+
+//     fetch("/run_allure_server", { 
+//         method: "POST",
+//         headers: { "Content-Type": "application/json" },
+//         body: JSON.stringify({})
+//     })
+//     .then(response => response.json())
+//     .then(data => {
+//         if (data.url) {
+//             console.log("Opening Allure report at:", data.url);
+//             window.open(data.url, "_blank");  // Open in a new tab
+//             showNotification("Test reports are ready! Opening in a new window.");
+//         } else {
+//             showNotification("Failed to start Allure server: " + data.error);
+//         }
+//     })
+//     .catch(error => {
+//         console.error("Error:", error);
+//         showNotification("Error starting Allure server");
+//     });
+// }
+
 function runAllureServer() {
-    // Notify the user immediately before starting the request
-    showNotification("Generating test reports, takes a few seconds...");
+    showNotification("Generating test reports, please wait...");
 
     fetch("/run_allure_server", { 
         method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({})
+        headers: { "Content-Type": "application/json" }
     })
     .then(response => response.json())
     .then(data => {
         if (data.url) {
             console.log("Opening Allure report at:", data.url);
-            window.open(data.url, "_blank");  // Open in a new tab
+            window.open(data.url, "_blank");  // ✅ Opens Allure report in a new tab
             showNotification("Test reports are ready! Opening in a new window.");
         } else {
-            showNotification("Failed to start Allure server: " + data.error);
+            showNotification("Failed to generate Allure report: " + data.error);
         }
     })
     .catch(error => {
         console.error("Error:", error);
-        showNotification("Error starting Allure server");
+        showNotification("Error generating Allure report");
     });
 }
+
 
 // Function to enable the "Generate Allure Report" button
 function enableAllureButton() {
