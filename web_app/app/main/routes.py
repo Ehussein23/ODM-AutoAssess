@@ -329,7 +329,7 @@ def run_allure_server():
             shutil.rmtree(allure_report_folder)
 
         # 🔹 Generiere neuen Allure-Report
-        command = ['allure', 'generate', allure_results_folder, '-o', allure_report_folder]
+        command = ['allure', 'generate', allure_results_folder, '-o', allure_report_folder, '--name', ODMFileName]
         shell_mode = sys.platform == "win32"
         process = subprocess.Popen(
             command,
