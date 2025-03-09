@@ -1,22 +1,23 @@
-from multiprocessing import process
 from flask import send_from_directory, Blueprint, jsonify, render_template, render_template_string, request, send_file, session, flash, redirect, url_for
 from werkzeug.utils import secure_filename
 import os
 import sys
 import json
-import gevent
-import gevent.subprocess as subprocess
-from  gevent.subprocess import Popen
-from gevent import monkey
-monkey.patch_all()
 from threading import Thread
 import time
 import re
 import socket
+import subprocess
+from subprocess import Popen
 
 import logging
 import psutil  # Requires installation: pip install psutil
 import shutil  # Import shutil for file operations
+
+from celery.result import AsyncResult
+from app.celery_config import celery
+from app.main.tasks  import run_selenium_tests
+#from .task_utils import stop_user_tasks
 
 
 from bs4 import BeautifulSoup  # Import BeautifulSoup for HTML parsing
@@ -38,6 +39,8 @@ os.makedirs(STATUS_FOLDER, exist_ok=True)
 
 task_pid_map = {}
 
+logging.basicConfig(level=logging.DEBUG, format="%(asctime)s - %(levelname)s - %(message)s")
+
 @main.route('/', methods=['GET', 'POST'])
 def index():
     try:
@@ -56,6 +59,8 @@ def index():
             xml_file = request.files['xml_file']
             
             if xml_file.filename:  # Ensure a file is uploaded
+                #stop_user_tasks(user_id)
+
                 delete_all_files_in_folder(user_folder)
                 delete_all_files_in_folder(allure_results_folder)
                 delete_all_files_in_folder(log_folder)
@@ -63,31 +68,37 @@ def index():
 
             else:
                 flash("No new XML file uploaded. Skipping file deletion.", "warning")
+                #logging.info("No new XML file uploaded. Skipping file deletion.")
                 return redirect(url_for('main.index'))
 
-        session['user_folder'] = user_folder  
+        session['user_folder'] = user_folder
+        #logging.info(f"User folder: {user_folder}")  
 
         if request.method == 'POST':
             if 'xml_file' not in request.files:
                 flash('No file part', 'error')
+                #logging.info("No file part")
                 return redirect(url_for('main.index'))
 
             xml_file = request.files['xml_file']
 
             if xml_file.filename == '':
                 flash('No selected file', 'error')
+                #logging.info("No selected  " + xml_file.filename)
                 return redirect(url_for('main.index'))
 
             if xml_file and allowed_file(xml_file.filename, ALLOWED_EXTENSIONS):
                 filename = secure_filename('uploaded_ODM_file.xml')
                 ODMFilePath = os.path.join(user_folder, filename)
                 xml_file.save(ODMFilePath)
+                #logging.info(f"File saved to: {ODMFilePath}")
 
                 num_test_cases = int(request.form['num_test_cases'])
                 initialize_logging(log_folder)
                 ODMFileName, table_item_defs, table_condition_defs, table_method_defs = extract_metadata(ODMFilePath, num_test_cases, user_folder)
 
                 session['ODMFileName'] = ODMFileName
+                #logging.info(f"ODM File Name: {ODMFileName}")
 
                 MetaFilePath = os.path.join(user_folder, f"{ODMFileName}_metadata.html")
                 metadata_html = read_content_from_file(MetaFilePath)
@@ -137,7 +148,7 @@ def index():
         table_condition_defs_html = load_file_content(session.get('table_condition_defs_path'))
         ODMFileName = session.get('ODMFileName')
         
-
+        #logging.info(f"Metadata HTML: {metadata_html}")
         return render_template('index.html', 
                                html_content_1=metadata_html, 
                                html_content_2=testCases_html, 
@@ -178,142 +189,132 @@ def download_file():
         flash(str(e), 'error')
         return redirect(url_for('main.index'))
 
-logging.basicConfig(level=logging.DEBUG, format="%(asctime)s - %(levelname)s - %(message)s")
+# @main.route('/run_selenium_tests', methods=['POST'])
+# def run_selenium_tests():
+#     try:
+#         user_folder, log_folder, allure_results_folder, new_methods_conditions_folder, user_id = get_user_folder(UPLOAD_FOLDER)
+#         delete_all_files_in_folder(allure_results_folder)
+#         os.environ['FILE_PATH'] = user_folder
+#         project_dir = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..', '..'))
+
+#         is_windows = sys.platform == "win32"
+#         command = ['npx', '--no-install', 'jest']
+#         if not is_windows:
+#             command.append('--runInBand')
+
+#         # Generate a unique task ID
+#         task_id = str(user_id)
+#         status_file = os.path.join(STATUS_FOLDER, f"status_{task_id}.txt")
+
+#         def run_tests(task_id):
+#             #logging.info(f"🚀 run_tests() started for Task ID: {task_id}")
+
+#             log_file_path = os.path.join(log_folder, 'selenium_tests.log')
+#             #logging.info(f"📂 Writing log file to: {log_file_path}")
+
+#             try:
+#                 # Immediately set status to "running"
+#                 with open(status_file, "w") as f:
+#                     f.write("running")
+
+#                 with open(log_file_path, 'w', encoding='utf-8') as log_file:
+#                     process = Popen(
+#                         command,
+#                         cwd=project_dir,
+#                         shell=is_windows,
+#                         stdout=log_file,
+#                         stderr=log_file,
+#                         start_new_session=True
+#                     )
+
+#                 if process.pid is None:
+#                     logging.error(f"❌ Process failed to start! Task ID: {task_id}")
+#                     return
+
+#                 #logging.info(f"✅ Process started for Task ID: {task_id}")
+
+#                 # Wait for process completion
+#                 while process.poll() is None:
+#                     time.sleep(5)
+
+#                 # Update status file when done
+#                 with open(status_file, "w") as f:
+#                     f.write("completed")
+
+#                 #logging.info(f"✅ Test completed! Task ID: {task_id}")
+
+#             except Exception as e:
+#                 logging.error(f"❌ Error in run_tests() for Task ID {task_id}: {str(e)}")
+
+#         # Spawn Gevent process with the generated task_id
+#         gevent.spawn(run_tests, task_id)
+
+#         #logging.info(f"✅ Gevent task started with Task ID: {task_id}")
+
+#         return jsonify({'status': 'Testing started', 'task_id': task_id})  # Return Task ID
+
+#     except Exception as e:
+#         logging.error(f"❌ Error in /run_selenium_tests: {str(e)}")
+#         return jsonify({'error': str(e)}), 500
+
+# @main.route('/test_status/<task_id>', methods=['GET'])
+# def test_status(task_id):
+#     status_file = os.path.join(STATUS_FOLDER, f"status_{task_id}.txt")
+
+#     #logging.info(f"🔎 Checking status for Task ID {task_id} in file: {status_file}")
+    
+#     # Retry up to 5 seconds if file doesn't exist
+#     retries = 5  
+#     while not os.path.exists(status_file) and retries > 0:
+#         logging.warning(f"⚠️ Status file {status_file} not found! Retrying... ({retries} left)")
+#         time.sleep(1)  # Wait 1 second before retrying
+#         retries -= 1
+    
+#     if os.path.exists(status_file):
+#         with open(status_file, "r") as f:
+#             status = f.read().strip()
+#         #logging.info(f"📜 Status found: {status}")
+#         return jsonify({'status': status})
+    
+#     logging.error(f"❌ Status file {status_file} still not found after retries!")
+#     return jsonify({'status': 'unknown'}), 404
+
 
 @main.route('/run_selenium_tests', methods=['POST'])
-def run_selenium_tests():
+def run_selenium_tests_route():
     try:
         user_folder, log_folder, allure_results_folder, new_methods_conditions_folder, user_id = get_user_folder(UPLOAD_FOLDER)
         delete_all_files_in_folder(allure_results_folder)
-        os.environ['FILE_PATH'] = user_folder
+        
         project_dir = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..', '..'))
+        
+        # Run task asynchronously
+        task = run_selenium_tests.apply_async(args=[project_dir, user_id, user_folder, log_folder, allure_results_folder])
 
-        is_windows = sys.platform == "win32"
-        command = ['npx', '--no-install', 'jest']
-        if not is_windows:
-            command.append('--runInBand')
+        logging.info(f"✅ Celery task started with Task ID: {task.id}")
 
-        # Generate a unique task ID
-        task_id = str(id(gevent.getcurrent()))
-        status_file = os.path.join(STATUS_FOLDER, f"status_{task_id}.txt")
-
-        def run_tests(task_id):
-            logging.info(f"🚀 run_tests() started for Task ID: {task_id}")
-
-            log_file_path = os.path.join(log_folder, 'selenium_tests.log')
-            logging.info(f"📂 Writing log file to: {log_file_path}")
-
-            try:
-                # Immediately set status to "running"
-                with open(status_file, "w") as f:
-                    f.write("running")
-
-                with open(log_file_path, 'w', encoding='utf-8') as log_file:
-                    process = Popen(
-                        command,
-                        cwd=project_dir,
-                        shell=is_windows,
-                        stdout=log_file,
-                        stderr=log_file,
-                        start_new_session=True
-                    )
-
-                if process.pid is None:
-                    logging.error(f"❌ Process failed to start! Task ID: {task_id}")
-                    return
-
-                logging.info(f"✅ Process started for Task ID: {task_id}")
-
-                # Wait for process completion
-                process.wait()
-
-                # Update status file when done
-                with open(status_file, "w") as f:
-                    f.write("completed")
-
-                logging.info(f"✅ Test completed! Task ID: {task_id}")
-
-            except Exception as e:
-                logging.error(f"❌ Error in run_tests() for Task ID {task_id}: {str(e)}")
-
-        # Spawn Gevent process with the generated task_id
-        gevent.spawn(run_tests, task_id)
-
-        logging.info(f"✅ Gevent task started with Task ID: {task_id}")
-
-        return jsonify({'status': 'Testing started', 'task_id': task_id})  # Return Task ID
+        return jsonify({'status': 'Testing started', 'task_id': task.id})  # Return Celery Task ID
 
     except Exception as e:
         logging.error(f"❌ Error in /run_selenium_tests: {str(e)}")
-        return jsonify({'error': str(e)}), 500
+        return jsonify({'error': str500(e)}), 
 
-@main.route('/test_status/<task_id>', methods=['GET'])
+@main.route('/test_status/<task_id>')
 def test_status(task_id):
-    status_file = os.path.join(STATUS_FOLDER, f"status_{task_id}.txt")
-
-    logging.info(f"🔎 Checking status for Task ID {task_id} in file: {status_file}")
+    #logging.info(f"Received request to check status for task ID: {task_id}")
     
-    # Retry up to 5 seconds if file doesn't exist
-    retries = 5  
-    while not os.path.exists(status_file) and retries > 0:
-        logging.warning(f"⚠️ Status file {status_file} not found! Retrying... ({retries} left)")
-        time.sleep(1)  # Wait 1 second before retrying
-        retries -= 1
+    task = AsyncResult(task_id, app=celery)
+    #logging.info(f"Task state for {task_id}: {task.state}")
     
-    if os.path.exists(status_file):
-        with open(status_file, "r") as f:
-            status = f.read().strip()
-        logging.info(f"📜 Status found: {status}")
-        return jsonify({'status': status})
-    
-    logging.error(f"❌ Status file {status_file} still not found after retries!")
-    return jsonify({'status': 'unknown'}), 404
+    if task.state == "SUCCESS":
+        logging.info(f"Task {task_id} completed successfully with result: {task.result}")
+        return jsonify({'status': 'completed'})
 
-# @main.route('/run_allure_serverxx', methods=['POST'])
-# def run_allure_serverxx():
-#     try:
-#         ODMFileName = session.get('ODMFileName')
-#         user_folder, log_folder, allure_results_folder, new_methods_coditions_folder, user_id = get_user_folder(UPLOAD_FOLDER)
-
-#         if not os.path.exists(allure_results_folder):
-#             return jsonify({"error": f"Allure results folder '{allure_results_folder}' does not exist"}), 400
-
-#         free_port = 5002
-
-#         # 🔹 Step 1: Kill process using port 5002 (Faster method)
-#         for proc in psutil.process_iter(attrs=['pid', 'name']):
-#             try:
-#                 if any(conn.laddr.port == free_port for conn in proc.connections(kind='inet')):
-#                     print(f"Killing process {proc.pid} running on port {free_port}")
-#                     proc.kill()  # ✅ Faster than terminate() + wait()
-#             except (psutil.NoSuchProcess, psutil.AccessDenied, psutil.ZombieProcess):
-#                 continue  # Skip processes we can't access
-
-#         # 🔹 Step 2: Start Allure Server
-#         command = ['allure', 'serve', allure_results_folder, '--name', ODMFileName, '-p', str(free_port)]
-#         shell_mode = sys.platform == "win32"  # Windows needs shell=True
-
-#         process = subprocess.Popen(
-#             command,
-#             stdout=subprocess.DEVNULL,
-#             stderr=subprocess.DEVNULL,
-#             shell=shell_mode,
-#             start_new_session=True
-#         )
-
-#         allure_url = f"http://localhost:{free_port}"
-
-#         # 🔹 Step 3: Wait for Allure server to start
-#         if not wait_for_server(allure_url, timeout=10):  # ⏩ Reduced timeout for faster feedback
-#             return jsonify({"error": "Allure server is taking too long to start."}), 500
-
-#         return jsonify({
-#             "message": "Allure Server Started",
-#             "url": allure_url
-#         })
-
-#     except Exception as e:
-#         return jsonify({"error": str(e)}), 500
+    elif task.state == "FAILURE":
+        logging.error(f"Task {task_id} failed with error: {task.result}")
+        return jsonify({'status': 'failed'})
+    else:
+        return jsonify({'status': 'pending', 'state': task.state}), 200
 
 @main.route('/run_allure_server', methods=['POST'])
 def run_allure_server():
@@ -342,7 +343,8 @@ def run_allure_server():
         # 🔹 Überprüfe, ob Report existiert
         #if not os.path.exists(allure_report_folder):
         #    return jsonify({"error": "Fehler beim Generieren des Allure-Reports"}), 500
-        process.wait()
+        while process.poll() is None:
+            time.sleep(2)  # Check every 3 seconds
         allure_url = url_for('main.serve_allure_report', filename='index.html', _external=True)
         return jsonify({"message": "Allure Report Generated", "url": allure_url})
 

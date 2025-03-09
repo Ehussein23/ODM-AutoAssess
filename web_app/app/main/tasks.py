@@ -1,0 +1,59 @@
+import os
+import time
+import logging
+import sys
+from subprocess import Popen
+from app.celery_config import celery  # ✅ Correct: Import the already initialized celery
+ 
+STATUS_FOLDER = "/tmp/test_status"  
+os.makedirs(STATUS_FOLDER, exist_ok=True)
+
+@celery.task(bind=True, acks_late=True)
+def run_selenium_tests(self, project_dir, user_id, user_folder, log_folder, allure_results_folder):
+    logging.info(f"🚀 run_selenium_tests() started for Task ID: {user_id}")
+
+    status_file = os.path.join(STATUS_FOLDER, f"status_{user_id}.txt")
+    os.environ['FILE_PATH'] = user_folder
+    #project_dir = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..', '..'))
+    is_windows = sys.platform == "win32"
+    command = ['npx', '--no-install', 'jest']
+    if not is_windows:
+        command.append('--runInBand')
+
+    log_file_path = os.path.join(log_folder, 'selenium_tests.log')
+
+    try:
+        # Update status
+        with open(status_file, "w") as f:
+            f.write("running")
+
+        with open(log_file_path, 'w', encoding='utf-8') as log_file:
+            process = Popen(
+                command,
+                cwd=project_dir,
+                shell=is_windows,
+                stdout=log_file,
+                stderr=log_file,
+                start_new_session=True
+            )
+
+        if process.pid is None:
+            logging.error(f"❌ Process failed to start! Task ID: {user_id}")
+            return "failed"
+
+        #logging.info(f"✅ Process started for Task ID: {user_id}")
+
+        # Wait for completion
+        while process.poll() is None:
+            time.sleep(5)
+            self.update_state(state='PROGRESS')
+
+        with open(status_file, "w") as f:
+            f.write("completed")
+
+        logging.info(f"✅ Test completed! Task ID: {user_id}")
+        return "completed"
+
+    except Exception as e:
+        logging.error(f"❌ Error in run_selenium_tests() for Task ID {user_id}: {str(e)}")
+        return "failed"

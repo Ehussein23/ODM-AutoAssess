@@ -31,7 +31,7 @@ if (!isWindows) {
         .addArguments("--disable-default-apps")
         .addArguments("--disable-sync")
         .addArguments("--disable-features=UseDBus")
-        .addArguments("--remote-debugging-port=9222");
+        .addArguments("--remote-debugging-port=0");
 }
 
     let driverBuilder = new Builder().forBrowser('chrome').setChromeOptions(options);

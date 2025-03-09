@@ -7,15 +7,12 @@ from web_app.app import create_app
 import logging
 from flask.logging import default_handler
 
-# Create the Flask app
-app = create_app()
+# ✅ Initialize Flask App & Celery
+app, celery = create_app()
 
 app.logger.setLevel(logging.INFO)
-# Remove default Flask handler to avoid duplicate logs
-app.logger.removeHandler(default_handler)
+app.logger.removeHandler(default_handler)  # Avoid duplicate logs
 
-
-# Different WSGI servers for Windows and Linux/Docker
 if __name__ == "__main__":
     if os.name == "nt":  # Windows uses Waitress
         from waitress import serve
@@ -24,6 +21,5 @@ if __name__ == "__main__":
     else:  # Linux/Docker uses Gunicorn
         print("Running with Gunicorn (Linux)")
         from gunicorn.app.wsgiapp import run
-        sys.argv = ["gunicorn", "-k", "gevent", "-w", "8", "-b", "0.0.0.0:5000", "wsgi:app"]
+        sys.argv = ["gunicorn", "-w", "8", "-b", "0.0.0.0:5000", "wsgi:app"]
         run()
-

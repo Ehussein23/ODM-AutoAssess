@@ -1,4 +1,42 @@
-version: "3.9"
+# services:
+#   odm-autoassess-app:
+#     container_name: odm-autoassess-container
+#     image: odm-autoassess
+#     build: .
+#     ports:
+#       - "5000:5000"
+#     restart: unless-stopped
+#     environment:
+#       - FLASK_ENV=production
+#       - CELERY_BROKER_URL=redis://redis:6379/0
+#       - result_backend=redis://redis:6379/0
+#     depends_on:
+#       - redis
+#       - celery-worker
+#     command: sh -c "python3 web_app/wsgi.py"
+
+#   celery-worker:
+#     container_name: celery-worker
+#     image: odm-autoassess
+#     build: .
+#     restart: unless-stopped
+#     environment:
+#       - FLASK_ENV=production
+#       - CELERY_BROKER_URL=redis://redis:6379/0
+#       - result_backend=redis://redis:6379/0
+#     depends_on:
+#       - redis
+#     command: sh -c "python3 web_app/worker.py"
+
+#   redis:
+#     container_name: redis
+#     image: redis:alpine
+#     restart: unless-stopped
+#     ports:
+#       - "6379:6379"
+
+
+
 
 services:
   odm-autoassess-app:
@@ -10,3 +48,33 @@ services:
     restart: unless-stopped
     environment:
       - FLASK_ENV=production
+      - CELERY_BROKER_URL=redis://redis:6379/0
+      - result_backend=redis://redis:6379/0
+    depends_on:
+      - redis
+      - celery-worker
+    command: sh -c "python3 web_app/wsgi.py"
+    volumes:
+      - ./data:/app/data
+
+  celery-worker:
+    container_name: celery-worker
+    image: odm-autoassess
+    build: .
+    restart: unless-stopped
+    environment:
+      - FLASK_ENV=production
+      - CELERY_BROKER_URL=redis://redis:6379/0
+      - result_backend=redis://redis:6379/0
+    depends_on:
+      - redis
+    command: sh -c "python3 web_app/worker.py"
+    volumes:
+      - ./data:/app/data
+
+  redis:
+    container_name: redis
+    image: redis:alpine
+    restart: unless-stopped
+    ports:
+      - "6379:6379"

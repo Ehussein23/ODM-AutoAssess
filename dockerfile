@@ -26,6 +26,7 @@ RUN apt-get update && apt-get install -y \
     python3 \
     python3-pip \
     python3-venv \
+    redis \
     graphviz 
 
 # Install dependencies
@@ -38,6 +39,10 @@ RUN apt-get update && apt-get install -y \
     libxext6 \
     curl \
     && rm -rf /var/lib/apt/lists/*
+
+    # Install Redis (as Celery backend)
+RUN apt-get update && apt-get install -y redis-server
+
 
 # Download and install the latest stable wkhtmltopdf
 RUN curl -L -o /tmp/wkhtmltopdf.deb \
@@ -85,7 +90,7 @@ RUN python3 -m venv .venv \
     && pip install -r requirements.txt
 
 # Expose the port your app will run on
-EXPOSE 5000 5002
+EXPOSE 5000 
 
 # Start the Flask app
-CMD ["python3", "web_app/wsgi.py"]
+CMD ["sh", "-c", "python3 web_app/wsgi.py & python3 web_app/worker.py"]

@@ -16,7 +16,7 @@ async function generateTests(driver, envFilePath) {
     
     let fileName = 'new_test_cases.html'; // Dateiname
     testFilePath = path.join(envFilePath, fileName);
-    
+        
     const testCases = testGenerator.extractTestCasesFromHTML(testFilePath);
 
     let testCaseCounter = 0;
