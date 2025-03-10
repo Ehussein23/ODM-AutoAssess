@@ -15,5 +15,5 @@ input_text = "x+'abc'*(3-y)"
 input_text2 = "item1+'abc'*(3-65)"
 tokens = tokenize(input_text2)
 result = evaluate(tokens)
-print(tokens)
-print(f"Ergebnis der Berechnung: {result}")
+#print(tokens)
+#print(f"Ergebnis der Berechnung: {result}")

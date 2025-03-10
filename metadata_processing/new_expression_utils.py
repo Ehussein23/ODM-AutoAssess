@@ -8,15 +8,15 @@ def recalculate_method_value(Condition_method_def, test_case):
         expression_parts = Condition_method_def.get('FormalExpression', '')
         
         if not expression_parts:
-            print(f"Error: {'no mathematical operation present'}")
+            #print(f"Error: {'no mathematical operation present'}")
             logging.info(f"Error: {'Empty calculation expression!!'}")
             return None
-        print(expression_parts)
+        #print(expression_parts)
         
         expression_OID = Condition_method_def.get('OID')
 
         # Now merged_parts contains the parts with correct merging
-        print(expression_parts)
+        #print(expression_parts)
         logging.info(f"{expression_OID}_expression: {expression_parts}")
 
         item_values = extract_item_values(test_case)
@@ -39,7 +39,7 @@ def recalculate_method_value(Condition_method_def, test_case):
         return result
         
     except Exception as e:
-        # Handle exceptions here, you can print an error message or log the exception
+        # Handle exceptions here, you can #print an error message or log the exception
         logging.error(
             f"{expression_OID}_expression: {expression_parts},\n"
             f"operand_values: {expression_string}\n"

@@ -32,10 +32,10 @@ def extract_metadata(xml_file, num_test_cases, user_folder):
         FileOID = odm_info.get('FileOID')
         ODMFileName = f"{FileOID}_{timestamp}"
 
-        log_folder = os.path.join(user_folder, "logs")
-        log_path = os.path.join(log_folder, "default.log")
+        # log_folder = os.path.join(user_folder, "logs")
+        # log_path = os.path.join(log_folder, "default.log")
         
-        log_path = os.path.join(log_folder, f"{ODMFileName}.log")
+        # log_path = os.path.join(log_folder, f"{ODMFileName}.log")
 
         #initialize_logging(ODMFileName, user_folder)
 
@@ -487,18 +487,18 @@ def extract_metadata(xml_file, num_test_cases, user_folder):
         parse_metadata_er_diagram(xml_file, svg_path)
 
     
-        # Identifizieren Sie den Handler
-        root_logger = logging.getLogger()
-        file_handler = None
-        for handler in root_logger.handlers:
-            if isinstance(handler, logging.FileHandler):
-                file_handler = handler
-                break
+        # # Identifizieren Sie den Handler
+        # root_logger = logging.getLogger()
+        # file_handler = None
+        # for handler in root_logger.handlers:
+        #     if isinstance(handler, logging.FileHandler):
+        #         file_handler = handler
+        #         break
 
-        # Schließen Sie den Handler, wenn er vorhanden ist
-        if file_handler:
-            file_handler.close()
-            root_logger.removeHandler(file_handler)
+        # # Schließen Sie den Handler, wenn er vorhanden ist
+        # if file_handler:
+        #     file_handler.close()
+        #     root_logger.removeHandler(file_handler)
    
         return ODMFileName, table_item_defs, table_condition_defs, table_method_defs
     except Exception as e:

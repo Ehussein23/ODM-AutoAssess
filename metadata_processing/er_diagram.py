@@ -202,4 +202,4 @@ def generate_er_diagram(entities, relationships, study_event_oids, form_oids, it
                     shape="plaintext")
 
     dot.render(output_file, format="svg", cleanup=True)
-    print(f"Das Diagramm wurde als {output_file}.svg gespeichert.")
+    #print(f"Das Diagramm wurde als {output_file}.svg gespeichert.")

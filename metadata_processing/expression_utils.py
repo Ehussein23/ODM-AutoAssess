@@ -10,10 +10,10 @@ def calculate_method_value(Condition_method_def, test_case):
         expression_parts = re.findall(r'[\w.]+|[ - ]|[+\-*/^()<>=:?!&|]', Condition_method_def.get('FormalExpression', ''))
         
         if not expression_parts:
-            print(f"Error: {'no mathematical operation present'}")
+            #print(f"Error: {'no mathematical operation present'}")
             logging.info(f"Error: {'Empty calculation expression!!'}")
             return None
-        print(expression_parts)
+        #print(expression_parts)
         
         expression_OID = Condition_method_def.get('OID')
         # Here the minus sign is connected with the previous and subsequent part
@@ -47,7 +47,7 @@ def calculate_method_value(Condition_method_def, test_case):
             merged_parts.append(current_part)
 
         # Now merged_parts contains the parts with correct merging
-        print(merged_parts)
+        #print(merged_parts)
         logging.info(f"{expression_OID}_expression: {merged_parts}")
 
         # Here we set the values of the operands with the corresponding values from the test case
@@ -73,7 +73,7 @@ def calculate_method_value(Condition_method_def, test_case):
             # Convert the value to float (if not already) and append to operand_values
             operand_values.append(matching_value)
 
-        print(operand_values)
+        #print(operand_values)
         if "Condition is not met" in operand_values or "Insufficient calculation !..Please check your definition..!" in operand_values:
             logging.info(f"invalid operand values: {operand_values}")
             logging.error(f"Error! Unanswered question due to an unmet condition used {e}", exc_info=True)
@@ -84,7 +84,7 @@ def calculate_method_value(Condition_method_def, test_case):
             logging.error(f"expression_Error: Wrong expression definition [{false_IDs_str}] {'is' if len(false_IDs) == 1 else 'are'} not valid ID{'s' if len(false_IDs) != 1 else ''}")
 
         expression_string = ' '.join(map(str, operand_values))
-        print(expression_string)
+        #print(expression_string)
         logging.info(f"expression_Value: {expression_string}")
   
         expression_string = convert_conditional_expression(expression_string)
@@ -93,7 +93,7 @@ def calculate_method_value(Condition_method_def, test_case):
         return result
     
     except Exception as e:
-        # Handle exceptions here, you can print an error message or log the exception
+        # Handle exceptions here, you can #print an error message or log the exception
         logging.error(
             f"{expression_OID}_expression: {merged_parts},\n"
             f"operand_values: {expression_string}\n"

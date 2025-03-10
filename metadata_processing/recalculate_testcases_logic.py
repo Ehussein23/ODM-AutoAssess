@@ -7,13 +7,16 @@ from bs4 import BeautifulSoup
 sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), '..')))
 from metadata_processing.new_expression_utils import recalculate_method_value
 from metadata_processing.html_utils import save_test_cases_to_html
-from metadata_processing.logging_utils import logging
+from metadata_processing.logging_utils import initialize_logging
 
 #import logging
 #from metadata_processing.expression_utils import recalculate_method_value
 
 def recalculate_test_cases_logic(method_defs, condition_defs, item_defs, user_folder):
     try:
+        log_folder = os.path.join(user_folder, 'logs')
+        logging = initialize_logging(log_folder)
+        
         item_defs = parse_html_to_item_defs (item_defs)
         new_test_cases = []
         

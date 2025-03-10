@@ -10,7 +10,7 @@ from flask.logging import default_handler
 # ✅ Initialize Flask App & Celery
 app, celery = create_app()
 
-app.logger.setLevel(logging.INFO)
+#app.logger.setLevel(logging.INFO)
 app.logger.removeHandler(default_handler)  # Avoid duplicate logs
 
 if __name__ == "__main__":

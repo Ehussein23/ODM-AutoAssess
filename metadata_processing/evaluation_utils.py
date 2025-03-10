@@ -3,7 +3,7 @@ from metadata_processing.globals import keywords_and_operators
 
 def evaluate_expression(expr):
     try:
-        print(expr)
+        ##print(expr)
         logging.info(f"evaluate expression: {expr}")
 
         if expr.isdigit() or expr.isalpha():
@@ -21,14 +21,14 @@ def evaluate_expression(expr):
         elif start == -1 and end == -1:
             result = math_eval(expr)
 
-            print(result)
+            ##print(result)
             logging.info(f"expression_result: {result}")
             return result
 
         # Recursive call for the remaining expression
         return evaluate_expression(expr)
     except Exception as e:
-        # Handle exceptions here, you can print an error message or log the exception
+        # Handle exceptions here, you can ##print an error message or log the exception
         logging.error(f"Error evaluating calculation expressions. Check formula syntax! {e}", exc_info=True)
         return None
 
@@ -87,7 +87,7 @@ def math_eval(expr):
             return result
 
     except Exception as e:
-        # Handle exceptions here, you can print an error message or log the exception
+        # Handle exceptions here, you can ##print an error message or log the exception
         logging.error(f"Error in calculation, check formula syntax!: {e}", exc_info=True)
         return None
 

@@ -455,7 +455,7 @@ def update_formal_expression():
             with open(condition_table_path, 'w', encoding='utf-8') as file:
                 json.dump(conditionTable, file, indent=4)
 
-            print("JSON-Dateien wurden erfolgreich gespeichert.")
+            #print("JSON-Dateien wurden erfolgreich gespeichert.")
 
             # 🔹 Erzeuge neue HTML-Dateien basierend auf dem JSON
             table_method_defs_html = convert_json_to_html(method_table_path)
@@ -468,14 +468,14 @@ def update_formal_expression():
             with open(condition_defs_html_path, 'w', encoding='utf-8') as file:
                 file.write(table_condition_defs_html)
 
-            print("HTML-Dateien wurden erfolgreich generiert und gespeichert.")
+            #print("HTML-Dateien wurden erfolgreich generiert und gespeichert.")
 
             return jsonify({"status": "success", "message": "Tables updated and saved"}), 200
 
         return jsonify({"status": "error", "message": "Invalid data format"}), 400
 
     except Exception as e:
-        print(f"Fehler: {str(e)}")
+        #print(f"Fehler: {str(e)}")
         return jsonify({"status": "error", "message": str(e)}), 500
 
 @main.route('/get_svg', methods=['GET'])

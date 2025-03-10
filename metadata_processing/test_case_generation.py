@@ -1,21 +1,23 @@
 import random
 import string
 import datetime
+import os
 
-from metadata_processing.logging_utils import logging
+from metadata_processing.logging_utils import initialize_logging
 from metadata_processing.html_utils import save_test_cases_to_html
 from metadata_processing.random_utils import generate_random_number
 from metadata_processing.expression_utils import calculate_method_value
 
-
-
 def generate_test_cases(item_defs, code_lists, method_defs, condition_defs, user_folder, num_test_cases=1):
     
     try:
+        log_folder = os.path.join(user_folder, 'logs')
+        logging = initialize_logging(log_folder)
         test_cases = []
 
         for i in range(1, num_test_cases + 1):
             test_case = []
+
             logging.info(f"......................... Testcase {i} ...............................")
 
             # Initialisiere eine leere Liste fuer die Reihenfolge der Item-Definitionen
