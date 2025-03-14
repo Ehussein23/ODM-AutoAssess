@@ -1,0 +1,793 @@
+/* =============== BASISEINSTELLUNGEN =============== */
+[v-cloak] {
+  display: none;
+}
+
+/* Globale Transition für alle Elemente */
+* {
+  transition: background-color 0.12s ease, color 0.12s ease, border-color 0.12s ease, box-shadow 0.12s ease;
+}
+
+/* =============== THEME VARIABLEN =============== */
+/* Light Mode (Default) */
+:root {
+  --background-primary: #FAFAFA;
+  --background-secondary: #F5F5F5;
+  --background-tertiary: #EEEEEE;
+  --text-primary: #333333;
+  --text-secondary: #666666;
+  --border-color: #CCCCCC;
+  --card-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  --highlight-bg: rgba(33, 150, 243, 0.05);
+  --upload-border: rgba(0, 188, 212, 0.7);
+  --upload-hover-bg: rgba(0, 188, 212, 0.05);
+  
+  /* Aktionsfarben */
+  --primary-color: #2196F3;
+  --primary-hover: rgba(33, 150, 243, 0.1);
+  --success-color: #4CAF50;
+  --error-color: #F44336;
+  --warning-color: #FFC107;
+  --info-color: #00BCD4;
+}
+
+/* Dark Mode */
+[data-theme="dark"] {
+  --background-primary: #262626;
+  --background-secondary: #1E1E1E;
+  --background-tertiary: #333333;
+  --text-primary: #FFFFFF;
+  --text-secondary: #CCCCCC;
+  --border-color: #555555;
+  --card-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+  --highlight-bg: rgba(33, 150, 243, 0.1);
+  --upload-border: rgba(0, 188, 212, 0.7);
+  --upload-hover-bg: rgba(0, 188, 212, 0.1);
+}
+
+/* =============== LAYOUT-ELEMENTE =============== */
+.section-header {
+  padding: 12px 16px;
+  margin-bottom: 16px;
+  border-radius: 4px 4px 0 0;
+  background-color: var(--background-tertiary);
+  color: var(--text-primary);
+}
+
+.nav-active {
+  background-color: var(--primary-color) !important;
+  color: white !important;
+}
+
+/* App Layout */
+.app-sidebar, .dark-sidebar, .light-sidebar {
+  background-color: var(--background-secondary) !important;
+  color: var(--text-primary) !important;
+}
+
+.app-content, .dark-content, .light-content {
+  background-color: var(--background-primary) !important;
+  color: var(--text-primary) !important;
+}
+
+.app-header, .dark-header, .light-header {
+  background-color: var(--background-tertiary) !important;
+  color: var(--text-primary) !important;
+}
+
+/* =============== UPLOAD-BEREICH =============== */
+.file-upload-area, .file-drop-area {
+  border: 2px dashed var(--upload-border);
+  border-radius: 8px;
+  padding: 30px;
+  text-align: center;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  background-color: transparent;
+  color: var(--text-primary);
+  cursor: pointer;
+}
+
+.file-upload-area:hover, 
+.file-upload-area.highlight,
+.file-drop-area:hover, 
+.file-drop-area.active {
+  border-color: var(--info-color);
+  background-color: var(--upload-hover-bg);
+}
+
+.file-upload-area.highlight {
+  transform: scale(1.02);
+}
+
+.upload-icon {
+  color: var(--info-color);
+  font-size: 48px;
+  margin-bottom: 16px;
+}
+
+.selected-file {
+  display: flex;
+  align-items: center;
+  padding: 8px 12px;
+  border-radius: 4px;
+  background-color: rgba(0, 0, 0, 0.05);
+  color: var(--text-primary);
+  width: 100%;
+  margin-bottom: 20px;
+}
+
+.selected-file .file-icon {
+  margin-right: 12px;
+  color: var(--primary-color);
+}
+
+.selected-file .file-name {
+  flex-grow: 1;
+  text-align: left;
+  font-weight: 500;
+}
+
+.selected-file .remove-file {
+  opacity: 0.7;
+  transition: opacity 0.3s ease;
+}
+
+.selected-file .remove-file:hover {
+  opacity: 1;
+}
+
+/* Upload-Nachrichten */
+.upload-error {
+  color: var(--error-color);
+  margin-top: 10px;
+  font-size: 0.875rem;
+}
+
+.upload-success {
+  color: var(--success-color);
+  margin-top: 10px;
+  font-size: 0.875rem;
+}
+
+/* =============== BUTTONS =============== */
+.browse-files-btn {
+  background-color: transparent !important;
+  border: 2px solid var(--primary-color) !important;
+  color: var(--primary-color) !important;
+}
+
+.browse-files-btn:hover {
+  background-color: var(--primary-hover) !important;
+}
+
+.import-btn {
+  background-color: var(--primary-color) !important;
+  color: white !important;
+}
+
+.cancel-btn {
+  background-color: var(--background-tertiary) !important;
+  color: var(--error-color) !important;
+}
+
+.export-icon-btn {
+  opacity: 0.7;
+  color: var(--text-primary);
+  transition: opacity 0.3s ease;
+}
+
+.export-icon-btn:hover {
+  opacity: 1;
+}
+
+/* Theme Toggle Button */
+.theme-toggle-btn {
+  padding: 8px 16px;
+  border-radius: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  background-color: var(--background-tertiary);
+  color: var(--text-primary);
+  border: 1px solid var(--border-color);
+}
+
+/* =============== STATISTIK-KARTEN =============== */
+.stat-card {
+  border-radius: 8px;
+  background-color: var(--background-primary);
+  color: var(--text-primary);
+  box-shadow: var(--card-shadow);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  text-align: center;
+  height: 100%;
+}
+
+.stat-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1) !important;
+}
+
+.stat-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 50px;
+  height: 50px;
+  border-radius: 8px;
+  font-size: 36px;
+  margin-bottom: 10px;
+  color: var(--text-primary);
+}
+
+.stat-value {
+  font-size: 54px;
+  font-weight: 700;
+  line-height: 1;
+  margin-bottom: 8px;
+  color: var(--text-primary);
+}
+
+.stat-label {
+  font-size: 16px;
+  color: var(--text-secondary);
+}
+
+/* Farb-Leisten für die Statistik-Karten */
+.blue-progress-bar {
+  height: 4px;
+  background-color: var(--primary-color);
+  border-radius: 0 0 8px 8px;
+}
+
+.green-progress-bar {
+  height: 4px;
+  background-color: var(--success-color);
+  border-radius: 0 0 8px 8px;
+}
+
+.cyan-progress-bar {
+  height: 4px;
+  background-color: var(--info-color);
+  border-radius: 0 0 8px 8px;
+}
+
+.amber-progress-bar {
+  height: 4px;
+  background-color: var(--warning-color);
+  border-radius: 0 0 8px 8px;
+}
+
+/* =============== TABELLEN =============== */
+.info-table th {
+  text-align: left;
+  width: 200px;
+  padding: 12px 16px;
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+.info-table td {
+  padding: 12px 16px;
+  color: var(--text-primary);
+}
+
+.info-table tr {
+  border-bottom: 1px solid var(--border-color);
+}
+
+/* =============== SVG VIEWER =============== */
+/* SVG-Container */
+#svg-container {
+  width: 100%;
+  min-height: 500px;
+  border: 1px solid var(--border-color);
+  border-radius: 4px;
+  overflow: auto;
+  background: var(--background-primary);
+  position: relative;
+  pointer-events: auto !important;
+}
+
+/* SVG-Element innerhalb des Containers */
+#svg-container svg {
+  width: 100%;
+  height: 100%;
+  min-height: 500px;
+}
+
+/* SVG-Zoom Controls */
+.svg-pan-zoom-control {
+  cursor: pointer;
+  fill: var(--primary-color);
+  fill-opacity: 0.8;
+}
+
+.svg-pan-zoom-control:hover {
+  fill-opacity: 1;
+}
+
+/* Dark Mode Anpassungen für SVG */
+[data-theme="dark"] #svg-container {
+  background: var(--background-secondary);
+}
+
+[data-theme="dark"] #svg-container svg {
+  filter: invert(0.85);
+}
+
+/* Ladeanzeige */
+.svg-loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 300px;
+}
+
+/* Fehlermeldung */
+.svg-error {
+  color: var(--error-color);
+  text-align: center;
+  padding: 20px;
+}
+
+/* SVG-Hervorhebung */
+.highlighted-element {
+  stroke: #e91e63 !important;
+  stroke-width: 2px !important;
+}
+
+/* =============== TEST CASES =============== */
+/* Verstärkte Selektoren für Test Cases */
+.v-card__text div[v-html] table,
+.v-card__text div[v-html] thead,
+.v-card__text div[v-html] tbody,
+.v-card__text div[v-html] tr,
+.v-card__text div[v-html] th,
+.v-card__text div[v-html] td,
+.v-card__text table,
+.v-card__text thead,
+.v-card__text tbody,
+.v-card__text tr,
+.v-card__text th,
+.v-card__text td {
+  background-color: var(--background-primary) !important;
+  color: var(--text-primary) !important;
+  border-color: var(--border-color) !important;
+}
+
+/* Hover-Effekt für Tabellen-Zeilen */
+.v-card__text div[v-html] tr:hover,
+.v-card__text tr:hover {
+  background-color: var(--highlight-bg) !important;
+}
+
+/* Tabellen-Header */
+.v-card__text div[v-html] th,
+.v-card__text th {
+  background-color: var(--background-tertiary) !important;
+  color: var(--text-primary) !important;
+  font-weight: 500 !important;
+  position: sticky !important;
+  top: 0 !important;
+  z-index: 1 !important;
+  padding: 12px 16px !important;
+  text-align: left !important;
+}
+
+/* Tabellen-Zellen */
+.v-card__text div[v-html] td,
+.v-card__text td {
+  padding: 10px 16px !important;
+  border-bottom: 1px solid var(--border-color) !important;
+}
+
+/* Spezielle Anpassungen für Dark Mode */
+[data-theme="dark"] .v-card__text div[v-html] table,
+[data-theme="dark"] .v-card__text div[v-html] tr,
+[data-theme="dark"] .v-card__text div[v-html] th,
+[data-theme="dark"] .v-card__text div[v-html] td,
+[data-theme="dark"] .v-card__text table,
+[data-theme="dark"] .v-card__text tr,
+[data-theme="dark"] .v-card__text th,
+[data-theme="dark"] .v-card__text td {
+  background-color: var(--background-primary) !important;
+  color: var(--text-primary) !important;
+  border-color: var(--border-color) !important;
+}
+
+[data-theme="dark"] .v-card__text div[v-html] th,
+[data-theme="dark"] .v-card__text th {
+  background-color: var(--background-tertiary) !important;
+}
+
+/* Keine Test Cases Nachricht */
+.no-test-cases {
+  text-align: center;
+  padding: 40px 20px;
+  color: var(--text-secondary);
+}
+
+.no-test-cases-icon {
+  font-size: 48px;
+  color: var(--border-color);
+  margin-bottom: 16px;
+}
+
+/* =============== RESIZABLE DIALOG =============== */
+/* Dialog Layout Verbesserungen */
+.v-dialog {
+  display: flex !important;
+  flex-direction: column !important;
+  overflow: hidden !important;
+}
+
+.metadata-dialog-card {
+  display: flex !important;
+  flex-direction: column !important;
+  height: 100% !important;
+  max-height: 90vh !important;
+  overflow: hidden !important;
+}
+
+.dialog-header, .dialog-footer {
+  position: sticky !important;
+  z-index: 20 !important;
+  background-color: var(--background-primary) !important;
+}
+
+.dialog-header {
+  top: 0 !important;
+}
+
+.dialog-footer {
+  bottom: 0 !important;
+}
+
+.v-card__title {
+  position: sticky !important;
+  top: 0 !important;
+  z-index: 3 !important;
+  background-color: var(--background-primary) !important;
+}
+
+.v-card__actions {
+  position: sticky !important;
+  bottom: 0 !important;
+  z-index: 3 !important;
+  background-color: var(--background-primary) !important;
+  display: flex !important;
+  align-items: center !important;
+  padding: 12px 16px !important;
+}
+
+.v-card__text {
+  flex: 1 1 auto !important;
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+  position: relative !important;
+  padding-bottom: 16px !important;
+  height: auto;
+  max-height: none;
+  pointer-events: auto !important;
+}
+
+.resizable-dialog {
+  position: relative !important;
+  height: auto !important;
+  max-height: none !important; 
+  margin: 24px !important;
+  overflow: hidden !important; /* Ändert von 'visible' auf 'hidden' */
+}
+
+.fullscreen-card-content {
+  height: calc(100vh - 132px) !important; /* Höhe angepasst für Header/Footer */
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+}
+
+/* Resize-Handles */
+.resize-handle {
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  background-color: transparent;
+  z-index: 10;
+}
+
+.resize-handle-se {
+  bottom: 0;
+  right: 0;
+  cursor: se-resize;
+}
+
+.resize-handle-se::after {
+  content: "";
+  position: absolute;
+  right: 3px;
+  bottom: 3px;
+  width: 12px;
+  height: 12px;
+  border-right: 2px solid rgba(0, 0, 0, 0.5);
+  border-bottom: 2px solid rgba(0, 0, 0, 0.5);
+}
+
+/* Dark mode für Resize-Handle */
+[data-theme="dark"] .resize-handle-se::after {
+  border-right: 2px solid rgba(255, 255, 255, 0.5);
+  border-bottom: 2px solid rgba(255, 255, 255, 0.5);
+}
+
+/* =============== VERBESSERTE BUTTON-INTERAKTION =============== */
+.action-button, .close-button {
+  position: relative !important;
+  z-index: 25 !important;
+  cursor: pointer !important;
+  pointer-events: auto !important;
+}
+
+.svg-action-buttons {
+  position: relative !important;
+  z-index: 20 !important;
+  pointer-events: auto !important;
+  margin-top: 16px !important;
+  padding: 8px !important;
+  background-color: var(--background-primary) !important;
+  border-radius: 4px !important;
+}
+
+/* Stelle sicher, dass Buttons nicht von anderen Elementen überdeckt werden */
+.v-card__actions .v-btn, 
+.v-card__text .v-btn {
+  position: relative !important;
+  z-index: 25 !important;
+  pointer-events: auto !important;
+}
+
+/* Verhindere, dass Elemente außerhalb des sichtbaren Bereichs anklickbar sind */
+.v-dialog {
+  overflow: hidden !important;
+}
+
+/* Stelle sicher, dass Vuetify-Buttons immer anklickbar sind */
+.v-btn {
+  pointer-events: auto !important;
+}
+
+/* Zusätzliche Styles für Dialog-Buttons */
+.v-card__actions .v-btn {
+  min-width: 80px !important;
+}
+
+.v-dialog .v-btn {
+  opacity: 1 !important;
+}
+
+/* =============== VUETIFY ANPASSUNGEN =============== */
+.v-application {
+  background-color: var(--background-primary) !important;
+  color: var(--text-primary) !important;
+}
+
+.v-card {
+  background-color: var(--background-primary) !important;
+  color: var(--text-primary) !important;
+  box-shadow: var(--card-shadow) !important;
+}
+
+.v-btn {
+  transition: background-color 0.12s ease, color 0.12s ease, border-color 0.12s ease !important;
+}
+
+.v-icon {
+  color: var(--text-primary) !important;
+  transition: color 0.12s ease !important;
+}
+
+.v-list {
+  background-color: var(--background-primary) !important;
+  color: var(--text-primary) !important;
+}
+
+.v-list-item {
+  color: var(--text-primary) !important;
+}
+
+.v-list-item:hover {
+  background-color: var(--highlight-bg) !important;
+}
+
+.v-divider {
+  border-color: var(--border-color) !important;
+}
+
+/* Verbesserte Dialog-Styles */
+.v-dialog:not(.v-dialog--fullscreen) {
+  max-width: 1200px !important;
+  overflow: hidden !important;
+}
+
+.v-dialog > .v-card {
+  overflow: hidden !important;
+  display: flex !important;
+  flex-direction: column !important;
+  max-height: 90vh !important;
+}
+
+.v-dialog--fullscreen {
+  border-radius: 0 !important;
+}
+
+.v-dialog--fullscreen .v-card {
+  min-height: 100vh !important;
+  border-radius: 0 !important;
+}
+
+/* Refresh-Button */
+.refresh-btn {
+  color: var(--primary-color) !important;
+  transition: transform 0.3s ease !important;
+}
+
+.refresh-btn:hover {
+  transform: rotate(180deg);
+}
+
+/* =============== RESPONSIVE ANPASSUNGEN =============== */
+@media (max-width: 960px) {
+  .stat-card {
+    margin-bottom: 16px;
+  }
+  
+  .section-header {
+    padding: 8px 12px;
+  }
+  
+  .stat-value {
+    font-size: 42px;
+  }
+  
+  .info-table th {
+    width: 140px;
+    padding: 8px 12px;
+  }
+  
+  .info-table td {
+    padding: 8px 12px;
+  }
+
+  /* Responsive Anpassungen für Test Cases */
+  .v-card__text div[v-html] th,
+  .v-card__text div[v-html] td,
+  .v-card__text th,
+  .v-card__text td {
+    padding: 8px 12px !important;
+  }
+  
+  .v-card__text {
+    overflow-x: auto !important;
+  }
+  
+  /* Dialog Anpassungen */
+  .v-dialog:not(.v-dialog--fullscreen) {
+    margin: 8px !important;
+    width: calc(100% - 16px) !important;
+  }
+  
+  .resizable-dialog {
+    margin: 8px !important;
+  }
+}
+
+@media (max-width: 600px) {
+  .stat-value {
+    font-size: 36px;
+  }
+  
+  .file-upload-area {
+    padding: 15px;
+  }
+  
+  .upload-icon {
+    font-size: 36px;
+    margin-bottom: 10px;
+  }
+  
+  /* Dialog Anpassungen */
+  .v-btn-toggle {
+    flex-direction: column;
+  }
+  
+  /* Test Cases mobile Anpassungen */
+  .v-card__text div[v-html] th,
+  .v-card__text th {
+    min-width: 120px !important;
+  }
+}
+
+/* Optionaler Stil für Close-Button */
+.v-btn[title="Close Dialog"] {
+  opacity: 0.7;
+  transition: opacity 0.2s ease;
+}
+.v-btn[title="Close Dialog"]:hover {
+  opacity: 1;
+}
+
+/* =============== EXECUTION LOGS =============== */
+/* Log Container */
+.logs-container {
+  background-color: var(--background-primary);
+  color: var(--text-primary);
+  border-radius: 4px;
+  overflow: auto;
+  max-height: 70vh;
+  padding: 8px;
+  font-family: "Consolas", "Monaco", "Lucida Console", monospace;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+/* Log Styling */
+.logs-container pre {
+  margin: 0;
+  padding: 0;
+  white-space: pre-wrap;
+  word-wrap: break-word;
+  background-color: var(--background-primary);
+  color: var(--text-primary);
+}
+
+/* Dark Mode für Logs */
+[data-theme="dark"] .logs-container {
+  background-color: var(--background-secondary);
+}
+
+[data-theme="dark"] .logs-container pre {
+  background-color: var(--background-secondary);
+}
+
+/* Farbige Log-Einträge für verschiedene Levels */
+.logs-container .log-info {
+  color: var(--info-color);
+}
+
+.logs-container .log-warning {
+  color: var(--warning-color);
+}
+
+.logs-container .log-error {
+  color: var(--error-color) !important;
+  font-weight: bold;
+}
+
+/* Spezifische Überschreibung für Error-Span-Tags */
+.logs-container span[style*="color: red"] {
+  color: var(--error-color) !important;
+}
+
+/* Hover-Effekt für Log-Zeilen */
+.logs-container pre > div:hover {
+  background-color: var(--highlight-bg);
+}
+
+/* Responsive Anpassungen */
+@media (max-width: 960px) {
+  .logs-container {
+    max-height: 60vh;
+    font-size: 12px;
+  }
+}
+
+@media (max-width: 600px) {
+  .logs-container {
+    max-height: 50vh;
+    font-size: 11px;
+  }
+}

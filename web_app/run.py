@@ -7,7 +7,10 @@ import logging
 from flask.logging import default_handler
 
 
+#app , celery = create_app()
 app = create_app()
+print(type(app), app)
+
 app.logger.setLevel(logging.INFO)
 app.logger.removeHandler(default_handler)
 

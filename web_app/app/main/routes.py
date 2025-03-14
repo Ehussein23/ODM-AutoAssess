@@ -9,7 +9,7 @@ import re
 import socket
 import subprocess
 from subprocess import Popen
-
+import xml.etree.ElementTree as ET
 import logging
 import psutil  # Requires installation: pip install psutil
 import shutil  # Import shutil for file operations
@@ -39,105 +39,20 @@ os.makedirs(STATUS_FOLDER, exist_ok=True)
 
 task_pid_map = {}
 
+# routes.py
 logging.basicConfig(level=logging.DEBUG, format="%(asctime)s - %(levelname)s - %(message)s")
 
-@main.route('/', methods=['GET', 'POST'])
+@main.route('/')
 def index():
+    """Main route for displaying application content without file processing."""
     try:
-        metadata_html = None
-        testCases_html = None
-        ODMFileName = None
-        table_method_defs_html = None
-        table_condition_defs_html = None
-        table_item_defs_html = None
-
+        # Get user folders
         user_folder, log_folder, allure_results_folder, new_methods_coditions_folder, user_id = get_user_folder(UPLOAD_FOLDER)
-        session['new_methods_coditions_folder'] = new_methods_coditions_folder
-        session['log_folder'] = log_folder
-        
-        if request.method == 'POST' and 'xml_file' in request.files:
-            xml_file = request.files['xml_file']
-            
-            if xml_file.filename:  # Ensure a file is uploaded
-                #stop_user_tasks(user_id)
-
-                delete_all_files_in_folder(user_folder)
-                delete_all_files_in_folder(allure_results_folder)
-                delete_all_files_in_folder(log_folder)
-                delete_all_files_in_folder(new_methods_coditions_folder)
-
-            else:
-                flash("No new XML file uploaded. Skipping file deletion.", "warning")
-                #logging.info("No new XML file uploaded. Skipping file deletion.")
-                return redirect(url_for('main.index'))
-
         session['user_folder'] = user_folder
-        #logging.info(f"User folder: {user_folder}")  
-
-        if request.method == 'POST':
-            if 'xml_file' not in request.files:
-                flash('No file part', 'error')
-                #logging.info("No file part")
-                return redirect(url_for('main.index'))
-
-            xml_file = request.files['xml_file']
-
-            if xml_file.filename == '':
-                flash('No selected file', 'error')
-                #logging.info("No selected  " + xml_file.filename)
-                return redirect(url_for('main.index'))
-
-            if xml_file and allowed_file(xml_file.filename, ALLOWED_EXTENSIONS):
-                filename = secure_filename('uploaded_ODM_file.xml')
-                ODMFilePath = os.path.join(user_folder, filename)
-                xml_file.save(ODMFilePath)
-                #logging.info(f"File saved to: {ODMFilePath}")
-
-                num_test_cases = int(request.form['num_test_cases'])
-                initialize_logging(log_folder)
-                ODMFileName, table_item_defs, table_condition_defs, table_method_defs = extract_metadata(ODMFilePath, num_test_cases, user_folder)
-
-                session['ODMFileName'] = ODMFileName
-                #logging.info(f"ODM File Name: {ODMFileName}")
-
-                MetaFilePath = os.path.join(user_folder, f"{ODMFileName}_metadata.html")
-                metadata_html = read_content_from_file(MetaFilePath)
-                testCases_html = read_content_from_file(os.path.join(user_folder, "test_cases.html"))
-                MetaDataTestCases = metadata_html + testCases_html
-                with open(os.path.join(user_folder, f"{ODMFileName}.html"), 'w', encoding='utf-8') as file:
-                    file.write(MetaDataTestCases)
-
-                method_defs_html_path = os.path.join(new_methods_coditions_folder, "table_method_defs.html")
-                condition_defs_html_path = os.path.join(new_methods_coditions_folder, "table_condition_defs.html")
-                item_defs_html_path = os.path.join(new_methods_coditions_folder, "table_item_defs.html")
-
-                table_method_defs_html = make_editable_html(table_method_defs, ['Formal Expression'])
-                table_condition_defs_html = make_editable_html(table_condition_defs, ['Formal Expression'])
-                table_item_defs_html = make_editable_html(table_item_defs, ['OID'])
-
-                # Save updated HTML in the new_methods_coditions_folder
-                with open(method_defs_html_path, 'w', encoding='utf-8') as file:
-                    file.write(table_method_defs_html)
-
-                with open(condition_defs_html_path, 'w', encoding='utf-8') as file:
-                    file.write(table_condition_defs_html)
-
-                with open(item_defs_html_path, 'w', encoding='utf-8') as file:
-                    file.write(table_item_defs_html)
-
-                # **🔹 Save paths in session**
-                session['metadata_path'] = MetaFilePath
-                session['testcases_path'] = os.path.join(user_folder, "test_cases.html")
-                session['table_item_defs_path'] = item_defs_html_path
-                session['table_method_defs_path'] = method_defs_html_path
-                session['table_condition_defs_path'] = condition_defs_html_path
-                session['svg_path'] = os.path.join(user_folder, f"{ODMFileName}.svg")
-
-                # Redirect to prevent duplicate form submission
-                flash("File uploaded and processed successfully!", "success")
-                return redirect(url_for('main.index'))
-                
-        # **Handle GET request - Load data from session paths**
+        session['log_folder'] = log_folder
+        session['new_methods_coditions_folder'] = new_methods_coditions_folder
+        
+        # Load data from session paths
         def load_file_content(filepath):
             return read_content_from_file(filepath) if filepath and os.path.exists(filepath) else None
                 
@@ -147,19 +62,203 @@ def index():
         table_method_defs_html = load_file_content(session.get('table_method_defs_path'))
         table_condition_defs_html = load_file_content(session.get('table_condition_defs_path'))
         ODMFileName = session.get('ODMFileName')
+        # Lade den XML-Inhalt aus der gespeicherten Datei
+        xml_path = os.path.join(session.get('user_folder', ''), 'uploaded_ODM_file.xml')
+        odm_info = None
+        stats = None
         
-        #logging.info(f"Metadata HTML: {metadata_html}")
+        if os.path.exists(xml_path):
+            with open(xml_path, 'r', encoding='utf-8') as f:
+                xml_content = f.read()
+            try:
+                odm_info, stats = analyze_odm(xml_content)
+                #print(odm_info, stats)
+            except ValueError as e:
+                print("Fehler beim Analysieren des ODM:", e)
+        
         return render_template('index.html', 
-                               html_content_1=metadata_html, 
-                               html_content_2=testCases_html, 
-                               table_item_defs=table_item_defs_html,
-                               table_method_defs_html=table_method_defs_html,
-                               table_condition_defs_html=table_condition_defs_html,
-                               ODMFileName=ODMFileName)
-
+                            html_content_1=metadata_html, 
+                            html_content_2=testCases_html, 
+                            table_item_defs=table_item_defs_html,
+                            table_method_defs_html=table_method_defs_html,
+                            table_condition_defs_html=table_condition_defs_html,
+                            ODMFileName=ODMFileName,
+                            odm_info=odm_info,
+                            stats=stats)
+    
     except Exception as e:
         flash(str(e), 'error')
         return redirect(url_for('main.index'))
+
+
+@main.route('/upload', methods=['POST'])
+def upload_file():
+    """Route dedicated to handling file uploads and processing."""
+    try:
+        # Get user folders
+        user_folder, log_folder, allure_results_folder, new_methods_coditions_folder, user_id = get_user_folder(UPLOAD_FOLDER)
+        session['new_methods_coditions_folder'] = new_methods_coditions_folder
+        session['log_folder'] = log_folder
+        
+        # Handle uploaded file
+        if 'xml_file' not in request.files:
+            return jsonify({
+                'status': 'error',
+                'message': 'No file part'
+            }), 400
+
+        xml_file = request.files['xml_file']
+
+        if xml_file.filename == '':
+            return jsonify({
+                'status': 'error',
+                'message': 'No selected file'
+            }), 400
+
+
+        # Schließe alle Log-Handler, bevor Dateien gelöscht werden
+        for handler in logging.getLogger().handlers[:]:
+            if isinstance(handler, logging.FileHandler):
+                # Überprüfe, ob der Handler eine Datei im zu löschenden Ordner verwendet
+                log_path = os.path.abspath(handler.baseFilename)
+                if (os.path.dirname(log_path) == os.path.abspath(log_folder) or
+                    os.path.dirname(log_path) == os.path.abspath(user_folder)):
+                    logging.info(f"Schließe Log-Handler für: {log_path}")
+                    handler.close()
+                    logging.getLogger().removeHandler(handler)
+
+
+        # If there's a valid file, delete existing files
+        if xml_file.filename:
+            delete_all_files_in_folder(user_folder)
+            delete_all_files_in_folder(allure_results_folder)
+            delete_all_files_in_folder(log_folder)
+            delete_all_files_in_folder(new_methods_coditions_folder)
+        else:
+            return jsonify({
+                'status': 'error',
+                'message': 'No new XML file uploaded. Skipping file deletion.'
+            }), 400
+
+        # Process uploaded file
+        session['user_folder'] = user_folder
+        
+        if xml_file and allowed_file(xml_file.filename, ALLOWED_EXTENSIONS):
+            filename = secure_filename('uploaded_ODM_file.xml')
+            ODMFilePath = os.path.join(user_folder, filename)
+            xml_file.save(ODMFilePath)
+
+            num_test_cases = int(request.form.get('num_test_cases', 5))  # Standardwert 5, falls nicht angegeben
+            initialize_logging(log_folder)
+            ODMFileName, table_item_defs, table_condition_defs, table_method_defs = extract_metadata(ODMFilePath, num_test_cases, user_folder)
+
+            session['ODMFileName'] = ODMFileName
+            
+            # Generate and save metadata HTML
+            MetaFilePath = os.path.join(user_folder, f"{ODMFileName}_metadata.html")
+            metadata_html = read_content_from_file(MetaFilePath)
+            testCases_html = read_content_from_file(os.path.join(user_folder, "test_cases.html"))
+            MetaDataTestCases = metadata_html + testCases_html
+            with open(os.path.join(user_folder, f"{ODMFileName}.html"), 'w', encoding='utf-8') as file:
+                file.write(MetaDataTestCases)
+
+            # Generate and save definitions HTML
+            method_defs_html_path = os.path.join(new_methods_coditions_folder, "table_method_defs.html")
+            condition_defs_html_path = os.path.join(new_methods_coditions_folder, "table_condition_defs.html")
+            item_defs_html_path = os.path.join(new_methods_coditions_folder, "table_item_defs.html")
+
+            table_method_defs_html = make_editable_html(table_method_defs, ['Formal Expression'])
+            table_condition_defs_html = make_editable_html(table_condition_defs, ['Formal Expression'])
+            table_item_defs_html = make_editable_html(table_item_defs, ['OID'])
+
+            # Save updated HTML in the new_methods_coditions_folder
+            with open(method_defs_html_path, 'w', encoding='utf-8') as file:
+                file.write(table_method_defs_html)
+
+            with open(condition_defs_html_path, 'w', encoding='utf-8') as file:
+                file.write(table_condition_defs_html)
+
+            with open(item_defs_html_path, 'w', encoding='utf-8') as file:
+                file.write(table_item_defs_html)
+
+            # Save paths in session
+            session['metadata_path'] = MetaFilePath
+            session['testcases_path'] = os.path.join(user_folder, "test_cases.html")
+            session['table_item_defs_path'] = item_defs_html_path
+            session['table_method_defs_path'] = method_defs_html_path
+            session['table_condition_defs_path'] = condition_defs_html_path
+            session['svg_path'] = os.path.join(user_folder, f"{ODMFileName}.svg")
+
+            # Extrahiere ODM-Informationen für JSON-Antwort
+            odm_info = None
+            stats = None
+            
+            try:
+                with open(ODMFilePath, 'r', encoding='utf-8') as f:
+                    xml_content = f.read()
+                odm_info, stats = analyze_odm(xml_content)
+            except Exception as e:
+                logging.error(f"Fehler beim Analysieren des ODM: {e}")
+            
+            # Erfolgreiche JSON-Antwort zurückgeben
+            return jsonify({
+                'status': 'success',
+                'message': 'File uploaded and processed successfully!',
+                'odm_info': odm_info,
+                'stats': stats,
+                'metadata_html': metadata_html,
+                'testCases_html': testCases_html,
+                'table_item_defs_html': table_item_defs_html,
+                'table_method_defs_html': table_method_defs_html,
+                'table_condition_defs_html': table_condition_defs_html,
+                'ODMFileName': ODMFileName
+            }), 200
+        
+        return jsonify({
+            'status': 'error',
+            'message': 'Invalid file type. Please upload an XML file.'
+        }), 400
+        
+    except Exception as e:
+        logging.error(f"Upload-Fehler: {str(e)}")
+        return jsonify({
+            'status': 'error',
+            'message': str(e)
+        }), 500
+
+
+@main.route('/get_test_cases', methods=['GET'])
+def get_test_cases():
+    """Liefert die Test Cases HTML-Daten zurück."""
+    try:
+        testcases_path = session.get('testcases_path')
+        
+        if not testcases_path:
+            return jsonify({
+                'status': 'error',
+                'message': 'Keine Test Cases für diese Session verfügbar'
+            }), 404
+            
+        if not os.path.exists(testcases_path):
+            return jsonify({
+                'status': 'error',
+                'message': 'Test Cases-Datei nicht gefunden'
+            }), 404
+            
+        testCases_html = read_content_from_file(testcases_path)
+        
+        return jsonify({
+            'status': 'success',
+            'testCases_html': testCases_html
+        })
+        
+    except Exception as e:
+        return jsonify({
+            'status': 'error',
+            'message': str(e)
+        }), 500
+
+
 
 @main.route('/download_file', methods=['POST'])
 def download_file():
@@ -189,95 +288,7 @@ def download_file():
         flash(str(e), 'error')
         return redirect(url_for('main.index'))
 
-# @main.route('/run_selenium_tests', methods=['POST'])
-# def run_selenium_tests():
-#     try:
-#         user_folder, log_folder, allure_results_folder, new_methods_conditions_folder, user_id = get_user_folder(UPLOAD_FOLDER)
-#         delete_all_files_in_folder(allure_results_folder)
-#         os.environ['FILE_PATH'] = user_folder
-#         project_dir = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..', '..'))
 
-#         is_windows = sys.platform == "win32"
-#         command = ['npx', '--no-install', 'jest']
-#         if not is_windows:
-#             command.append('--runInBand')
-
-#         # Generate a unique task ID
-#         task_id = str(user_id)
-#         status_file = os.path.join(STATUS_FOLDER, f"status_{task_id}.txt")
-
-#         def run_tests(task_id):
-#             #logging.info(f"🚀 run_tests() started for Task ID: {task_id}")
-
-#             log_file_path = os.path.join(log_folder, 'selenium_tests.log')
-#             #logging.info(f"📂 Writing log file to: {log_file_path}")
-
-#             try:
-#                 # Immediately set status to "running"
-#                 with open(status_file, "w") as f:
-#                     f.write("running")
-
-#                 with open(log_file_path, 'w', encoding='utf-8') as log_file:
-#                     process = Popen(
-#                         command,
-#                         cwd=project_dir,
-#                         shell=is_windows,
-#                         stdout=log_file,
-#                         stderr=log_file,
-#                         start_new_session=True
-#                     )
-
-#                 if process.pid is None:
-#                     logging.error(f"❌ Process failed to start! Task ID: {task_id}")
-#                     return
-
-#                 #logging.info(f"✅ Process started for Task ID: {task_id}")
-
-#                 # Wait for process completion
-#                 while process.poll() is None:
-#                     time.sleep(5)
-
-#                 # Update status file when done
-#                 with open(status_file, "w") as f:
-#                     f.write("completed")
-
-#                 #logging.info(f"✅ Test completed! Task ID: {task_id}")
-
-#             except Exception as e:
-#                 logging.error(f"❌ Error in run_tests() for Task ID {task_id}: {str(e)}")
-
-#         # Spawn Gevent process with the generated task_id
-#         gevent.spawn(run_tests, task_id)
-
-#         #logging.info(f"✅ Gevent task started with Task ID: {task_id}")
-
-#         return jsonify({'status': 'Testing started', 'task_id': task_id})  # Return Task ID
-
-#     except Exception as e:
-#         logging.error(f"❌ Error in /run_selenium_tests: {str(e)}")
-#         return jsonify({'error': str(e)}), 500
-
-# @main.route('/test_status/<task_id>', methods=['GET'])
-# def test_status(task_id):
-#     status_file = os.path.join(STATUS_FOLDER, f"status_{task_id}.txt")
-
-#     #logging.info(f"🔎 Checking status for Task ID {task_id} in file: {status_file}")
-    
-#     # Retry up to 5 seconds if file doesn't exist
-#     retries = 5  
-#     while not os.path.exists(status_file) and retries > 0:
-#         logging.warning(f"⚠️ Status file {status_file} not found! Retrying... ({retries} left)")
-#         time.sleep(1)  # Wait 1 second before retrying
-#         retries -= 1
-    
-#     if os.path.exists(status_file):
-#         with open(status_file, "r") as f:
-#             status = f.read().strip()
-#         #logging.info(f"📜 Status found: {status}")
-#         return jsonify({'status': status})
-    
-#     logging.error(f"❌ Status file {status_file} still not found after retries!")
-#     return jsonify({'status': 'unknown'}), 404
 
 
 @main.route('/run_selenium_tests', methods=['POST'])
@@ -478,22 +489,233 @@ def update_formal_expression():
         #print(f"Fehler: {str(e)}")
         return jsonify({"status": "error", "message": str(e)}), 500
 
+
+
 @main.route('/get_svg', methods=['GET'])
 def get_svg():
     """Liefert eine vorhandene SVG-Datei."""
     try:
         ODMFileName = session.get('ODMFileName')
         user_folder = session.get('user_folder')
+        svg_path = session.get('svg_path')
 
-        if not ODMFileName:
-            return jsonify({"error": "No ODM file chosen"}), 400
-
-        svg_path = os.path.join(user_folder, f"{ODMFileName}.svg")
+        if not ODMFileName or not svg_path:
+            return jsonify({"error": "Kein ODM-Diagramm verfügbar"}), 404
 
         if not os.path.exists(svg_path):
-            return jsonify({"error": "SVG file not found"}), 404
+            return jsonify({"error": "SVG-Datei nicht gefunden"}), 404
 
         return send_file(svg_path, mimetype='image/svg+xml')
 
     except Exception as e:
         return jsonify({"error": str(e)}), 500
+
+@main.route('/download_svg', methods=['GET'])
+def download_svg():
+    """Liefert die SVG-Datei als Download."""
+    try:
+        ODMFileName = session.get('ODMFileName')
+        svg_path = session.get('svg_path')
+
+        if not ODMFileName or not svg_path:
+            return jsonify({"error": "Kein ODM-Diagramm verfügbar"}), 404
+
+        if not os.path.exists(svg_path):
+            return jsonify({"error": "SVG-Datei nicht gefunden"}), 404
+
+        # Verwendung von download_name statt attachment_filename (für neuere Flask-Versionen)
+        return send_file(
+            svg_path,
+            mimetype='image/svg+xml',
+            as_attachment=True,
+            download_name=f"{ODMFileName}.svg"
+        )
+
+    except Exception as e:
+        return jsonify({"error": str(e)}), 500
+    
+
+def strip_namespace(tag):
+    """Entfernt den Namensraum aus einem Tag, falls vorhanden."""
+    if '}' in tag:
+        return tag.split('}', 1)[1]
+    else:
+        return tag
+
+def analyze_odm(xml_content):
+    try:
+        root = ET.fromstring(xml_content)
+    except ET.ParseError as e:
+        raise ValueError("Ungültiger XML-Inhalt") from e
+
+    # Überprüfe, ob das Root-Element 'ODM' (ohne Namensraum) heißt
+    if strip_namespace(root.tag) == 'ODM':
+        odm_elem = root
+    else:
+        # Suche nach einem Element, dessen lokaler Name 'ODM' ist
+        odm_elem = None
+        for elem in root.iter():
+            if strip_namespace(elem.tag) == 'ODM':
+                odm_elem = elem
+                break
+
+    if odm_elem is None:
+        raise ValueError("Ungültige ODM XML-Datei. Das ODM-Element wurde nicht gefunden.")
+
+    odm_info = {
+        'fileOID': odm_elem.attrib.get('FileOID', ''),
+        'description': odm_elem.attrib.get('Description', ''),
+        'creationDateTime': odm_elem.attrib.get('CreationDateTime', ''),
+        'odmVersion': odm_elem.attrib.get('ODMVersion', '')
+    }
+
+    # Suche nach Study-Elementen (unter Berücksichtigung des Namensraums)
+    study_elem = None
+    for elem in odm_elem.iter():
+        if strip_namespace(elem.tag) == 'Study':
+            study_elem = elem
+            break
+
+    if study_elem is not None:
+        global_vars = None
+        for elem in study_elem.iter():
+            if strip_namespace(elem.tag) == 'GlobalVariables':
+                global_vars = elem
+                break
+        if global_vars is not None:
+            def get_element_text(parent, tag):
+                for child in parent:
+                    if strip_namespace(child.tag) == tag:
+                        return child.text.strip() if child.text else ''
+                return ''
+            odm_info['studyName'] = get_element_text(global_vars, 'StudyName')
+            odm_info['protocolName'] = get_element_text(global_vars, 'ProtocolName')
+        else:
+            odm_info['studyName'] = ''
+            odm_info['protocolName'] = ''
+    else:
+        odm_info['studyName'] = ''
+        odm_info['protocolName'] = ''
+
+    # Suche nach MetaDataVersion-Element
+    meta_data_version = None
+    for elem in odm_elem.iter():
+        if strip_namespace(elem.tag) == 'MetaDataVersion':
+            meta_data_version = elem
+            break
+    odm_info['metaDataVersionOID'] = meta_data_version.attrib.get('OID', '') if meta_data_version is not None else ''
+
+    # Statistiken zählen
+    stats = {
+        'forms': sum(1 for elem in odm_elem.iter() if strip_namespace(elem.tag) == 'FormDef'),
+        'itemGroups': sum(1 for elem in odm_elem.iter() if strip_namespace(elem.tag) == 'ItemGroupDef'),
+        'items': sum(1 for elem in odm_elem.iter() if strip_namespace(elem.tag) == 'ItemDef'),
+        'codeLists': sum(1 for elem in odm_elem.iter() if strip_namespace(elem.tag) == 'CodeList'),
+        'codeListItems': sum(1 for elem in odm_elem.iter() if strip_namespace(elem.tag) == 'CodeListItem'),
+        'conditions': sum(1 for elem in odm_elem.iter() if strip_namespace(elem.tag) == 'ConditionDef'),
+        'methods': sum(1 for elem in odm_elem.iter() if strip_namespace(elem.tag) == 'MethodDef')
+    }
+
+    # Sprachen extrahieren
+    languages = set()
+    for elem in odm_elem.iter():
+        if strip_namespace(elem.tag) == 'TranslatedText':
+            # Das xml:lang-Attribut hat den Namensraum 'http://www.w3.org/XML/1998/namespace'
+            lang = elem.attrib.get('{http://www.w3.org/XML/1998/namespace}lang')
+            if lang:
+                languages.add(lang)
+    stats['languages'] = len(languages)
+
+    return odm_info, stats
+
+
+
+# @main.route('/run_selenium_tests', methods=['POST'])
+# def run_selenium_tests():
+#     try:
+#         user_folder, log_folder, allure_results_folder, new_methods_conditions_folder, user_id = get_user_folder(UPLOAD_FOLDER)
+#         delete_all_files_in_folder(allure_results_folder)
+#         os.environ['FILE_PATH'] = user_folder
+#         project_dir = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..', '..'))
+
+#         is_windows = sys.platform == "win32"
+#         command = ['npx', '--no-install', 'jest']
+#         if not is_windows:
+#             command.append('--runInBand')
+
+#         # Generate a unique task ID
+#         task_id = str(user_id)
+#         status_file = os.path.join(STATUS_FOLDER, f"status_{task_id}.txt")
+
+#         def run_tests(task_id):
+#             #logging.info(f"🚀 run_tests() started for Task ID: {task_id}")
+
+#             log_file_path = os.path.join(log_folder, 'selenium_tests.log')
+#             #logging.info(f"📂 Writing log file to: {log_file_path}")
+
+#             try:
+#                 # Immediately set status to "running"
+#                 with open(status_file, "w") as f:
+#                     f.write("running")
+
+#                 with open(log_file_path, 'w', encoding='utf-8') as log_file:
+#                     process = Popen(
+#                         command,
+#                         cwd=project_dir,
+#                         shell=is_windows,
+#                         stdout=log_file,
+#                         stderr=log_file,
+#                         start_new_session=True
+#                     )
+
+#                 if process.pid is None:
+#                     logging.error(f"❌ Process failed to start! Task ID: {task_id}")
+#                     return
+
+#                 #logging.info(f"✅ Process started for Task ID: {task_id}")
+
+#                 # Wait for process completion
+#                 while process.poll() is None:
+#                     time.sleep(5)
+
+#                 # Update status file when done
+#                 with open(status_file, "w") as f:
+#                     f.write("completed")
+
+#                 #logging.info(f"✅ Test completed! Task ID: {task_id}")
+
+#             except Exception as e:
+#                 logging.error(f"❌ Error in run_tests() for Task ID {task_id}: {str(e)}")
+
+#         # Spawn Gevent process with the generated task_id
+#         gevent.spawn(run_tests, task_id)
+
+#         #logging.info(f"✅ Gevent task started with Task ID: {task_id}")
+
+#         return jsonify({'status': 'Testing started', 'task_id': task_id})  # Return Task ID
+
+#     except Exception as e:
+#         logging.error(f"❌ Error in /run_selenium_tests: {str(e)}")
+#         return jsonify({'error': str(e)}), 500
+
+# @main.route('/test_status/<task_id>', methods=['GET'])
+# def test_status(task_id):
+#     status_file = os.path.join(STATUS_FOLDER, f"status_{task_id}.txt")
+
+#     #logging.info(f"🔎 Checking status for Task ID {task_id} in file: {status_file}")
+    
+#     # Retry up to 5 seconds if file doesn't exist
+#     retries = 5  
+#     while not os.path.exists(status_file) and retries > 0:
+#         logging.warning(f"⚠️ Status file {status_file} not found! Retrying... ({retries} left)")
+#         time.sleep(1)  # Wait 1 second before retrying
+#         retries -= 1
+    
+#     if os.path.exists(status_file):
+#         with open(status_file, "r") as f:
+#             status = f.read().strip()
+#         #logging.info(f"📜 Status found: {status}")
+#         return jsonify({'status': status})
+    
+#     logging.error(f"❌ Status file {status_file} still not found after retries!")
+#     return jsonify({'status': 'unknown'}), 404

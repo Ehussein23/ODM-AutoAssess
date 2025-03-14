@@ -1,242 +1,709 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ODM-AutoAssess</title> 
-    <!-- CodeMirror Stylesheets -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.5/codemirror.min.css">
-    <!-- <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.5/theme/dracula.min.css"> -->
-    <link rel="stylesheet"href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.5/theme/default.min.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.5/addon/lint/lint.min.css">
-    
-    <!-- Stylesheets -->
-    <link rel="stylesheet" href="{{ url_for('static', filename='css/base.css') }}">
-    <link rel="stylesheet" href="{{ url_for('static', filename='css/layout.css') }}">
-    <link rel="stylesheet" href="{{ url_for('static', filename='css/components.css') }}">
-    <link rel="stylesheet" href="{{ url_for('static', filename='css/forms.css') }}">
-    <link rel="stylesheet" href="{{ url_for('static', filename='css/buttons.css') }}">
-    <link rel="stylesheet" href="{{ url_for('static', filename='css/popup.css') }}">
-    <link rel="stylesheet" href="{{ url_for('static', filename='css/code_mirror.css') }}"> 
-    <link rel="stylesheet" href="{{ url_for('static', filename='css/main_container.css') }}"> 
-<body>
-    <div class="container">
-        <div class="sidebar">
-            <!-- Sidebar Content -->
-            <h1>ODM-AutoAssess</h1>
-            <div class="header">
-                <form id="upload-form" method="post" action="/" enctype="multipart/form-data" class="grouped-form">
-                    <div class="form-group">
-                        <label for="xml_file">ODM File:</label>
-                        <input type="file" id="xml_file" name="xml_file" accept=".xml" required>
-                    </div>
-
-                    <div class="form-group">
-                        <label for="num_test_cases">Number of Test Cases:</label>
-                        <input type="number" id="num_test_cases" name="num_test_cases" required>
-                    </div>
-                    <button type="submit" id="ok-button">Ok</button>
-                </form>
-            </div>
-
-            {% if upload_success %}
-            <div class="message">Datei erfolgreich hochgeladen: {{ uploaded_filename }}</div>
-            {% endif %}
-
-            <div class="header form-group download-section">
-                <h2>Documentation</h2>
-                <form action="/download_file" method="post" class="grouped-form">
-                    <div class="form-group">
-                        <div class="file-type-options">
-                            <label>
-                                <input type="radio" name="file_type" value="html" required>
-                                HTML
-                            </label>
-                            <label>
-                                <input type="radio" name="file_type" value="pdf" required>
-                                PDF
-                            </label>
-                            <label>
-                                <input type="radio" name="file_type" value="word" required>
-                                WORD
-                            </label>
-                        </div>
-                    </div>      
-                               
-                    <div class="form-group" >
-                        <label for="option_type">Select specific option:</label>
-                        <select name="option_type" id="option_type" class="file-option-select" required>
-                            <option value="" disabled selected>Select an option</option>            
-                            <option value="onlyMetadata">Only Metadata</option>
-                            <option value="MataData&TestCases">Metadata & Test Cases</option>
-                            <option value="newDefinition&TestCases">New Definitions & Test Cases</option>
-                            <option value="All above">All Above</option>
-                            <option value="Log report">Calculation Report</option>
-                            <option value="metadataTreeView">Metadata Tree View</option>
-                        </select>
-                    </div>                 
-            
-                    <button type="submit" class="download-button">Download</button>
-                </form>
-            </div>
-
-            <div class="test-buttons">
-                <h2>Tests Execution</h2>
-                <button class="action-button run-tests-button" id="test-btn" type="button" onclick="runSeleniumTests()">Execution in IMI-EDC</button>
-                <button class="action-button generate-reports-button" id="generate-allure-btn" onclick="runAllureServer()" type="button" disabled>Generate Test Reports</button>
-            </div>
-        </div>
-
-        <div id="main-content" class="main-content">
-            <div class="tab-container">
-                <div class="tab-buttons">
-                    <div class="tab-button active" data-tab="odm-metadata">ODM Metadata</div>
-                    <div class="tab-button" data-tab="svg-view" onclick="loadSVG()">Metadata Tree View</div>
-                    <div class="tab-button" data-tab="test-cases">Test Cases</div>
-                   <!-- <div class="tab-button" data-tab="condition-defs">Condition Redefinitions</div>
-                    <div class="tab-button" data-tab="method-defs">Method Redefinitions</div> -->
-                    <div class="tab-button" data-tab="metadata-redef">Metadata Redefinitions</div>
-                    <div class="tab-button" id="recalculate-button" data-tab="new-test-cases" onclick="recalculateTestCases()">Recalculated Test Cases</div>
-                    <div class="tab-button" data-tab="log-report" onclick="loadLogs()">Calculation Report</div>
-                </div>
-            
-                <div id="odm-metadata" class="tab-content active">
-                    {% if html_content_1 %}
-                        <div id="metadata-frame">
-                            <h2>Metadata - "{{ ODMFileName }}"</h2>
-                            {{ html_content_1 | safe }}
-                        </div>
-                    {% else %}
-                        <div id="metadata-frame" style="display: flex; flex-direction: column; justify-content: center; align-items: center; height: 100%; text-align: center;">
-                            <h2 style="font-size: 2rem; font-weight: bold; color: #195F85;">No ODM file chosen</h2>
-                            <p style="font-size: 1.2rem; color: #666;">Please select or upload an ODM file to view metadata</p>
-                        </div>
-                    {% endif %}
-                </div> 
-
-                <div id="svg-view" class="tab-content">
-                    <div id="svg-container">
-                        <!-- Hier wird das SVG geladen -->
-                    </div>
-                </div>
-
-                <div id="test-cases" class="tab-content">
-                    {% if html_content_2 %}
-                        <div id="testcases-frame">
-                            <h2>Test Cases - "{{ ODMFileName }}"</h2>
-                            {{ html_content_2 | safe }}
-                        </div>
-                    {% endif %}
-                </div>
-            
-                <!-- <div id="condition-defs" class="tab-content">
-                    {{ table_condition_defs_html | safe }}
-                </div>
-            
-                <div id="method-defs" class="tab-content">
-                    {{ table_method_defs_html | safe }}
-                </div> -->
-        
-                <div id="metadata-redef" class="tab-content">
-      
-                    <div id="condition-defs" class="sub-tab-button">
-                        <h2>Condition Redefinitions</h2>
-                        {{ table_condition_defs_html | safe }}
-                    </div>
-            
-                    <div id="method-defs" class="sub-tab-button">
-                        <h2>Method Redefinitions</h2>
-                        {{ table_method_defs_html | safe }}
-                    </div>
-                </div>
-            
-                <div id="new-test-cases" class="tab-content">
-                    {% if new_test_cases_html %}
-                        <h2>Recalculated Test Cases - "{{ ODMFileName }}"</h2>
-                        {{ new_test_cases_html | safe }}
-
-                    {% else %}
-                        <div id="new-test-cases" style="display: flex; flex-direction: column; justify-content: center; align-items: center; height: 100%; text-align: center;">
-                            <h2 style="font-size: 2rem; font-weight: bold; color: #195F85;">No new test cases</h2>
-                            <p style="font-size: 1.2rem; color: #666;">Please redefine metadata Methods and Conditions</p>
-                        </div>
-                    {% endif %}
-                </div>
-
-                <div id="log-report" class="tab-content">
-                    <div id="log-container"></div>
-                </div>
-            </div>
-           
-        </div>
-    </div>
-
-    <!-- Overlay für das Modal -->
-    <div class="overlay" id="overlay"></div>
-
-    <!-- Bestätigungsdialog -->
-    <div id="confirmation-dialog">
-        <p>⚠ Warning: All old test data will be deleted! ⚠</p>
-        <p>Do you want to continue?</p>
-        <button id="confirm-upload">Confirm</button>
-        <button id="cancel-upload">Cancel</button>
-    </div>
-
-    <!-- Popup for Formal Expression Editing -->
-    <div class="hidden-div table_item_defs">
-        {{ table_item_defs | safe }}
-    </div>
-
-    <div id="edit-popup" class="popup" role="dialog" aria-labelledby="popup-title" aria-hidden="true">
-        <div class="header">
-            <h2 class="header-title">Formal Expression Editor</h2>
-            <button id="toggle-examples" style="font-size: small;" class="example-button">Help?</button>
-        </div>
-    
-        <div class="drag-handle" aria-label="Drag to move">:::</div>
-    
-        <textarea id="popup-input" placeholder="e.g., (Item1 + Item2) * Item3" aria-label="Expression input"></textarea>
-       
-        <div id="autocomplete-container" aria-live="polite">
-            <div class="autocomplete-section">
-                <h4>Items</h4>
-                <div id="operands-container" role="list"></div>
-            </div>
-            <div class="autocomplete-section">
-                <h4>Operations</h4>
-                <div id="operations-container" role="list"></div>
-            </div>
-        </div>
-
-        <!-- Example Section will be loaded here -->
-        <div id="example-container" style="display: none;"></div>
-    
-        <div class="button-container">
-            <button id="save-button" aria-label="Save expression">Save</button>
-            <button id="cancel-button" aria-label="Cancel editing">Cancel</button>
-        </div>
-    </div>
-    
-
-
-
-    <!-- CodeMirror JavaScript Files -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.5/codemirror.min.js"></script>
-    <!-- <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.5/mode/javascript/javascript.min.js"></script> -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.5/mode/python/python.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.5/addon/edit/closebrackets.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.5/addon/edit/matchbrackets.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.5/addon/lint/lint.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.5/addon/lint/python-lint.min.js"></script>
-    <script src="https://unpkg.com/svg-pan-zoom@3.6.1/dist/svg-pan-zoom.min.js"></script>
-
-    <!-- JavaScript Files -->
-    <script src="{{ url_for('static', filename='js/scripts.js') }}"></script>
-    <script src="{{ url_for('static', filename='js/popup.js') }}"></script>
-    <script src="{{ url_for('static', filename='js/validation.js') }}"></script>
-    <script src="{{ url_for('static', filename='js/autocomplete.js') }}"></script>
-    <script src="{{ url_for('static', filename='js/tableData.js') }}"></script>
-    <script src="{{ url_for('static', filename='js/recalculate.js') }}"></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ODM-AutoAssess</title>
   
+  <!-- Vuetify CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/vuetify@2.x/dist/vuetify.min.css" rel="stylesheet">
+  
+  <!-- Material Design Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/@mdi/font@6.x/css/materialdesignicons.min.css" rel="stylesheet">
+  
+  <!-- Google Fonts - Roboto -->
+  <link href="https://fonts.googleapis.com/css?family=Roboto:100,300,400,500,700,900" rel="stylesheet">
+  
+  <!-- SVG-Pan-Zoom Bibliothek -->
+  <script src="https://cdn.jsdelivr.net/npm/svg-pan-zoom@3.6.1/dist/svg-pan-zoom.min.js"></script>
+  
+  <!-- Eigene CSS-Datei -->
+  <link href="{{ url_for('static', filename='css/styles.css') }}" rel="stylesheet">
+</head>
+<body>
+  <script>
+    var initialODMInfo = {{ odm_info|tojson|safe }};
+    var initialStats = {{ stats|tojson|safe }};
+    var initialMetadataHtml = {{ html_content_1|tojson|safe }};
+    var initialTestCasesHtml = {{ html_content_2|tojson|safe }};
+  </script>
+  
+
+  {% raw %}
+  <div id="app" v-cloak>
+    <!-- Verstecktes Datei-Input-Feld -->
+    <input 
+      type="file" 
+      ref="fileInput" 
+      name="xml_file" 
+      accept=".xml" 
+      style="display: none" 
+      @change="onFileChange" 
+    />
+    <v-app>
+      <!-- Seitenleiste -->
+      <v-navigation-drawer
+        v-bind:class="[darkMode ? 'dark-sidebar' : 'light-sidebar']"
+        permanent
+        app
+      >
+        <v-list-item>
+          <v-list-item-content>
+            <v-list-item-title class="text-h6" v-bind:class="[darkMode ? 'dark-text' : 'light-text']">
+              ODM-AutoAssess
+            </v-list-item-title>
+          </v-list-item-content>
+        </v-list-item>
+
+        <v-divider class="my-2"></v-divider>
+
+        <v-list nav dense>
+          <v-list-item 
+            @click="currentPage = 'home'" 
+            v-bind:class="[{ 'nav-active': currentPage === 'home' }, darkMode ? '' : 'light-text']"
+          >
+            <v-list-item-icon>
+              <v-icon v-bind:class="[darkMode ? '' : 'light-text']">mdi-home</v-icon>
+            </v-list-item-icon>
+            <v-list-item-content>
+              <v-list-item-title v-bind:class="[darkMode ? '' : 'light-text']">Home</v-list-item-title>
+            </v-list-item-content>
+          </v-list-item>
+
+          <v-list-item 
+            @click="currentPage = 'test-cases'" 
+            v-bind:class="[{ 'nav-active': currentPage === 'test-cases' }, darkMode ? '' : 'light-text']"
+          >
+            <v-list-item-icon>
+              <v-icon v-bind:class="[darkMode ? '' : 'light-text']">mdi-format-list-checks</v-icon>
+            </v-list-item-icon>
+            <v-list-item-content>
+              <v-list-item-title v-bind:class="[darkMode ? '' : 'light-text']">Test cases</v-list-item-title>
+            </v-list-item-content>
+          </v-list-item>
+
+          <v-list-item 
+            @click="currentPage = 'execution-logs'" 
+            v-bind:class="[{ 'nav-active': currentPage === 'execution-logs' }, darkMode ? '' : 'light-text']"
+          >
+            <v-list-item-icon>
+              <v-icon v-bind:class="[darkMode ? '' : 'light-text']">mdi-file-document-outline</v-icon>
+            </v-list-item-icon>
+            <v-list-item-content>
+              <v-list-item-title v-bind:class="[darkMode ? '' : 'light-text']">Execution Logs</v-list-item-title>
+            </v-list-item-content>
+          </v-list-item>
+
+          <v-list-item 
+            @click="currentPage = 'documentation'" 
+            v-bind:class="[{ 'nav-active': currentPage === 'documentation' }, darkMode ? '' : 'light-text']"
+          >
+            <v-list-item-icon>
+              <v-icon v-bind:class="[darkMode ? '' : 'light-text']">mdi-book-open-variant</v-icon>
+            </v-list-item-icon>
+            <v-list-item-content>
+              <v-list-item-title v-bind:class="[darkMode ? '' : 'light-text']">Documentation</v-list-item-title>
+            </v-list-item-content>
+          </v-list-item>
+
+          <v-list-item 
+            @click="currentPage = 'about'" 
+            v-bind:class="[{ 'nav-active': currentPage === 'about' }, darkMode ? '' : 'light-text']"
+          >
+            <v-list-item-icon>
+              <v-icon v-bind:class="[darkMode ? '' : 'light-text']">mdi-information-outline</v-icon>
+            </v-list-item-icon>
+            <v-list-item-content>
+              <v-list-item-title v-bind:class="[darkMode ? '' : 'light-text']">About this App</v-list-item-title>
+            </v-list-item-content>
+          </v-list-item>
+        </v-list>
+        
+        <template v-slot:append>
+          <div class="pa-2">
+            <v-divider class="mb-3"></v-divider>
+            
+            <!-- Export-Buttons -->
+            <div class="d-flex justify-space-around mb-4">
+              <v-btn icon class="export-icon-btn" title="Export PDF">
+                <v-icon v-bind:class="[darkMode ? '' : 'light-text']">mdi-file-pdf-box</v-icon>
+              </v-btn>
+              <v-btn icon class="export-icon-btn" title="Export Image">
+                <v-icon v-bind:class="[darkMode ? '' : 'light-text']">mdi-file-image</v-icon>
+              </v-btn>
+              <v-btn icon class="export-icon-btn" title="Export Word">
+                <v-icon v-bind:class="[darkMode ? '' : 'light-text']">mdi-file-word</v-icon>
+              </v-btn>
+            </div>
+            
+            <!-- Theme Toggle Button -->
+            <div class="d-flex justify-center mb-2">
+              <div 
+                class="theme-toggle-btn"
+                v-bind:class="[darkMode ? 'dark' : 'light']"
+                @click="toggleTheme()"
+              >
+                <v-icon left v-if="darkMode">mdi-weather-night</v-icon>
+                <v-icon left v-else>mdi-white-balance-sunny</v-icon>
+                {{ darkMode ? 'Dark Mode' : 'Light Mode' }}
+              </div>
+            </div>
+          </div>
+        </template>
+      </v-navigation-drawer>
+
+      <!-- Hauptinhalt -->
+      <v-main v-bind:class="[darkMode ? 'dark-content' : 'light-content']">
+        <v-container fluid class="pa-0">
+          <!-- Home Page mit ODM Overview -->
+          <div v-if="currentPage === 'home'">
+            <v-card flat v-bind:class="[darkMode ? 'dark-header' : 'light-header']" class="section-header">
+              <v-card-title>Home</v-card-title>
+            </v-card>
+                      
+            <!-- ODM Import Section -->
+            <v-card flat v-bind:class="[darkMode ? 'dark-header' : 'light-header']" class="section-header">
+              <v-card-title>ODM Import</v-card-title>
+            </v-card>
+
+            <v-container fluid class="px-4 mb-6">
+                <v-row>
+                <v-col cols="12" md="6">
+                    <div class="file-upload-area" :class="{ 'highlight': dragActive }">
+                    <v-icon class="upload-icon">mdi-file-upload-outline</v-icon>
+                    <div class="mb-3">
+                        Drag and Drop your files here.
+                        <div class="text-caption">(XML)</div>
+                    </div>
+                    <div class="text-center mb-3">OR</div>
+                    <v-btn 
+                        rounded
+                        class="browse-files-btn"
+                        @click="browseFiles"
+                    >
+                        BROWSE FILES
+                    </v-btn>
+                    </div>
+                </v-col>
+                
+                <v-col cols="12" md="6">
+                    <div class="d-flex flex-column h-100 justify-space-between">
+                    <div v-if="fileName" class="selected-file mb-4">
+                        <v-icon class="file-icon mr-2">mdi-file-xml-outline</v-icon>
+                        <div class="file-name">{{ fileName }}</div>
+                        <v-btn icon small class="remove-file" @click="removeSelectedFile">
+                        <v-icon small>mdi-close</v-icon>
+                        </v-btn>
+                    </div>
+                    
+                    <div v-if="isUploading" class="upload-progress">
+                        <v-progress-linear
+                        :value="uploadProgress"
+                        color="primary"
+                        height="10"
+                        rounded
+                        striped
+                        ></v-progress-linear>
+                        <div class="text-center mt-2">Uploading: {{ uploadProgress }}%</div>
+                    </div>
+                    
+                    <div v-if="uploadError" class="upload-error">
+                        <v-alert
+                        dense
+                        type="error"
+                        text
+                        >
+                        {{ uploadError }}
+                        </v-alert>
+                    </div>
+                    
+                    <div v-if="uploadSuccess" class="upload-success">
+                        <v-alert
+                        dense
+                        type="success"
+                        text
+                        >
+                        File uploaded successfully!
+                        </v-alert>
+                    </div>
+                    
+                    <div class="upload-actions">
+                        <v-btn
+                        class="import-btn mr-2"
+                        elevation="2"
+                        @click="uploadFile"
+                        :loading="isUploading"
+                        :disabled="!selectedFile || isUploading"
+                        >
+                        IMPORT
+                        </v-btn>
+                        <v-btn
+                        text
+                        class="cancel-btn"
+                        @click="cancelUpload"
+                        :disabled="isUploading"
+                        >
+                        CANCEL
+                        </v-btn>
+                    </div>
+                    </div>
+                </v-col>
+                </v-row>
+            </v-container>
+            
+            <!-- ODM Overview Section -->
+            <v-card flat v-bind:class="[darkMode ? 'dark-header' : 'light-header']" class="section-header">
+              <v-card-title>ODM Overview</v-card-title>
+            </v-card>
+            
+            <v-container fluid class="px-4">
+              <!-- Statistik-Karten -->
+              <v-row class="mt-4">
+                <v-col cols="12" sm="6" md="3">
+                  <v-card class="stat-card" outlined>
+                    <v-card-text>
+                      <div class="stat-icon primary--text">
+                        <v-icon color="primary" x-large>mdi-form-select</v-icon>
+                      </div>
+                      <div class="stat-value primary--text">{{ stats.forms }}</div>
+                      <div class="stat-label">Forms</div>
+                    </v-card-text>
+                  </v-card>
+                </v-col>
+  
+                <v-col cols="12" sm="6" md="3">
+                  <v-card class="stat-card" outlined>
+                    <v-card-text>
+                      <div class="stat-icon primary--text">
+                        <v-icon color="primary" x-large>mdi-format-list-group</v-icon>
+                      </div>
+                      <div class="stat-value primary--text">{{ stats.itemGroups }}</div>
+                      <div class="stat-label">Item Groups</div>
+                    </v-card-text>
+                  </v-card>
+                </v-col>
+  
+                <v-col cols="12" sm="6" md="3">
+                  <v-card class="stat-card" outlined>
+                    <v-card-text>
+                      <div class="stat-icon indigo--text">
+                        <v-icon color="indigo" x-large>mdi-help-circle-outline</v-icon>
+                      </div>
+                      <div class="stat-value indigo--text">{{ stats.items }}</div>
+                      <div class="stat-label">Questions (Items)</div>
+                    </v-card-text>
+                  </v-card>
+                </v-col>
+  
+                <v-col cols="12" sm="6" md="3">
+                  <v-card class="stat-card" outlined>
+                    <v-card-text>
+                      <div class="stat-icon teal--text">
+                        <v-icon color="teal" x-large>mdi-translate</v-icon>
+                      </div>
+                      <div class="stat-value teal--text">{{ stats.languages }}</div>
+                      <div class="stat-label">Languages</div>
+                    </v-card-text>
+                  </v-card>
+                </v-col>
+              </v-row>
+  
+              <v-row class="mt-4">
+                <v-col cols="12" sm="6" md="3">
+                  <v-card class="stat-card" outlined>
+                    <v-card-text>
+                      <div class="stat-icon orange--text">
+                        <v-icon color="orange" x-large>mdi-menu</v-icon>
+                      </div>
+                      <div class="stat-value orange--text">{{ stats.codeLists }}</div>
+                      <div class="stat-label">Code Lists</div>
+                    </v-card-text>
+                  </v-card>
+                </v-col>
+  
+                <v-col cols="12" sm="6" md="3">
+                  <v-card class="stat-card" outlined>
+                    <v-card-text>
+                      <div class="stat-icon brown--text">
+                        <v-icon color="brown" x-large>mdi-message-question-outline</v-icon>
+                      </div>
+                      <div class="stat-value brown--text">{{ stats.codeListItems }}</div>
+                      <div class="stat-label">Code List Items</div>
+                    </v-card-text>
+                  </v-card>
+                </v-col>
+  
+                <v-col cols="12" sm="6" md="3">
+                  <v-card class="stat-card" outlined>
+                    <v-card-text>
+                      <div class="stat-icon red--text">
+                        <v-icon color="red" x-large>mdi-not-equal-variant</v-icon>
+                      </div>
+                      <div class="stat-value red--text">{{ stats.conditions }}</div>
+                      <div class="stat-label">Conditions</div>
+                    </v-card-text>
+                  </v-card>
+                </v-col>
+  
+                <v-col cols="12" sm="6" md="3">
+                  <v-card class="stat-card" outlined>
+                    <v-card-text>
+                      <div class="stat-icon green--text">
+                        <v-icon color="green" x-large>mdi-calculator</v-icon>
+                      </div>
+                      <div class="stat-value green--text">{{ stats.methods }}</div>
+                      <div class="stat-label">Methods/Calculations</div>
+                    </v-card-text>
+                  </v-card>
+                </v-col>
+              </v-row>
+              
+              <!-- Inhalt direkt anzeigen (ohne Tabs) -->
+              <v-row>
+                <!-- Metadata Structure Card -->
+                <v-col cols="12" md="6">
+                  <v-card class="mb-6" elevation="1">
+                    <v-card-title class="d-flex justify-space-between">
+                      <span>Metadata Structure</span>
+                      <v-btn icon>
+                        <v-icon>mdi-arrow-expand</v-icon>
+                      </v-btn>
+                    </v-card-title>
+                    <v-card-text class="text-center pa-10">
+                      <v-avatar size="80" color="blue lighten-5" class="mb-4">
+                        <v-icon size="40" color="blue">mdi-database</v-icon>
+                      </v-avatar>
+                      <h3 class="text-h5 mb-2">{{ odmInfo.fileOID }} Metadata Structure</h3>
+                      <p class="text-body-2 mb-6 grey--text">Interactive visualization available in full view</p>
+                      
+                      <!-- Button öffnet den Dialog -->
+                      <v-btn 
+                        outlined 
+                        color="primary" 
+                        class="px-6" 
+                        @click="showMetadataDialog = true"
+                      >
+                        <v-icon left>mdi-eye</v-icon>
+                        View Full Structure
+                      </v-btn>
+                    </v-card-text>
+                  </v-card>
+                </v-col>
+                <!-- Dialog für die "Full Metadata Structure" mit verbesserten Event-Handlern -->
+                
+                <v-dialog
+                  v-model="showMetadataDialog"
+                  :fullscreen="dialogFullscreen"
+                  :max-width="dialogFullscreen ? '100%' : '1200px'"
+                  persistent
+                  :content-class="dialogResizable ? 'resizable-dialog' : ''"
+                  :retain-focus="false"
+                >
+                  <v-card class="metadata-dialog-card">
+                    <!-- Header - fixiert -->
+                    <v-card-title class="d-flex justify-space-between dialog-header">
+                      <span class="headline">Full Metadata Structure</span>
+                      <div class="d-flex align-center">
+                        <!-- Toggle Button für Ansichtsmodus -->
+                        <v-btn-toggle
+                          v-model="metadataViewMode"
+                          mandatory
+                          dense
+                          class="mr-4"
+                        >
+                          <v-btn value="data">
+                            <v-icon left small>mdi-view-list</v-icon>
+                            Data View
+                          </v-btn>
+                          <v-btn value="ermodel">
+                            <v-icon left small>mdi-graph</v-icon>
+                            ER Model
+                          </v-btn>
+                        </v-btn-toggle>
+                        
+                        <!-- Resize-Controls -->
+                        <v-btn 
+                          icon 
+                          :title="dialogResizable ? 'Fix Size' : 'Enable Resize'"
+                          @click.native.stop="toggleDialogResize"
+                        >
+                          <v-icon>{{ dialogResizable ? 'mdi-arrow-decision-outline' : 'mdi-arrow-expand-all' }}</v-icon>
+                        </v-btn>
+                        <v-btn 
+                          icon 
+                          :title="dialogFullscreen ? 'Exit Fullscreen' : 'Fullscreen'"
+                          @click.native.stop="toggleDialogFullscreen"
+                        >
+                          <v-icon>{{ dialogFullscreen ? 'mdi-fullscreen-exit' : 'mdi-fullscreen' }}</v-icon>
+                        </v-btn>
+                      </div>
+                    </v-card-title>
+                    
+                    <v-divider></v-divider>
+                    
+                    <!-- Content - scrollbar -->
+                    <v-card-text :class="{ 'fullscreen-card-content': dialogFullscreen }" class="flex-grow-1">
+                      <!-- Data View -->
+                      <div v-if="metadataViewMode === 'data' && metadata_html" v-html="metadata_html"></div>
+                      
+                      <!-- ER Model/SVG View -->
+                      <div v-else-if="metadataViewMode === 'ermodel'" :style="getSvgContainerStyle()">
+                        <div v-if="loadingSvg" class="text-center py-4">
+                          <v-progress-circular indeterminate color="primary"></v-progress-circular>
+                          <div class="mt-2">Loading ER Model...</div>
+                        </div>
+                        <div v-else-if="svgError" class="text-center py-4">
+                          <v-icon color="error" large>mdi-alert-circle</v-icon>
+                          <div class="mt-2 error--text">{{ svgError }}</div>
+                        </div>
+                        <div v-else id="svg-container" :style="getSvgContainerStyle()"></div>
+                        
+                        <!-- Aktions-Buttons für SVG als separate Gruppe -->
+                        <div v-if="svgLoaded" class="svg-action-buttons d-flex justify-end mt-4">
+                          <!-- Direkter Anchor-Tag für SVG-Download -->
+                          <a 
+                            href="/download_svg" 
+                            class="v-btn v-btn--text theme--light v-size--default primary--text action-button mr-2"
+                            target="_blank"
+                          >
+                            <v-icon left>mdi-download</v-icon> SVG Herunterladen
+                          </a>
+                          
+                          <!-- Direkter Button für PNG-Export -->
+                          <v-btn 
+                            text 
+                            color="primary" 
+                            class="action-button"
+                            @click.native.stop="function($event) { $event.stopPropagation(); downloadPng(); }"
+                          >
+                            <v-icon left>mdi-file-image</v-icon> PNG Exportieren
+                          </v-btn>
+                        </div>
+                      </div>
+                      
+                      <!-- No Data -->
+                      <div v-else>No data available</div>
+                    </v-card-text>
+                    
+                    <v-divider></v-divider>
+                    
+                    <v-card-actions class="dialog-footer">
+                      <a href="javascript:window.location.reload();" class="v-btn v-btn--text theme--light v-size--default primary--text close-button">
+                        Close
+                      </a>
+                      <v-spacer></v-spacer>
+                    </v-card-actions>
+                    
+                    <!-- Resizable Handles (erscheinen nur wenn dialogResizable true ist) -->
+                    <div v-if="dialogResizable && !dialogFullscreen" class="resize-handle resize-handle-se"></div>
+                  </v-card>
+                </v-dialog>
+                <!-- ODM Information Card -->
+                <v-col cols="12" md="6">
+                  <v-card class="mb-6" elevation="1">
+                    <v-card-title class="d-flex justify-space-between">
+                      <span>ODM Information</span>
+                    </v-card-title>
+                    <v-card-text>
+                      <v-simple-table>
+                        <template v-slot:default>
+                          <tbody>
+                            <table class="info-table" style="width: 100%">
+                                <tr>
+                                  <th>Description</th>
+                                  <td>{{ odmInfo.description }}</td>
+                                </tr>
+                                <tr>
+                                  <th>FileOID</th>
+                                  <td>{{ odmInfo.fileOID }}</td>
+                                </tr>
+                                <tr>
+                                  <th>CreationDateTime</th>
+                                  <td>{{ odmInfo.creationDateTime }}</td>
+                                </tr>
+                                <tr>
+                                  <th>ODMVersion</th>
+                                  <td>{{ odmInfo.odmVersion }}</td>
+                                </tr>
+                                <tr>
+                                  <th>MetaDataVersionOID</th>
+                                  <td>{{ odmInfo.metaDataVersionOID }}</td>
+                                </tr>
+                                <tr>
+                                  <th>Study Name</th>
+                                  <td>{{ odmInfo.studyName }}</td>
+                                </tr>
+                                <tr>
+                                  <th>Protocol Name</th>
+                                  <td>{{ odmInfo.protocolName }}</td>
+                                </tr>
+                              </table>
+                          </tbody>
+                        </template>
+                      </v-simple-table>
+                    </v-card-text>
+                  </v-card>
+                </v-col>
+              </v-row>
+            </v-container>
+          </div>
+
+          <!-- Test Cases Page -->
+          <div v-if="currentPage === 'test-cases'">
+            <v-card flat v-bind:class="[darkMode ? 'dark-header' : 'light-header']" class="section-header">
+              <v-card-title>Test Cases</v-card-title>
+            </v-card>
+            
+            <v-container fluid class="px-4">
+              <v-row>
+                <v-col cols="12">
+                  <v-card>
+                    <v-card-title>
+                      <span class="headline">Test Cases Overview</span>
+                      <v-spacer></v-spacer>
+                      <v-btn text color="primary" @click="refreshTestCases" v-if="testCases_html">
+                        <v-icon left>mdi-refresh</v-icon>
+                        Refresh
+                      </v-btn>
+                    </v-card-title>
+                    
+                    <v-divider></v-divider>
+                    
+                    <v-card-text>
+                      <!-- Wrapping the test cases HTML in a container -->
+                      <div class="test-cases-container" v-if="testCases_html">
+                        <div v-html="testCases_html"></div>
+                      </div>
+                      
+                      <div v-else class="text-center py-5">
+                        <v-icon size="64" color="grey lighten-1">mdi-format-list-text</v-icon>
+                        <h3 class="mt-3 grey--text text--darken-1">No Test Cases Available</h3>
+                        <p class="grey--text">Please upload an ODM file to view test cases.</p>
+                        <v-btn 
+                          color="primary" 
+                          class="mt-4" 
+                          @click="currentPage = 'home'"
+                        >
+                          Go to Upload
+                        </v-btn>
+                      </div>
+                    </v-card-text>
+                  </v-card>
+                </v-col>
+              </v-row>
+            </v-container>
+          </div>
+          
+          <!-- Execution Logs Page -->
+          <div v-if="currentPage === 'execution-logs'">
+            <v-card flat v-bind:class="[darkMode ? 'dark-header' : 'light-header']" class="section-header">
+              <v-card-title>Execution Logs</v-card-title>
+            </v-card>
+            
+            <v-container fluid class="px-4">
+              <v-row>
+                <v-col cols="12">
+                  <v-card>
+                    <v-card-title>
+                      <span class="headline">Log Details</span>
+                      <v-spacer></v-spacer>
+                      <v-btn text color="primary" @click="refreshLogs" class="mr-2">
+                        <v-icon left>mdi-refresh</v-icon>
+                        Refresh
+                      </v-btn>
+                      <v-btn text color="primary" @click="downloadLogs" v-if="logContent">
+                        <v-icon left>mdi-download</v-icon>
+                        Download
+                      </v-btn>
+                    </v-card-title>
+                    
+                    <v-divider></v-divider>
+                    
+                    <v-card-text>
+                      <!-- Loading indicator -->
+                      <div v-if="logsLoading" class="text-center py-5">
+                        <v-progress-circular indeterminate color="primary"></v-progress-circular>
+                        <div class="mt-3">Loading logs...</div>
+                      </div>
+                      
+                      <!-- Error message -->
+                      <div v-else-if="logsError" class="text-center py-5">
+                        <v-icon color="error" size="64">mdi-alert-circle-outline</v-icon>
+                        <h3 class="mt-3 error--text">{{ logsError }}</h3>
+                        <v-btn color="primary" class="mt-4" @click="refreshLogs">
+                          Try Again
+                        </v-btn>
+                      </div>
+                      
+                      <!-- Log content -->
+                      <div v-else-if="logContent" class="logs-container" v-html="logContent"></div>
+                      
+                      <!-- No logs available -->
+                      <div v-else class="text-center py-5">
+                        <v-icon size="64" color="grey lighten-1">mdi-file-document-outline</v-icon>
+                        <h3 class="mt-3 grey--text text--darken-1">No Logs Available</h3>
+                        <p class="grey--text">Execute tests to generate logs or upload an ODM file.</p>
+                        <v-btn 
+                          color="primary" 
+                          class="mt-4" 
+                          @click="currentPage = 'home'"
+                        >
+                          Go to Upload
+                        </v-btn>
+                      </div>
+                    </v-card-text>
+                  </v-card>
+                </v-col>
+              </v-row>
+            </v-container>
+          </div>
+
+
+          <!-- Placeholder für andere Seiten -->
+          <div v-else-if="currentPage !== 'home' && currentPage !== 'test-cases' && currentPage !== 'execution-logs'" class="d-flex justify-center align-center" style="height: 80vh">
+            <v-card max-width="500" class="text-center pa-6">
+              <v-icon size="64" color="primary" class="mb-4">
+                <span v-if="currentPage === 'documentation'">mdi-book-open-variant</span>
+                <span v-else-if="currentPage === 'about'">mdi-information-outline</span>
+                <span v-else>mdi-help-circle</span>
+              </v-icon>
+              <h2 class="text-h4 mb-4">
+                <span v-if="currentPage === 'documentation'">Documentation</span>
+                <span v-else-if="currentPage === 'about'">About this App</span>
+                <span v-else>Unbekannte Seite</span>
+              </h2>
+              <p class="text-body-1">Diese Seite befindet sich in Entwicklung. Die Funktionalität wird in der nächsten Phase implementiert.</p>
+              <v-btn color="primary" class="mt-4" @click="currentPage = 'home'">
+                Zurück zur Startseite
+              </v-btn>
+            </v-card>
+          </div>
+        </v-container>
+      </v-main>
+    </v-app>
+  </div>
+  {% endraw %}
+
+  <!-- Vue.js -->
+  <script src="https://cdn.jsdelivr.net/npm/vue@2.x/dist/vue.js"></script>
+  
+  <!-- Vuetify -->
+  <script src="https://cdn.jsdelivr.net/npm/vuetify@2.x/dist/vuetify.js"></script>
+  
+  <!-- Axios einbinden -->
+  <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+  
+  <!-- Eigenes JavaScript -->
+  <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+
+  <!-- SVG-Pan-Zoom Bibliothek -->
+  <script src="https://cdn.jsdelivr.net/npm/svg-pan-zoom@3.6.1/dist/svg-pan-zoom.min.js"></script>
+  
+  <!-- SVG-Handler Skript -->
+  <script src="{{ url_for('static', filename='js/svg-handler.js') }}"></script>
+  
+  <!-- Weitere Skripte -->
+  <script src="{{ url_for('static', filename='js/scripts.js') }}"></script>
+
 </body>
 </html>

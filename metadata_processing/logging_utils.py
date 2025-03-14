@@ -1,6 +1,5 @@
 import os
 import logging
-from metadata_processing.file_utils import delete_all_files_in_folder
 
 def initialize_logging(log_folder, FileName="log_file"):
     if log_folder is None:
@@ -18,6 +17,11 @@ def initialize_logging(log_folder, FileName="log_file"):
 
     # Bestehende FileHandler entfernen, um doppelte Logs zu vermeiden
     for handler in logger.handlers[:]:
+        
+        if isinstance(handler, logging.FileHandler):
+            # Schließe den Handler explizit
+            handler.close()
+
         logger.removeHandler(handler)
 
     # FileHandler für das Logging setzen
@@ -41,3 +45,4 @@ def initialize_logging(log_folder, FileName="log_file"):
     return logger
 
 #LOGGER 
+
