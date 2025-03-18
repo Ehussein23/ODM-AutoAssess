@@ -1,4 +1,4 @@
-from flask import send_from_directory, Blueprint, jsonify, render_template, render_template_string, request, send_file, session, flash, redirect, url_for
+from flask import send_from_directory, Blueprint, jsonify, render_template, render_template_string, request, send_file, session, flash, redirect, url_for, current_app
 from werkzeug.utils import secure_filename
 import os
 import sys
@@ -30,7 +30,7 @@ from metadata_processing.logging_utils import initialize_logging
 from metadata_processing.recalculate_testcases_logic import recalculate_test_cases_logic
 from metadata_processing.file_utils import delete_all_files_in_folder
 from app.helpers.utils import convert_json_to_html, make_editable_html, allowed_file, get_user_folder, read_content_from_file, create_dynamic_handler, wait_for_server
-
+from metadata_processing.test_case_generation import generate_test_cases
 ALLOWED_EXTENSIONS = {'xml'}
 UPLOAD_FOLDER = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..', '..', 'data'))
 
@@ -115,7 +115,6 @@ def upload_file():
                 'message': 'No selected file'
             }), 400
 
-
         # Schließe alle Log-Handler, bevor Dateien gelöscht werden
         for handler in logging.getLogger().handlers[:]:
             if isinstance(handler, logging.FileHandler):
@@ -127,13 +126,24 @@ def upload_file():
                     handler.close()
                     logging.getLogger().removeHandler(handler)
 
-
         # If there's a valid file, delete existing files
         if xml_file.filename:
             delete_all_files_in_folder(user_folder)
             delete_all_files_in_folder(allure_results_folder)
             delete_all_files_in_folder(log_folder)
             delete_all_files_in_folder(new_methods_coditions_folder)
+            
+            # Explizit die Testfälle-Datei löschen, falls sie existiert
+            test_cases_path = session.get('testcases_path')
+            if test_cases_path and os.path.exists(test_cases_path):
+                try:
+                    os.remove(test_cases_path)
+                    logging.info(f"Testfälle-Datei gelöscht: {test_cases_path}")
+                except Exception as e:
+                    logging.warning(f"Fehler beim Löschen der Testfälle-Datei: {e}")
+            
+            # Testfälle aus der Session entfernen
+            session['testCases_html'] = ""
         else:
             return jsonify({
                 'status': 'error',
@@ -148,19 +158,26 @@ def upload_file():
             ODMFilePath = os.path.join(user_folder, filename)
             xml_file.save(ODMFilePath)
 
-            num_test_cases = int(request.form.get('num_test_cases', 5))  # Standardwert 5, falls nicht angegeben
+            num_test_cases = 0  # Keine Testfälle beim Upload generieren
             initialize_logging(log_folder)
-            ODMFileName, table_item_defs, table_condition_defs, table_method_defs = extract_metadata(ODMFilePath, num_test_cases, user_folder)
+            ODMFileName, table_item_defs, table_condition_defs, table_method_defs, item_defs, code_lists, method_defs, condition_defs = extract_metadata(
+                ODMFilePath, 
+                num_test_cases, 
+                user_folder
+            )
 
             session['ODMFileName'] = ODMFileName
             
             # Generate and save metadata HTML
             MetaFilePath = os.path.join(user_folder, f"{ODMFileName}_metadata.html")
             metadata_html = read_content_from_file(MetaFilePath)
-            testCases_html = read_content_from_file(os.path.join(user_folder, "test_cases.html"))
-            MetaDataTestCases = metadata_html + testCases_html
+            
+            # Hier ist die Änderung: Nicht mehr versuchen, test_cases.html zu lesen
+            testCases_html = ""  # Leerer String statt Datei laden
+            
+            # Speichere die Metadaten ohne Testfälle
             with open(os.path.join(user_folder, f"{ODMFileName}.html"), 'w', encoding='utf-8') as file:
-                file.write(MetaDataTestCases)
+                file.write(metadata_html)  # Nur Metadaten speichern, keine Testfälle
 
             # Generate and save definitions HTML
             method_defs_html_path = os.path.join(new_methods_coditions_folder, "table_method_defs.html")
@@ -183,11 +200,15 @@ def upload_file():
 
             # Save paths in session
             session['metadata_path'] = MetaFilePath
-            session['testcases_path'] = os.path.join(user_folder, "test_cases.html")
+            session['testcases_path'] = os.path.join(user_folder, "test_cases.html")  # Pfad speichern, auch wenn Datei noch nicht existiert
             session['table_item_defs_path'] = item_defs_html_path
             session['table_method_defs_path'] = method_defs_html_path
             session['table_condition_defs_path'] = condition_defs_html_path
             session['svg_path'] = os.path.join(user_folder, f"{ODMFileName}.svg")
+            session['item_defs'] = item_defs
+            session['code_lists'] = code_lists
+            session['method_defs'] = method_defs
+            session['condition_defs'] = condition_defs
 
             # Extrahiere ODM-Informationen für JSON-Antwort
             odm_info = None
@@ -207,7 +228,7 @@ def upload_file():
                 'odm_info': odm_info,
                 'stats': stats,
                 'metadata_html': metadata_html,
-                'testCases_html': testCases_html,
+                'testCases_html': testCases_html,  # Leerer String für Testfälle
                 'table_item_defs_html': table_item_defs_html,
                 'table_method_defs_html': table_method_defs_html,
                 'table_condition_defs_html': table_condition_defs_html,
@@ -241,9 +262,10 @@ def get_test_cases():
             
         if not os.path.exists(testcases_path):
             return jsonify({
-                'status': 'error',
-                'message': 'Test Cases-Datei nicht gefunden'
-            }), 404
+                'status': 'info',
+                'message': 'Keine Testfälle vorhanden. Bitte generieren Sie Testfälle.',
+                'testCases_html': '<div class="alert alert-info">Keine Testfälle vorhanden. Bitte generieren Sie Testfälle über das Formular.</div>'
+            })
             
         testCases_html = read_content_from_file(testcases_path)
         
@@ -628,94 +650,64 @@ def analyze_odm(xml_content):
 
     return odm_info, stats
 
-
-
-# @main.route('/run_selenium_tests', methods=['POST'])
-# def run_selenium_tests():
-#     try:
-#         user_folder, log_folder, allure_results_folder, new_methods_conditions_folder, user_id = get_user_folder(UPLOAD_FOLDER)
-#         delete_all_files_in_folder(allure_results_folder)
-#         os.environ['FILE_PATH'] = user_folder
-#         project_dir = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..', '..'))
-
-#         is_windows = sys.platform == "win32"
-#         command = ['npx', '--no-install', 'jest']
-#         if not is_windows:
-#             command.append('--runInBand')
-
-#         # Generate a unique task ID
-#         task_id = str(user_id)
-#         status_file = os.path.join(STATUS_FOLDER, f"status_{task_id}.txt")
-
-#         def run_tests(task_id):
-#             #logging.info(f"🚀 run_tests() started for Task ID: {task_id}")
-
-#             log_file_path = os.path.join(log_folder, 'selenium_tests.log')
-#             #logging.info(f"📂 Writing log file to: {log_file_path}")
-
-#             try:
-#                 # Immediately set status to "running"
-#                 with open(status_file, "w") as f:
-#                     f.write("running")
-
-#                 with open(log_file_path, 'w', encoding='utf-8') as log_file:
-#                     process = Popen(
-#                         command,
-#                         cwd=project_dir,
-#                         shell=is_windows,
-#                         stdout=log_file,
-#                         stderr=log_file,
-#                         start_new_session=True
-#                     )
-
-#                 if process.pid is None:
-#                     logging.error(f"❌ Process failed to start! Task ID: {task_id}")
-#                     return
-
-#                 #logging.info(f"✅ Process started for Task ID: {task_id}")
-
-#                 # Wait for process completion
-#                 while process.poll() is None:
-#                     time.sleep(5)
-
-#                 # Update status file when done
-#                 with open(status_file, "w") as f:
-#                     f.write("completed")
-
-#                 #logging.info(f"✅ Test completed! Task ID: {task_id}")
-
-#             except Exception as e:
-#                 logging.error(f"❌ Error in run_tests() for Task ID {task_id}: {str(e)}")
-
-#         # Spawn Gevent process with the generated task_id
-#         gevent.spawn(run_tests, task_id)
-
-#         #logging.info(f"✅ Gevent task started with Task ID: {task_id}")
-
-#         return jsonify({'status': 'Testing started', 'task_id': task_id})  # Return Task ID
-
-#     except Exception as e:
-#         logging.error(f"❌ Error in /run_selenium_tests: {str(e)}")
-#         return jsonify({'error': str(e)}), 500
-
-# @main.route('/test_status/<task_id>', methods=['GET'])
-# def test_status(task_id):
-#     status_file = os.path.join(STATUS_FOLDER, f"status_{task_id}.txt")
-
-#     #logging.info(f"🔎 Checking status for Task ID {task_id} in file: {status_file}")
-    
-#     # Retry up to 5 seconds if file doesn't exist
-#     retries = 5  
-#     while not os.path.exists(status_file) and retries > 0:
-#         logging.warning(f"⚠️ Status file {status_file} not found! Retrying... ({retries} left)")
-#         time.sleep(1)  # Wait 1 second before retrying
-#         retries -= 1
-    
-#     if os.path.exists(status_file):
-#         with open(status_file, "r") as f:
-#             status = f.read().strip()
-#         #logging.info(f"📜 Status found: {status}")
-#         return jsonify({'status': status})
-    
-#     logging.error(f"❌ Status file {status_file} still not found after retries!")
-#     return jsonify({'status': 'unknown'}), 404
+@main.route('/generate_test_cases', methods=['POST'])
+def generate_test_cases_route():
+    try:
+        data = request.get_json()
+        num_test_cases = int(data.get('num_test_cases', 1))
+        
+        # Pfad zum Benutzerordner
+        user_folder = session.get('user_folder')
+        if not user_folder:
+            return jsonify({
+                'status': 'error',
+                'message': 'Keine Benutzersitzung gefunden. Bitte laden Sie zuerst eine ODM-Datei hoch.'
+            })
+        
+        # Überprüfen, ob die erforderlichen Daten in der Session vorhanden sind
+        if not all(key in session for key in ['item_defs', 'code_lists', 'method_defs', 'condition_defs']):
+            return jsonify({
+                'status': 'error',
+                'message': 'Bitte laden Sie zuerst eine ODM-Datei hoch.'
+            })
+        
+        # Daten aus der Session abrufen
+        item_defs = session.get('item_defs')
+        code_lists = session.get('code_lists')
+        method_defs = session.get('method_defs')
+        condition_defs = session.get('condition_defs')
+        
+        # Debugging-Ausgaben
+        print(f"Generiere {num_test_cases} Testfälle im Ordner: {user_folder}")
+        
+        # Testfälle generieren
+        
+        test_cases = generate_test_cases(item_defs, code_lists, method_defs, condition_defs, user_folder, num_test_cases)
+        
+        # HTML-Datei für Testfälle laden
+        test_cases_html_path = os.path.join(user_folder, "test_cases.html")
+        test_cases_html = ""
+        if os.path.exists(test_cases_html_path):
+            with open(test_cases_html_path, 'r', encoding='utf-8') as f:
+                test_cases_html = f.read()
+        else:
+            logging.warning(f"Testfall-Datei nicht gefunden: {test_cases_html_path}")
+            return jsonify({
+                'status': 'error',
+                'message': f'Testfälle wurden generiert, aber die HTML-Datei konnte nicht gefunden werden: {test_cases_html_path}'
+            })
+        
+        # Aktualisiere den Pfad in der Session
+        session['testcases_path'] = test_cases_html_path
+        
+        return jsonify({
+            'status': 'success',
+            'message': f'{num_test_cases} Testfälle wurden erfolgreich generiert.',
+            'testCases_html': test_cases_html
+        })
+    except Exception as e:
+        logging.error(f"Fehler beim Generieren der Testfälle: {e}", exc_info=True)
+        return jsonify({
+            'status': 'error',
+            'message': f'Fehler beim Generieren der Testfälle: {str(e)}'
+        })

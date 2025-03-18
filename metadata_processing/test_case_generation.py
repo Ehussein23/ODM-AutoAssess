@@ -2,7 +2,7 @@ import random
 import string
 import datetime
 import os
-
+import logging
 from metadata_processing.logging_utils import initialize_logging
 from metadata_processing.html_utils import save_test_cases_to_html
 from metadata_processing.random_utils import generate_random_number
@@ -276,10 +276,66 @@ def generate_test_cases(item_defs, code_lists, method_defs, condition_defs, user
             test_cases.append(test_case)
 
         file_name = "test_cases.html"
+        file_path = os.path.join(user_folder, file_name)
+        
+        # Debugging-Ausgabe hinzufügen
+        print(f"Speichere Testfälle in: {file_path}")
+        
         save_test_cases_to_html(file_name, test_cases, user_folder)
+        
+        # Speichern der Testfälle nur als JSON für strukturierte Daten
+        json_file_name = "test_cases.json"
+        json_file_path = os.path.join(user_folder, json_file_name)
+        save_test_cases_to_json(json_file_name, test_cases, user_folder, code_lists)
 
-        return test_cases
+        # Neuer Rückgabewert: Statt der vollständigen Testfälle nur die Dateipfade zurückgeben
+        return {
+            'html_path': file_path,
+            'json_path': json_file_path
+        }
     
     except Exception as e:
         # Error handling and logging of errors
         logging.error(f"Error executing the program: {e}", exc_info=True)
+
+
+def save_test_cases_to_json(file_name, test_cases, user_folder, code_lists):
+    """
+    Speichert die Testfälle als JSON-Datei für bessere strukturierte Daten.
+    """
+    import json
+    
+    file_path = os.path.join(user_folder, file_name)
+    logging.info(f"Speichere JSON in: {file_path}")
+    
+    try:
+        structured_data = []
+        
+        for test_idx, test_case in enumerate(test_cases):
+            test_data = {"test_case_id": test_idx + 1, "items": []}
+            
+            for item in test_case:
+                item_data = item.copy()
+                
+                # Füge alle möglichen Antworten hinzu
+                if item.get('CodeList') is not None:
+                    code_list_items = code_lists.get(item['CodeList'], {}).get('CodeListItems', [])
+                    item_data['available_answers'] = [
+                        {"coded_value": ci.get('CodedValue', '-'), 
+                         "decode": ci.get('Decode', '-'),
+                         "selected": (ci.get('CodedValue', '-') == item.get('CodedValue', '-'))}
+                        for ci in code_list_items
+                    ]
+                
+                test_data["items"].append(item_data)
+            
+            structured_data.append(test_data)
+        
+        with open(file_path, 'w', encoding='utf-8') as jsonfile:
+            json.dump(structured_data, jsonfile, indent=2, ensure_ascii=False)
+        
+        logging.info(f"JSON-Datei wurde erfolgreich erstellt: {file_path}")
+        return file_path
+    except Exception as e:
+        logging.error(f"Fehler beim Speichern der JSON-Datei: {e}", exc_info=True)
+        return None

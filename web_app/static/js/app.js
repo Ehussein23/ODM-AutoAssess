@@ -74,7 +74,12 @@ new Vue({
       codeListItems: null,
       conditions: null,
       methods: null
-    }
+    },
+
+    // Neue Eigenschaften für Testfälle
+    numTestCases: 1,
+    generatingTestCases: false,
+    testCasesError: '',
   },
   
   /**
@@ -317,7 +322,7 @@ new Vue({
           this.odmInfo = response.data.odm_info || this.odmInfo;
           this.stats = response.data.stats || this.stats;
           this.metadata_html = response.data.metadata_html || this.metadata_html;
-          this.testCases_html = response.data.testCases_html || this.testCases_html;
+          this.testCases_html = ""; // Testfälle zurücksetzen
           
           // Erfolgsmeldung anzeigen
           this.uploadSuccess = true;
@@ -672,7 +677,48 @@ new Vue({
       a.click();
       document.body.removeChild(a);
       URL.revokeObjectURL(url);
-    }
+    },
+    
+    /**
+     * Testfälle generieren
+     */
+    generateTestCases() {
+      if (this.generatingTestCases) return;
+      
+      this.generatingTestCases = true;
+      this.testCasesError = '';
+      
+      // Debugging-Ausgabe
+      console.log("Generiere Testfälle mit Anzahl:", this.numTestCases);
+      
+      axios.post('/generate_test_cases', {
+        num_test_cases: this.numTestCases
+      })
+      .then(response => {
+        console.log("Antwort vom Server:", response.data);
+        if (response.data.status === 'success') {
+          this.testCases_html = response.data.testCases_html;
+          // Erfolgsmeldung anzeigen
+          this.$vuetify.snackbar.text = response.data.message;
+          this.$vuetify.snackbar.color = 'success';
+          this.$vuetify.snackbar.timeout = 3000;
+          this.$vuetify.snackbar.show = true;
+        } else {
+          this.testCasesError = response.data.message;
+        }
+      })
+      .catch(error => {
+        console.error('Fehler beim Generieren der Testfälle:', error);
+        if (error.response && error.response.data && error.response.data.message) {
+          this.testCasesError = error.response.data.message;
+        } else {
+          this.testCasesError = 'Fehler beim Generieren der Testfälle: ' + (error.message || 'Unbekannter Fehler');
+        }
+      })
+      .finally(() => {
+        this.generatingTestCases = false;
+      });
+    },
   },
   
   // Watch für Änderungen am View-Modus

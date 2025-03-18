@@ -433,6 +433,7 @@ def extract_metadata(xml_file, num_test_cases, user_folder):
                 <title>ODM Metadata Tables</title>
             </head>
             <body>
+                <!--
                 <h2 class="table-title">ODM Information</h2>
                 <table>
                     <tr>
@@ -441,7 +442,7 @@ def extract_metadata(xml_file, num_test_cases, user_folder):
                     </tr>
                     {"".join(f"<tr><td>{key}</td><td>{value}</td></tr>" for key, value in odm_info.items())}
                 </table>
-
+                --!>
                 <h2 class="table-title">Study Events</h2>
                 {table_study_events.get_html_string()}
 
@@ -480,9 +481,6 @@ def extract_metadata(xml_file, num_test_cases, user_folder):
             html_file.write(html_content)
 
     
-        num_test_cases = num_test_cases  # Anzahl der gewuenschten Testfaelle
-        generate_test_cases(item_defs, code_lists, method_defs, condition_defs, user_folder, num_test_cases)
-        
         svg_path = os.path.join(user_folder, ODMFileName)
         parse_metadata_er_diagram(xml_file, svg_path)
 
@@ -500,7 +498,7 @@ def extract_metadata(xml_file, num_test_cases, user_folder):
         #     file_handler.close()
         #     root_logger.removeHandler(file_handler)
    
-        return ODMFileName, table_item_defs, table_condition_defs, table_method_defs
+        return ODMFileName, table_item_defs, table_condition_defs, table_method_defs, item_defs, code_lists, method_defs, condition_defs
     except Exception as e:
         # Fehlerbehandlung und Protokollierung von Fehlern
         logging.error(f"Fehler beim Ausfuehren des Programms: {e}", exc_info=True)
