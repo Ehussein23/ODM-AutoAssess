@@ -1,28 +1,34 @@
-// // Function to run the Allure server
-// function runAllureServerxx() {
-//     // Notify the user immediately before starting the request
-//     showNotification("Generating test reports, takes a few seconds...");
+document.addEventListener("DOMContentLoaded", function() {
+    // Elemente abrufen
+    const okButton = document.getElementById('ok-button');
+    const confirmButton = document.getElementById('confirm-upload');
+    const cancelButton = document.getElementById('cancel-upload');
+    const confirmationDialog = document.getElementById('confirmation-dialog');
+    const overlay = document.getElementById('overlay');
+    const uploadForm = document.getElementById('upload-form');
 
-//     fetch("/run_allure_server", { 
-//         method: "POST",
-//         headers: { "Content-Type": "application/json" },
-//         body: JSON.stringify({})
-//     })
-//     .then(response => response.json())
-//     .then(data => {
-//         if (data.url) {
-//             console.log("Opening Allure report at:", data.url);
-//             window.open(data.url, "_blank");  // Open in a new tab
-//             showNotification("Test reports are ready! Opening in a new window.");
-//         } else {
-//             showNotification("Failed to start Allure server: " + data.error);
-//         }
-//     })
-//     .catch(error => {
-//         console.error("Error:", error);
-//         showNotification("Error starting Allure server");
-//     });
-// }
+    // OK-Button: Zeige Bestätigungsdialog
+    okButton.addEventListener('click', function(event) {
+        event.preventDefault();
+        confirmationDialog.style.display = 'block';
+        overlay.style.display = 'block';
+        disableAllureButton();
+    });
+
+    // Bestätigung: Absenden des Formulars
+    confirmButton.addEventListener('click', function() {
+        confirmationDialog.style.display = 'none';
+        overlay.style.display = 'none';
+        uploadForm.submit(); // Jetzt wird das Formular wirklich abgeschickt
+        disableAllureButton();
+    });
+
+    // Abbrechen: Dialog ausblenden
+    cancelButton.addEventListener('click', function() {
+        confirmationDialog.style.display = 'none';
+        overlay.style.display = 'none';
+    });
+});
 
 function runAllureServer() {
     showNotification("Generating test reports, please wait...");
@@ -62,40 +68,6 @@ function disableAllureButton() {
     allureButton.style.backgroundColor = '#ccc';  // Gray background for disabled button
 }
 
-// // Function to run Selenium tests
-// function runSeleniumTests() {
-//     disableAllureButton();
-
-//     // Check if the test cases are recalculated 
-//     var testButton = document.getElementById('test-btn');
-//     testButton.disabled = true;
-//     if (testButton.style.backgroundColor !== 'rgb(68, 152, 173)') {
-//         showNotification("Running tests before redefining metadata and generating new test cases only loads the ODM-file to OpenEDC", 3000);
-//     }
-//     // Show a persistent notification while tests are running
-//     let notificationId = showPersistentNotification("Running tests... This may take some time");
-
-//     // Send an AJAX request to execute the tests
-//     var xhr = new XMLHttpRequest();
-//     xhr.open("POST", "/run_selenium_tests", true);
-//     xhr.setRequestHeader("Content-Type", "application/json");
-//     xhr.onreadystatechange = function () {
-//         if (xhr.readyState === 4) {
-//             var response = JSON.parse(xhr.responseText);
-            
-//             if (xhr.status === 200 && response.status) {
-//                 updateNotification(notificationId, "Tests completed successfully!");
-//                 testButton.disabled = false;
-//                 enableAllureButton();
-//             } else {
-//                 updateNotification(notificationId, "Error: " + (response.error || "Unknown error"), true);
-//             }
-//         }
-//     };
-//     xhr.send(JSON.stringify({}));
-
-// }
-
 
 // Function to run Selenium tests
 function runSeleniumTests() {
@@ -105,7 +77,7 @@ function runSeleniumTests() {
     testButton.disabled = true;
 
     if (testButton.style.backgroundColor !== 'rgb(68, 152, 173)') {
-        showNotification("Running tests before redefining metadata and generating new test cases only loads the ODM-file to OpenEDC", 3000);
+        showNotification("You running tests before redefining metadata and recalculating test cases", 4000);
     }
 
     // Show a persistent notification while tests are running
@@ -290,34 +262,4 @@ function showNotification(message, duration = 3000) {
 }
 
 
-document.addEventListener("DOMContentLoaded", function() {
-    // Elemente abrufen
-    const okButton = document.getElementById('ok-button');
-    const confirmButton = document.getElementById('confirm-upload');
-    const cancelButton = document.getElementById('cancel-upload');
-    const confirmationDialog = document.getElementById('confirmation-dialog');
-    const overlay = document.getElementById('overlay');
-    const uploadForm = document.getElementById('upload-form');
-
-    // OK-Button: Zeige Bestätigungsdialog
-    okButton.addEventListener('click', function(event) {
-        event.preventDefault();
-        confirmationDialog.style.display = 'block';
-        overlay.style.display = 'block';
-        disableAllureButton();
-    });
-
-    // Bestätigung: Absenden des Formulars
-    confirmButton.addEventListener('click', function() {
-        confirmationDialog.style.display = 'none';
-        overlay.style.display = 'none';
-        uploadForm.submit(); // Jetzt wird das Formular wirklich abgeschickt
-    });
-
-    // Abbrechen: Dialog ausblenden
-    cancelButton.addEventListener('click', function() {
-        confirmationDialog.style.display = 'none';
-        overlay.style.display = 'none';
-    });
-});
 

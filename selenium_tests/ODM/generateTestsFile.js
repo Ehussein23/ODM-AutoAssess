@@ -10,119 +10,126 @@ const exp = require('constants');
 let previousForm = null; // Globale Variable für das aktuelle Formular
 
 async function generateTests(driver, envFilePath) {
-    let testFilePath;
-    const testGenerator = new extractTestCases();
-    const clinicalDataSection = new ClinicalDataSection(global.driver);
-    
-    let fileName = 'new_test_cases.html'; // Dateiname
-    testFilePath = path.join(envFilePath, fileName);
+    try {
+        let testFilePath;
+        const testGenerator = new extractTestCases();
+        const clinicalDataSection = new ClinicalDataSection(global.driver);
         
-    const testCases = testGenerator.extractTestCasesFromHTML(testFilePath);
+        let fileName = 'new_test_cases.html'; // Dateiname
+        testFilePath = path.join(envFilePath, fileName);
+        if (!fs.existsSync(testFilePath)) {
+            testFilePath = path.join(envFilePath, 'test_cases.html');
+        }
+            
+        const testCases = testGenerator.extractTestCasesFromHTML(testFilePath);
 
-    let testCaseCounter = 0;
+        let testCaseCounter = 0;
 
-    // Definiere Tests basierend auf den Testfällen
-    for (const testCase of testCases) {
-        const testCaseID = testCase.testCaseID;
-        const testCaseDescription = `Testcases: ${testCaseID}`;
-        let testItemsCounter = 0;
-        let Counter = 0;
+        // Definiere Tests basierend auf den Testfällen
+        for (const testCase of testCases) {
+            const testCaseID = testCase.testCaseID;
+            const testCaseDescription = `Testcases: ${testCaseID}`;
+            let testItemsCounter = 0;
+            let Counter = 0;
 
-        // Erstelle den `describe`-Block für den aktuellen Testfall
-        describe(testCaseDescription, () => {
+            // Erstelle den `describe`-Block für den aktuellen Testfall
+            describe(testCaseDescription, () => {
 
-            beforeAll( async () => {         
-                await clinicalDataSection.enterSubjectInSubjectsColumn(`${testCaseID}`);
-                await driver.sleep(100);
-            });
+                beforeAll( async () => {         
+                    await clinicalDataSection.enterSubjectInSubjectsColumn(`${testCaseID}`);
+                    await driver.sleep(100);
+                });
 
-            afterEach(async () => {
-                Counter++;
-                console.log("Jetzt after each .................................................");
-                try {
-                    await interactWithMessageModal(driver);
-                } catch (info) {
-                    console.info('No interacting with message modal:', info.message);
+                afterEach(async () => {
+                    Counter++;
+                    console.log("Jetzt after each .................................................");
+                    try {
+                        await interactWithMessageModal(driver);
+                    } catch (info) {
+                        console.info('No interacting with message modal:', info.message);
+                    }
+                });
+
+                afterAll( async () => {
+                    await pressNextButton(driver);
+                    await driver.sleep(100);
+                    console.log("Jetzt after all .................................................");
+                });
+                
+                for (const testItem of testCase.testItems) {
+                    const { rootOID, questionText, answersText, dataType, methodOID, CodeList, conditionOID} = testItem;
+
+                    const formId = rootOID.split('-')[1];
+                    const currentForm = formId;
+                    const studyEventId = rootOID.split('-')[0];
+                    
+                    // Erhalte die Selektoren mithilfe der Klasse extractTestCases
+                    const studyEventSelector = testGenerator.getStudyEventSelector(rootOID.split('-')[0]);
+                    const formSelector = testGenerator.getFormSelector(rootOID.split('-')[1]);
+                    const itemGroupContentSelector = testGenerator.getItemGroupContentSelector(rootOID.split('-')[2]);
+                    const itemFieldSelector = testGenerator.getItemFieldSelector(rootOID.split('-')[3]);
+            
+                    // Test durchführen
+                    test(testItem.questionText, async () => {
+
+                        if (testItemsCounter !== 0 && previousForm !== currentForm){
+                            console.log(previousForm, currentForm,"pressNextButton: pressed  testItemsCounter = ", testItemsCounter);
+                            await pressNextButton(driver);
+                        }
+
+                        console.log("formSelector:", formSelector);
+                        console.log("itemFieldSelector:", itemFieldSelector);
+
+                        const isVisible = await checkVisibilityAndClick(driver, studyEventSelector, formSelector, itemFieldSelector, conditionOID, clinicalDataSection, Counter);
+
+                        if (isVisible) {
+                            await driver.sleep(100);
+                            expect(isVisible).toBeTruthy();
+                            console.log(`Element: "${questionText}" ist sichtbar:`);
+                        
+                            if (methodOID === 'None') {
+                                await driver.sleep(50);
+                                await selectAnswer(driver, itemFieldSelector, testItem);
+                                await driver.sleep(100);
+                            } else {
+                                await driver.sleep(100);
+                                const htmlElementText = await checkAnswer(driver, itemFieldSelector, testItem);
+                                const cleanHtmlElementText = htmlElementText.replace(/"/g, '');
+                                const cleanAnswersText = answersText.replace(/"/g, '');
+
+                                const cleanHtmlElementTextAsNumber = Number(cleanHtmlElementText);
+                                const cleanAnswersTextAsNumber = Number(cleanAnswersText);
+
+                                if (!isNaN(cleanHtmlElementTextAsNumber) && !isNaN(cleanAnswersTextAsNumber)) {
+                                    //const tolerance = 0.0001;
+                                    expect(cleanHtmlElementTextAsNumber).toBeCloseTo(cleanAnswersTextAsNumber);
+                                    //expect(Math.abs(cleanHtmlElementTextAsNumber - cleanAnswersTextAsNumber) < tolerance).toBe(true);
+                                } else {
+                                    expect(cleanHtmlElementText).toBe(cleanAnswersText);
+                                }
+                                
+                                await driver.sleep(100);
+
+                                if (htmlElementText === answersText) {
+                                    console.log(`Output: ${htmlElementText} matches expected text for question: ${answersText}`);
+                                } else {
+                                    console.log(`Output: ${htmlElementText} does not match expected text for question: ${answersText}`);
+                                }
+                            }
+                        } else if (!answersText.includes('not visible') ){
+                            expect(isVisible).toBeFalsy(); 
+                            console.log(`Element nicht sichtbar: ${questionText}`);
+                        } 
+                        testItemsCounter++;
+                        previousForm = currentForm;    
+                    });
                 }
             });
 
-            afterAll( async () => {
-                await pressNextButton(driver);
-                await driver.sleep(100);
-                console.log("Jetzt after all .................................................");
-            });
-            
-            for (const testItem of testCase.testItems) {
-                const { rootOID, questionText, answersText, dataType, methodOID, CodeList, conditionOID} = testItem;
-
-                const formId = rootOID.split('-')[1];
-                const currentForm = formId;
-                const studyEventId = rootOID.split('-')[0];
-                
-                // Erhalte die Selektoren mithilfe der Klasse extractTestCases
-                const studyEventSelector = testGenerator.getStudyEventSelector(rootOID.split('-')[0]);
-                const formSelector = testGenerator.getFormSelector(rootOID.split('-')[1]);
-                const itemGroupContentSelector = testGenerator.getItemGroupContentSelector(rootOID.split('-')[2]);
-                const itemFieldSelector = testGenerator.getItemFieldSelector(rootOID.split('-')[3]);
-        
-                // Test durchführen
-                test(testItem.questionText, async () => {
-
-                    if (testItemsCounter !== 0 && previousForm !== currentForm){
-                        console.log(previousForm, currentForm,"pressNextButton: pressed  testItemsCounter = ", testItemsCounter);
-                        await pressNextButton(driver);
-                    }
-
-                    console.log("formSelector:", formSelector);
-                    console.log("itemFieldSelector:", itemFieldSelector);
-
-                    const isVisible = await checkVisibilityAndClick(driver, studyEventSelector, formSelector, itemFieldSelector, conditionOID, clinicalDataSection, Counter);
-
-                    if (isVisible) {
-                        await driver.sleep(100);
-                        expect(isVisible).toBeTruthy();
-                        console.log(`Element: "${questionText}" ist sichtbar:`);
-                    
-                        if (methodOID === 'None') {
-                            await driver.sleep(50);
-                            await selectAnswer(driver, itemFieldSelector, testItem);
-                            await driver.sleep(100);
-                        } else {
-                            await driver.sleep(100);
-                            const htmlElementText = await checkAnswer(driver, itemFieldSelector, testItem);
-                            const cleanHtmlElementText = htmlElementText.replace(/"/g, '');
-                            const cleanAnswersText = answersText.replace(/"/g, '');
-
-                            const cleanHtmlElementTextAsNumber = Number(cleanHtmlElementText);
-                            const cleanAnswersTextAsNumber = Number(cleanAnswersText);
-
-                            if (!isNaN(cleanHtmlElementTextAsNumber) && !isNaN(cleanAnswersTextAsNumber)) {
-                                //const tolerance = 0.0001;
-                                expect(cleanHtmlElementTextAsNumber).toBeCloseTo(cleanAnswersTextAsNumber);
-                                //expect(Math.abs(cleanHtmlElementTextAsNumber - cleanAnswersTextAsNumber) < tolerance).toBe(true);
-                            } else {
-                                expect(cleanHtmlElementText).toBe(cleanAnswersText);
-                            }
-                              
-                            await driver.sleep(100);
-
-                            if (htmlElementText === answersText) {
-                                console.log(`Output: ${htmlElementText} matches expected text for question: ${answersText}`);
-                            } else {
-                                console.log(`Output: ${htmlElementText} does not match expected text for question: ${answersText}`);
-                            }
-                        }
-                    } else if (!answersText.includes('not visible') ){
-                        expect(isVisible).toBeFalsy(); 
-                        console.log(`Element nicht sichtbar: ${questionText}`);
-                    } 
-                    testItemsCounter++;
-                    previousForm = currentForm;    
-                });
-            }
-        });
-
-        testCaseCounter++;
+            testCaseCounter++;
+        }
+    } catch (error) {
+        console.error('Error in generateTests:', error.message);
     }
 }
 

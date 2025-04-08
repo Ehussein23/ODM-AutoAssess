@@ -345,7 +345,18 @@ def run_allure_server():
         #    return jsonify({"error": "Fehler beim Generieren des Allure-Reports"}), 500
         while process.poll() is None:
             time.sleep(2)  # Check every 3 seconds
-        allure_url = url_for('main.serve_allure_report', filename='index.html', _external=True)
+        
+        relative_url = url_for('main.serve_allure_report', filename='index.html', _external=False)
+
+        base_url = request.url_root.rstrip('/')
+        script_root = request.script_root.rstrip('/')
+        allure_url = f"{base_url}{script_root}{relative_url}"
+
+        # hardcode subpath if served under specific domain
+        if base_url.startswith("https://mdm.mi.uni-heidelberg.de"):
+            if not allure_url.startswith("https://mdm.mi.uni-heidelberg.de/odm-auto-assess"):
+                allure_url = allure_url.replace("https://mdm.mi.uni-heidelberg.de", "https://mdm.mi.uni-heidelberg.de/odm-auto-assess", 1)
+
         return jsonify({"message": "Allure Report Generated", "url": allure_url})
 
     except Exception as e:
@@ -353,12 +364,12 @@ def run_allure_server():
 
 @main.route('/test_results/<path:filename>')
 def serve_allure_report(filename):
-    """Liefert generierte Allure-Reports über Flask aus."""
+    """Serves generated Allure reports via Flask."""
     user_folder, *_ = get_user_folder(UPLOAD_FOLDER)
     allure_report_folder = os.path.join(user_folder, "allure-report")
 
     if not os.path.exists(allure_report_folder):
-        return jsonify({"error": "Allure Report wurde noch nicht generiert"}), 404
+        return jsonify({"error": "Allure report has not been generated yet"}), 404
 
     return send_from_directory(allure_report_folder, filename)
 
