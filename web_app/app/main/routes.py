@@ -346,17 +346,25 @@ def run_allure_server():
         while process.poll() is None:
             time.sleep(2)  # Check every 3 seconds
         
-        relative_url = url_for('main.serve_allure_report', filename='index.html', _external=False)
-
         base_url = request.url_root.rstrip('/')
         script_root = request.script_root.rstrip('/')
+        relative_url = url_for('main.serve_allure_report', filename='index.html', _external=False)
+
         allure_url = f"{base_url}{script_root}{relative_url}"
 
-        # hardcode subpath if served under specific domain
-        if base_url.startswith("https://mdm.mi.uni-heidelberg.de"):
-            if not allure_url.startswith("https://mdm.mi.uni-heidelberg.de/odm-auto-assess"):
-                allure_url = allure_url.replace("https://mdm.mi.uni-heidelberg.de", "https://mdm.mi.uni-heidelberg.de/odm-auto-assess", 1)
+        # Hardcode subpath if served under specific domain
+        domains = [
+            "https://mdm.mi.uni-heidelberg.de",
+            "mdm.mi.uni-heidelberg.de",
+            "https://medical-data-models.org",
+            "medical-data-models.org",
+        ]
 
+        if base_url in domains and "odm-auto-assess" not in allure_url:
+            # Insert the subpath if it's not already present
+            allure_url = allure_url.replace(base_url, f"{base_url}/odm-auto-assess", 1)
+        
+        #print(f"Base URL: {base_url}, Script Root: {script_root}, Relative URL: {relative_url}, Allure URL: {allure_url}")
         return jsonify({"message": "Allure Report Generated", "url": allure_url})
 
     except Exception as e:
