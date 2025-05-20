@@ -20,17 +20,17 @@ def generate_test_cases(item_defs, code_lists, method_defs, condition_defs, user
 
             logging.info(f"......................... Testcase {i} ...............................")
 
-            # Initialisiere eine leere Liste fuer die Reihenfolge der Item-Definitionen
+            # Initialize an empty list for the order of item definitions
             item_oid_order = []
-            # Liste fuer Items, bei denen ConditionOID None ist
+            # List for items where ConditionOID is None
             items_with_none_condition_oid = []
-            # Liste fuer Items, bei denen ConditionOID nicht None ist
+            # List for items where ConditionOID is not None
             items_with_condition_oid = []
-            # Liste fuer Items, bei denen Goup oder Form ConditionOID nicht None ist
+            # List for items where Group or Form ConditionOID is not None
             items_with_group_form_condition_oid = []
 
             for item_def in item_defs:
-                # Kopiere die urspruengliche Reihenfolge der Item-Definitionen
+                # Copy the original order of item definitions
                 item_oid_order.append(item_def.get('OID'))
 
                 if item_def.get('ConditionOID') is None and item_def.get('MethodOID') is None:
@@ -189,64 +189,23 @@ def generate_test_cases(item_defs, code_lists, method_defs, condition_defs, user
                             # Condition is not met 
                             elif result and result is not None:
                                 test_item['ConditionOID'] = (f"{item_def['ConditionOID']} Condition is not met")
-                                test_item['Answers-Text'] += (f" {result} (Item is not visibel)")
-                                if isinstance(result, (int, float)):  # Überprüfen, ob result eine Zahl ist
+                                test_item['Answers-Text'] += (f" {result} (Item is not visible)")
+                                if isinstance(result, (int, float)):  # Check if result is a number
                                     test_item['CodedValue'] = result
                                 else:
-                                    test_item['CodedValue'] = None  # Setze auf None, wenn result keine Zahl ist
+                                    test_item['CodedValue'] = None  # Set to None if result is not a number
                                 
                             elif result is None:
                                 test_item['ConditionOID'] = (f"{item_def['ConditionOID']} Condition can not be calculated (!..Please check your definition..!)")
                                 test_item['Answers-Text'] = ("Condition can not be calculated !")
-                                if isinstance(result, (int, float)):  # Überprüfen, ob result eine Zahl ist
+                                if isinstance(result, (int, float)):  # Check if result is a number
                                     test_item['CodedValue'] = result
                                 else:
-                                    test_item['CodedValue'] = None  # Setze auf None, wenn result keine Zahl ist
+                                    test_item['CodedValue'] = None  # Set to None if result is not a number
                 
                 test_case.append(test_item)
-            '''
-            test_items_with_form_condition_oid = []
-            # Iteriere ueber items_with_group_form_condition_oid, um passende Testelemente zu finden
-            for item_def in items_with_group_form_condition_oid:
-                if item_def.get('FormConditionOID') is not None:
-                    for test_item in test_case:
-                        if test_item.get('ItemOID') == item_def.get('OID') and test_item.get('FormConditionOID') is not None and test_item.get('FormConditionOID') == item_def.get('FormConditionOID'):
-                            test_items_with_form_condition_oid.append(test_item)
 
-            test_items_with_group_condition_oid = []
-            # Iteriere ueber items_with_group_form_condition_oid, um passende Testelemente zu finden
-            for item_def in items_with_group_form_condition_oid:
-                if item_def.get('GroupConditionOID') is not None:
-                    for test_item in test_case:
-                        if test_item.get('ItemOID') == item_def.get('OID') and test_item.get('GroupConditionOID') is not None and test_item.get('GroupConditionOID') == item_def.get('GroupConditionOID'):
-                            test_items_with_group_condition_oid.append(test_item)
-            
-            # Iteriere ueber die gefundenen Testelemente und aktualisiere sie entsprechend
-            for test_item in test_items_with_form_condition_oid:
-                for condition_def in condition_defs:
-                    if condition_def['OID'] == test_item['FormConditionOID']:  # Verwende test_item anstatt item_def
-                        result = calculate_method_value(condition_def, test_case)
-                        if result and result is not None:
-                            test_item['Answers-Text'] += " (Form is not visible)"  # Erweitere den Text entsprechend
-                        elif result is None:
-                            test_item['Answers-Text'] += " (Form Condition can not be calculated !)"  # Erweitere den Text entsprechend
-                # Ersetze das aktuelle test_item in test_case
-                test_case[test_case.index(test_item)] = test_item
-
-            # Iteriere ueber die gefundenen Testelemente und aktualisiere sie entsprechend
-            for test_item in test_items_with_group_condition_oid:
-                for condition_def in condition_defs:
-                    if condition_def['OID'] == test_item['GroupConditionOID']:  # Verwende test_item anstatt item_def
-                        result = calculate_method_value(condition_def, test_case)
-                        if result and result is not None:
-                            test_item['Answers-Text'] += " (Item group is not visible)"  # Erweitere den Text entsprechend
-                        elif result is None:
-                            test_item['Answers-Text'] += " (Group Condition can not be calculated !)"  # Erweitere den Text entsprechend
-                # Ersetze das aktuelle test_item in test_case
-                test_case[test_case.index(test_item)] = test_item
-            '''
-
-            # Iteriere ueber items_with_group_form_condition_oid, um passende Testelemente zu finden und sie entsprechend zu aktualisieren
+            # Iterate over items_with_group_form_condition_oid to find matching test items and update them accordingly
             for item_def in items_with_group_form_condition_oid:
                 test_items = [test_item for test_item in test_case if test_item.get('ItemOID') == item_def.get('OID')]
                 for test_item in test_items:
@@ -255,22 +214,21 @@ def generate_test_cases(item_defs, code_lists, method_defs, condition_defs, user
                             if condition_def['OID'] == item_def['FormConditionOID']:
                                 result = calculate_method_value(condition_def, test_case)
                                 if result and result is not None:
-                                    test_item['Answers-Text'] += " (Form is not visible)"  # Erweitere den Text entsprechend
+                                    test_item['Answers-Text'] = (f"{test_item['Answers-Text']} (Form is not visible)")  # Extend the text accordingly
                                 elif result is None:
-                                    test_item['Answers-Text'] += " (Form Condition can not be calculated !)"  # Erweitere den Text entsprechend
+                                    test_item['Answers-Text'] = (f"{test_item['Answers-Text']} (Form Condition can not be calculated !)")  # Extend the text accordingly
                     elif item_def.get('GroupConditionOID') is not None and test_item.get('GroupConditionOID') == item_def.get('GroupConditionOID'):
                         for condition_def in condition_defs:
                             if condition_def['OID'] == item_def['GroupConditionOID']:
                                 result = calculate_method_value(condition_def, test_case)
                                 if result and result is not None:
-                                    test_item['Answers-Text'] += " (Item group is not visible)"  # Erweitere den Text entsprechend
+                                    test_item['Answers-Text'] = (f"{test_item['Answers-Text']} (Item group is not visible)")  # Extend the text accordingly
                                 elif result is None:
-                                    test_item['Answers-Text'] += " (Group Condition can not be calculated !)"  # Erweitere den Text entsprechend
-                    # Ersetze das aktuelle test_item in test_case
+                                    test_item['Answers-Text'] = (f"{test_item['Answers-Text']} (Group Condition can not be calculated !)")  # Extend the text accordingly
+                    # Replace the current test_item in test_case
                     test_case[test_case.index(test_item)] = test_item
 
-
-            # Sortiere test_cases entsprechend der originalen Reihenfolge der Item-Definitionen
+            # Sort test_cases according to the original order of the item definitions
             test_case = sorted(test_case, key=lambda x: item_oid_order.index(x['ItemOID']))
             
             test_cases.append(test_case)

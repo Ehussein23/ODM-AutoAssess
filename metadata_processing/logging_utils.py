@@ -12,32 +12,32 @@ def initialize_logging(log_folder, FileName="log_file"):
 
     logfile = os.path.join(log_folder, f"{FileName}.log")
 
-    # Root-Logger abrufen
+    # Get the root logger
     logger = logging.getLogger()
     logger.setLevel(logging.INFO)
 
-    # Bestehende FileHandler entfernen, um doppelte Logs zu vermeiden
+    # Remove existing FileHandlers to avoid duplicate logs
     for handler in logger.handlers[:]:
         logger.removeHandler(handler)
 
-    # FileHandler für das Logging setzen
+    # Set FileHandler for logging
     file_handler = logging.FileHandler(logfile, mode="a", encoding="utf-8")
     file_handler.setLevel(logging.INFO)
 
-    # StreamHandler für Konsolenausgabe hinzufügen (optional)
+    # Optionally add StreamHandler for console output
     #console_handler = logging.StreamHandler()
     #console_handler.setLevel(logging.INFO)
 
-    # Log-Format definieren
+    # Define log format
     formatter = logging.Formatter("%(asctime)s - %(levelname)s - %(message)s")
     file_handler.setFormatter(formatter)
     #console_handler.setFormatter(formatter)
 
-    # Handler zum Logger hinzufügen
+    # Add handlers to logger
     logger.addHandler(file_handler)
     #logger.addHandler(console_handler)
 
-    #print(f"Logging wird gespeichert in: {logfile}")  # Debugging-Ausgabe
+    #print(f"Logging is saved in: {logfile}")  # Debug output
     return logger
 
 #LOGGER 

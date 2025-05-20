@@ -3,21 +3,21 @@ import sys
 import os
 from bs4 import BeautifulSoup
 
-# Füge das Verzeichnis zu `PYTHONPATH` hinzu
+# Add the directory to `PYTHONPATH`
 sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), '..')))
 from metadata_processing.new_expression_utils import recalculate_method_value
 from metadata_processing.html_utils import save_test_cases_to_html
 from metadata_processing.logging_utils import initialize_logging
 
-#import logging
-#from metadata_processing.expression_utils import recalculate_method_value
+# import logging
+# from metadata_processing.expression_utils import recalculate_method_value
 
 def recalculate_test_cases_logic(method_defs, condition_defs, item_defs, user_folder):
     try:
         log_folder = os.path.join(user_folder, 'logs')
         logging = initialize_logging(log_folder)
         
-        item_defs = parse_html_to_item_defs (item_defs)
+        item_defs = parse_html_to_item_defs(item_defs)
         new_test_cases = []
         
         logging.info(f"\n\n\n...................................................... Recalculation of the Testcases .................................................\n")
@@ -36,7 +36,7 @@ def recalculate_test_cases_logic(method_defs, condition_defs, item_defs, user_fo
                 " Condition is not met",
                 " Condition is met"
             ]
-            # Überprüfen und Entfernen der unerwünschten Strings
+            # Check and remove unwanted strings
             for string_to_remove in remove_strings:
                 for item in item_def:
                     if item.get('Answers Text') is not None:
@@ -72,7 +72,7 @@ def recalculate_test_cases_logic(method_defs, condition_defs, item_defs, user_fo
                         if method_def['OID'] == item['Method OID']:
                             result = recalculate_method_value(method_def, test_case)
                             if result is not None:
-                                test_item['Answers-Text'] = str (result)
+                                test_item['Answers-Text'] = str(result)
                                 test_item['CodedValue'] = result
                             else:
                                 test_item['Answers-Text'] = 'Insufficient calculation! Please check your definition.'

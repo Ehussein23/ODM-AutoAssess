@@ -38,7 +38,7 @@ def save_test_cases_to_html(file_name, test_cases, user_folder):
                 <body>
             """)
             
-            # Schreiben Sie den HTML-Code fuer jede Tabelle
+            # Write the HTML code for each table
             for i, test_case in enumerate(test_cases, start=1):
                 table_name = f'Test Case {i}'
                 table_test_case = create_pretty_table(fields_test_case, table_name)
@@ -63,5 +63,5 @@ def save_test_cases_to_html(file_name, test_cases, user_folder):
                 </html>
             """)
     except Exception as e:
-        # Fehlerbehandlung und Protokollierung von Fehlern
-        logging.error(f"Fehler beim Speichern der Testfalltabellen: {e}", exc_info=True)
+        # Error handling and logging of errors
+        logging.error(f"Error while saving the test case tables: {e}", exc_info=True)

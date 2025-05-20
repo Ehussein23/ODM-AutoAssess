@@ -1,205 +1,258 @@
 import xml.etree.ElementTree as ET
 from graphviz import Digraph
+import logging
 
-# Funktion zum Parsen der XML-Datei
+# Set up logging
+logging.basicConfig(level=logging.ERROR, format='%(asctime)s %(levelname)s:%(message)s')
+
+# Function to parse the XML file
 def parse_metadata_er_diagram(xml_file, ODMFileName):
-    tree = ET.parse(xml_file)
-    root = tree.getroot()
-    namespaces = {'odm': 'http://www.cdisc.org/ns/odm/v1.3'}  # XML-Namespace
+    try:
+        tree = ET.parse(xml_file)
+        root = tree.getroot()
+    except ET.ParseError as e:
+        logging.error(f"XML parsing error: {e}")
+        return
+    except FileNotFoundError:
+        logging.error(f"File not found: {xml_file}")
+        return
+    except Exception as e:
+        logging.error(f"Unexpected error while reading XML: {e}")
+        return
+
+    namespaces = {'odm': 'http://www.cdisc.org/ns/odm/v1.3'}  # XML namespace
 
     entities = []
     relationships = []
     conditions = {}
     methods = {}
 
-    # Farbzuordnung für verschiedene Entitätsarten
+    # Color mapping for different entity types
     entity_colors = {
-        "Study": "#A3C1AD",        # dunkelgrün
-        "StudyEvent": "#FFB6C1",   # hellrot
-        "Form": "#FFDAB9",         # hellorange
-        "ItemGroup": "#C2DFFF",    # hellblau
-        "Item": "#D8BFD8",         # flieder
-        "CodeList": "#B8E986",     # hellgrün
-        "CodeListItem": "#FFE4E1", # rosa
-        "Method": "#FFFACD"        # gelb
+        "Study": "#A3C1AD",        # dark green
+        "StudyEvent": "#FFB6C1",   # light red
+        "Form": "#FFDAB9",         # light orange
+        "ItemGroup": "#C2DFFF",    # light blue
+        "Item": "#D8BFD8",         # lilac
+        "CodeList": "#B8E986",     # light green
+        "CodeListItem": "#FFE4E1", # pink
+        "Method": "#FFFACD"        # yellow
     }
 
-    # Conditions auslesen (OID → Name + Formal Expression)
+    # Read conditions (OID → Name + Formal Expression)
     for condition in root.findall(".//odm:ConditionDef", namespaces):
-        condition_oid = condition.attrib["OID"]
-        condition_name = condition.attrib["Name"]
-        condition_expression = condition.find(".//odm:FormalExpression", namespaces).text
-        conditions[condition_oid] = {"name": condition_name, "expression": condition_expression}
+        try:
+            condition_oid = condition.attrib["OID"]
+            condition_name = condition.attrib.get("Name", "")
+            formal_expr = condition.find(".//odm:FormalExpression", namespaces)
+            condition_expression = formal_expr.text if formal_expr is not None else ""
+            conditions[condition_oid] = {"name": condition_name, "expression": condition_expression}
+        except Exception as e:
+            logging.error(f"Error parsing ConditionDef: {e}")
 
-    # Methoden auslesen (OID → Name + Formal Expression)
+    # Read methods (OID → Name + Formal Expression)
     for method in root.findall(".//odm:MethodDef", namespaces):
-        method_oid = method.attrib["OID"]
-        method_name = method.attrib["Name"]
-        method_expression = method.find(".//odm:FormalExpression", namespaces).text
-        methods[method_oid] = {"name": method_name, "expression": method_expression}
+        try:
+            method_oid = method.attrib["OID"]
+            method_name = method.attrib.get("Name", "")
+            formal_expr = method.find(".//odm:FormalExpression", namespaces)
+            method_expression = formal_expr.text if formal_expr is not None else ""
+            methods[method_oid] = {"name": method_name, "expression": method_expression}
+        except Exception as e:
+            logging.error(f"Error parsing MethodDef: {e}")
 
-    # Study als oberste Entität
+    # Study as the top-level entity
     study = root.find(".//odm:Study", namespaces)
-    study_name = study.find(".//odm:StudyName", namespaces).text
-    study_oid = study.attrib["OID"]
+    if study is None:
+        logging.error("No Study element found in XML.")
+        return
+    study_name_elem = study.find(".//odm:StudyName", namespaces)
+    study_name = study_name_elem.text if study_name_elem is not None else "Unknown Study"
+    study_oid = study.attrib.get("OID", "UnknownOID")
     entities.append({"type": "Study", "name": study_name, "oid": study_oid})
 
-    # StudyEventDef Entitäten
+    # StudyEventDef entities
     study_event_oids = []
     for event in root.findall(".//odm:StudyEventDef", namespaces):
-        event_oid = event.attrib["OID"]
-        event_name = event.attrib.get("Name", event_oid)
-        entities.append({"type": "StudyEvent", "name": event_name, "oid": event_oid})
-        relationships.append((study_oid, event_oid, None, None))
-        study_event_oids.append(event_oid)
+        try:
+            event_oid = event.attrib["OID"]
+            event_name = event.attrib.get("Name", event_oid)
+            entities.append({"type": "StudyEvent", "name": event_name, "oid": event_oid})
+            relationships.append((study_oid, event_oid, None, None))
+            study_event_oids.append(event_oid)
+        except Exception as e:
+            logging.error(f"Error parsing StudyEventDef: {e}")
 
-    # FormDef Entitäten
+    # FormDef entities
     form_oids = []
     for form in root.findall(".//odm:FormDef", namespaces):
-        form_oid = form.attrib["OID"]
-        form_name = form.attrib.get("Name", form_oid)
-        entities.append({"type": "Form", "name": form_name, "oid": form_oid})
-        form_oids.append(form_oid)
+        try:
+            form_oid = form.attrib["OID"]
+            form_name = form.attrib.get("Name", form_oid)
+            entities.append({"type": "Form", "name": form_name, "oid": form_oid})
+            form_oids.append(form_oid)
 
-        for event in root.findall(".//odm:StudyEventDef", namespaces):
-            for form_ref in event.findall(".//odm:FormRef", namespaces):
-                if form_ref.attrib["FormOID"] == form_oid:
-                    condition_oid = form_ref.attrib.get("CollectionExceptionConditionOID")
-                    if condition_oid:
-                        condition = conditions.get(condition_oid)
-                        condition_label = f"{condition_oid}\\n{condition['name']}\\n{condition['expression']}"
-                        relationships.append((event.attrib["OID"], form_oid, condition_label, condition_oid))
-                    else:
-                        relationships.append((event.attrib["OID"], form_oid, None, None))
+            for event in root.findall(".//odm:StudyEventDef", namespaces):
+                for form_ref in event.findall(".//odm:FormRef", namespaces):
+                    if form_ref.attrib.get("FormOID") == form_oid:
+                        condition_oid = form_ref.attrib.get("CollectionExceptionConditionOID")
+                        if condition_oid:
+                            condition = conditions.get(condition_oid)
+                            if condition is not None:
+                                condition_label = f"{condition_oid}\\n{condition.get('name', '')}\\n{condition.get('expression', '')}"
+                            else:
+                                condition_label = f"{condition_oid}\\nUnknown Condition"
+                            relationships.append((event.attrib["OID"], form_oid, condition_label, condition_oid))
+                        else:
+                            relationships.append((event.attrib["OID"], form_oid, None, None))
+        except Exception as e:
+            logging.error(f"Error parsing FormDef: {e}")
 
-    # ItemGroupDef Entitäten
+    # ItemGroupDef entities
     item_group_oids = []
     for group in root.findall(".//odm:ItemGroupDef", namespaces):
-        group_oid = group.attrib["OID"]
-        group_name = group.attrib.get("Name", group_oid)
-        entities.append({"type": "ItemGroup", "name": group_name, "oid": group_oid})
-        item_group_oids.append(group_oid)
+        try:
+            group_oid = group.attrib["OID"]
+            group_name = group.attrib.get("Name", group_oid)
+            entities.append({"type": "ItemGroup", "name": group_name, "oid": group_oid})
+            item_group_oids.append(group_oid)
 
-        for form in root.findall(".//odm:FormDef", namespaces):
-            for group_ref in form.findall(".//odm:ItemGroupRef", namespaces):
-                if group_ref.attrib["ItemGroupOID"] == group_oid:
-                    condition_oid = group_ref.attrib.get("CollectionExceptionConditionOID")
-                    if condition_oid:
-                        condition = conditions.get(condition_oid)
-                        condition_label = f"{condition_oid}\\n{condition['name']}\\n{condition['expression']}"
-                        relationships.append((form.attrib["OID"], group_oid, condition_label, condition_oid))
-                    else:
-                        relationships.append((form.attrib["OID"], group_oid, None, None))
+            for form in root.findall(".//odm:FormDef", namespaces):
+                for group_ref in form.findall(".//odm:ItemGroupRef", namespaces):
+                    if group_ref.attrib.get("ItemGroupOID") == group_oid:
+                        condition_oid = group_ref.attrib.get("CollectionExceptionConditionOID")
+                        if condition_oid:
+                            condition = conditions.get(condition_oid)
+                            if condition is not None:
+                                condition_label = f"{condition_oid}\\n{condition.get('name', '')}\\n{condition.get('expression', '')}"
+                            else:
+                                condition_label = f"{condition_oid}\\nUnknown Condition"
+                            relationships.append((form.attrib["OID"], group_oid, condition_label, condition_oid))
+                        else:
+                            relationships.append((form.attrib["OID"], group_oid, None, None))
+        except Exception as e:
+            logging.error(f"Error parsing ItemGroupDef: {e}")
 
-    # ItemDef Entitäten
+    # ItemDef entities
     item_oids = []
     for item in root.findall(".//odm:ItemDef", namespaces):
-        item_oid = item.attrib["OID"]
-        item_name = item.attrib.get("Name", item_oid)
-        entities.append({"type": "Item", "name": item_name, "oid": item_oid})
-        item_oids.append(item_oid)
+        try:
+            item_oid = item.attrib["OID"]
+            item_name = item.attrib.get("Name", item_oid)
+            entities.append({"type": "Item", "name": item_name, "oid": item_oid})
+            item_oids.append(item_oid)
 
-        for group in root.findall(".//odm:ItemGroupDef", namespaces):
-            for item_ref in group.findall(".//odm:ItemRef", namespaces):
-                if item_ref.attrib["ItemOID"] == item_oid:
-                    condition_oid = item_ref.attrib.get("CollectionExceptionConditionOID")
-                    method_oid = item_ref.attrib.get("MethodOID")
+            for group in root.findall(".//odm:ItemGroupDef", namespaces):
+                for item_ref in group.findall(".//odm:ItemRef", namespaces):
+                    if item_ref.attrib.get("ItemOID") == item_oid:
+                        condition_oid = item_ref.attrib.get("CollectionExceptionConditionOID")
+                        method_oid = item_ref.attrib.get("MethodOID")
 
-                    if condition_oid:
-                        condition = conditions.get(condition_oid)
-                        condition_label = f"{condition_oid}\\n{condition['name']}\\n{condition['expression']}"
-                        relationships.append((group.attrib["OID"], item_oid, condition_label, condition_oid))
-                    else:
-                        relationships.append((group.attrib["OID"], item_oid, None, None))
+                        if condition_oid:
+                            condition = conditions.get(condition_oid)
+                            if condition is not None:
+                                condition_label = f"{condition_oid}\\n{condition.get('name', '')}\\n{condition.get('expression', '')}"
+                            else:
+                                condition_label = f"{condition_oid}\\nUnknown Condition"
+                            relationships.append((group.attrib["OID"], item_oid, condition_label, condition_oid))
+                        else:
+                            relationships.append((group.attrib["OID"], item_oid, None, None))
 
-                    if method_oid and method_oid in methods:
-                        method = methods[method_oid]
-                        entities.append({"type": "Method", "name": method["name"], "oid": method_oid, "expression": method["expression"]})
-                        relationships.append((item_oid, method_oid, None, None))
+                        if method_oid and method_oid in methods:
+                            method = methods[method_oid]
+                            entities.append({"type": "Method", "name": method["name"], "oid": method_oid, "expression": method["expression"]})
+                            relationships.append((item_oid, method_oid, None, None))
+        except Exception as e:
+            logging.error(f"Error parsing ItemDef: {e}")
 
-    # CodeList & CodeListItem Entitäten
+    # CodeList & CodeListItem entities
     codelist_oids = []
     for codelist in root.findall(".//odm:CodeList", namespaces):
-        codelist_oid = codelist.attrib["OID"]
-        codelist_name = codelist.attrib.get("Name", codelist_oid)
-        entities.append({"type": "CodeList", "name": codelist_name, "oid": codelist_oid})
-        codelist_oids.append(codelist_oid)
+        try:
+            codelist_oid = codelist.attrib["OID"]
+            codelist_name = codelist.attrib.get("Name", codelist_oid)
+            entities.append({"type": "CodeList", "name": codelist_name, "oid": codelist_oid})
+            codelist_oids.append(codelist_oid)
 
-        for item in root.findall(".//odm:ItemDef", namespaces):
-            for codelist_ref in item.findall(".//odm:CodeListRef", namespaces):
-                if codelist_ref.attrib["CodeListOID"] == codelist_oid:
-                    relationships.append((item.attrib["OID"], codelist_oid, None, None))
+            for item in root.findall(".//odm:ItemDef", namespaces):
+                for codelist_ref in item.findall(".//odm:CodeListRef", namespaces):
+                    if codelist_ref.attrib.get("CodeListOID") == codelist_oid:
+                        relationships.append((item.attrib["OID"], codelist_oid, None, None))
 
-        for codelist_item in codelist.findall(".//odm:CodeListItem", namespaces):
-            coded_value = codelist_item.attrib["CodedValue"]
-            codelist_item_oid = f"{codelist_oid}_{coded_value}"
-            entities.append({"type": "CodeListItem", "name": coded_value, "oid": codelist_item_oid})
-            relationships.append((codelist_oid, codelist_item_oid, None, None))
+            for codelist_item in codelist.findall(".//odm:CodeListItem", namespaces):
+                coded_value = codelist_item.attrib.get("CodedValue", "UnknownValue")
+                codelist_item_oid = f"{codelist_oid}_{coded_value}"
+                entities.append({"type": "CodeListItem", "name": coded_value, "oid": codelist_item_oid})
+                relationships.append((codelist_oid, codelist_item_oid, None, None))
+        except Exception as e:
+            logging.error(f"Error parsing CodeList: {e}")
 
-    #return entities, relationships, study_event_oids, form_oids, item_group_oids, item_oids, codelist_oids, entity_colors
-    generate_er_diagram(entities, relationships, study_event_oids, form_oids, item_group_oids, item_oids, codelist_oids, entity_colors, ODMFileName)
+    try:
+        generate_er_diagram(
+            entities, relationships, study_event_oids, form_oids,
+            item_group_oids, item_oids, codelist_oids, entity_colors, ODMFileName
+        )
+    except Exception as e:
+        logging.error(f"Error generating ER diagram: {e}")
 
-# Diagramm mit Graphviz erstellen
+# Create diagram with Graphviz
 def generate_er_diagram(entities, relationships, study_event_oids, form_oids, item_group_oids, item_oids, codelist_oids, entity_colors, output_file):
-    dot = Digraph(comment="ER Diagram")
-    dot.attr(rankdir="LR")
+    try:
+        dot = Digraph(comment="ER Diagram")
+        dot.attr(rankdir="LR")
 
-    for entity in entities:
-        label = f"{entity['type']}\\n{entity['name']}\\n(OID: {entity['oid']})"
-        if entity["type"] == "Method":
-            label += f"\\nFormal Expression: {entity['expression']}"
-        color = entity_colors.get(entity["type"], "#FFFFFF")
-        dot.node(entity["oid"], label=label, shape="rectangle", style="filled", fillcolor=color)
+        for entity in entities:
+            try:
+                label = f"{entity['type']}\\n{entity['name']}\\n(OID: {entity['oid']})"
+                if entity["type"] == "Method":
+                    label += f"\\nFormal Expression: {entity.get('expression', '')}"
+                color = entity_colors.get(entity["type"], "#FFFFFF")
+                dot.node(entity["oid"], label=label, shape="rectangle", style="filled", fillcolor=color)
+            except Exception as e:
+                logging.error(f"Error adding entity node: {e}")
 
-    # Subgraphen für gleiche vertikale Position der Entitäten
-    with dot.subgraph() as sub:
-        sub.attr(rank="same")
-        for oid in study_event_oids:
-            sub.node(oid)
+        # Subgraphs for same vertical position of entities
+        for oids in [study_event_oids, form_oids, item_group_oids, item_oids, codelist_oids]:
+            try:
+                with dot.subgraph() as sub:
+                    sub.attr(rank="same")
+                    for oid in oids:
+                        sub.node(oid)
+            except Exception as e:
+                logging.error(f"Error creating subgraph: {e}")
 
-    with dot.subgraph() as sub:
-        sub.attr(rank="same")
-        for oid in form_oids:
-            sub.node(oid)
+        # Add relationships
+        for source, target, label, condition_oid in relationships:
+            try:
+                if label:
+                    dot.node(condition_oid, label=label, shape="ellipse", fontsize="10", style="filled", fillcolor="lightgray")
+                    dot.edge(source, condition_oid)
+                    dot.edge(condition_oid, target)
+                else:
+                    dot.edge(source, target)
+            except Exception as e:
+                logging.error(f"Error adding edge: {e}")
 
-    with dot.subgraph() as sub:
-        sub.attr(rank="same")
-        for oid in item_group_oids:
-            sub.node(oid)
+        # Legend as a separate subgraph 
+        try:
+            with dot.subgraph(name="cluster_legend") as sub:
+                sub.attr(label="Legend", color="black")
+                legend_order = ["CodeListItem", "CodeList", "Method", "Item", "ItemGroup", "Form", "StudyEvent", "Study"]
+                for entity_type in legend_order:
+                    color = entity_colors.get(entity_type, "#FFFFFF")
+                    sub.node(
+                        f"legend_{entity_type}",
+                        label=f"<<TABLE BORDER='0' CELLBORDER='0' CELLPADDING='2'>"
+                              f"<TR><TD BGCOLOR='{color}' WIDTH='20' HEIGHT='20'></TD>"
+                              f"<TD>{entity_type}</TD></TR></TABLE>>",
+                        shape="plaintext"
+                    )
+        except Exception as e:
+            logging.error(f"Error creating legend: {e}")
 
-    with dot.subgraph() as sub:
-        sub.attr(rank="same")
-        for oid in item_oids:
-            sub.node(oid)
-
-    with dot.subgraph() as sub:
-        sub.attr(rank="same")
-        for oid in codelist_oids:
-            sub.node(oid)
-
-    # Beziehungen hinzufügen
-    for source, target, label, condition_oid in relationships:
-        if label:
-            dot.node(condition_oid, label=label, shape="ellipse", fontsize="10", style="filled", fillcolor="lightgray")
-            dot.edge(source, condition_oid)
-            dot.edge(condition_oid, target)
-        else:
-            dot.edge(source, target)
-
-    # Legende als separater Subgraph 
-    with dot.subgraph(name="cluster_legend") as sub:
-        sub.attr(label="Legend", color="black")  # 'TB' für Top-Bottom oder 'LR' für Left-Right
-
-        # Reihenfolge: Study zuerst, CodeListItem zuletzt
-        legend_order = ["CodeListItem", "CodeList", "Method", "Item", "ItemGroup", "Form", "StudyEvent", "Study"]
-
-        for entity_type in legend_order:
-            color = entity_colors.get(entity_type, "#FFFFFF")
-            sub.node(f"legend_{entity_type}", 
-                    label=f"<<TABLE BORDER='0' CELLBORDER='0' CELLPADDING='2'>"
-                        f"<TR><TD BGCOLOR='{color}' WIDTH='20' HEIGHT='20'></TD>"
-                        f"<TD>{entity_type}</TD></TR></TABLE>>",
-                    shape="plaintext")
-
-    dot.render(output_file, format="svg", cleanup=True)
-    #print(f"Das Diagramm wurde als {output_file}.svg gespeichert.")
+        try:
+            dot.render(output_file, format="svg", cleanup=True)
+        except Exception as e:
+            logging.error(f"Error rendering diagram: {e}")
+    except Exception as e:
+        logging.error(f"Unexpected error in generate_er_diagram: {e}")
