@@ -21,5 +21,5 @@ if __name__ == "__main__":
     else:  # Linux/Docker uses Gunicorn
         print("Running with Gunicorn (Linux)")
         from gunicorn.app.wsgiapp import run
-        sys.argv = ["gunicorn", "-w", "8", "-b", "0.0.0.0:5000", "wsgi:app"]
+        sys.argv = ["gunicorn","--timeout", "300", "-w", "8", "-b", "0.0.0.0:5000", "wsgi:app"]
         run()
