@@ -351,6 +351,7 @@ def run_allure_server():
         relative_url = url_for('main.serve_allure_report', filename='index.html', _external=False)
 
         allure_url = f"{base_url}{script_root}{relative_url}"
+        #allure_url = f"{base_url}{script_root}/odm-auto-assess{relative_url}"
 
         # if script_root == "" and "odm-auto-assess" not in allure_url:
         #     # Insert the subpath if it's not already present
