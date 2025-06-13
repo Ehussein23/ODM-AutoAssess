@@ -101,7 +101,8 @@ def extract_metadata(xml_file, num_test_cases, user_folder):
                         'CollectionExceptionConditionOID': item_group_ref.get('CollectionExceptionConditionOID')
                     }
                     for item_group_ref in form_def.findall('./odm:ItemGroupRef', ns)
-                ]
+                ],
+                'Aliases': [{'Context': alias.get('Context'), 'Name': alias.get('Name')} for alias in form_def.findall('./odm:Alias', ns)]
             }
             forms.append(form_info)
         
@@ -331,7 +332,7 @@ def extract_metadata(xml_file, num_test_cases, user_folder):
         # ........ Create PrettyTables ................................... 
         
         # Create PrettyTables for each data category
-        fields_item_defs = ['OID', 'Name', 'DataType', 'Question', 'MeasurementUnitRef', 'RangeChecks', 'FormsOID', 'GroupOID', 'Mandatory', 'CodeListRef', 'MethodOID', 'ConditionOID', 'GroupConditionOID','FormConditionOID']
+        fields_item_defs = ['OID', 'Name', 'DataType', 'Question', 'MeasurementUnitRef', 'RangeChecks', 'FormsOID', 'GroupOID', 'Mandatory', 'CodeListRef', 'MethodOID', 'ConditionOID', 'GroupConditionOID','FormConditionOID', 'Aliases']
         table_item_defs = create_pretty_table(fields_item_defs, 'item-defs-table')
         table_item_defs.field_names[table_item_defs.field_names.index('MeasurementUnitRef')] = 'Measurement Unit Ref'     
         table_item_defs.field_names[table_item_defs.field_names.index('RangeChecks')] = 'Range Checks'     
@@ -341,7 +342,8 @@ def extract_metadata(xml_file, num_test_cases, user_folder):
         table_item_defs.field_names[table_item_defs.field_names.index('MethodOID')] = 'Method OID'     
         table_item_defs.field_names[table_item_defs.field_names.index('GroupConditionOID')] = 'Group Condition OID'     
         table_item_defs.field_names[table_item_defs.field_names.index('FormConditionOID')] = 'Form Condition OID'     
-        table_item_defs.field_names[table_item_defs.field_names.index('ConditionOID')] = 'Item Condition OID'      
+        table_item_defs.field_names[table_item_defs.field_names.index('ConditionOID')] = 'Item Condition OID'
+        table_item_defs.field_names[table_item_defs.field_names.index('Aliases')] = 'Aliases'     
         add_data_to_table(table_item_defs, fields_item_defs, item_defs)
 
         fields_method_defs = ['OID', 'Name', 'Type', 'Description', 'FormalExpression', 'InUseStatus']
@@ -354,7 +356,7 @@ def extract_metadata(xml_file, num_test_cases, user_folder):
         table_study_events = create_pretty_table(fields_study_events, 'study-events-table')
         add_data_to_table(table_study_events, fields_study_events, study_events)
 
-        fields_forms = ['OID', 'Name', 'Repeating', 'ItemGroupRefs']
+        fields_forms = ['OID', 'Name', 'Repeating', 'ItemGroupRefs', 'Aliases']
         table_forms = create_pretty_table(fields_forms, 'forms-table')
         table_forms.field_names[table_forms.field_names.index('ItemGroupRefs')] = 'Item Group Refs'     
         add_data_to_table(table_forms, fields_forms, forms)
@@ -365,7 +367,7 @@ def extract_metadata(xml_file, num_test_cases, user_folder):
         table_item_group_defs.field_names[table_item_group_defs.field_names.index('ItemRefs')] = 'Item Refs'     
         add_data_to_table(table_item_group_defs, fields_item_group_defs, item_group_defs)
 
-        fields_forms = ['OID', 'Name', 'Repeating', 'ItemGroupRefs']
+        fields_forms = ['OID', 'Name', 'Repeating','ItemGroupRefs', 'Aliases']
         table_forms = create_pretty_table(fields_forms, 'forms-table')
         table_forms.field_names[table_forms.field_names.index('ItemGroupRefs')] = 'Item Group Refs'     
         add_data_to_table(table_forms, fields_forms, forms)

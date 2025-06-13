@@ -126,7 +126,7 @@ def extract_item_values(test_case):
                 else:
                     num_value = value
                 item_values[Item] = num_value  # Number remains unchanged
-                print(f"Converted value for {Item}: {num_value}")
+                #print(f"Converted value for {Item}: {num_value}")
             except ValueError:
                 # If the conversion fails, the value remains a string
                 item_values[Item] = value  # String remains a string
