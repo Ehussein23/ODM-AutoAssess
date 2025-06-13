@@ -36,7 +36,8 @@ def parse_metadata_er_diagram(xml_file, ODMFileName):
         "Item": "#D8BFD8",         # lilac
         "CodeList": "#B8E986",     # light green
         "CodeListItem": "#FFE4E1", # pink
-        "Method": "#FFFACD"        # yellow
+        "Method": "#FFFACD",        # yellow
+        "Condition": "#D3D3D3"      # light gray
     }
 
     # Read conditions (OID → Name + Formal Expression)
@@ -233,18 +234,33 @@ def generate_er_diagram(entities, relationships, study_event_oids, form_oids, it
             except Exception as e:
                 logging.error(f"Error adding edge: {e}")
 
-        # Legend as a separate subgraph 
+        # Legend as a separate subgraph
         try:
             with dot.subgraph(name="cluster_legend") as sub:
-                sub.attr(label="Legend", color="black")
-                legend_order = ["CodeListItem", "CodeList", "Method", "Item", "ItemGroup", "Form", "StudyEvent", "Study"]
-                for entity_type in legend_order:
+                sub.attr(label="Legend", color="black", style="dashed")
+
+                # Explicit ellipse node for Condition
+                sub.node(
+                    "legend_condition",
+                    label="Condition",
+                    shape="ellipse",
+                    style="filled",
+                    fillcolor=entity_colors["Condition"]
+                )
+
+                # Table-style nodes for other entity types (rectangle types)
+                for entity_type in ["Study", "StudyEvent", "Form", "ItemGroup", "Item", "Method", "CodeList", "CodeListItem"]:
                     color = entity_colors.get(entity_type, "#FFFFFF")
                     sub.node(
                         f"legend_{entity_type}",
-                        label=f"<<TABLE BORDER='0' CELLBORDER='0' CELLPADDING='2'>"
-                              f"<TR><TD BGCOLOR='{color}' WIDTH='20' HEIGHT='20'></TD>"
-                              f"<TD>{entity_type}</TD></TR></TABLE>>",
+                        label=f'''<
+                            <TABLE BORDER="0" CELLBORDER="0" CELLPADDING="2">
+                            <TR>
+                                <TD BGCOLOR="{color}" WIDTH="20" HEIGHT="20"></TD>
+                                <TD>{entity_type}</TD>
+                            </TR>
+                            </TABLE>
+                        >''',
                         shape="plaintext"
                     )
         except Exception as e:

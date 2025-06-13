@@ -17,8 +17,6 @@ import shutil  # Import shutil for file operations
 from celery.result import AsyncResult
 from app.celery_config import celery
 from app.main.tasks  import run_selenium_tests
-#from .task_utils import stop_user_tasks
-
 
 from bs4 import BeautifulSoup  # Import BeautifulSoup for HTML parsing
 
@@ -189,97 +187,6 @@ def download_file():
         flash(str(e), 'error')
         return redirect(url_for('main.index'))
 
-# @main.route('/run_selenium_tests', methods=['POST'])
-# def run_selenium_tests():
-#     try:
-#         user_folder, log_folder, allure_results_folder, new_methods_conditions_folder, user_id = get_user_folder(UPLOAD_FOLDER)
-#         delete_all_files_in_folder(allure_results_folder)
-#         os.environ['FILE_PATH'] = user_folder
-#         project_dir = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..', '..'))
-
-#         is_windows = sys.platform == "win32"
-#         command = ['npx', '--no-install', 'jest']
-#         if not is_windows:
-#             command.append('--runInBand')
-
-#         # Generate a unique task ID
-#         task_id = str(user_id)
-#         status_file = os.path.join(STATUS_FOLDER, f"status_{task_id}.txt")
-
-#         def run_tests(task_id):
-#             #logging.info(f"🚀 run_tests() started for Task ID: {task_id}")
-
-#             log_file_path = os.path.join(log_folder, 'selenium_tests.log')
-#             #logging.info(f"📂 Writing log file to: {log_file_path}")
-
-#             try:
-#                 # Immediately set status to "running"
-#                 with open(status_file, "w") as f:
-#                     f.write("running")
-
-#                 with open(log_file_path, 'w', encoding='utf-8') as log_file:
-#                     process = Popen(
-#                         command,
-#                         cwd=project_dir,
-#                         shell=is_windows,
-#                         stdout=log_file,
-#                         stderr=log_file,
-#                         start_new_session=True
-#                     )
-
-#                 if process.pid is None:
-#                     logging.error(f"❌ Process failed to start! Task ID: {task_id}")
-#                     return
-
-#                 #logging.info(f"✅ Process started for Task ID: {task_id}")
-
-#                 # Wait for process completion
-#                 while process.poll() is None:
-#                     time.sleep(5)
-
-#                 # Update status file when done
-#                 with open(status_file, "w") as f:
-#                     f.write("completed")
-
-#                 #logging.info(f"✅ Test completed! Task ID: {task_id}")
-
-#             except Exception as e:
-#                 logging.error(f"❌ Error in run_tests() for Task ID {task_id}: {str(e)}")
-
-#         # Spawn Gevent process with the generated task_id
-#         gevent.spawn(run_tests, task_id)
-
-#         #logging.info(f"✅ Gevent task started with Task ID: {task_id}")
-
-#         return jsonify({'status': 'Testing started', 'task_id': task_id})  # Return Task ID
-
-#     except Exception as e:
-#         logging.error(f"❌ Error in /run_selenium_tests: {str(e)}")
-#         return jsonify({'error': str(e)}), 500
-
-# @main.route('/test_status/<task_id>', methods=['GET'])
-# def test_status(task_id):
-#     status_file = os.path.join(STATUS_FOLDER, f"status_{task_id}.txt")
-
-#     #logging.info(f"🔎 Checking status for Task ID {task_id} in file: {status_file}")
-    
-#     # Retry up to 5 seconds if file doesn't exist
-#     retries = 5  
-#     while not os.path.exists(status_file) and retries > 0:
-#         logging.warning(f"⚠️ Status file {status_file} not found! Retrying... ({retries} left)")
-#         time.sleep(1)  # Wait 1 second before retrying
-#         retries -= 1
-    
-#     if os.path.exists(status_file):
-#         with open(status_file, "r") as f:
-#             status = f.read().strip()
-#         #logging.info(f"📜 Status found: {status}")
-#         return jsonify({'status': status})
-    
-#     logging.error(f"❌ Status file {status_file} still not found after retries!")
-#     return jsonify({'status': 'unknown'}), 404
-
-
 @main.route('/run_selenium_tests', methods=['POST'])
 def run_selenium_tests_route():
     try:
@@ -297,7 +204,7 @@ def run_selenium_tests_route():
 
     except Exception as e:
         logging.error(f"❌ Error in /run_selenium_tests: {str(e)}")
-        return jsonify({'error': str500(e)}), 
+        return jsonify({'error': str(e)}), 500
 
 @main.route('/test_status/<task_id>')
 def test_status(task_id):
@@ -319,17 +226,17 @@ def test_status(task_id):
 @main.route('/run_allure_server', methods=['POST'])
 def run_allure_server():
     try:
-        # 🔹 Ordner vorbereiten
+        # 🔹 Prepare folder
         ODMFileName = session.get('ODMFileName')
         user_folder, log_folder, allure_results_folder, new_methods_coditions_folder, user_id = get_user_folder(UPLOAD_FOLDER)
 
         allure_report_folder = os.path.join(user_folder, "allure-report")
 
-        # 🔹 Lösche alten Report (optional)
+        # 🔹 Delete old report (optional)
         if os.path.exists(allure_report_folder):
             shutil.rmtree(allure_report_folder)
 
-        # 🔹 Generiere neuen Allure-Report
+        # 🔹 Generate new Allure report
         command = ['allure', 'generate', allure_results_folder, '-o', allure_report_folder, '--name', ODMFileName]
         shell_mode = sys.platform == "win32"
         process = subprocess.Popen(
@@ -340,23 +247,16 @@ def run_allure_server():
             start_new_session=True
         )
 
-        # 🔹 Überprüfe, ob Report existiert
-        #if not os.path.exists(allure_report_folder):
-        #    return jsonify({"error": "Fehler beim Generieren des Allure-Reports"}), 500
+        # 🔹 Check if report exists
         while process.poll() is None:
-            time.sleep(2)  # Check every 3 seconds
+            time.sleep(2)  # Check every 2 seconds
         
         base_url = request.url_root.rstrip('/')
         script_root = request.script_root.rstrip('/')
         relative_url = url_for('main.serve_allure_report', filename='index.html', _external=False)
 
         allure_url = f"{base_url}{script_root}{relative_url}"
-        #allure_url = f"{base_url}{script_root}/odm-auto-assess{relative_url}"
 
-        # if script_root == "" and "odm-auto-assess" not in allure_url:
-        #     # Insert the subpath if it's not already present
-        #     allure_url = allure_url.replace(base_url, f"{base_url}/odm-auto-assess", 1)
-        
         logging.info(f"Base URL: {base_url}, Script Root: {script_root}, Relative URL: {relative_url}, Allure URL: {allure_url}")
         return jsonify({"message": "Allure Report Generated", "url": allure_url})
 
@@ -429,9 +329,6 @@ def recalculate_test_cases():
 
         new_test_cases_path = os.path.join(user_folder, "new_test_cases.html")
         
-        # if os.path.exists(new_test_cases_path):
-        #     os.remove(new_test_cases_path)
-
         recalculate_test_cases_logic(NewMethodTable, NewConditionTable, table_testCases, user_folder)
         new_test_cases = read_content_from_file(new_test_cases_path)
 
@@ -441,7 +338,7 @@ def recalculate_test_cases():
 
 @main.route('/update_formal_expression', methods=['POST'])
 def update_formal_expression():
-    """Speichert die neuen Formal Expressions als JSON und erzeugt neue HTML-Dateien."""
+    """Saves the new Formal Expressions as JSON and generates new HTML files."""
     try:
         new_methods_coditions_folder = session.get('new_methods_coditions_folder')
         if not new_methods_coditions_folder:
@@ -460,39 +357,34 @@ def update_formal_expression():
             methodTable = data['methodTable']
             conditionTable = data['conditionTable']
 
-            # 🔹 Speichere JSON-Dateien
+            # 🔹 Save JSON files
             with open(method_table_path, 'w', encoding='utf-8') as file:
                 json.dump(methodTable, file, indent=4)
 
             with open(condition_table_path, 'w', encoding='utf-8') as file:
                 json.dump(conditionTable, file, indent=4)
 
-            #print("JSON-Dateien wurden erfolgreich gespeichert.")
-
-            # 🔹 Erzeuge neue HTML-Dateien basierend auf dem JSON
+            # 🔹 Generate new HTML files based on the JSON
             table_method_defs_html = convert_json_to_html(method_table_path)
             table_condition_defs_html = convert_json_to_html(condition_table_path)
 
-            # 🔹 Speichere die neuen HTML-Dateien
+            # 🔹 Save the new HTML files
             with open(method_defs_html_path, 'w', encoding='utf-8') as file:
                 file.write(table_method_defs_html)
 
             with open(condition_defs_html_path, 'w', encoding='utf-8') as file:
                 file.write(table_condition_defs_html)
 
-            #print("HTML-Dateien wurden erfolgreich generiert und gespeichert.")
-
             return jsonify({"status": "success", "message": "Tables updated and saved"}), 200
 
         return jsonify({"status": "error", "message": "Invalid data format"}), 400
 
     except Exception as e:
-        #print(f"Fehler: {str(e)}")
         return jsonify({"status": "error", "message": str(e)}), 500
 
 @main.route('/get_svg', methods=['GET'])
 def get_svg():
-    """Liefert eine vorhandene SVG-Datei."""
+    """Returns an existing SVG file."""
     try:
         ODMFileName = session.get('ODMFileName')
         user_folder = session.get('user_folder')
