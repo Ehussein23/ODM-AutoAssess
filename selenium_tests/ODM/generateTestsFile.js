@@ -7,7 +7,7 @@ const fs = require('fs');
 const path = require('path');
 const exp = require('constants');
 
-let previousForm = null; // Globale Variable für das aktuelle Formular
+let previousForm = null; // Global variable for the current form
 
 async function generateTests(driver, envFilePath) {
     try {
@@ -15,7 +15,7 @@ async function generateTests(driver, envFilePath) {
         const testGenerator = new extractTestCases();
         const clinicalDataSection = new ClinicalDataSection(global.driver);
         
-        let fileName = 'new_test_cases.html'; // Dateiname
+        let fileName = 'new_test_cases.html'; // Filename
         testFilePath = path.join(envFilePath, fileName);
         if (!fs.existsSync(testFilePath)) {
             testFilePath = path.join(envFilePath, 'test_cases.html');
@@ -25,14 +25,14 @@ async function generateTests(driver, envFilePath) {
 
         let testCaseCounter = 0;
 
-        // Definiere Tests basierend auf den Testfällen
+        // Define tests based on the test cases
         for (const testCase of testCases) {
             const testCaseID = testCase.testCaseID;
             const testCaseDescription = `Testcases: ${testCaseID}`;
             let testItemsCounter = 0;
             let Counter = 0;
 
-            // Erstelle den `describe`-Block für den aktuellen Testfall
+            // Create the `describe` block for the current test case
             describe(testCaseDescription, () => {
 
                 beforeAll( async () => {         
@@ -42,7 +42,7 @@ async function generateTests(driver, envFilePath) {
 
                 afterEach(async () => {
                     Counter++;
-                    console.log("Jetzt after each .................................................");
+                    console.log("Now after each .................................................");
                     try {
                         await interactWithMessageModal(driver);
                     } catch (info) {
@@ -53,7 +53,7 @@ async function generateTests(driver, envFilePath) {
                 afterAll( async () => {
                     await pressNextButton(driver);
                     await driver.sleep(100);
-                    console.log("Jetzt after all .................................................");
+                    console.log("Now after all .................................................");
                 });
                 
                 for (const testItem of testCase.testItems) {
@@ -63,13 +63,13 @@ async function generateTests(driver, envFilePath) {
                     const currentForm = formId;
                     const studyEventId = rootOID.split('-')[0];
                     
-                    // Erhalte die Selektoren mithilfe der Klasse extractTestCases
+                    // Get the selectors using the extractTestCases class
                     const studyEventSelector = testGenerator.getStudyEventSelector(rootOID.split('-')[0]);
                     const formSelector = testGenerator.getFormSelector(rootOID.split('-')[1]);
                     const itemGroupContentSelector = testGenerator.getItemGroupContentSelector(rootOID.split('-')[2]);
                     const itemFieldSelector = testGenerator.getItemFieldSelector(rootOID.split('-')[3]);
             
-                    // Test durchführen
+                    // Run test
                     test(testItem.questionText, async () => {
 
                         if (testItemsCounter !== 0 && previousForm !== currentForm){
@@ -85,7 +85,7 @@ async function generateTests(driver, envFilePath) {
                         if (isVisible) {
                             await driver.sleep(100);
                             expect(isVisible).toBeTruthy();
-                            console.log(`Element: "${questionText}" ist sichtbar:`);
+                            console.log(`Element: "${questionText}" is visible:`);
                         
                             if (methodOID === 'None') {
                                 await driver.sleep(50);
@@ -120,7 +120,7 @@ async function generateTests(driver, envFilePath) {
                             }
                         } else if (!answersText.includes('not visible') ){
                             expect(isVisible).toBeFalsy(); 
-                            console.log(`Element nicht sichtbar: ${questionText}`);
+                            console.log(`Element not visible: ${questionText}`);
                         } 
                         testItemsCounter++;
                         previousForm = currentForm;    
