@@ -18,6 +18,7 @@ if __name__ == "__main__":
         from waitress import serve
         print("Running with Waitress (Windows)")
         serve(app, host="0.0.0.0", port=5000, threads=8)
+        #app.run(host='0.0.0.0', port=5000, debug=True)
     else:  # Linux/Docker uses Gunicorn
         print("Running with Gunicorn (Linux)")
         from gunicorn.app.wsgiapp import run

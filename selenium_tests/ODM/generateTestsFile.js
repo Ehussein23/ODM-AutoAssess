@@ -103,9 +103,11 @@ async function generateTests(driver, envFilePath) {
                                 if (!isNaN(cleanHtmlElementTextAsNumber) && !isNaN(cleanAnswersTextAsNumber)) {
                                     //const tolerance = 0.0001;
                                     expect(cleanHtmlElementTextAsNumber).toBeCloseTo(cleanAnswersTextAsNumber);
+                                    console.log(`clean number: ${cleanHtmlElementTextAsNumber} matches expected number for question: ${cleanAnswersTextAsNumber}`);
                                     //expect(Math.abs(cleanHtmlElementTextAsNumber - cleanAnswersTextAsNumber) < tolerance).toBe(true);
                                 } else {
                                     expect(cleanHtmlElementText).toBe(cleanAnswersText);
+                                    console.log(`clean text: ${cleanHtmlElementText} matches expected text for question: ${cleanAnswersText}`);
                                 }
                                 
                                 await driver.sleep(100);
