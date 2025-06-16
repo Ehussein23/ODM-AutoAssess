@@ -1,0 +1,907 @@
+/**
+ * ODM-AutoAssess - Vue.js Hauptanwendung
+ */
+
+// Module importieren
+import state from './store/state.js';
+import * as uiUtils from './modules/ui-utils.js';
+import * as fileUpload from './modules/file-upload.js';
+import * as svgHandler from './modules/svg-handler.js';
+import * as testCases from './modules/test-cases.js';
+import * as logsHandler from './modules/logs-handler.js';
+import * as jsonHandler from './modules/json-handler.js';
+import * as testExecution from './modules/test-execution.js';
+
+// Komponenten importieren
+import HomePage from './components/pages/HomePage.js';
+import TestCasesPage from './components/pages/TestCasesPage.js';
+import MetadataPage from './components/pages/MetadataPage.js';
+import DocumentationPage from './components/pages/DocumentationPage.js';
+import AboutPage from './components/pages/AboutPage.js';
+
+// Shared Komponenten für globale Dialoge
+import MetadataDialog from './components/shared/MetadataDialog.js';
+import ItemDetailsDialog from './components/shared/ItemDetailsDialog.js';
+import MetadataEditDialog from './components/shared/MetadataEditDialog.js';
+
+// Neue Vue-Instanz erstellen
+new Vue({
+  // Element, an das die Vue-Instanz angehängt wird
+  el: '#app',
+  
+  // Vuetify-Konfiguration
+  vuetify: new Vuetify({
+    theme: {
+      dark: false // Standard: Light-Mode aktiviert
+    }
+  }),
+  
+  // Komponenten registrieren
+  components: {
+    HomePage,
+    TestCasesPage,
+    MetadataPage,
+    DocumentationPage,
+    AboutPage,
+    MetadataDialog,
+    ItemDetailsDialog,
+    MetadataEditDialog
+  },
+  
+  // Anwendungsdaten aus dem zentralen State
+  data: {
+    ...state,
+    
+    // Dialog-States - EINFACH UND KLAR
+    showDetailDialog: false,
+    selectedDetailItem: null,
+    textInputValue: '',
+    answerChangeStatus: null
+  },
+  
+  // Computed Properties
+  computed: {
+    sidebarClass() {
+      return this.darkMode ? 'app-sidebar' : 'app-sidebar';
+    },
+    contentClass() {
+      return this.darkMode ? 'app-content' : 'app-content';
+    },
+    headerClass() {
+      return this.darkMode ? 'app-header' : 'app-header';
+    },
+    themeButtonClass() {
+      return this.darkMode ? 'theme-toggle-btn' : 'theme-toggle-btn';
+    },
+    // Computed property für Testfälle
+    hasTestCases() {
+      return this.testCases_data && this.testCases_data.length > 0;
+    },
+    
+    // Computed properties für dynamische Komponenten
+    currentPageComponent() {
+      const pageMap = {
+        'home': 'HomePage',
+        'test-cases': 'TestCasesPage',
+        'metadata': 'MetadataPage',
+        'documentation': 'DocumentationPage',
+        'about': 'AboutPage'
+      };
+      return pageMap[this.currentPage] || 'HomePage';
+    },
+    
+    currentPageProps() {
+      // Basis-Props, die alle Komponenten bekommen
+      const baseProps = {
+        darkMode: this.darkMode,
+        odmInfo: this.odmInfo,
+        stats: this.stats
+      };
+      
+      // Spezifische Props je nach Seite
+      switch(this.currentPage) {
+        case 'home':
+          return {
+            ...baseProps,
+            isUploading: this.isUploading,
+            uploadProgress: this.uploadProgress,
+            uploadError: this.uploadError,
+            uploadSuccess: this.uploadSuccess
+          };
+        case 'test-cases':
+          return {
+            ...baseProps,
+            numTestCases: this.numTestCases,
+            generatingTestCases: this.generatingTestCases,
+            testRunning: this.testRunning,
+            generatingReport: this.generatingReport,
+            testButtonDisabled: this.testButtonDisabled,
+            allureButtonDisabled: this.allureButtonDisabled,
+            testCasesError: this.testCasesError,
+            hasTestCases: this.hasTestCases,
+            recalculatedTestCases: this.recalculatedTestCases,
+            testCasesTab: this.testCasesTab,
+            testCasesData: this.testCases_data,
+            logContent: this.logContent,
+            logsLoading: this.logsLoading,
+            logsError: this.logsError
+          };
+        case 'metadata':
+          return {
+            ...baseProps,
+            metadataMainTab: this.metadataMainTab,
+            metadataRedefTab: this.metadataRedefTab,
+            svgContent: this.svgContent,
+            loadingSvg: this.loadingSvg,
+            svgError: this.svgError,
+            svgLoaded: this.svgLoaded,
+            jsonMetadata: this.jsonMetadata,
+            loadingJsonMetadata: this.loadingJsonMetadata,
+            selectedLanguage: this.selectedLanguage,
+            changingLanguage: this.changingLanguage,
+            methodsData: this.methodsData,
+            loadingMethodsData: this.loadingMethodsData,
+            methodsError: this.methodsError,
+            conditionsData: this.conditionsData,
+            loadingConditionsData: this.loadingConditionsData,
+            conditionsError: this.conditionsError
+          };
+        case 'documentation':
+          return {
+            ...baseProps,
+            odmInfo: this.odmInfo,
+            selectedLanguage: this.selectedLanguage
+          };
+        default:
+          return baseProps;
+      }
+    }
+  },
+  
+  // Methoden aus den Modulen mischen + eigene Implementierungen
+  methods: {
+    ...uiUtils,
+    ...fileUpload,
+    ...svgHandler,
+    ...testCases,
+    ...logsHandler,
+    ...jsonHandler,
+    ...testExecution,
+    
+    // EINZIGE DIALOG-IMPLEMENTIERUNG
+    showItemDetails(item) {
+      console.log('🔵 SHOW ITEM DETAILS:', item.ItemOID);
+      
+      // ZERSTÖRE den alten Dialog komplett
+      this.showDetailDialog = false;
+      this.selectedDetailItem = null;
+      
+      // Warte kurz und erstelle einen NEUEN Dialog
+      setTimeout(() => {
+        this.selectedDetailItem = JSON.parse(JSON.stringify(item));
+        this.textInputValue = this.selectedDetailItem['Answers-Text'] || "";
+        this.answerChangeStatus = null;
+        this.showDetailDialog = true;
+        console.log('🟢 Neuer Dialog erstellt');
+      }, 100);
+    },
+    
+    closeDetailDialog() {
+      console.log('🔴 CLOSE DETAIL DIALOG');
+      
+      // ZERSTÖRE den Dialog komplett
+      this.showDetailDialog = false;
+      
+      setTimeout(() => {
+        this.selectedDetailItem = null;
+        this.answerChangeStatus = null;
+        this.textInputValue = "";
+        console.log('🟢 Dialog komplett zerstört');
+      }, 100);
+    },
+    
+    // ===== METADATA HANDLER METHODEN (direkt implementiert) =====
+    
+    /**
+     * Metadaten-Definitionen vom Server aktualisieren
+     */
+    refreshMetadataDefinitions(type) {
+      console.log('Refreshing metadata definitions for:', type);
+      
+      if (type === 'methods') {
+        this.loadingMethodsData = true;
+        this.methodsError = null;
+        
+        axios.get('/get_metadata_definitions', {
+          params: { type: 'methods' }
+        })
+        .then(response => {
+          console.log('Methods data loaded:', response.data);
+          this.methodsData = response.data.definitions || [];
+          this.loadingMethodsData = false;
+        })
+        .catch(error => {
+          console.error("Fehler beim Laden der Methods:", error);
+          this.methodsError = "Fehler beim Laden der Daten: " + (error.response?.data?.error || error.message);
+          this.loadingMethodsData = false;
+          this.methodsData = [];
+        });
+      } else if (type === 'conditions') {
+        this.loadingConditionsData = true;
+        this.conditionsError = null;
+        
+        axios.get('/get_metadata_definitions', {
+          params: { type: 'conditions' }
+        })
+        .then(response => {
+          console.log('Conditions data loaded:', response.data);
+          this.conditionsData = response.data.definitions || [];
+          this.loadingConditionsData = false;
+        })
+        .catch(error => {
+          console.error("Fehler beim Laden der Conditions:", error);
+          this.conditionsError = "Fehler beim Laden der Daten: " + (error.response?.data?.error || error.message);
+          this.loadingConditionsData = false;
+          this.conditionsData = [];
+        });
+      }
+    },
+
+    /**
+     * Öffnet den Dialog zum Bearbeiten von Metadaten-Items
+     */
+    editMetadataItem(item, type) {
+      console.log('Opening edit dialog for:', item, 'Type:', type);
+      
+      if (!item || !item.OID) {
+        console.error('Invalid item for editing:', item);
+        this.showSnackbar('Error: Invalid item for editing');
+        return;
+      }
+      
+      this.selectedMetadataItem = JSON.parse(JSON.stringify(item)); // Deep copy
+      this.editedFormalExpression = item.FormalExpression || '';
+      this.editingMetadataType = type;
+      
+      // Lade JSON-Metadaten, falls noch nicht geladen
+      if (!this.jsonMetadata.itemDefs) {
+        console.log('Loading JSON metadata for edit dialog...');
+        this.loadJsonMetadata().then(() => {
+          this.showMetadataEditDialog = true;
+          console.log('Edit dialog opened with loaded items:', this.jsonMetadata.itemDefs?.length || 0);
+        });
+      } else {
+        this.showMetadataEditDialog = true;
+        console.log('Edit dialog opened with existing items:', this.jsonMetadata.itemDefs?.length || 0);
+      }
+      
+      console.log('Edit dialog state:', {
+        selectedItem: this.selectedMetadataItem,
+        expression: this.editedFormalExpression,
+        type: this.editingMetadataType,
+        dialogOpen: this.showMetadataEditDialog,
+        availableItems: this.jsonMetadata.itemDefs || []
+      });
+    },
+
+    /**
+     * Bricht die Bearbeitung der Metadaten ab
+     */
+    cancelMetadataEdit() {
+      console.log('Cancelling metadata edit');
+      this.showMetadataEditDialog = false;
+      this.selectedMetadataItem = null;
+      this.editedFormalExpression = "";
+      this.editingMetadataType = "";
+    },
+
+    /**
+     * Speichert die bearbeiteten Metadaten
+     */
+    saveMetadataEdit() {
+      console.log('Saving metadata edit');
+      
+      if (!this.editedFormalExpression || !this.editedFormalExpression.trim()) {
+        this.showSnackbar('Formal Expression darf nicht leer sein');
+        return;
+      }
+      
+      if (!this.selectedMetadataItem || !this.selectedMetadataItem.OID) {
+        this.showSnackbar('Fehler: Kein Item zum Speichern ausgewählt');
+        return;
+      }
+      
+      this.savingMetadata = true;
+      
+      // Erstelle ein Update-Objekt
+      const updateData = {
+        type: this.editingMetadataType,
+        oid: this.selectedMetadataItem.OID,
+        formalExpression: this.editedFormalExpression.trim()
+      };
+      
+      console.log('Sending update request:', updateData);
+      
+      axios.post('/update_metadata_definition', updateData)
+        .then(response => {
+          console.log('Update response:', response.data);
+          
+          if (response.data.success) {
+            this.showSnackbar("Erfolgreich aktualisiert", "success");
+            
+            // Aktualisiere die lokalen Daten
+            if (this.editingMetadataType === 'methods') {
+              const index = this.methodsData.findIndex(m => m.OID === this.selectedMetadataItem.OID);
+              if (index !== -1) {
+                this.methodsData[index].FormalExpression = this.editedFormalExpression.trim();
+              }
+            } else if (this.editingMetadataType === 'conditions') {
+              const index = this.conditionsData.findIndex(c => c.OID === this.selectedMetadataItem.OID);
+              if (index !== -1) {
+                this.conditionsData[index].FormalExpression = this.editedFormalExpression.trim();
+              }
+            }
+            
+            // Testfälle neu berechnen
+            this.recalculateTestCases();
+            
+            this.savingMetadata = false;
+            this.showMetadataEditDialog = false;
+            this.selectedMetadataItem = null;
+            this.editedFormalExpression = "";
+            this.editingMetadataType = "";
+          } else {
+            this.showSnackbar("Fehler beim Speichern: " + (response.data.error || 'Unbekannter Fehler'));
+            this.savingMetadata = false;
+          }
+        })
+        .catch(error => {
+          console.error("Fehler beim Speichern der Änderungen:", error);
+          this.showSnackbar("Fehler beim Speichern: " + (error.response?.data?.error || error.message));
+          this.savingMetadata = false;
+        });
+    },
+
+    /**
+     * Berechnet alle Testfälle neu nach Änderungen an Metadaten
+     */
+    recalculateTestCases() {
+      console.log('Recalculating test cases...');
+      
+      axios.post('/recalculate_test_cases')
+        .then(response => {
+          if (response.data.status === 'success') {
+            this.recalculatedTestCases = response.data.recalculated_test_cases;
+            this.showRecalculatedTestCases = true;
+            this.currentPage = 'test-cases'; // Wechsle zum Test-Cases Tab
+            this.showSnackbar("Testfälle wurden neu berechnet", "success");
+          } else {
+            this.showSnackbar("Fehler bei der Neuberechnung: " + response.data.message);
+          }
+        })
+        .catch(error => {
+          console.error("Fehler bei der Neuberechnung:", error);
+          this.showSnackbar("Fehler bei der Neuberechnung: " + (error.response?.data?.message || error.message));
+        });
+    },
+    
+    // ===== FILE UPLOAD HANDLERS =====
+    
+    handleFileSelected(file) {
+      this.selectedFile = file;
+      this.fileName = file.name;
+      // Clear previous errors
+      this.uploadError = '';
+      this.uploadSuccess = false;
+    },
+    
+    handleFileRemoved() {
+      this.selectedFile = null;
+      this.fileName = '';
+      this.uploadError = '';
+      this.uploadSuccess = false;
+    },
+    
+    handleUploadError(error) {
+      this.uploadError = error;
+      this.uploadSuccess = false;
+    },
+    
+    // ===== DIALOG HANDLERS =====
+    
+    showMetadataStructureDialog() {
+      console.log('Öffne Metadata Structure Dialog');
+      
+      // Setze die Dialog-Eigenschaften korrekt
+      this.showMetadataDialog = true;
+      this.metadataViewMode = 'ermodel'; // Standardmäßig ER-Model anzeigen
+      
+      // Lade SVG-Inhalt, falls noch nicht geladen
+      if (!this.svgContent) {
+        this.loadSvgContent();
+      }
+    },
+    
+    // ===== UTILITY METHODS =====
+    
+    showSnackbar(message, type = 'info') {
+      // Verwende die Vuetify Snackbar mit automatischem Timeout
+      this.snackbar = {
+        show: true,
+        message: message,
+        color: type === 'success' ? 'success' : type === 'error' ? 'error' : 'info',
+        timeout: 3000 // Automatisch nach 3 Sekunden schließen
+      };
+    },
+    
+    // ===== BESTEHENDE CHANGE LANGUAGE METHODE =====
+    
+    changeLanguage() {
+      console.log(`Ändere Sprache auf: ${this.selectedLanguage}`);
+      this.changingLanguage = true;
+      
+      axios.post('/change_language', {
+        language: this.selectedLanguage
+      })
+      .then(response => {
+        if (response.data.status === 'success') {
+          // Aktualisiere die Ansicht mit neuen Daten
+          this.metadata_html = response.data.metadata_html;
+          
+          // Tabellen aktualisieren
+          if (response.data.table_item_defs_html) {
+            this.table_item_defs_html = response.data.table_item_defs_html;
+          }
+          if (response.data.table_method_defs_html) {
+            this.table_method_defs_html = response.data.table_method_defs_html;
+          }
+          if (response.data.table_condition_defs_html) {
+            this.table_condition_defs_html = response.data.table_condition_defs_html;
+          }
+          
+          // Testfälle aktualisieren, wenn vorhanden
+          if (response.data.testCases_data) {
+            this.testCases_data = response.data.testCases_data;
+          }
+          
+          // Lade JSON-Metadaten neu
+          this.loadJsonMetadata();
+          
+          // Aktuelle Ansicht neu laden
+          if (this.metadataMainTab === 0) {
+            // Wenn wir im Daten-Tab sind, aktualisiere die HTML-Ansicht
+            this.$nextTick(() => {
+              // DOM-Elemente aktualisieren
+              const metadataContainers = document.querySelectorAll('[data-metadata-container]');
+              metadataContainers.forEach(container => {
+                if (container.innerHTML !== this.metadata_html) {
+                  container.innerHTML = this.metadata_html;
+                }
+              });
+            });
+          } else if (this.metadataMainTab === 1) {
+            // JSON-Tab neu laden
+            this.loadJsonMetadata();
+          }
+          
+          // Falls wir uns in einem Tab mit Tabellen befinden
+          this.refreshMetadataDefinitions('methods');
+          this.refreshMetadataDefinitions('conditions');
+          
+          // Erfolgsmeldung anzeigen
+          this.showSnackbar(`Sprache auf ${this.selectedLanguage} geändert`);
+        } else {
+          this.showSnackbar('Fehler beim Ändern der Sprache');
+        }
+      })
+      .catch(error => {
+        console.error('Fehler bei Sprachänderung:', error);
+        this.showSnackbar('Fehler bei der Sprachänderung: ' + (error.response?.data?.message || error.message));
+      })
+      .finally(() => {
+        this.changingLanguage = false;
+      });
+    },
+
+    // ===== DIALOG TOGGLE METHODS =====
+    toggleDialogResize() {
+      this.dialogResizable = !this.dialogResizable;
+      console.log('Dialog resizable:', this.dialogResizable);
+    },
+
+    toggleDialogFullscreen() {
+      this.dialogFullscreen = !this.dialogFullscreen;
+      console.log('Dialog fullscreen:', this.dialogFullscreen);
+    },
+
+    // ===== NAVIGATION METHODS =====
+    navigateToPanel(panelType, oid) {
+      console.log('Navigating to panel:', panelType, oid);
+      // Zuerst zum Metadata-Tab wechseln und JSON View aktivieren
+      this.currentPage = 'metadata';
+      this.metadataMainTab = 1; // Index des JSON View Tabs
+      
+      // Kurze Verzögerung, um sicherzustellen, dass der DOM aktualisiert wurde
+      this.$nextTick(() => {
+        setTimeout(() => {
+          // Das richtige Expansion-Panel finden und öffnen
+          const expansionPanels = document.querySelectorAll('.v-expansion-panel');
+          let targetPanel = null;
+          
+          // Panel basierend auf dem Typ finden
+          switch(panelType) {
+            case 'studyEvents':
+              targetPanel = expansionPanels[1]; // Study Events Panel
+              break;
+            case 'forms':
+              targetPanel = expansionPanels[2]; // Forms Panel
+              break;
+            case 'itemGroups':
+              targetPanel = expansionPanels[3]; // Item Groups Panel
+              break;
+            case 'items':
+              targetPanel = expansionPanels[4]; // Items Panel
+              break;
+            case 'codeLists':
+              targetPanel = expansionPanels[5]; // Code Lists Panel
+              break;
+            case 'methods':
+              targetPanel = expansionPanels[6]; // Methods Panel
+              break;
+            case 'conditions':
+              targetPanel = expansionPanels[7]; // Conditions Panel
+              break;
+          }
+          
+          // Wenn Panel gefunden, zum Panel scrollen und öffnen
+          if (targetPanel) {
+            // Panel öffnen (falls geschlossen)
+            const header = targetPanel.querySelector('.v-expansion-panel-header');
+            if (header && !targetPanel.classList.contains('v-expansion-panel--active')) {
+              header.click();
+            }
+            
+            // Zum Panel scrollen
+            targetPanel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            
+            // Wenn OID vorhanden ist, entsprechenden Eintrag finden und hervorheben
+            if (oid) {
+              setTimeout(() => {
+                // In der Tabelle nach der OID suchen
+                const rows = targetPanel.querySelectorAll('.v-data-table tbody tr');
+                for (let row of rows) {
+                  const cells = row.querySelectorAll('td');
+                  if (cells.length > 0 && cells[0].textContent.trim() === oid) {
+                    // Zeile hervorheben
+                    row.classList.add('highlighted-row');
+                    row.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    
+                    // Highlight nach einigen Sekunden entfernen
+                    setTimeout(() => {
+                      row.classList.remove('highlighted-row');
+                    }, 3000);
+                    break;
+                  }
+                }
+              }, 500);
+            }
+          }
+        }, 300);
+      });
+    },
+
+    // ===== JSON DOWNLOAD METHOD =====
+    downloadJsonFile(fileType) {
+      console.log('Downloading JSON file:', fileType);
+      
+      // Erstelle einen temporären Link zum Download
+      const link = document.createElement('a');
+      link.href = `/download_json_metadata?type=${fileType}`;
+      link.download = `${fileType}.json`;
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+    },
+
+    // ===== RESET SESSION HANDLER =====
+    handleResetSession() {
+      // Reset all data to initial state
+      this.odmInfo = {};
+      this.stats = {
+        forms: 0,
+        itemGroups: 0,
+        items: 0,
+        codeLists: 0,
+        codeListItems: 0,
+        conditions: 0,
+        methods: 0,
+        languages: 0
+      };
+      this.metadata_html = '';
+      this.testCases_html = '';
+      this.table_item_defs_html = '';
+      this.table_method_defs_html = '';
+      this.table_condition_defs_html = '';
+      this.isUploading = false;
+      this.uploadProgress = 0;
+      this.uploadError = '';
+      this.uploadSuccess = false;
+      this.selectedFile = null;
+      this.fileName = '';
+      
+      // Clear test cases
+      this.testCases_data = [];
+      this.methodsData = [];
+      this.conditionsData = [];
+      
+      // Clear SVG content
+      this.svgContent = '';
+      this.svgLoaded = false;
+      
+      // Clear JSON metadata
+      this.jsonMetadata = {};
+      
+      // Reset to home page
+      this.currentPage = 'home';
+    }
+  },
+  
+  // Wird ausgeführt, wenn die Vue-Instanz eingehängt wurde
+  mounted() {
+    // Simuliere Ladezustand für die Tabelle
+    this.tableLoading = true;
+    setTimeout(() => {
+      this.tableLoading = false;
+    }, 1500);
+    
+    // Event-Listener für Drag-and-Drop
+    this.initDragAndDrop();
+    
+    // Prüfen auf gespeicherte Theme-Einstellung im localStorage
+    const savedTheme = localStorage.getItem('darkMode');
+    if (savedTheme !== null) {
+      this.darkMode = savedTheme === 'true';
+      this.applyTheme();
+    }
+    
+    // Falls der View-Modus bereits auf 'ermodel' steht, SVG laden
+    if (this.metadataViewMode === 'ermodel') {
+      this.$nextTick(() => {
+        this.loadSvg();
+      });
+    }
+    
+    // Event-Listener für Dialog-Öffnung
+    this.$watch('showMetadataDialog', (newVal) => {
+      if (newVal && this.dialogResizable) {
+        this.$nextTick(() => {
+          this.initResizable();
+        });
+      }
+      
+      // SVG neu laden, wenn der Dialog geöffnet wird und wir im ER-Model-Modus sind
+      if (newVal && this.metadataViewMode === 'ermodel') {
+        this.$nextTick(() => {
+          this.loadSvg();
+        });
+      }
+    });
+    
+    // Laden der Test Cases
+    if (initialTestCasesHtml) {
+      this.testCases_html = initialTestCasesHtml;
+    } else {
+      this.refreshTestCases();
+    }
+    
+    // Füge globalen Event-Listener für das Schließen des Dialogs hinzu
+    document.addEventListener('close-dialog', () => {
+      console.log('Dialog schließen Event empfangen');
+      this.showMetadataDialog = false;
+    });
+    
+    // Watch für Seitenwechsel
+    this.$watch('currentPage', (newPage) => {
+      if (newPage === 'execution-logs') {
+        this.refreshLogs();
+      } else if (newPage === 'test-cases' && !this.hasTestCases) {
+        this.refreshTestCases();
+      }
+      
+      // Schließe geöffneten Detail-Dialog beim Seitenwechsel
+      this.closeDetailDialog();
+    });
+    
+    // Event-Listener für Escape-Taste zum Schließen des Detail-Dialogs
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && this.showDetailDialog) {
+        console.log('🔴 ESC pressed - closing dialog');
+        this.closeDetailDialog();
+      }
+    });
+
+    // Lade die Metadatendefinitionen, wenn die Seite geladen wird
+    this.$nextTick(() => {
+      // Nur laden, wenn ODM-Daten vorhanden sind
+      if (this.odmInfo && this.odmInfo.fileOID) {
+        console.log('Loading metadata definitions on mount');
+        this.refreshMetadataDefinitions('methods');
+        this.refreshMetadataDefinitions('conditions');
+      }
+    });
+    
+    // Watch für ODM-Daten Änderungen
+    this.$watch('odmInfo.fileOID', (newFileOID) => {
+      if (newFileOID) {
+        console.log('ODM file loaded, refreshing metadata definitions');
+        this.refreshMetadataDefinitions('methods');
+        this.refreshMetadataDefinitions('conditions');
+      }
+    });
+
+    // Verbesserte Watch-Funktion für Tab-Wechsel
+    this.$watch('metadataMainTab', (newVal) => {
+      // Wenn zum ER Model Tab gewechselt wird (jetzt Tab-Index 0)
+      if (newVal === 0 && !this.svgContent) {
+        this.loadSvgContent();
+      }
+      
+      // Wenn zum Metadata Redefinition Tab gewechselt wird
+      if (newVal === 2) {
+        // Lade Metadata Definitions wenn noch nicht geladen
+        if (this.methodsData.length === 0) {
+          this.refreshMetadataDefinitions('methods');
+        }
+        if (this.conditionsData.length === 0) {
+          this.refreshMetadataDefinitions('conditions');
+        }
+      }
+    });
+
+    // EINZIGER Escape-Key Handler
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && this.showDetailDialog) {
+        console.log('🔴 ESC pressed - closing dialog');
+        this.closeDetailDialog();
+      }
+    });
+  },
+  
+  // Watch für Änderungen am View-Modus
+  watch: {
+    testCasesTab(newValue) {
+      // Wenn der Execution Logs Tab ausgewählt ist (Tab-Index 2 oder 1 falls kein recalculatedTestCases)
+      if (newValue === 2 || (newValue === 1 && !this.recalculatedTestCases)) {
+        this.refreshLogs();
+      }
+    },
+    metadataMainTab(newVal) {
+      // Wenn der JSON View Tab ausgewählt wird (jetzt Tab-Index 1)
+      if (newVal === 1 && !this.jsonMetadata.odmInfo) {
+        this.loadJsonMetadata();
+      }
+      
+      // Wenn zum ER Model Tab gewechselt wird (jetzt Tab-Index 0) und kein SVG geladen ist
+      if (newVal === 0 && !this.svgContent) {
+        this.loadSvgContent();
+      }
+    }
+  }
+});
+
+// Debug-Hilfsfunktionen
+window.debugMetadata = function() {
+  const app = document.getElementById('app').__vue__;
+  
+  console.log('=== METADATA DEBUG ===');
+  console.log('Methods Data:', app.methodsData);
+  console.log('Conditions Data:', app.conditionsData);
+  console.log('Loading Methods:', app.loadingMethodsData);
+  console.log('Loading Conditions:', app.loadingConditionsData);
+  console.log('Methods Error:', app.methodsError);
+  console.log('Conditions Error:', app.conditionsError);
+  console.log('ODM Info:', app.odmInfo);
+  
+  // Test refresh
+  console.log('Testing refresh...');
+  app.refreshMetadataDefinitions('methods');
+};
+
+// Ihre bestehenden Hilfsfunktionen bleiben unverändert
+window.testUpdate = function(testCaseIndex, itemIndex = 0) {
+  const app = document.getElementById('app').__vue__;
+  const testCase = app.testCases_data[testCaseIndex];
+  if (!testCase) {
+    console.error("Testfall nicht gefunden:", testCaseIndex);
+    return;
+  }
+  
+  console.log(`\n=== TEST UPDATE für Testfall ${testCase.test_case_id} (Index: ${testCaseIndex}) ===`);
+  console.log("Testfall-Daten:", testCase);
+  
+  const item = testCase.items[itemIndex];
+  if (!item) {
+    console.error(`Item mit Index ${itemIndex} nicht gefunden im Testfall ${testCaseIndex}`);
+    return;
+  }
+  
+  if (!item.available_answers || item.available_answers.length === 0) {
+    console.error("Keine verfügbaren Antworten für dieses Item");
+    return;
+  }
+  
+  // Suche nach einer nicht ausgewählten Antwort
+  const currentSelectedAnswer = item.available_answers.find(a => a.selected);
+  const availableUnselectedAnswers = item.available_answers.filter(a => !a.selected);
+  
+  if (availableUnselectedAnswers.length === 0) {
+    console.error("Keine nicht ausgewählten Antworten gefunden");
+    return;
+  }
+  
+  const newAnswer = availableUnselectedAnswers[0];
+  
+  console.log(`Aktuelle Antwort: ${currentSelectedAnswer ? currentSelectedAnswer.decode : 'Keine'}`);
+  console.log(`Ändere zu: ${newAnswer.decode} (${newAnswer.coded_value})`);
+  
+  // Füge explizit die test_case_id zum Item hinzu
+  if (!item.test_case_id) {
+    console.warn("Item hat keine test_case_id! Füge sie hinzu...");
+    item.test_case_id = testCase.test_case_id;
+  }
+  
+  // Direkter API-Aufruf als Test
+  console.log("Sende direkte API-Anfrage...");
+  const updateData = {
+    testCaseId: testCase.test_case_id,
+    itemOID: item.ItemOID,
+    newAnswerCodedValue: newAnswer.coded_value,
+    newAnswerText: newAnswer.decode
+  };
+  
+  console.log("API-Anfrage-Daten:", updateData);
+  
+  // API-Direktruf statt über die Vue-Methode
+  axios.post('/update_test_case_answer', updateData)
+    .then(response => {
+      console.log("API-Antwort:", response.data);
+      if (response.data.status === 'success') {
+        console.log("✅ Erfolgreich geändert!");
+      } else {
+        console.error("❌ Fehler:", response.data.message);
+      }
+    })
+    .catch(error => {
+      console.error("❌ API-Aufruf-Fehler:", error);
+    });
+};
+
+window.debugTestCases = function() {
+  const app = document.getElementById('app').__vue__;
+  
+  // Alle Testfälle durchgehen
+  app.testCases_data.forEach((testCase, index) => {
+    console.log(`\n==== DEBUG TESTCASE ${testCase.test_case_id} (Index: ${index}) ====`);
+    
+    // Prüfen, ob die erforderlichen Daten vorhanden sind
+    console.log(`Items vorhanden: ${Array.isArray(testCase.items)}`);
+    console.log(`Anzahl Items: ${testCase.items ? testCase.items.length : 0}`);
+    
+    // Erstes Item im Detail
+    if (testCase.items && testCase.items.length > 0) {
+      const firstItem = testCase.items[0];
+      console.log("Erstes Item:", {
+        ItemOID: firstItem.ItemOID,
+        test_case_id: firstItem.test_case_id || 'FEHLT!', // Sollte explizit hinzugefügt worden sein
+        QuestionText: firstItem.QuestionText?.substr(0, 30) + '...',
+        available_answers: firstItem.available_answers ? 
+                          `${firstItem.available_answers.length} Antworten verfügbar` : 
+                          'Keine Antworten verfügbar'
+      });
+      
+      // Manuellen Test für dieses Item vorbereiten
+      console.log(`\nTest-Anweisung für Konsole:`);
+      console.log(`testUpdate(${index}, 0); // Ändert Antwort von Item ${firstItem.ItemOID}`);
+    }
+  });
+};

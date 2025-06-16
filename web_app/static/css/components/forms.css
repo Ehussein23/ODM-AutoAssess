@@ -1,0 +1,31 @@
+/* =============== FORMULARE =============== */
+.language-selector {
+  min-width: 120px;
+  max-width: 200px;
+}
+
+.v-select.language-selector.v-input--dense .v-input__control {
+  min-height: 36px;
+}
+
+.selected-option {
+  background-color: rgba(25, 118, 210, 0.1) !important;
+  border-left: 4px solid #1976d2 !important;
+}
+
+.selected-answer {
+  background-color: rgba(76, 175, 80, 0.1);
+}
+
+.v-list-item.selected-answer:hover {
+  background-color: rgba(76, 175, 80, 0.2);
+}
+
+.v-list-item:hover {
+  background-color: rgba(0, 0, 0, 0.05);
+}
+
+/* Ensure dialog textarea is visible in dark mode if applicable */
+.v-dialog .v-textarea textarea {
+  color: inherit;
+} 

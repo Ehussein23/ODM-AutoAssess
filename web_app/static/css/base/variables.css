@@ -1,0 +1,36 @@
+/* =============== THEME VARIABLEN =============== */
+/* Light Mode (Default) */
+:root {
+  --background-primary: #FAFAFA;
+  --background-secondary: #F5F5F5;
+  --background-tertiary: #EEEEEE;
+  --text-primary: #333333;
+  --text-secondary: #666666;
+  --border-color: #CCCCCC;
+  --card-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  --highlight-bg: rgba(33, 150, 243, 0.05);
+  --upload-border: rgba(0, 188, 212, 0.7);
+  --upload-hover-bg: rgba(0, 188, 212, 0.05);
+  
+  /* Aktionsfarben */
+  --primary-color: #2196F3;
+  --primary-hover: rgba(33, 150, 243, 0.1);
+  --success-color: #4CAF50;
+  --error-color: #F44336;
+  --warning-color: #FFC107;
+  --info-color: #00BCD4;
+}
+
+/* Dark Mode */
+[data-theme="dark"] {
+  --background-primary: #2C3440;
+  --background-secondary: #212830;
+  --background-tertiary: #3A4554;
+  --text-primary: #FFFFFF;
+  --text-secondary: #CCCCCC;
+  --border-color: #4D5868;
+  --card-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+  --highlight-bg: rgba(33, 150, 243, 0.1);
+  --upload-border: rgba(0, 188, 212, 0.7);
+  --upload-hover-bg: rgba(0, 188, 212, 0.1);
+} 
