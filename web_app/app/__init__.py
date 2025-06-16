@@ -29,4 +29,5 @@ def create_app():
     from app.main import main  
     app.register_blueprint(main)
 
-    return app#, celery
+    return app, celery
+

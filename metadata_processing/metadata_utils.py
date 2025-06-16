@@ -1,6 +1,7 @@
 import datetime
 import os
 import xml.etree.ElementTree as ET
+import json  # JSON-Modul importieren
 
 
 from metadata_processing.test_case_generation import generate_test_cases
@@ -8,12 +9,35 @@ from metadata_processing.logging_utils import logging, initialize_logging
 from metadata_processing.pretty_table_utils import create_pretty_table, add_data_to_table
 from metadata_processing.er_diagram import parse_metadata_er_diagram
 
-def extract_metadata(xml_file, num_test_cases, user_folder):
-    try:
+def get_translated_text(element, xpath, ns, lang='de'):
+    """Extrahiert Text in der angegebenen Sprache (Standard: Deutsch)"""
+    # Suche nach Text in der gewünschten Sprache
+    for translated in element.findall(xpath, ns):
+        if translated.get('{http://www.w3.org/XML/1998/namespace}lang') == lang:
+            return translated.text
+    
+    # Falls keine Übersetzung in der gewünschten Sprache gefunden wurde, nimm die erste verfügbare
+    first_text = element.find(xpath, ns)
+    if first_text is not None:
+        return first_text.text
+    
+    # Wenn gar nichts gefunden wurde
+    return '-'
 
-        tree = ET.parse(xml_file)
-        root = tree.getroot()
-        user_folder =user_folder
+def extract_metadata(xml_file, num_test_cases, user_folder, language='de'):
+    try:
+        # Zusätzliche Syntaxprüfung als Sicherheitsnetz
+        try:
+            tree = ET.parse(xml_file)
+            root = tree.getroot()
+        except ET.ParseError as e:
+            logging.error(f"XML-Parsing-Fehler in extract_metadata: {e}")
+            raise ValueError(f"Die XML-Datei enthält Syntaxfehler: {str(e)}")
+        except Exception as e:
+            logging.error(f"Unerwarteter Fehler beim Parsen der XML-Datei: {e}")
+            raise ValueError(f"Fehler beim Verarbeiten der XML-Datei: {str(e)}")
+            
+        user_folder = user_folder
 
         # Namespace
         ns = {'odm': 'http://www.cdisc.org/ns/odm/v1.3', 'xs': 'http://www.w3.org/2001/XMLSchema'}
@@ -136,8 +160,7 @@ def extract_metadata(xml_file, num_test_cases, user_folder):
                 'Name': item_group_def.get('Name'),
                 'Repeating': item_group_def.get('Repeating'),
                 'SASDatasetName': item_group_def.get('SASDatasetName'),
-                'Comment': item_group_def.get('Comment'),
-                'Description': item_group_def.find('./odm:Description/odm:TranslatedText', ns).text if item_group_def.find('./odm:Description/odm:TranslatedText', ns) is not None else '-',
+                'Comment': get_translated_text(item_group_def, './odm:Description/odm:TranslatedText', ns, language),
                 'FormsOID': forms_oid_list[0] if forms_oid_list else '-',  # Verwenden Sie das erste Element oder '-' falls leer
                 'ItemRefs': [
                     {
@@ -172,8 +195,8 @@ def extract_metadata(xml_file, num_test_cases, user_folder):
                 'Name': item_def.get('Name'),
                 'DataType': item_def.get('DataType'),
                 #'SASFieldName': item_def.get('SASFieldName'),
-                'Comment': item_def.get('Comment'),
-                'Question': item_def.find('./odm:Question/odm:TranslatedText', ns).text,
+                'Comment': get_translated_text(item_def, './odm:Comment', ns, language),
+                'Question': get_translated_text(item_def, './odm:Question/odm:TranslatedText', ns, language),
                 'Aliases': [{'Context': alias.get('Context'), 'Name': alias.get('Name')} for alias in item_def.findall('./odm:Alias', ns)],
                 'StudyEventOID': '-',
                 'FormsOID': '-',
@@ -267,7 +290,7 @@ def extract_metadata(xml_file, num_test_cases, user_folder):
                 'CodeListItems': [
                         {
                             'CodedValue': item.get('CodedValue'),
-                            'Decode': item.find('./odm:Decode/odm:TranslatedText', ns).text if item.find('./odm:Decode/odm:TranslatedText', ns) is not None else '-'
+                        'Decode': get_translated_text(item, './odm:Decode/odm:TranslatedText', ns, language)
                         }
                         for item in code_list.findall('./odm:CodeListItem', ns)
                     ],
@@ -293,8 +316,8 @@ def extract_metadata(xml_file, num_test_cases, user_folder):
             condition_info = {
                 'OID': condition_def.get('OID'),
                 'Name': condition_def.get('Name'),
-                'Description': condition_def.find('./odm:Description/odm:TranslatedText', ns).text if condition_def.find('./odm:Description/odm:TranslatedText', ns) is not None else '-',
-                'FormalExpression': condition_def.find('./odm:FormalExpression', ns).text if condition_def.find('./odm:FormalExpression', ns) is not None else '-',
+                'Description': get_translated_text(condition_def, './odm:Description/odm:TranslatedText', ns, language),
+                'FormalExpression': get_translated_text(condition_def, './odm:FormalExpression', ns, language),
                 # Fuegen Sie weitere relevante Informationen hinzu
                 'InUseStatus': '-'
             }
@@ -322,8 +345,8 @@ def extract_metadata(xml_file, num_test_cases, user_folder):
                 'OID': method_def.get('OID'),
                 'Name': method_def.get('Name'),
                 'Type': method_def.get('Type'),
-                'Description': method_def.find('./odm:Description/odm:TranslatedText', ns).text if method_def.find('./odm:Description/odm:TranslatedText', ns) is not None else '-',
-                'FormalExpression': method_def.find('./odm:FormalExpression', ns).text if method_def.find('./odm:FormalExpression', ns) is not None else '-',
+                'Description': get_translated_text(method_def, './odm:Description/odm:TranslatedText', ns, language),
+                'FormalExpression': get_translated_text(method_def, './odm:FormalExpression', ns, language),
                 'InUseStatus': '-'
                 # Fuegen Sie weitere relevante Informationen hinzu
             }
@@ -433,7 +456,7 @@ def extract_metadata(xml_file, num_test_cases, user_folder):
                 <title>ODM Metadata Tables</title>
             </head>
             <body>
-                <!--
+                
                 <h2 class="table-title">ODM Information</h2>
                 <table>
                     <tr>
@@ -442,7 +465,7 @@ def extract_metadata(xml_file, num_test_cases, user_folder):
                     </tr>
                     {"".join(f"<tr><td>{key}</td><td>{value}</td></tr>" for key, value in odm_info.items())}
                 </table>
-                --!>
+                
                 <h2 class="table-title">Study Events</h2>
                 {table_study_events.get_html_string()}
 
@@ -479,25 +502,68 @@ def extract_metadata(xml_file, num_test_cases, user_folder):
         MetaFilePath = os.path.join(user_folder, f"{ODMFileName}_metadata.html")
         with open(MetaFilePath, 'w', encoding='utf-8') as html_file:
             html_file.write(html_content)
-
+            
+        # Zusätzlich als JSON speichern
+        logging.info("Speichere Metadaten auch als JSON...")
+        
+        # Sammle alle Metadaten in einem Dictionary
+        all_metadata = {
+            'odm_info': odm_info,
+            'study_events': study_events,
+            'forms': forms,
+            'item_group_defs': item_group_defs,
+            'item_defs': item_defs,
+            'code_lists': list(code_lists.values()),  # Umwandlung von dict_values in Liste
+            'condition_defs': condition_defs,
+            'method_defs': method_defs,
+            'measurement_units': measurement_units
+        }
+        
+        # Speichere alle Metadaten in einer Datei
+        json_meta_path = os.path.join(user_folder, f"{ODMFileName}_metadata.json")
+        with open(json_meta_path, 'w', encoding='utf-8') as json_file:
+            json.dump(all_metadata, json_file, indent=2, ensure_ascii=False)
+        
+        # Speichere jede Metadatenkategorie auch einzeln
+        json_odm_info_path = os.path.join(user_folder, "odm_info.json")
+        json_study_events_path = os.path.join(user_folder, "study_events.json")
+        json_forms_path = os.path.join(user_folder, "forms.json")
+        json_item_group_defs_path = os.path.join(user_folder, "item_group_defs.json")
+        json_item_defs_path = os.path.join(user_folder, "item_defs.json")
+        json_code_lists_path = os.path.join(user_folder, "code_lists.json")
+        json_condition_defs_path = os.path.join(user_folder, "condition_defs.json")
+        json_method_defs_path = os.path.join(user_folder, "method_defs.json")
+        json_measurement_units_path = os.path.join(user_folder, "measurement_units.json")
+        
+        with open(json_odm_info_path, 'w', encoding='utf-8') as json_file:
+            json.dump(odm_info, json_file, indent=2, ensure_ascii=False)
+        
+        with open(json_study_events_path, 'w', encoding='utf-8') as json_file:
+            json.dump(study_events, json_file, indent=2, ensure_ascii=False)
+        
+        with open(json_forms_path, 'w', encoding='utf-8') as json_file:
+            json.dump(forms, json_file, indent=2, ensure_ascii=False)
+        
+        with open(json_item_group_defs_path, 'w', encoding='utf-8') as json_file:
+            json.dump(item_group_defs, json_file, indent=2, ensure_ascii=False)
+        
+        with open(json_item_defs_path, 'w', encoding='utf-8') as json_file:
+            json.dump(item_defs, json_file, indent=2, ensure_ascii=False)
+        
+        with open(json_code_lists_path, 'w', encoding='utf-8') as json_file:
+            json.dump(list(code_lists.values()), json_file, indent=2, ensure_ascii=False)
+        
+        with open(json_condition_defs_path, 'w', encoding='utf-8') as json_file:
+            json.dump(condition_defs, json_file, indent=2, ensure_ascii=False)
+        
+        with open(json_method_defs_path, 'w', encoding='utf-8') as json_file:
+            json.dump(method_defs, json_file, indent=2, ensure_ascii=False)
+        
+        with open(json_measurement_units_path, 'w', encoding='utf-8') as json_file:
+            json.dump(measurement_units, json_file, indent=2, ensure_ascii=False)
+            
+        logging.info(f"Alle Metadaten wurden erfolgreich als JSON in {user_folder} gespeichert.")
     
-        svg_path = os.path.join(user_folder, ODMFileName)
-        parse_metadata_er_diagram(xml_file, svg_path)
-
-    
-        # # Identifizieren Sie den Handler
-        # root_logger = logging.getLogger()
-        # file_handler = None
-        # for handler in root_logger.handlers:
-        #     if isinstance(handler, logging.FileHandler):
-        #         file_handler = handler
-        #         break
-
-        # # Schließen Sie den Handler, wenn er vorhanden ist
-        # if file_handler:
-        #     file_handler.close()
-        #     root_logger.removeHandler(file_handler)
-   
         return ODMFileName, table_item_defs, table_condition_defs, table_method_defs, item_defs, code_lists, method_defs, condition_defs
     except Exception as e:
         # Fehlerbehandlung und Protokollierung von Fehlern

@@ -23,6 +23,7 @@ from app.main.tasks  import run_selenium_tests
 from bs4 import BeautifulSoup  # Import BeautifulSoup for HTML parsing
 
 # Local imports (from within the project)
+from metadata_processing.er_diagram import parse_metadata_er_diagram
 from . import main
 sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..', 'metadata_processing')))
 from metadata_processing.metadata_utils import extract_metadata
@@ -62,6 +63,7 @@ def index():
         table_method_defs_html = load_file_content(session.get('table_method_defs_path'))
         table_condition_defs_html = load_file_content(session.get('table_condition_defs_path'))
         ODMFileName = session.get('ODMFileName')
+        
         # Lade den XML-Inhalt aus der gespeicherten Datei
         xml_path = os.path.join(session.get('user_folder', ''), 'uploaded_ODM_file.xml')
         odm_info = None
@@ -72,10 +74,10 @@ def index():
                 xml_content = f.read()
             try:
                 odm_info, stats = analyze_odm(xml_content)
-                #print(odm_info, stats)
             except ValueError as e:
                 print("Fehler beim Analysieren des ODM:", e)
-        
+                
+        # Wir verwenden nun das strukturierte Template-System
         return render_template('index.html', 
                             html_content_1=metadata_html, 
                             html_content_2=testCases_html, 
@@ -158,8 +160,45 @@ def upload_file():
             ODMFilePath = os.path.join(user_folder, filename)
             xml_file.save(ODMFilePath)
 
+            # Prüfe die XML-Syntax bevor die Datei weiterverarbeitet wird
+            try:
+                with open(ODMFilePath, 'r', encoding='utf-8') as f:
+                    xml_content = f.read()
+                
+                # Versuche, den XML-Inhalt zu parsen
+                ET.fromstring(xml_content)
+                logging.info(f"✅ XML-Syntax ist korrekt für Datei: {xml_file.filename}")
+                
+            except ET.ParseError as e:
+                # Bei Syntaxfehler: Fehler zurückgeben und Verarbeitung stoppen
+                logging.error(f"❌ XML-Syntaxfehler in {xml_file.filename}: {e}")
+                
+                # Lösche die fehlerhafte Datei
+                if os.path.exists(ODMFilePath):
+                    os.remove(ODMFilePath)
+                
+                return jsonify({
+                    'status': 'error',
+                    'message': f'Syntaxfehler in der XML-Datei: {str(e)}',
+                    'error_type': 'xml_syntax_error'
+                }), 400
+                
+            except Exception as e:
+                # Andere Fehler beim Lesen der Datei
+                logging.error(f"Fehler beim Lesen der XML-Datei: {e}")
+                
+                if os.path.exists(ODMFilePath):
+                    os.remove(ODMFilePath)
+                    
+                return jsonify({
+                    'status': 'error',
+                    'message': f'Fehler beim Verarbeiten der Datei: {str(e)}'
+                }), 500
+
             num_test_cases = 0  # Keine Testfälle beim Upload generieren
             initialize_logging(log_folder)
+            
+            # Jetzt erst die Metadaten extrahieren, nachdem die Syntax geprüft wurde
             ODMFileName, table_item_defs, table_condition_defs, table_method_defs, item_defs, code_lists, method_defs, condition_defs = extract_metadata(
                 ODMFilePath, 
                 num_test_cases, 
@@ -198,9 +237,43 @@ def upload_file():
             with open(item_defs_html_path, 'w', encoding='utf-8') as file:
                 file.write(table_item_defs_html)
 
+            # Zusätzlich als JSON speichern
+            method_json_path = os.path.join(new_methods_coditions_folder, "method_table.json")
+            condition_json_path = os.path.join(new_methods_coditions_folder, "condition_table.json")
+            
+            # Konvertiere table_method_defs für JSON
+            # Da PrettyTable keine items()-Methode hat, müssen wir es in eine Liste von Dicts umwandeln
+            method_json_data = []
+            for method_def in method_defs:  # Verwende method_defs statt table_method_defs
+                method_item = {}
+                for key, value in method_def.items():
+                    # Ersetze Leerzeichen durch Unterstriche in Schlüsseln
+                    json_key = key.replace(" ", "_")
+                    method_item[json_key] = value
+                method_json_data.append(method_item)
+            
+            # Konvertiere table_condition_defs für JSON
+            condition_json_data = []
+            for condition_def in condition_defs:  # Verwende condition_defs statt table_condition_defs
+                condition_item = {}
+                for key, value in condition_def.items():
+                    # Ersetze Leerzeichen durch Unterstriche in Schlüsseln
+                    json_key = key.replace(" ", "_")
+                    condition_item[json_key] = value
+                condition_json_data.append(condition_item)
+            
+            # Speichere JSON-Dateien
+            with open(method_json_path, 'w', encoding='utf-8') as file:
+                json.dump(method_json_data, file, ensure_ascii=False, indent=2)
+                
+            with open(condition_json_path, 'w', encoding='utf-8') as file:
+                json.dump(condition_json_data, file, ensure_ascii=False, indent=2)
+
             # Save paths in session
             session['metadata_path'] = MetaFilePath
-            session['testcases_path'] = os.path.join(user_folder, "test_cases.html")  # Pfad speichern, auch wenn Datei noch nicht existiert
+            #session['testcases_path'] = os.path.join(user_folder, "test_cases.html")  # Pfad speichern, auch wenn Datei noch nicht existiert
+            # In der upload_file-Funktion
+            session['testcases_path'] = os.path.join(user_folder, "test_cases.json")  # Von .html auf .json geändert
             session['table_item_defs_path'] = item_defs_html_path
             session['table_method_defs_path'] = method_defs_html_path
             session['table_condition_defs_path'] = condition_defs_html_path
@@ -220,6 +293,10 @@ def upload_file():
                 odm_info, stats = analyze_odm(xml_content)
             except Exception as e:
                 logging.error(f"Fehler beim Analysieren des ODM: {e}")
+            
+            
+            svg_path = os.path.join(user_folder, ODMFileName)
+            parse_metadata_er_diagram(ODMFilePath, svg_path)
             
             # Erfolgreiche JSON-Antwort zurückgeben
             return jsonify({
@@ -241,7 +318,7 @@ def upload_file():
         }), 400
         
     except Exception as e:
-        logging.error(f"Upload-Fehler: {str(e)}")
+        logging.error(f"Upload-Fehler: {str(e)}", exc_info=True)  # Füge exc_info=True hinzu für einen ausführlicheren Stacktrace
         return jsonify({
             'status': 'error',
             'message': str(e)
@@ -250,34 +327,203 @@ def upload_file():
 
 @main.route('/get_test_cases', methods=['GET'])
 def get_test_cases():
-    """Liefert die Test Cases HTML-Daten zurück."""
+    """Liefert die Test Cases JSON-Daten zurück."""
     try:
-        testcases_path = session.get('testcases_path')
+        user_folder = session.get('user_folder')
         
-        if not testcases_path:
+        if not user_folder:
             return jsonify({
                 'status': 'error',
                 'message': 'Keine Test Cases für diese Session verfügbar'
             }), 404
             
-        if not os.path.exists(testcases_path):
+        json_testcases_path = os.path.join(user_folder, "test_cases.json")
+            
+        if not os.path.exists(json_testcases_path):
             return jsonify({
                 'status': 'info',
                 'message': 'Keine Testfälle vorhanden. Bitte generieren Sie Testfälle.',
-                'testCases_html': '<div class="alert alert-info">Keine Testfälle vorhanden. Bitte generieren Sie Testfälle über das Formular.</div>'
+                'testCases_data': None
             })
-            
-        testCases_html = read_content_from_file(testcases_path)
+        
+        # JSON-Datei lesen
+        with open(json_testcases_path, 'r', encoding='utf-8') as f:
+            test_cases_data = json.load(f)
         
         return jsonify({
             'status': 'success',
-            'testCases_html': testCases_html
+            'testCases_data': test_cases_data
         })
         
     except Exception as e:
         return jsonify({
             'status': 'error',
             'message': str(e)
+        }), 500
+
+
+@main.route('/update_test_case_answer', methods=['POST'])
+def update_test_case_answer():
+    try:
+        # Daten aus dem Request holen
+        data = request.get_json()
+        if not data:
+            return jsonify({
+                'status': 'error',
+                'message': 'Keine Daten empfangen'
+            }), 400
+        
+        test_case_id = data.get('testCaseId')
+        item_oid = data.get('itemOID')
+        new_answer_coded_value = data.get('newAnswerCodedValue')
+        new_answer_text = data.get('newAnswerText')
+        
+        logging.info(f"Testfall ID: {test_case_id}")
+        logging.info(f"Item OID: {item_oid}")
+        logging.info(f"Neue Antwort: {new_answer_coded_value} ({new_answer_text})")
+        
+        # Pfad zur JSON-Datei
+        user_folder = session.get('user_folder')
+        if not user_folder:
+            return jsonify({
+                'status': 'error',
+                'message': 'Keine Benutzersitzung gefunden'
+            }), 400
+            
+        json_file_path = os.path.join(user_folder, "test_cases.json")
+        if not os.path.exists(json_file_path):
+            return jsonify({
+                'status': 'error',
+                'message': 'Testfall-Datei nicht gefunden'
+            }), 404
+            
+        # JSON-Datei einlesen
+        with open(json_file_path, 'r', encoding='utf-8') as f:
+            test_cases = json.load(f)
+            
+        # Testfall und Item finden
+        test_case = None
+        for tc in test_cases:
+            if tc['test_case_id'] == test_case_id:
+                test_case = tc
+                break
+                
+        if not test_case:
+            return jsonify({
+                'status': 'error',
+                'message': f'Testfall mit ID {test_case_id} nicht gefunden'
+            }), 404
+            
+        # Item finden und aktualisieren
+        item_updated = False
+        for item in test_case['items']:
+            if item['ItemOID'] == item_oid:
+                # Antwort aktualisieren
+                item['Answers-Text'] = new_answer_text
+                item['CodedValue'] = new_answer_coded_value
+                
+                # available_answers aktualisieren
+                if 'available_answers' in item:
+                    for answer in item['available_answers']:
+                        answer['selected'] = (answer['coded_value'] == new_answer_coded_value)
+                        
+                item_updated = True
+                break
+                
+        if not item_updated:
+            return jsonify({
+                'status': 'error',
+                'message': f'Item mit OID {item_oid} nicht gefunden'
+            }), 404
+            
+        # NEUBERECHNUNG VON BEDINGUNGEN UND SCORES
+        logging.info("Neuberechnung aller Bedingungen für den Testfall")
+        
+        # Methoden und Bedingungen aus Session holen
+        method_defs = session.get('method_defs', [])
+        condition_defs = session.get('condition_defs', [])
+        
+        # Alle Items mit Bedingungen durchgehen und neu berechnen
+        for item in test_case['items']:
+            condition_oid = item.get('ConditionOID')
+            
+            # Sicherstellen, dass condition_oid nicht None ist und die Bedingung prüfen
+            if condition_oid and condition_oid != '-' and isinstance(condition_oid, str) and ' Condition ' in condition_oid:
+                # Extrahiere die reine OID ohne den Status
+                pure_condition_oid = condition_oid.split(' Condition ')[0]
+                
+                # Finde die Definition der Bedingung
+                condition_def = None
+                for cd in condition_defs:
+                    if cd.get('OID') == pure_condition_oid:
+                        condition_def = cd
+                        break
+                
+                if condition_def:
+                    # Importiere calculate_method_value für die Berechnung
+                    from metadata_processing.expression_utils import calculate_method_value
+                    
+                    # Berechne das Ergebnis der Bedingung
+                    logging.info(f"Berechne Bedingung {pure_condition_oid} neu")
+                    result = calculate_method_value(condition_def, test_case['items'])
+                    
+                    if result is not None:
+                        # WICHTIG: Konsistente Logik mit der Testfallgenerierung verwenden!
+                        # Wenn result False ist, ist die Bedingung erfüllt
+                        if not result:
+                            item['ConditionOID'] = f"{pure_condition_oid} Condition is met"
+                            logging.info(f"Bedingung {pure_condition_oid} ist erfüllt (result: {result})")
+                        else:
+                            item['ConditionOID'] = f"{pure_condition_oid} Condition is not met"
+                            logging.info(f"Bedingung {pure_condition_oid} ist nicht erfüllt (result: {result})")
+                    else:
+                        item['ConditionOID'] = f"{pure_condition_oid} Condition can not be calculated"
+                        logging.info(f"Bedingung {pure_condition_oid} kann nicht berechnet werden")
+        
+        # DANN alle Scores (Methods) neu berechnen
+        for item in test_case['items']:
+            method_oid = item.get('MethodOID')
+            
+            if method_oid and method_oid != '-':
+                # Finde die passende Methodendefinition
+                method_def = None
+                for md in method_defs:
+                    if md.get('OID') == method_oid:
+                        method_def = md
+                        break
+                
+                if method_def:
+                    from metadata_processing.expression_utils import calculate_method_value
+                    
+                    logging.info(f"Berechne Score mit Methode {method_oid} neu")
+                    score = calculate_method_value(method_def, test_case['items'])
+                    
+                    if score is not None:
+                        item['Answers-Text'] = score
+                        item['CodedValue'] = score
+                        logging.info(f"Score für Item {item['ItemOID']} neu berechnet: {score}")
+                    else:
+                        logging.warning(f"Score für Item {item['ItemOID']} konnte nicht berechnet werden")
+        
+        # Aktualisierte Daten speichern
+        with open(json_file_path, 'w', encoding='utf-8') as f:
+            json.dump(test_cases, f, indent=2, ensure_ascii=False)
+            
+        # Auch die HTML-Datei aktualisieren
+        from metadata_processing.html_utils import save_test_cases_to_html
+        html_file_path = os.path.join(user_folder, "test_cases.html")
+        save_test_cases_to_html("test_cases.html", test_cases, user_folder)
+            
+        return jsonify({
+            'status': 'success',
+            'message': 'Antwort erfolgreich aktualisiert'
+        })
+            
+    except Exception as e:
+        logging.error(f"Fehler beim Aktualisieren der Antwort: {e}", exc_info=True)
+        return jsonify({
+            'status': 'error',
+            'message': f'Serverfehler: {str(e)}'
         }), 500
 
 
@@ -319,6 +565,7 @@ def run_selenium_tests_route():
         user_folder, log_folder, allure_results_folder, new_methods_conditions_folder, user_id = get_user_folder(UPLOAD_FOLDER)
         delete_all_files_in_folder(allure_results_folder)
         
+
         project_dir = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..', '..'))
         
         # Run task asynchronously
@@ -330,7 +577,7 @@ def run_selenium_tests_route():
 
     except Exception as e:
         logging.error(f"❌ Error in /run_selenium_tests: {str(e)}")
-        return jsonify({'error': str500(e)}), 
+        return jsonify({'error': str(e)}), 500
 
 @main.route('/test_status/<task_id>')
 def test_status(task_id):
@@ -436,82 +683,99 @@ def recalculate_test_cases():
 
         initialize_logging(log_folder)
         
+        # JSON-Dateien für Methods und Conditions lesen
         with open(os.path.join(new_methods_coditions_folder, 'method_table.json'), 'r', encoding='utf-8') as file:
             NewMethodTable = json.load(file)
 
         with open(os.path.join(new_methods_coditions_folder, 'condition_table.json'), 'r', encoding='utf-8') as file:
             NewConditionTable = json.load(file)
 
-        with open(os.path.join(user_folder, 'test_cases.html'), 'r', encoding='utf-8') as file:
-            table_testCases = file.read()
+        # Die vorhandenen Testfälle lesen
+        json_test_cases_path = os.path.join(user_folder, "test_cases.json")
+        if not os.path.exists(json_test_cases_path):
+            return jsonify({"status": "error", "message": "Keine Testfälle gefunden"}), 404
+            
+        with open(json_test_cases_path, 'r', encoding='utf-8') as file:
+            test_cases = json.load(file)
 
-        if not all([NewMethodTable, NewConditionTable, table_testCases, user_folder]):
-            return jsonify({"status": "error", "message": "Missing table data"}), 400
+        if not all([NewMethodTable, NewConditionTable, test_cases, user_folder]):
+            return jsonify({"status": "error", "message": "Fehlende Daten"}), 400
 
-        new_test_cases_path = os.path.join(user_folder, "new_test_cases.html")
+        # Erstelle Kopie der Testfälle für die Neuberechnung
+        recalculated_test_cases = []
         
-        # if os.path.exists(new_test_cases_path):
-        #     os.remove(new_test_cases_path)
-
-        recalculate_test_cases_logic(NewMethodTable, NewConditionTable, table_testCases, user_folder)
-        new_test_cases = read_content_from_file(new_test_cases_path)
-
-        return jsonify({"status": "success", "new_test_cases_html": new_test_cases}), 200
+        # Jetzt die Testfälle neu berechnen
+        for test_case in test_cases:
+            # Kopie des Testfalls erstellen
+            new_test_case = {
+                "test_case_id": test_case["test_case_id"],
+                "items": []
+            }
+            
+            # Alle Items kopieren
+            for item in test_case["items"]:
+                new_item = item.copy()
+                
+                # Methoden neu berechnen
+                method_oid = item.get('MethodOID')
+                if method_oid and method_oid != '-':
+                    # Finde die passende Methodendefinition
+                    method_def = next((md for md in NewMethodTable if md.get('OID') == method_oid), None)
+                    
+                    if method_def:
+                        from metadata_processing.expression_utils import calculate_method_value
+                        
+                        score = calculate_method_value(method_def, test_case['items'])
+                        
+                        if score is not None:
+                            new_item['Answers-Text'] = score
+                            new_item['CodedValue'] = score
+                
+                # Bedingungen neu berechnen
+                condition_oid = item.get('ConditionOID')
+                if condition_oid and condition_oid != '-' and isinstance(condition_oid, str) and ' Condition ' in condition_oid:
+                    # Extrahiere die reine OID ohne den Status
+                    pure_condition_oid = condition_oid.split(' Condition ')[0]
+                    
+                    # Finde die Definition der Bedingung
+                    condition_def = next((cd for cd in NewConditionTable if cd.get('OID') == pure_condition_oid), None)
+                    
+                    if condition_def:
+                        from metadata_processing.expression_utils import calculate_method_value
+                        
+                        result = calculate_method_value(condition_def, test_case['items'])
+                        
+                        if result is not None:
+                            if not result:
+                                new_item['ConditionOID'] = f"{pure_condition_oid} Condition is met"
+                            else:
+                                new_item['ConditionOID'] = f"{pure_condition_oid} Condition is not met"
+                        else:
+                            new_item['ConditionOID'] = f"{pure_condition_oid} Condition can not be calculated"
+                
+                new_test_case["items"].append(new_item)
+            
+            recalculated_test_cases.append(new_test_case)
+        
+        # Speichere die neu berechneten Testfälle
+        recalculated_test_cases_path = os.path.join(user_folder, "new_test_cases.json")
+        with open(recalculated_test_cases_path, 'w', encoding='utf-8') as file:
+            json.dump(recalculated_test_cases, file, indent=2, ensure_ascii=False)
+        
+        # Erstelle HTML-Datei für die neu berechneten Testfälle
+        from metadata_processing.html_utils import save_test_cases_to_html
+        recalculated_html_path = os.path.join(user_folder, "new_test_cases.html")
+        save_test_cases_to_html("new_test_cases.html", recalculated_test_cases, user_folder)
+            
+        return jsonify({
+            "status": "success", 
+            "message": "Testfälle erfolgreich neu berechnet",
+            "recalculated_test_cases": recalculated_test_cases
+        }), 200
+        
     except Exception as e:
+        logging.error(f"Fehler bei der Neuberechnung der Testfälle: {e}", exc_info=True)
         return jsonify({"status": "error", "message": str(e)}), 500
-
-@main.route('/update_formal_expression', methods=['POST'])
-def update_formal_expression():
-    """Speichert die neuen Formal Expressions als JSON und erzeugt neue HTML-Dateien."""
-    try:
-        new_methods_coditions_folder = session.get('new_methods_coditions_folder')
-        if not new_methods_coditions_folder:
-            return jsonify({"status": "error", "message": "Session folder path missing"}), 400
-
-        data = request.get_json()
-        if not data:
-            return jsonify({"status": "error", "message": "Missing data"}), 400
-
-        method_table_path = os.path.join(new_methods_coditions_folder, 'method_table.json')
-        condition_table_path = os.path.join(new_methods_coditions_folder, 'condition_table.json')
-        method_defs_html_path = os.path.join(new_methods_coditions_folder, "table_method_defs.html")
-        condition_defs_html_path = os.path.join(new_methods_coditions_folder, "table_condition_defs.html")
-
-        if 'methodTable' in data and 'conditionTable' in data:
-            methodTable = data['methodTable']
-            conditionTable = data['conditionTable']
-
-            # 🔹 Speichere JSON-Dateien
-            with open(method_table_path, 'w', encoding='utf-8') as file:
-                json.dump(methodTable, file, indent=4)
-
-            with open(condition_table_path, 'w', encoding='utf-8') as file:
-                json.dump(conditionTable, file, indent=4)
-
-            #print("JSON-Dateien wurden erfolgreich gespeichert.")
-
-            # 🔹 Erzeuge neue HTML-Dateien basierend auf dem JSON
-            table_method_defs_html = convert_json_to_html(method_table_path)
-            table_condition_defs_html = convert_json_to_html(condition_table_path)
-
-            # 🔹 Speichere die neuen HTML-Dateien
-            with open(method_defs_html_path, 'w', encoding='utf-8') as file:
-                file.write(table_method_defs_html)
-
-            with open(condition_defs_html_path, 'w', encoding='utf-8') as file:
-                file.write(table_condition_defs_html)
-
-            #print("HTML-Dateien wurden erfolgreich generiert und gespeichert.")
-
-            return jsonify({"status": "success", "message": "Tables updated and saved"}), 200
-
-        return jsonify({"status": "error", "message": "Invalid data format"}), 400
-
-    except Exception as e:
-        #print(f"Fehler: {str(e)}")
-        return jsonify({"status": "error", "message": str(e)}), 500
-
-
 
 @main.route('/get_svg', methods=['GET'])
 def get_svg():
@@ -639,22 +903,28 @@ def analyze_odm(xml_content):
     }
 
     # Sprachen extrahieren
-    languages = set()
+    languages = []
     for elem in odm_elem.iter():
         if strip_namespace(elem.tag) == 'TranslatedText':
             # Das xml:lang-Attribut hat den Namensraum 'http://www.w3.org/XML/1998/namespace'
             lang = elem.attrib.get('{http://www.w3.org/XML/1998/namespace}lang')
             if lang:
-                languages.add(lang)
-    stats['languages'] = len(languages)
+                languages.append(lang)
+    
+    # Einzigartige Sprachen als sortierte Liste
+    unique_languages = sorted(list(set(languages)))
+    stats['languages'] = len(unique_languages)
+    stats['available_languages'] = unique_languages
 
     return odm_info, stats
+
 
 @main.route('/generate_test_cases', methods=['POST'])
 def generate_test_cases_route():
     try:
         data = request.get_json()
         num_test_cases = int(data.get('num_test_cases', 1))
+        use_ai = data.get('use_ai', True)  # Neue Option für AI-Verwendung
         
         # Pfad zum Benutzerordner
         user_folder = session.get('user_folder')
@@ -677,33 +947,42 @@ def generate_test_cases_route():
         method_defs = session.get('method_defs')
         condition_defs = session.get('condition_defs')
         
-        # Debugging-Ausgaben
-        print(f"Generiere {num_test_cases} Testfälle im Ordner: {user_folder}")
+        # Testfälle generieren (mit AI-Option)
+        result = generate_test_cases(item_defs, code_lists, method_defs, condition_defs, user_folder, num_test_cases, use_ai)
         
-        # Testfälle generieren
+        # JSON-Datei für Testfälle
+        json_test_cases_path = os.path.join(user_folder, "test_cases.json")
         
-        test_cases = generate_test_cases(item_defs, code_lists, method_defs, condition_defs, user_folder, num_test_cases)
-        
-        # HTML-Datei für Testfälle laden
-        test_cases_html_path = os.path.join(user_folder, "test_cases.html")
-        test_cases_html = ""
-        if os.path.exists(test_cases_html_path):
-            with open(test_cases_html_path, 'r', encoding='utf-8') as f:
-                test_cases_html = f.read()
-        else:
-            logging.warning(f"Testfall-Datei nicht gefunden: {test_cases_html_path}")
+        if not os.path.exists(json_test_cases_path):
+            logging.warning(f"Testfall-JSON-Datei nicht gefunden: {json_test_cases_path}")
             return jsonify({
                 'status': 'error',
-                'message': f'Testfälle wurden generiert, aber die HTML-Datei konnte nicht gefunden werden: {test_cases_html_path}'
+                'message': f'Testfälle wurden generiert, aber die JSON-Datei konnte nicht gefunden werden: {json_test_cases_path}'
             })
         
-        # Aktualisiere den Pfad in der Session
-        session['testcases_path'] = test_cases_html_path
+        # JSON-Datei lesen
+        with open(json_test_cases_path, 'r', encoding='utf-8') as f:
+            test_cases_data = json.load(f)
+        
+        # HTML-Datei generieren
+        from metadata_processing.html_utils import save_test_cases_to_html
+        html_file_path = os.path.join(user_folder, "test_cases.html")
+        save_test_cases_to_html("test_cases.html", test_cases_data, user_folder)
+        
+        # Pfade in Session aktualisieren
+        session['testcases_path'] = json_test_cases_path
+        session['testcases_html_path'] = html_file_path
+        
+        success_message = f'{num_test_cases} Testfälle wurden erfolgreich generiert.'
+        if use_ai:
+            success_message += ' (KI-generierte Daten verwendet)'
+        else:
+            success_message += ' (Zufällige Daten verwendet)'
         
         return jsonify({
             'status': 'success',
-            'message': f'{num_test_cases} Testfälle wurden erfolgreich generiert.',
-            'testCases_html': test_cases_html
+            'message': success_message,
+            'testCases_data': test_cases_data
         })
     except Exception as e:
         logging.error(f"Fehler beim Generieren der Testfälle: {e}", exc_info=True)
@@ -711,3 +990,578 @@ def generate_test_cases_route():
             'status': 'error',
             'message': f'Fehler beim Generieren der Testfälle: {str(e)}'
         })
+
+def debug_condition(condition_def, items):
+    """Debug-Funktion, um zu verstehen, wie eine Bedingung ausgewertet wird."""
+    try:
+        from metadata_processing.expression_utils import calculate_method_value
+        
+        # Original-Berechnung
+        result = calculate_method_value(condition_def, items)
+        
+        # Debug-Ausgaben
+        logging.info(f"Debug Bedingung: {condition_def.get('OID')}")
+        logging.info(f"FormalExpression: {condition_def.get('FormalExpression')}")
+        logging.info(f"Items für Berechnung: {[(i.get('ItemOID'), i.get('CodedValue')) for i in items]}")
+        logging.info(f"Ergebnis: {result}")
+        logging.info(f"Bedingung erfüllt? {not result if result is not None else 'Nicht berechenbar'}")
+        
+        return result
+    except Exception as e:
+        logging.error(f"Fehler beim Debuggen der Bedingung: {e}")
+        return None
+
+@main.route('/debug_conditions/<test_case_id>', methods=['GET'])
+def debug_conditions_route(test_case_id):
+    """Endpunkt zum Debuggen der Bedingungen eines bestimmten Testfalls."""
+    try:
+        user_folder = session.get('user_folder')
+        if not user_folder:
+            return jsonify({'error': 'Keine Benutzersitzung gefunden'}), 400
+            
+        json_file_path = os.path.join(user_folder, "test_cases.json")
+        if not os.path.exists(json_file_path):
+            return jsonify({'error': 'Testfall-Datei nicht gefunden'}), 404
+            
+        # JSON-Datei einlesen
+        with open(json_file_path, 'r', encoding='utf-8') as f:
+            test_cases = json.load(f)
+            
+        # Testfall finden
+        test_case = next((tc for tc in test_cases if str(tc.get('test_case_id')) == test_case_id), None)
+        if not test_case:
+            return jsonify({'error': f'Testfall mit ID {test_case_id} nicht gefunden'}), 404
+        
+        # Bedingungen und Methoden abrufen
+        condition_defs = session.get('condition_defs', [])
+        method_defs = session.get('method_defs', [])
+        
+        # Alle Items mit Bedingungen herausfiltern
+        items_with_conditions = [item for item in test_case['items'] if item.get('ConditionOID') != '-']
+        
+        # Debug-Ausgaben für jede Bedingung
+        debug_results = []
+        for item in items_with_conditions:
+            condition_oid = item.get('ConditionOID', '-')
+            if ' Condition ' in condition_oid:
+                pure_condition_oid = condition_oid.split(' Condition ')[0]
+                condition_def = next((c for c in condition_defs if c.get('OID') == pure_condition_oid), None)
+                
+                if condition_def:
+                    # Debug-Ausgabe für diese Bedingung
+                    result = debug_condition(condition_def, test_case['items'])
+                    debug_results.append({
+                        'item_oid': item.get('ItemOID'),
+                        'condition_oid': pure_condition_oid,
+                        'result': result,
+                        'condition_met': not result if result is not None else None
+                    })
+        
+        return jsonify({
+            'test_case_id': test_case_id,
+            'debug_results': debug_results
+        })
+        
+    except Exception as e:
+        logging.error(f"Fehler beim Debuggen der Bedingungen: {e}", exc_info=True)
+        return jsonify({'error': str(e)}), 500
+
+@main.route('/terminate_and_cleanup', methods=['POST'])
+def terminate_and_cleanup():
+    """Beendet die Anwendung und löscht die Benutzerdaten."""
+    try:
+        # Benutzerordner aus der Session holen
+        user_folder = session.get('user_folder')
+        
+        if not user_folder:
+            return jsonify({
+                'status': 'error',
+                'message': 'Keine Benutzersession gefunden'
+            }), 400
+        
+        # Überprüfen, ob der Ordner existiert und innerhalb des UPLOAD_FOLDER liegt
+        if not os.path.exists(user_folder) or not os.path.isdir(user_folder):
+            return jsonify({
+                'status': 'error',
+                'message': 'Benutzerordner nicht gefunden'
+            }), 404
+        
+        # Sicherstellen, dass der Pfad wirklich innerhalb des UPLOAD_FOLDER liegt
+        upload_folder = os.path.abspath(UPLOAD_FOLDER)
+        user_folder_abs = os.path.abspath(user_folder)
+        
+        if not user_folder_abs.startswith(upload_folder):
+            return jsonify({
+                'status': 'error',
+                'message': 'Sicherheitsbeschränkung: Zugriff verweigert'
+            }), 403
+        
+        # Ordner löschen
+        try:
+            # Schließe alle Log-Handler, bevor Dateien gelöscht werden
+            for handler in logging.getLogger().handlers[:]:
+                if isinstance(handler, logging.FileHandler):
+                    # Überprüfe, ob der Handler eine Datei im zu löschenden Ordner verwendet
+                    log_path = os.path.abspath(handler.baseFilename)
+                    if log_path.startswith(user_folder_abs):
+                        logging.info(f"Schließe Log-Handler für: {log_path}")
+                        handler.close()
+                        logging.getLogger().removeHandler(handler)
+            
+            # Ordner löschen
+            shutil.rmtree(user_folder)
+            logging.info(f"Benutzerordner gelöscht: {user_folder}")
+            
+            # Session-Daten löschen
+            session.clear()
+            
+            # Geben Sie dem Benutzer mehr Zeit, die Abschiedsseite zu sehen
+            def exit_app_delayed():
+                time.sleep(6)  # Längere Verzögerung für die Abschiedsseite
+                logging.info("Beende Anwendung mit os._exit(0)...")
+                os._exit(0)  # Hartes Beenden der Anwendung
+            
+            exit_thread = Thread(target=exit_app_delayed)
+            exit_thread.daemon = True
+            exit_thread.start()
+            
+            return jsonify({
+                'status': 'success',
+                'message': 'Anwendung wird beendet und Daten wurden gelöscht'
+            })
+                
+        except Exception as e:
+            logging.error(f"Fehler beim Löschen des Ordners: {e}", exc_info=True)
+            return jsonify({
+                'status': 'error',
+                'message': f'Fehler beim Löschen: {str(e)}'
+            }), 500
+            
+    except Exception as e:
+        logging.error(f"Fehler beim Beenden der Anwendung: {e}", exc_info=True)
+        return jsonify({
+            'status': 'error',
+            'message': f'Serverfehler: {str(e)}'
+        }), 500
+
+@main.route('/goodbye')
+def goodbye():
+    """Zeigt eine Abschiedsseite an."""
+    return render_template('goodbye.html')
+
+@main.route('/get_metadata_definitions', methods=['GET'])
+def get_metadata_definitions():
+    definition_type = request.args.get('type', '')
+    
+    try:
+        user_folder, log_folder, allure_results_folder, new_methods_coditions_folder, user_id = get_user_folder(UPLOAD_FOLDER)
+        
+        if not os.path.exists(new_methods_coditions_folder):
+            return jsonify({
+                'error': 'Definitions directory does not exist',
+                'definitions': []
+            }), 404
+        
+        file_path = ""
+        if definition_type == 'methods':
+            file_path = os.path.join(new_methods_coditions_folder, 'method_table.json')
+        elif definition_type == 'conditions':
+            file_path = os.path.join(new_methods_coditions_folder, 'condition_table.json')
+        else:
+            return jsonify({
+                'error': 'Invalid definition type',
+                'definitions': []
+            }), 400
+        
+        if not os.path.exists(file_path):
+            return jsonify({
+                'error': f'File {definition_type} does not exist',
+                'definitions': []
+            }), 404
+        
+        with open(file_path, 'r') as file:
+            definitions = json.load(file)
+        
+        return jsonify({
+            'definitions': definitions
+        })
+        
+    except Exception as e:
+        logging.error(f"Error getting metadata definitions: {str(e)}")
+        return jsonify({
+            'error': str(e),
+            'definitions': []
+        }), 500
+
+@main.route('/update_metadata_definition', methods=['POST'])
+def update_metadata_definition():
+    data = request.json
+    definition_type = data.get('type', '')
+    oid = data.get('oid', '')
+    formal_expression = data.get('formalExpression', '')
+    
+    if not all([definition_type, oid, formal_expression]):
+        return jsonify({
+            'error': 'Missing required fields',
+            'success': False
+        }), 400
+    
+    try:
+        user_folder, log_folder, allure_results_folder, new_methods_coditions_folder, user_id = get_user_folder(UPLOAD_FOLDER)
+        
+        if not os.path.exists(new_methods_coditions_folder):
+            return jsonify({
+                'error': 'Definitions directory does not exist',
+                'success': False
+            }), 404
+        
+        file_path = ""
+        if definition_type == 'methods':
+            file_path = os.path.join(new_methods_coditions_folder, 'method_table.json')
+        elif definition_type == 'conditions':
+            file_path = os.path.join(new_methods_coditions_folder, 'condition_table.json')
+        else:
+            return jsonify({
+                'error': 'Invalid definition type',
+                'success': False
+            }), 400
+        
+        if not os.path.exists(file_path):
+            return jsonify({
+                'error': f'File {definition_type} does not exist',
+                'success': False
+            }), 404
+        
+        # Lese die aktuelle Datei
+        with open(file_path, 'r') as file:
+            definitions = json.load(file)
+        
+        # Finde und aktualisiere den Eintrag
+        updated = False
+        for item in definitions:
+            if item.get('OID') == oid:
+                item['FormalExpression'] = formal_expression
+                updated = True
+                break
+        
+        if not updated:
+            return jsonify({
+                'error': f'Item with OID {oid} not found',
+                'success': False
+            }), 404
+        
+        # Schreibe die aktualisierten Daten zurück
+        with open(file_path, 'w') as file:
+            json.dump(definitions, file, indent=2)
+        
+        return jsonify({
+            'message': 'Definition updated successfully',
+            'success': True
+        })
+        
+    except Exception as e:
+        logging.error(f"Error updating metadata definition: {str(e)}")
+        return jsonify({
+            'error': str(e),
+            'success': False
+        }), 500
+
+@main.route('/get_json_metadata', methods=['GET'])
+def get_json_metadata():
+    """Liefert die JSON-Metadaten zurück."""
+    try:
+        file_type = request.args.get('type')
+        user_folder = session.get('user_folder')
+        
+        if not user_folder:
+            return jsonify({
+                'error': 'Keine Benutzersitzung gefunden'
+            }), 404
+        
+        # Bestimme den Dateipfad basierend auf dem file_type
+        file_path = None
+        if file_type == 'metadata_complete':
+            odm_file_name = session.get('ODMFileName')
+            if odm_file_name:
+                file_path = os.path.join(user_folder, f"{odm_file_name}_metadata.json")
+        else:
+            file_path = os.path.join(user_folder, f"{file_type}.json")
+        
+        if not file_path or not os.path.exists(file_path):
+            return jsonify({
+                'error': f'JSON-Datei nicht gefunden: {file_type}'
+            }), 404
+        
+        # Lese und sende die JSON-Datei
+        with open(file_path, 'r', encoding='utf-8') as file:
+            json_data = json.load(file)
+            
+        return jsonify(json_data)
+        
+    except Exception as e:
+        logging.error(f"Fehler beim Abrufen der JSON-Metadaten: {e}", exc_info=True)
+        return jsonify({
+            'error': str(e)
+        }), 500
+
+
+@main.route('/download_json_metadata', methods=['GET'])
+def download_json_metadata():
+    """Liefert eine JSON-Datei zum Download."""
+    try:
+        file_type = request.args.get('type')
+        user_folder = session.get('user_folder')
+        
+        if not user_folder:
+            return jsonify({
+                'error': 'Keine Benutzersitzung gefunden'
+            }), 404
+        
+        # Bestimme den Dateipfad basierend auf dem file_type
+        file_path = None
+        download_name = f"{file_type}.json"
+        
+        if file_type == 'metadata_complete':
+            odm_file_name = session.get('ODMFileName')
+            if odm_file_name:
+                file_path = os.path.join(user_folder, f"{odm_file_name}_metadata.json")
+                download_name = f"{odm_file_name}_metadata.json"
+        else:
+            file_path = os.path.join(user_folder, f"{file_type}.json")
+        
+        if not file_path or not os.path.exists(file_path):
+            return jsonify({
+                'error': f'JSON-Datei nicht gefunden: {file_type}'
+            }), 404
+        
+        # Sende die Datei zum Download
+        return send_file(
+            file_path,
+            mimetype='application/json',
+            as_attachment=True,
+            download_name=download_name
+        )
+        
+    except Exception as e:
+        logging.error(f"Fehler beim Herunterladen der JSON-Metadaten: {e}", exc_info=True)
+        return jsonify({
+            'error': str(e)
+        }), 500
+    
+
+@main.route('/change_language', methods=['POST'])
+def change_language():
+    try:
+        data = request.get_json()
+        selected_language = data.get('language')
+        
+        if not selected_language:
+            return jsonify({'status': 'error', 'message': 'Keine Sprache ausgewählt'}), 400
+            
+        # Sprache in Session speichern
+        session['selected_language'] = selected_language
+        
+        # ODM-Datei neu verarbeiten mit der neuen Sprache
+        xml_path = os.path.join(session.get('user_folder', ''), 'uploaded_ODM_file.xml')
+        
+        if not os.path.exists(xml_path):
+            return jsonify({'status': 'error', 'message': 'ODM-Datei nicht gefunden'}), 404
+            
+        # Benutzerordner abrufen
+        user_folder = session.get('user_folder')
+        num_test_cases = 0  # Keine neuen Testfälle generieren
+        
+        # Metadaten mit neuer Sprache extrahieren
+        initialize_logging(session.get('log_folder'))
+        ODMFileName, table_item_defs, table_condition_defs, table_method_defs, item_defs, code_lists, method_defs, condition_defs = extract_metadata(
+            xml_path, 
+            num_test_cases, 
+            user_folder,
+            selected_language  # Die ausgewählte Sprache übergeben
+        )
+        
+        # Speicherpfade aktualisieren
+        MetaFilePath = os.path.join(user_folder, f"{ODMFileName}_metadata.html")
+        method_defs_html_path = os.path.join(session.get('new_methods_coditions_folder'), "table_method_defs.html")
+        condition_defs_html_path = os.path.join(session.get('new_methods_coditions_folder'), "table_condition_defs.html")
+        item_defs_html_path = os.path.join(session.get('new_methods_coditions_folder'), "table_item_defs.html")
+        
+        # HTML-Inhalte lesen
+        metadata_html = read_content_from_file(MetaFilePath)
+        table_method_defs_html = read_content_from_file(method_defs_html_path)
+        table_condition_defs_html = read_content_from_file(condition_defs_html_path)
+        table_item_defs_html = read_content_from_file(item_defs_html_path)
+        
+        # Aktualisiere auch die Items in der Session
+        session['item_defs'] = item_defs
+        session['code_lists'] = code_lists
+        session['method_defs'] = method_defs
+        session['condition_defs'] = condition_defs
+        
+        # Vorhandene Testfälle aktualisieren (wenn vorhanden)
+        test_cases_data = None
+        json_test_cases_path = os.path.join(user_folder, "test_cases.json")
+        if os.path.exists(json_test_cases_path):
+            # Vorhandene Testfälle laden
+            with open(json_test_cases_path, 'r', encoding='utf-8') as f:
+                existing_test_cases = json.load(f)
+                
+            # Aktualisiere die Testfälle mit den neuen Sprachdaten
+            updated_test_cases = update_test_cases_language(
+                existing_test_cases, 
+                item_defs, 
+                code_lists
+            )
+            
+            # Speichere aktualisierte Testfälle
+            with open(json_test_cases_path, 'w', encoding='utf-8') as f:
+                json.dump(updated_test_cases, f, indent=2, ensure_ascii=False)
+                
+            # HTML-Datei aktualisieren
+            from metadata_processing.html_utils import save_test_cases_to_html
+            html_file_path = os.path.join(user_folder, "test_cases.html")
+            save_test_cases_to_html("test_cases.html", updated_test_cases, user_folder)
+            
+            test_cases_data = updated_test_cases
+        
+        response_data = {
+            'status': 'success',
+            'message': f'Sprache auf {selected_language} geändert',
+            'metadata_html': metadata_html,
+            'table_item_defs_html': table_item_defs_html,
+            'table_method_defs_html': table_method_defs_html,
+            'table_condition_defs_html': table_condition_defs_html,
+        }
+        
+        if test_cases_data:
+            response_data['testCases_data'] = test_cases_data
+            
+        return jsonify(response_data)
+        
+    except Exception as e:
+        logging.error(f"Fehler beim Ändern der Sprache: {e}", exc_info=True)
+        return jsonify({
+            'status': 'error',
+            'message': str(e)
+        }), 500
+
+def update_test_cases_language(existing_test_cases, updated_item_defs, updated_code_lists):
+    """
+    Aktualisiert die Testfälle mit neuen Sprachdaten, ohne die Antworten zu ändern.
+    """
+    # Erstelle ein Dictionary mit ItemOID als Schlüssel für schnellen Zugriff
+    item_defs_by_oid = {item_def.get('OID'): item_def for item_def in updated_item_defs}
+    
+    # Durchlaufe alle Testfälle
+    for test_case in existing_test_cases:
+        # Durchlaufe alle Items des Testfalls
+        for item in test_case.get('items', []):
+            item_oid = item.get('ItemOID')
+            if item_oid in item_defs_by_oid:
+                # Aktualisiere nur die Texte, nicht die Antworten
+                item_def = item_defs_by_oid[item_oid]
+                item['QuestionText'] = item_def.get('Question', '-')
+                
+                # Aktualisiere die verfügbaren Antworten für CodeList-Items
+                if item.get('CodeList') is not None and 'available_answers' in item:
+                    code_list_items = updated_code_lists.get(item['CodeList'], {}).get('CodeListItems', [])
+                    # Behalte die ausgewählte Antwort bei
+                    current_coded_value = item.get('CodedValue')
+                    
+                    # Aktualisiere alle verfügbaren Antworten
+                    updated_answers = []
+                    for code_item in code_list_items:
+                        coded_value = code_item.get('CodedValue', '-')
+                        decode = code_item.get('Decode', '-')
+                        selected = (coded_value == current_coded_value)
+                        updated_answers.append({
+                            "coded_value": coded_value,
+                            "decode": decode,
+                            "selected": selected
+                        })
+                    
+                    item['available_answers'] = updated_answers
+                    
+                    # Aktualisiere den Answers-Text bei ausgewählten Antworten
+                    if current_coded_value:
+                        for answer in updated_answers:
+                            if answer.get('coded_value') == current_coded_value:
+                                item['Answers-Text'] = answer.get('decode', '-')
+                                break
+    
+    return existing_test_cases
+
+@main.route('/debug_download', methods=['GET'])
+def debug_download():
+    """Debug-Route um verfügbare Dateien zu überprüfen."""
+    try:
+        user_folder = session.get('user_folder')
+        if not user_folder:
+            return jsonify({'error': 'No user session found'}), 404
+            
+        # Liste alle verfügbaren Dateien auf
+        files = {}
+        if os.path.exists(user_folder):
+            for root, dirs, filenames in os.walk(user_folder):
+                for filename in filenames:
+                    filepath = os.path.join(root, filename)
+                    relative_path = os.path.relpath(filepath, user_folder)
+                    file_size = os.path.getsize(filepath)
+                    files[relative_path] = {
+                        'size': file_size,
+                        'exists': True,
+                        'path': filepath
+                    }
+        
+        return jsonify({
+            'user_folder': user_folder,
+            'files': files,
+            'odm_filename': session.get('ODMFileName'),
+            'session_keys': list(session.keys())
+        })
+        
+    except Exception as e:
+        return jsonify({'error': str(e)}), 500
+
+@main.route('/reset_session', methods=['POST'])
+def reset_session():
+    """Reset the session and clean up user data without terminating the app."""
+    try:
+        # Get user folder from session
+        user_folder = session.get('user_folder')
+        
+        if user_folder and os.path.exists(user_folder):
+            # Check if path is within UPLOAD_FOLDER
+            upload_folder = os.path.abspath(UPLOAD_FOLDER)
+            user_folder_abs = os.path.abspath(user_folder)
+            
+            if user_folder_abs.startswith(upload_folder):
+                # Close all log handlers before deleting files
+                for handler in logging.getLogger().handlers[:]:
+                    if isinstance(handler, logging.FileHandler):
+                        log_path = os.path.abspath(handler.baseFilename)
+                        if log_path.startswith(user_folder_abs):
+                            logging.info(f"Closing log handler for: {log_path}")
+                            handler.close()
+                            logging.getLogger().removeHandler(handler)
+            
+                # Delete user folder
+                shutil.rmtree(user_folder)
+                logging.info(f"User folder deleted: {user_folder}")
+        
+        # Clear session data
+        session.clear()
+        
+        return jsonify({
+            'status': 'success',
+            'message': 'Session reset successfully. You can now upload a new file.'
+        })
+            
+    except Exception as e:
+        logging.error(f"Error resetting session: {e}", exc_info=True)
+        return jsonify({
+            'status': 'error',
+            'message': f'Error resetting session: {str(e)}'
+        }), 500
+
+

@@ -3,7 +3,7 @@ from prettytable import PrettyTable
 def create_pretty_table(fields, class_name):
     table = PrettyTable()
     table.field_names = [''] + fields
-    table.max_table_width = 100  # Setzen Sie die maximale Breite auf 100
+    table.max_table_width = 100  
     return table
 
 # Funktion zum Hinzufuegen von Daten zu einer PrettyTable
