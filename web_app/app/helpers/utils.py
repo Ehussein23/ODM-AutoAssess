@@ -180,8 +180,9 @@ def handle_log(log_path):
 def handle_metadataTreeView(svg_path):
     if not svg_path or not os.path.exists(svg_path):
         print(f"SVG file missing: {svg_path}")  # Debugging log
+        from flask import abort
         abort(404)  # Return 404 instead of redirecting
-    return send_file(svg_path, as_attachment=True, mimetype="image/svg+xml")
+    return send_file(svg_path, as_attachment=True, mimetype="image/svg+xml", download_name="metadata_tree.svg")
 
 
 def handle_all_above(file_base_path, user_folder):
@@ -268,25 +269,62 @@ def create_dynamic_handler(file_type, option_type, user_folder, ODMFileName, log
 
 def handle_file_with_option(file_base_path, ODMFileName, option_suffix, file_type):
     try:
-        if option_suffix in ['newDefinition&TestCases', 'allFiles']:
+        if option_suffix == f"{ODMFileName}":  # MataData&TestCases
+            # Kombiniere Metadata und Test Cases
+            metadata_path = os.path.join(file_base_path, f"{ODMFileName}_metadata.html")
+            test_cases_path = os.path.join(file_base_path, "test_cases.html")
+            
+            combined_content = ""
+            
+            # Lese Metadata
+            if os.path.exists(metadata_path):
+                with open(metadata_path, 'r', encoding='utf-8') as file:
+                    combined_content += file.read()
+            
+            # Lese Test Cases
+            if os.path.exists(test_cases_path):
+                with open(test_cases_path, 'r', encoding='utf-8') as file:
+                    combined_content += file.read()
+            
+            # Speichere kombinierte Datei
+            combined_path = os.path.join(file_base_path, f"{ODMFileName}.html")
+            with open(combined_path, 'w', encoding='utf-8') as file:
+                file.write(combined_content)
+            
+            file_name = os.path.join(file_base_path, ODMFileName)
+            
+        elif option_suffix in ['newDefinition&TestCases', 'allFiles']:
             newDefinitionTestCases_path = create_html_content(file_base_path)
             
-            if newDefinitionTestCases_path and os.path.exists(newDefinitionTestCases_path):
-                MataData_TestCases_path = os.path.join(file_base_path, ODMFileName)
-                with open(f"{MataData_TestCases_path}.html", 'r', encoding='utf-8') as file:
-                    MataData_TestCases = file.read()
-
-                all_files_content = MataData_TestCases + open(newDefinitionTestCases_path, 'r', encoding='utf-8').read() 
+            if option_suffix == 'allFiles':
+                # Für "All above" alle Dateien kombinieren
+                metadata_path = os.path.join(file_base_path, f"{ODMFileName}_metadata.html")
+                test_cases_path = os.path.join(file_base_path, "test_cases.html")
+                
+                all_files_content = ""
+                
+                # Metadata
+                if os.path.exists(metadata_path):
+                    with open(metadata_path, 'r', encoding='utf-8') as file:
+                        all_files_content += file.read()
+                
+                # Test Cases
+                if os.path.exists(test_cases_path):
+                    with open(test_cases_path, 'r', encoding='utf-8') as file:
+                        all_files_content += file.read()
+                
+                # New Definitions & Test Cases
+                if newDefinitionTestCases_path and os.path.exists(newDefinitionTestCases_path):
+                    with open(newDefinitionTestCases_path, 'r', encoding='utf-8') as file:
+                        all_files_content += file.read()
+                
                 all_files_content_path = os.path.join(file_base_path, 'allFiles.html')
-
-                # Speichere den kombinierten HTML-Inhalt in eine Datei
                 with open(all_files_content_path, 'w', encoding='utf-8') as allFiles:
                     allFiles.write(all_files_content)
-
+                
                 file_name = os.path.join(file_base_path, option_suffix)
             else:
-                return 'No HTML content generated.'
-
+                file_name = os.path.join(file_base_path, option_suffix)
         else:
             file_name = os.path.join(file_base_path, option_suffix)
         

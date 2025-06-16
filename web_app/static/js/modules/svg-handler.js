@@ -21,7 +21,7 @@ export function loadSvg() {
   fetch('/get_svg')
     .then(response => {
       if (!response.ok) {
-        throw new Error('Fehler beim Laden des SVG: ' + response.statusText);
+        throw new Error('Error loading SVG: ' + response.statusText);
       }
       return response.text();
     })
@@ -29,7 +29,7 @@ export function loadSvg() {
       // Container erneut suchen, um sicherzustellen, dass er existiert
       const svgContainer = document.getElementById('svg-container');
       if (!svgContainer) {
-        throw new Error('SVG-Container nicht gefunden - versuche die Seite neu zu laden');
+        throw new Error('SVG-Container not found - try reloading the page');
       }
       
       // SVG-Inhalt einsetzen
@@ -42,12 +42,12 @@ export function loadSvg() {
           this.initializeSvgPanZoom(svgElement);
           this.svgLoaded = true;
         } else {
-          throw new Error('SVG-Element nicht im Container gefunden');
+          throw new Error('SVG-Element not found in container');
         }
       }, 200);
     })
     .catch(error => {
-      console.error('SVG Ladefehler:', error);
+      console.error('SVG loading error:', error);
       this.svgError = error.message;
     })
     .finally(() => {
@@ -79,8 +79,8 @@ export function initializeSvgPanZoom(svgElement) {
     
     return panZoomInstance;
   } catch (error) {
-    console.error("Fehler beim Initialisieren von svgPanZoom:", error);
-    this.svgError = "Fehler beim Initialisieren der Zoom-Funktionalität";
+    console.error("Error initializing svgPanZoom:", error);
+    this.svgError = "Error initializing zoom functionality";
     return null;
   }
 }
@@ -98,7 +98,7 @@ export function downloadSvg() {
 export function downloadPng() {
   const svgElement = document.querySelector('#svg-container svg');
   if (!svgElement) {
-    this.svgError = "Kein SVG zum Exportieren vorhanden";
+    this.svgError = "No SVG to export";
     return;
   }
   
@@ -158,7 +158,7 @@ export function loadSvgContent() {
   fetch('/get_svg')
     .then(response => {
       if (!response.ok) {
-        throw new Error('Fehler beim Laden des SVG: ' + response.statusText);
+        throw new Error('Error loading SVG: ' + response.statusText);
       }
       return response.text();
     })
@@ -181,18 +181,18 @@ export function loadSvgContent() {
               this.initializeSvgPanZoom(svgElement);
               this.svgLoaded = true;
             } else {
-              console.error('SVG-Element nicht im Container gefunden');
-              this.svgError = 'SVG-Element nicht gefunden. Versuchen Sie es erneut.';
+              console.error('SVG-Element not found in container');
+              this.svgError = 'SVG-Element not found. Try again.';
             }
           } else {
-            console.error('SVG-Container mit ID "er-model-svg-container" nicht gefunden');
-            this.svgError = 'SVG-Container nicht gefunden. Versuchen Sie es erneut.';
+            console.error('SVG-Container with ID "er-model-svg-container" not found');
+            this.svgError = 'SVG-Container not found. Try again.';
           }
         }, 300); // Etwas Verzögerung für DOM-Rendering
       });
     })
     .catch(error => {
-      console.error('SVG Ladefehler:', error);
+      console.error('SVG loading error:', error);
       this.svgError = error.message;
     })
     .finally(() => {

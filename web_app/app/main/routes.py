@@ -295,8 +295,9 @@ def upload_file():
                 logging.error(f"Fehler beim Analysieren des ODM: {e}")
             
             
+            selected_language = session.get('selected_language', 'de')
             svg_path = os.path.join(user_folder, ODMFileName)
-            parse_metadata_er_diagram(ODMFilePath, svg_path)
+            parse_metadata_er_diagram(ODMFilePath, svg_path, selected_language)
             
             # Erfolgreiche JSON-Antwort zurückgeben
             return jsonify({
@@ -1379,6 +1380,13 @@ def change_language():
             user_folder,
             selected_language  # Die ausgewählte Sprache übergeben
         )
+        
+        # WICHTIG: SVG-Diagramm mit neuer Sprache neu generieren
+        svg_path = os.path.join(user_folder, ODMFileName)
+        parse_metadata_er_diagram(xml_path, svg_path, selected_language)
+        
+        # SVG-Pfad in Session aktualisieren
+        session['svg_path'] = os.path.join(user_folder, f"{ODMFileName}.svg")
         
         # Speicherpfade aktualisieren
         MetaFilePath = os.path.join(user_folder, f"{ODMFileName}_metadata.html")

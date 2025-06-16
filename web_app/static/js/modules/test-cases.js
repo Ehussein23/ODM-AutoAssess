@@ -6,11 +6,23 @@
 /**
  * Antwort ändern
  */
-export function changeAnswer(item, newAnswer, customText = null) {
+export async function changeAnswer(item, newAnswer, customText = null) {
+  const newValue = customText !== null ? customText : newAnswer.decode;
+  
+  const confirmed = await this.showConfirmDialog({
+    title: 'Change Answer',
+    message: `Are you sure you want to change the answer to "${newValue}"? This will recalculate all dependent values.`,
+    icon: 'mdi-pencil',
+    iconColor: 'warning',
+    confirmText: 'Change Answer'
+  });
+  
+  if (!confirmed) return;
+
   // Wenn bereits ein Update läuft, nichts tun
   if (this.updatingAnswer) return;
 
-  console.log("Ändere Antwort für:", item);
+  console.log("Change answer for:", item);
   
   this.updatingAnswer = true;
   this.answerChangeStatus = null;
@@ -27,12 +39,12 @@ export function changeAnswer(item, newAnswer, customText = null) {
     newAnswerText: customText !== null ? customText : newAnswer.decode
   };
   
-  console.log("Sende API-Anfrage mit:", updateData);
+  console.log("Send API request with:", updateData);
   
   // API-Aufruf zum Aktualisieren der Antwort
   axios.post('/update_test_case_answer', updateData)
     .then(response => {
-      console.log("API-Antwort:", response.data);
+      console.log("API response:", response.data);
       
       if (response.data.status === 'success') {
         // WICHTIG: Direkte Aktualisierung des selectedDetailItem für sofortige Anzeige im Dialog
@@ -55,7 +67,7 @@ export function changeAnswer(item, newAnswer, customText = null) {
         
         this.answerChangeStatus = { 
           type: 'success', 
-          message: 'Antwort erfolgreich aktualisiert! Scores und Bedingungen wurden neu berechnet.' 
+          message: 'Answer successfully updated! Scores and conditions were recalculated.' 
         };
         
         // Nach kurzer Zeit Status zurücksetzen
@@ -63,19 +75,19 @@ export function changeAnswer(item, newAnswer, customText = null) {
           this.answerChangeStatus = null;
         }, 3000);
       } else {
-        console.error("API-Fehler:", response.data.message);
+        console.error("API error:", response.data.message);
         this.answerChangeStatus = { 
           type: 'error', 
-          message: response.data.message || 'Fehler beim Aktualisieren der Antwort' 
+          message: response.data.message || 'Error updating answer' 
         };
       }
     })
     .catch(error => {
-      console.error("API-Fehler:", error);
+      console.error("API error:", error);
       
       this.answerChangeStatus = { 
         type: 'error', 
-        message: 'Fehler bei der Verarbeitung: ' + (error.message || 'Unbekannter Fehler') 
+        message: 'Error processing: ' + (error.message || 'Unknown error') 
       };
     })
     .finally(() => {
@@ -87,22 +99,22 @@ export function changeAnswer(item, newAnswer, customText = null) {
  * Findet den Index des Testfalls, der das gegebene Item enthält
  */
 export function findTestCaseIndex(itemOID) {
-  console.log("Suche nach ItemOID:", itemOID);
+  console.log("Search for ItemOID:", itemOID);
   
   for (let i = 0; i < this.testCases_data.length; i++) {
     const testCase = this.testCases_data[i];
-    console.log(`Prüfe Testfall ${i+1} (ID: ${testCase.test_case_id})`);
+    console.log(`Check test case ${i+1} (ID: ${testCase.test_case_id})`);
     
     const itemsWithOID = testCase.items.filter(item => item.ItemOID === itemOID);
-    console.log(`  Gefundene Items mit dieser OID: ${itemsWithOID.length}`);
+    console.log(`  Found items with this OID: ${itemsWithOID.length}`);
     
     if (itemsWithOID.length > 0) {
-      console.log(`  Testfall ${i+1} enthält das gesuchte Item!`);
+      console.log(`  Test case ${i+1} contains the searched item!`);
       return i;
     }
   }
   
-  console.log("Kein Testfall mit diesem Item gefunden!");
+  console.log("No test case found with this item!");
   return -1;
 }
 
@@ -110,28 +122,28 @@ export function findTestCaseIndex(itemOID) {
  * Aktualisiert die lokalen Daten nach einer erfolgreichen Antwortänderung
  */
 export function updateLocalAnswer(testCaseIndex, itemOID, newAnswer) {
-  console.log("Aktualisiere lokale Daten für Testfall-Index:", testCaseIndex);
+  console.log("Update local data for test case index:", testCaseIndex);
   console.log("ItemOID:", itemOID);
-  console.log("Neue Antwort:", JSON.stringify(newAnswer));
+  console.log("New answer:", JSON.stringify(newAnswer));
   
   if (!this.testCases_data[testCaseIndex]) {
-    console.error("FEHLER: Testfall nicht gefunden für Index:", testCaseIndex);
+    console.error("Error: test case not found for index:", testCaseIndex);
     return;
   }
   
   const testCase = this.testCases_data[testCaseIndex];
   const itemIndex = testCase.items.findIndex(item => item.ItemOID === itemOID);
   
-  console.log("Item-Index im Testfall:", itemIndex);
+  console.log("Item-Index in test case:", itemIndex);
   
   if (itemIndex === -1) {
-    console.error("FEHLER: Item nicht gefunden im Testfall:", testCaseIndex);
+    console.error("Error: Item not found in test case:", testCaseIndex);
     return;
   }
   
   const item = testCase.items[itemIndex];
   
-  console.log("Vorher - Item:", JSON.stringify(item));
+  console.log("Before - Item:", JSON.stringify(item));
   
   // Objekt-Referenzen komplett ersetzen um Reaktivitätsprobleme zu umgehen
   const updatedItem = {...item};
@@ -151,14 +163,14 @@ export function updateLocalAnswer(testCaseIndex, itemOID, newAnswer) {
   // Gesamtes Array-Element ersetzen für maximale Reaktivität
   this.$set(testCase.items, itemIndex, updatedItem);
   
-  console.log("Nachher - Aktualisiertes Item:", JSON.stringify(updatedItem));
+  console.log("After - Updated Item:", JSON.stringify(updatedItem));
   
   // Dialog-Item aktualisieren, wenn es das aktuelle ist
   if (this.selectedDetailItem && this.selectedDetailItem.ItemOID === itemOID) {
     this.selectedDetailItem = {...updatedItem};
   }
   
-  console.log("Lokale Aktualisierung abgeschlossen");
+  console.log("Local update completed");
 }
 
 /**
@@ -167,14 +179,14 @@ export function updateLocalAnswer(testCaseIndex, itemOID, newAnswer) {
 export function preprocessTestCaseData(testCases) {
   if (!testCases) return [];
   
-  console.log("Verarbeite Testfalldaten:", testCases);
+  console.log("Process test case data:", testCases);
   
   return testCases.map(testCase => {
-    console.log(`Verarbeite Testfall ${testCase.test_case_id}`);
+    console.log(`Process test case ${testCase.test_case_id}`);
     
     // Jedem Item die Testfall-ID zuweisen
     const enhancedItems = testCase.items.map(item => {
-      console.log(`Item ${item.ItemOID} bekommt test_case_id = ${testCase.test_case_id}`);
+      console.log(`Item ${item.ItemOID} gets test_case_id = ${testCase.test_case_id}`);
       return {
         ...item,
         test_case_id: testCase.test_case_id // Explizite Verknüpfung hinzufügen
@@ -192,7 +204,7 @@ export function preprocessTestCaseData(testCases) {
  * Test Cases aktualisieren - Aktualisiert für JSON
  */
 export function refreshTestCases() {
-  console.log("Lade Testfälle vom Server...");
+  console.log("Load test cases from server...");
   
   axios.get('/get_test_cases')
     .then(response => {
@@ -217,11 +229,11 @@ export function refreshTestCases() {
           }
         }
       } else {
-        console.error('Fehler beim Laden der Test Cases:', response.data.message);
+        console.error('Error loading test cases:', response.data.message);
       }
     })
     .catch(error => {
-      console.error('Fehler beim Laden der Test Cases:', error);
+      console.error('Error loading test cases:', error);
     });
 }
 
@@ -242,41 +254,53 @@ export function findItemById(itemOID, testCaseId) {
 /**
  * Testfälle generieren - Aktualisiert für JSON
  */
-export function generateTestCases() {
+export async function generateTestCases() {
+  const confirmed = await this.showConfirmDialog({
+    title: 'Generate Test Cases',
+    message: `Are you sure you want to generate ${this.numTestCases} test case(s)? This will replace any existing test cases.`,
+    icon: 'mdi-file-document-multiple',
+    iconColor: 'primary',
+    confirmText: 'Generate'
+  });
+  
+  if (!confirmed) return;
+  
   if (this.generatingTestCases) return;
   
   this.generatingTestCases = true;
   this.testCasesError = '';
   
   // Debugging-Ausgabe
-  console.log("Generiere Testfälle mit Anzahl:", this.numTestCases);
+  console.log("Generate test cases with number:", this.numTestCases);
   
   axios.post('/generate_test_cases', {
     num_test_cases: this.numTestCases
   })
   .then(response => {
-    console.log("Antwort vom Server:", response.data);
+    console.log("Response from server:", response.data);
     if (response.data.status === 'success') {
       // Vollständige Testfalldaten ausgeben
-      console.log("VOLLSTÄNDIGE TESTFALL-DATEN:");
+      console.log("COMPLETE TEST CASE DATA:");
       console.log(JSON.stringify(response.data.testCases_data, null, 2));
       
       // Verarbeite JSON-Daten anstatt HTML
       this.testCases_data = this.preprocessTestCaseData(response.data.testCases_data);
       
       // Erfolgsmeldung anzeigen
-      this.showSnackbar(response.data.message, 'success');
+      this.showSnackbar(`Successfully generated ${this.numTestCases} test case(s)`, 'success');
     } else {
       this.testCasesError = response.data.message;
+      this.showSnackbar('Error generating test cases: ' + response.data.message, 'error');
     }
   })
   .catch(error => {
-    console.error('Fehler beim Generieren der Testfälle:', error);
+    console.error('Error generating test cases:', error);
     if (error.response && error.response.data && error.response.data.message) {
       this.testCasesError = error.response.data.message;
     } else {
-      this.testCasesError = 'Fehler beim Generieren der Testfälle: ' + (error.message || 'Unbekannter Fehler');
+      this.testCasesError = 'Error generating test cases: ' + (error.message || 'Unknown error');
     }
+    this.showSnackbar(this.testCasesError, 'error');
   })
   .finally(() => {
     this.generatingTestCases = false;
@@ -296,7 +320,7 @@ export function forceReactivityUpdate() {
  */
 export function forceReloadTestCases() {
   this.refreshTestCases();
-  this.showSnackbar('Testfälle wurden neu geladen und Scores aktualisiert', 'info');
+  this.showSnackbar('Test cases were reloaded and scores updated', 'info');
 }
 
 /**
@@ -309,7 +333,7 @@ export function saveTextAnswer() {
   if (!this.textInputValue.trim()) {
     this.answerChangeStatus = {
       type: 'error',
-      message: 'Bitte geben Sie einen Wert ein'
+      message: 'Please enter a value'
     };
     return;
   }

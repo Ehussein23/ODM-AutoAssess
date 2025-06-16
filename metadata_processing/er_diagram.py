@@ -2,7 +2,7 @@ import xml.etree.ElementTree as ET
 from graphviz import Digraph
 
 # Funktion zum Parsen der XML-Datei
-def parse_metadata_er_diagram(xml_file, ODMFileName):
+def parse_metadata_er_diagram(xml_file, ODMFileName, language='de'):
     tree = ET.parse(xml_file)
     root = tree.getroot()
     namespaces = {'odm': 'http://www.cdisc.org/ns/odm/v1.3'}  # XML-Namespace
@@ -11,6 +11,17 @@ def parse_metadata_er_diagram(xml_file, ODMFileName):
     relationships = []
     conditions = {}
     methods = {}
+
+    # Hilfsfunktion zum Abrufen von übersetztem Text
+    def get_translated_text(element, language='de'):
+        """Holt den übersetzten Text für die angegebene Sprache."""
+        for translated_text in element.findall(".//odm:TranslatedText", namespaces):
+            lang = translated_text.attrib.get('{http://www.w3.org/XML/1998/namespace}lang', '')
+            if lang == language:
+                return translated_text.text
+        # Fallback: Ersten verfügbaren Text nehmen
+        first_text = element.find(".//odm:TranslatedText", namespaces)
+        return first_text.text if first_text is not None else ""
 
     # Farbzuordnung für verschiedene Entitätsarten
     entity_colors = {
@@ -96,6 +107,15 @@ def parse_metadata_er_diagram(xml_file, ODMFileName):
     for item in root.findall(".//odm:ItemDef", namespaces):
         item_oid = item.attrib["OID"]
         item_name = item.attrib.get("Name", item_oid)
+        
+        # Versuche, die übersetzte Frage zu bekommen
+        question_elem = item.find(".//odm:Question", namespaces)
+        if question_elem is not None:
+            item_question = get_translated_text(question_elem, language)
+            # Verwende die Frage als Name, falls verfügbar
+            if item_question:
+                item_name = item_question[:50] + "..." if len(item_question) > 50 else item_question
+        
         entities.append({"type": "Item", "name": item_name, "oid": item_oid})
         item_oids.append(item_oid)
 
@@ -132,11 +152,19 @@ def parse_metadata_er_diagram(xml_file, ODMFileName):
 
         for codelist_item in codelist.findall(".//odm:CodeListItem", namespaces):
             coded_value = codelist_item.attrib["CodedValue"]
+            
+            # Versuche, den übersetzten Decode-Text zu bekommen
+            decode_elem = codelist_item.find(".//odm:Decode", namespaces)
+            decode_text = coded_value  # Fallback
+            if decode_elem is not None:
+                translated_decode = get_translated_text(decode_elem, language)
+                if translated_decode:
+                    decode_text = translated_decode
+            
             codelist_item_oid = f"{codelist_oid}_{coded_value}"
-            entities.append({"type": "CodeListItem", "name": coded_value, "oid": codelist_item_oid})
+            entities.append({"type": "CodeListItem", "name": decode_text, "oid": codelist_item_oid})
             relationships.append((codelist_oid, codelist_item_oid, None, None))
 
-    #return entities, relationships, study_event_oids, form_oids, item_group_oids, item_oids, codelist_oids, entity_colors
     generate_er_diagram(entities, relationships, study_event_oids, form_oids, item_group_oids, item_oids, codelist_oids, entity_colors, ODMFileName)
 
 # Diagramm mit Graphviz erstellen

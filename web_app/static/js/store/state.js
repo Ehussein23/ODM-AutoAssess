@@ -116,7 +116,7 @@ export default {
   testCasesTab: 0,
 
   // Tabs für die Metadata-Seite
-  metadataMainTab: 0, // Haupttabs: Data View, ER Model, Metadata Redefinition
+  metadataMainTab: 0, // Standardmäßig Tree View Tab (war vorher 0, ist korrekt)
   metadataRedefTab: 0, // Subtabs für Metadata Redefinition: Methods, Conditions
 
   // Zoom-Steuerung

@@ -23,6 +23,7 @@ import AboutPage from './components/pages/AboutPage.js';
 import MetadataDialog from './components/shared/MetadataDialog.js';
 import ItemDetailsDialog from './components/shared/ItemDetailsDialog.js';
 import MetadataEditDialog from './components/shared/MetadataEditDialog.js';
+import ConfirmDialog from './components/shared/ConfirmDialog.js';
 
 // Neue Vue-Instanz erstellen
 new Vue({
@@ -45,7 +46,8 @@ new Vue({
     AboutPage,
     MetadataDialog,
     ItemDetailsDialog,
-    MetadataEditDialog
+    MetadataEditDialog,
+    ConfirmDialog
   },
   
   // Anwendungsdaten aus dem zentralen State
@@ -56,7 +58,19 @@ new Vue({
     showDetailDialog: false,
     selectedDetailItem: null,
     textInputValue: '',
-    answerChangeStatus: null
+    answerChangeStatus: null,
+    
+    // Confirm Dialog States
+    confirmDialog: {
+      show: false,
+      title: '',
+      message: '',
+      confirmText: 'Confirm',
+      confirmColor: 'primary',
+      icon: 'mdi-alert-circle',
+      iconColor: 'warning',
+      action: null
+    }
   },
   
   // Computed Properties
@@ -298,7 +312,18 @@ new Vue({
     /**
      * Speichert die bearbeiteten Metadaten
      */
-    saveMetadataEdit() {
+    async saveMetadataEdit() {
+      const confirmed = await this.showConfirmDialog({
+        title: 'Save Changes',
+        message: 'Are you sure you want to save these changes? This will update the metadata definition.',
+        icon: 'mdi-content-save',
+        iconColor: 'success',
+        confirmText: 'Save Changes',
+        confirmColor: 'success'
+      });
+      
+      if (!confirmed) return;
+      
       console.log('Saving metadata edit');
       
       if (!this.editedFormalExpression || !this.editedFormalExpression.trim()) {
@@ -365,8 +390,19 @@ new Vue({
     /**
      * Berechnet alle Testfälle neu nach Änderungen an Metadaten
      */
-    recalculateTestCases() {
+    async recalculateTestCases() {
+      const confirmed = await this.showConfirmDialog({
+        title: 'Recalculate Test Cases',
+        message: 'Are you sure you want to recalculate all test cases? This will update all calculated values based on the current method and condition definitions.',
+        icon: 'mdi-calculator',
+        iconColor: 'info',
+        confirmText: 'Recalculate'
+      });
+      
+      if (!confirmed) return;
+      
       console.log('Recalculating test cases...');
+      this.recalculatingTestCases = true;
       
       axios.post('/recalculate_test_cases')
         .then(response => {
@@ -374,14 +410,18 @@ new Vue({
             this.recalculatedTestCases = response.data.recalculated_test_cases;
             this.showRecalculatedTestCases = true;
             this.currentPage = 'test-cases'; // Wechsle zum Test-Cases Tab
-            this.showSnackbar("Testfälle wurden neu berechnet", "success");
+            this.showSnackbar('Test cases successfully recalculated', 'success');
           } else {
-            this.showSnackbar("Fehler bei der Neuberechnung: " + response.data.message);
+            console.error('Error recalculating test cases:', response.data.message);
+            this.showSnackbar('Error recalculating test cases: ' + response.data.message, 'error');
           }
         })
         .catch(error => {
-          console.error("Fehler bei der Neuberechnung:", error);
-          this.showSnackbar("Fehler bei der Neuberechnung: " + (error.response?.data?.message || error.message));
+          console.error('Error recalculating test cases:', error);
+          this.showSnackbar('Error recalculating test cases: ' + (error.message || 'Unknown error'), 'error');
+        })
+        .finally(() => {
+          this.recalculatingTestCases = false;
         });
     },
     
@@ -416,10 +456,10 @@ new Vue({
       this.showMetadataDialog = true;
       this.metadataViewMode = 'ermodel'; // Standardmäßig ER-Model anzeigen
       
-      // Lade SVG-Inhalt, falls noch nicht geladen
-      if (!this.svgContent) {
+      // Lade SVG-Inhalt immer neu, um sicherzustellen, dass er aktuell ist
+      this.$nextTick(() => {
         this.loadSvgContent();
-      }
+      });
     },
     
     // ===== UTILITY METHODS =====
@@ -436,7 +476,17 @@ new Vue({
     
     // ===== BESTEHENDE CHANGE LANGUAGE METHODE =====
     
-    changeLanguage() {
+    async changeLanguage() {
+      const confirmed = await this.showConfirmDialog({
+        title: 'Change Language',
+        message: 'Are you sure you want to change the language? This will reload all metadata and test cases.',
+        icon: 'mdi-translate',
+        iconColor: 'primary',
+        confirmText: 'Change Language'
+      });
+      
+      if (!confirmed) return;
+      
       console.log(`Ändere Sprache auf: ${this.selectedLanguage}`);
       this.changingLanguage = true;
       
@@ -467,6 +517,19 @@ new Vue({
           // Lade JSON-Metadaten neu
           this.loadJsonMetadata();
           
+          // WICHTIG: SVG Tree View neu laden
+          // Setze SVG-Content zurück, um ein Neuladen zu erzwingen
+          this.svgContent = null;
+          this.svgLoaded = false;
+          
+          // Lade SVG neu, wenn wir im ER Model Tab sind
+          if (this.metadataMainTab === 0 || (this.showMetadataDialog && this.metadataViewMode === 'ermodel')) {
+            console.log('Reloading SVG after language change...');
+            this.$nextTick(() => {
+              this.loadSvgContent();
+            });
+          }
+          
           // Aktuelle Ansicht neu laden
           if (this.metadataMainTab === 0) {
             // Wenn wir im Daten-Tab sind, aktualisiere die HTML-Ansicht
@@ -489,14 +552,14 @@ new Vue({
           this.refreshMetadataDefinitions('conditions');
           
           // Erfolgsmeldung anzeigen
-          this.showSnackbar(`Sprache auf ${this.selectedLanguage} geändert`);
+          this.showSnackbar(`Language successfully changed to ${this.selectedLanguage}`, 'success');
         } else {
-          this.showSnackbar('Fehler beim Ändern der Sprache');
+          this.showSnackbar('Error changing language', 'error');
         }
       })
       .catch(error => {
         console.error('Fehler bei Sprachänderung:', error);
-        this.showSnackbar('Fehler bei der Sprachänderung: ' + (error.response?.data?.message || error.message));
+        this.showSnackbar('Error changing language: ' + (error.response?.data?.message || error.message), 'error');
       })
       .finally(() => {
         this.changingLanguage = false;
@@ -604,7 +667,18 @@ new Vue({
     },
 
     // ===== RESET SESSION HANDLER =====
-    handleResetSession() {
+    async handleResetSession() {
+      const confirmed = await this.showConfirmDialog({
+        title: 'Reset Session',
+        message: 'Are you sure you want to reset the session? This will clear all uploaded data and generated test cases.',
+        icon: 'mdi-alert',
+        iconColor: 'error',
+        confirmText: 'Reset',
+        confirmColor: 'error'
+      });
+      
+      if (!confirmed) return;
+      
       // Reset all data to initial state
       this.odmInfo = {};
       this.stats = {
@@ -643,6 +717,38 @@ new Vue({
       
       // Reset to home page
       this.currentPage = 'home';
+      
+      this.showSnackbar('Session successfully reset', 'info');
+    },
+
+    // Neue Methode für Bestätigungsdialoge
+    showConfirmDialog(options) {
+      return new Promise((resolve) => {
+        this.confirmDialog = {
+          show: true,
+          title: options.title || 'Confirm Action',
+          message: options.message || 'Are you sure you want to proceed?',
+          confirmText: options.confirmText || 'Confirm',
+          confirmColor: options.confirmColor || 'primary',
+          icon: options.icon || 'mdi-alert-circle',
+          iconColor: options.iconColor || 'warning',
+          action: resolve
+        };
+      });
+    },
+    
+    handleConfirmDialogConfirm() {
+      if (this.confirmDialog.action) {
+        this.confirmDialog.action(true);
+      }
+      this.confirmDialog.show = false;
+    },
+    
+    handleConfirmDialogCancel() {
+      if (this.confirmDialog.action) {
+        this.confirmDialog.action(false);
+      }
+      this.confirmDialog.show = false;
     }
   },
   
@@ -679,10 +785,10 @@ new Vue({
         });
       }
       
-      // SVG neu laden, wenn der Dialog geöffnet wird und wir im ER-Model-Modus sind
+      // SVG immer neu laden, wenn der Dialog geöffnet wird und wir im ER-Model-Modus sind
       if (newVal && this.metadataViewMode === 'ermodel') {
         this.$nextTick(() => {
-          this.loadSvg();
+          this.loadSvgContent();
         });
       }
     });
@@ -706,6 +812,13 @@ new Vue({
         this.refreshLogs();
       } else if (newPage === 'test-cases' && !this.hasTestCases) {
         this.refreshTestCases();
+      } else if (newPage === 'metadata') {
+        // Wenn zur Metadata-Seite gewechselt wird und wir im Tree View Tab sind
+        if (this.metadataMainTab === 0 && !this.svgContent) {
+          this.$nextTick(() => {
+            this.loadSvgContent();
+          });
+        }
       }
       
       // Schließe geöffneten Detail-Dialog beim Seitenwechsel

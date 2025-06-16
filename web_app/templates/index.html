@@ -128,19 +128,6 @@
           <div class="pa-2">
             <v-divider class="mb-3"></v-divider>
             
-            <!-- Export-Buttons -->
-            <div class="d-flex justify-space-around mb-4">
-              <v-btn icon class="export-icon-btn" title="Export PDF">
-                <v-icon v-bind:class="[darkMode ? '' : 'light-text']">mdi-file-pdf-box</v-icon>
-              </v-btn>
-              <v-btn icon class="export-icon-btn" title="Export Image">
-                <v-icon v-bind:class="[darkMode ? '' : 'light-text']">mdi-file-image</v-icon>
-              </v-btn>
-              <v-btn icon class="export-icon-btn" title="Export Word">
-                <v-icon v-bind:class="[darkMode ? '' : 'light-text']">mdi-file-word</v-icon>
-              </v-btn>
-            </div>
-            
             <!-- Divider als visueller Trenner -->
             <v-divider class="mb-10"></v-divider>
 
@@ -215,23 +202,7 @@
             @show-snackbar="showSnackbar"
           ></component>
           
-          <!-- Placeholder nur noch für Documentation und About -->
-          <div v-if="currentPage === 'documentation' || currentPage === 'about'" class="d-flex justify-center align-center" style="height: 80vh">
-            <v-card max-width="500" class="text-center pa-6">
-              <v-icon size="64" color="primary" class="mb-4">
-                <span v-if="currentPage === 'documentation'">mdi-book-open-variant</span>
-                <span v-else-if="currentPage === 'about'">mdi-information-outline</span>
-              </v-icon>
-              <h2 class="text-h4 mb-4">
-                <span v-if="currentPage === 'documentation'">Documentation</span>
-                <span v-else-if="currentPage === 'about'">About this App</span>
-              </h2>
-              <p class="text-body-1">Diese Seite wird in den nächsten Schritten als Komponente implementiert.</p>
-              <v-btn color="primary" class="mt-4" @click="currentPage = 'home'">
-                Zurück zur Startseite
-              </v-btn>
-            </v-card>
-          </div>
+          
         </v-container>
         
         <!-- EINZIGE DIALOG-DEFINITIONEN (die doppelten am Ende entfernt!) -->
@@ -282,6 +253,19 @@
           @save-edit="saveMetadataEdit"
           @show-snackbar="showSnackbar"
         ></metadata-edit-dialog>
+        
+        <!-- Confirm Dialog -->
+        <confirm-dialog
+          v-model="confirmDialog.show"
+          :title="confirmDialog.title"
+          :message="confirmDialog.message"
+          :confirm-text="confirmDialog.confirmText"
+          :confirm-color="confirmDialog.confirmColor"
+          :icon="confirmDialog.icon"
+          :icon-color="confirmDialog.iconColor"
+          @confirm="handleConfirmDialogConfirm"
+          @cancel="handleConfirmDialogCancel"
+        ></confirm-dialog>
         
         <!-- Vuetify Snackbar für Feedback-Meldungen -->
         <v-snackbar

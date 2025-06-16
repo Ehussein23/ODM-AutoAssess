@@ -13,7 +13,7 @@ export default {
       <v-card-text>
         <div v-if="loading" class="text-center py-4">
           <v-progress-circular indeterminate color="primary"></v-progress-circular>
-          <div class="mt-2">Daten werden geladen...</div>
+          <div class="mt-2">Data is loading...</div>
         </div>
         
         <div v-else-if="error" class="text-center py-4">
@@ -21,7 +21,7 @@ export default {
           <div class="mt-2 error--text">{{ error }}</div>
           <v-btn color="primary" class="mt-3" @click="$emit('refresh')">
             <v-icon left>mdi-refresh</v-icon>
-            Erneut versuchen
+            Try again
           </v-btn>
         </div>
         
@@ -30,10 +30,10 @@ export default {
           :headers="tableHeaders"
           :items="data"
           class="elevation-1"
-          :no-data-text="'Keine Daten verfügbar'"
+          :no-data-text="'No data available'"
           :items-per-page="10"
         >
-          <!-- Anzeige der formalen Expression mit Bearbeitungsmöglichkeit -->
+          <!-- Display of formal expression with edit possibility -->
           <template v-slot:item.FormalExpression="{ item }">
             <div class="expression-cell">
               <v-tooltip bottom>

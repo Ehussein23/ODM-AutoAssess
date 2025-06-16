@@ -13,12 +13,14 @@ export default {
             v-if="stats && stats.available_languages && stats.available_languages.length > 0"
             :value="selectedLanguage"
             @input="$emit('update:selected-language', $event)"
-            :items="stats.available_languages"
+            :items="languageItems"
+            item-text="text"
+            item-value="value"
             label="Select Language"
             dense
             outlined
             class="ml-4"
-            style="max-width: 200px;"
+            style="max-width: 300px;"
           ></v-select>
           
           <v-btn 
@@ -529,5 +531,51 @@ export default {
     stats: Object,
     selectedLanguage: String,
     changingLanguage: Boolean
+  },
+  computed: {
+    languageItems() {
+      // Mapping von Sprachcodes zu Sprachnamen
+      const languageNames = {
+        'de': 'German (Deutsch)',
+        'fr': 'French (Français)',
+        'it': 'Italian (Italiano)',
+        'cs': 'Czech (Čeština)',
+        'es': 'Spanish (Español)',
+        'pt': 'Portuguese (Português)',
+        'nl': 'Dutch (Nederlands)',
+        'ja': 'Japanese (日本語)',
+        'pl': 'Polish (Polski)',
+        'fi': 'Finnish (Suomi)',
+        'tr': 'Turkish (Türkçe)',
+        'sv': 'Swedish (Svenska)',
+        'sq': 'Albanian (Shqip)',
+        'bg': 'Bulgarian (Български)',
+        'da': 'Danish (Dansk)',
+        'el': 'Greek (Ελληνικά)',
+        'hu': 'Hungarian (Magyar)',
+        'is': 'Icelandic (Íslenska)',
+        'lt': 'Lithuanian (Lietuvių)',
+        'ro': 'Romanian (Română)',
+        'ru': 'Russian (Русский)',
+        'sl': 'Slovenian (Slovenščina)',
+        'th': 'Thai (ไทย)',
+        'tl': 'Tagalog',
+        'no': 'Norwegian (Norsk)',
+        'am': 'Amharic (አማርኛ)',
+        'zh': 'Chinese (中文)',
+        'sw': 'Swahili (Kiswahili)',
+        'bn': 'Bengali (বাংলা)'
+      };
+      
+      // Konvertiere die verfügbaren Sprachen zu einem Array mit Text und Value
+      if (this.stats && this.stats.available_languages) {
+        return this.stats.available_languages.map(langCode => ({
+          value: langCode,
+          text: languageNames[langCode] || langCode.toUpperCase()
+        }));
+      }
+      
+      return [];
+    }
   }
 }

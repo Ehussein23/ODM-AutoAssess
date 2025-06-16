@@ -69,21 +69,26 @@ export default {
       <v-container fluid class="px-4">
         <!-- Statistik-Karten -->
         <statistics-cards :stats="stats"></statistics-cards>
-        
+
         <!-- Metadata Structure und ODM Information -->
-        <v-row>
-          <v-col cols="12" md="6">
+        <v-row align="stretch">
+          <v-col cols="12" md="6" class="d-flex">
             <metadata-structure-card 
               :odm-info="odmInfo"
               @show-metadata-dialog="$emit('show-metadata-dialog')"
-            ></metadata-structure-card>
+              class="flex-grow-1"
+            />
           </v-col>
           
-          <v-col cols="12" md="6">
-            <odm-info-card :odm-info="odmInfo"></odm-info-card>
+          <v-col cols="12" md="6" class="d-flex">
+            <odm-info-card 
+              :odm-info="odmInfo"
+              class="flex-grow-1"
+            />
           </v-col>
         </v-row>
       </v-container>
+
     </div>
   `,
   components: {
@@ -140,6 +145,24 @@ export default {
         console.error('Error resetting session:', error);
         this.$emit('show-snackbar', 'Error resetting session', 'error');
       }
+    },
+    async handleFileUpload() {
+      if (!this.selectedFile) {
+        this.$emit('show-snackbar', 'Please select a file first.', 'warning');
+        return;
+      }
+      
+      const confirmed = await this.$parent.showConfirmDialog({
+        title: 'Upload File',
+        message: `Are you sure you want to upload "${this.selectedFile.name}"? This will process the ODM file and extract metadata.`,
+        icon: 'mdi-upload',
+        iconColor: 'primary',
+        confirmText: 'Upload'
+      });
+      
+      if (!confirmed) return;
+      
+      this.$emit('upload-file');
     }
   }
 }

@@ -14,7 +14,7 @@ export default {
         <div class="mt-2 error--text">{{ svgError }}</div>
         <v-btn color="primary" class="mt-3" @click="$emit('load-svg')">
           <v-icon left>mdi-refresh</v-icon> 
-          Erneut versuchen
+          Try again
         </v-btn>
       </div>
       
@@ -60,10 +60,10 @@ export default {
       <!-- Keine Daten verfügbar -->
       <div v-else class="text-center py-4">
         <v-icon color="info" large>mdi-information-outline</v-icon>
-        <div class="mt-2">Keine ER-Modell Daten verfügbar.</div>
+        <div class="mt-2">No ER-Model data available.</div>
         <v-btn color="primary" class="mt-3" @click="$emit('load-svg')">
           <v-icon left>mdi-download</v-icon> 
-          ER-Modell laden
+          Load ER-Model
         </v-btn>
       </div>
     </div>

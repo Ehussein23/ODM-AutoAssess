@@ -24,17 +24,17 @@ class DialogManager {
   openDialog(dialogId, data = null) {
     const state = this.dialogStates.get(dialogId);
     if (!state) {
-      console.error(`Dialog ${dialogId} ist nicht registriert`);
+      console.error(`Dialog ${dialogId} is not registered`);
       return false;
     }
 
     // Verhindere mehrfaches Öffnen
     if (state.isOpen || state.isOpening) {
-      console.log(`Dialog ${dialogId} ist bereits offen oder wird geöffnet`);
+      console.log(`Dialog ${dialogId} is already open or is opening`);
       return false;
     }
 
-    console.log(`Öffne Dialog: ${dialogId}`);
+    console.log(`Open Dialog: ${dialogId}`);
     
     state.isOpening = true;
     state.data = data;
@@ -61,13 +61,13 @@ class DialogManager {
   closeDialog(dialogId) {
     const state = this.dialogStates.get(dialogId);
     if (!state) {
-      console.error(`Dialog ${dialogId} ist nicht registriert`);
+      console.error(`Dialog ${dialogId} is not registered`);
       return false;
     }
 
     // Verhindere mehrfaches Schließen
     if (!state.isOpen || state.isClosing) {
-      console.log(`Dialog ${dialogId} ist bereits geschlossen oder wird geschlossen`);
+      console.log(`Dialog ${dialogId} is already closed or is closing`);
       return false;
     }
 

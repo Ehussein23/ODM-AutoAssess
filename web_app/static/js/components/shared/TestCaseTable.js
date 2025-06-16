@@ -130,11 +130,11 @@ export default {
     },
     
     handleDetailsClick(item) {
-      console.log('Details-Button geklickt für Item:', item.ItemOID);
+      console.log('Details-Button clicked for Item:', item.ItemOID);
       
       // Verhindere mehrfache Klicks
       if (this.detailsButtonDisabled || this.detailsButtonLoading) {
-        console.log('Button ist deaktiviert, überspringe...');
+        console.log('Button is disabled, skip...');
         return;
       }
       

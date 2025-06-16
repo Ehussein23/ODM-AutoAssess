@@ -79,7 +79,7 @@ export function saveMetadataEdit() {
   
   axios.post('/update_metadata_definition', updateData)
     .then(response => {
-      this.showSnackbar("Erfolgreich aktualisiert", "success");
+      this.showSnackbar("Successfully updated", "success");
       
       // Aktualisiere die lokalen Daten
       if (this.editingMetadataType === 'methods') {
@@ -104,8 +104,8 @@ export function saveMetadataEdit() {
       this.editingMetadataType = "";
     })
     .catch(error => {
-      console.error("Fehler beim Speichern der Änderungen:", error);
-      this.showSnackbar("Fehler beim Speichern: " + (error.response?.data?.error || error.message), "error");
+      console.error("Error saving changes:", error);
+      this.showSnackbar("Error saving: " + (error.response?.data?.error || error.message), "error");
       this.savingMetadata = false;
     });
 }
@@ -120,14 +120,14 @@ export function recalculateTestCases() {
         this.recalculatedTestCases = this.preprocessTestCaseData(response.data.recalculated_test_cases);
         this.showRecalculatedTestCases = true;
         this.currentPage = 'test-cases'; // Wechsle zum Test-Cases Tab
-        this.showSnackbar("Testfälle wurden neu berechnet", "success");
+        this.showSnackbar("Test cases were recalculated", "success");
       } else {
-        this.showSnackbar("Fehler bei der Neuberechnung: " + response.data.message, "error");
+        this.showSnackbar("Error recalculating test cases: " + response.data.message, "error");
       }
     })
     .catch(error => {
-      console.error("Fehler bei der Neuberechnung:", error);
-      this.showSnackbar("Fehler bei der Neuberechnung: " + (error.response?.data?.message || error.message), "error");
+      console.error("Error recalculating test cases:", error);
+      this.showSnackbar("Error recalculating test cases: " + (error.response?.data?.message || error.message), "error");
     });
 }
 

@@ -65,7 +65,7 @@ export function loadJsonMetadata() {
         return response.data;
       })
       .catch(error => {
-        console.error(`Fehler beim Laden von ${fileType}:`, error);
+        console.error(`Error loading ${fileType}:`, error);
         return null;
       });
   });
@@ -73,24 +73,24 @@ export function loadJsonMetadata() {
   // Warte auf alle Promises und gib ein Promise zurück
   return Promise.all(promises)
     .then(results => {
-      console.log('Alle JSON-Metadaten geladen:', results);
+      console.log('All JSON metadata loaded:', results);
       
       // Lade auch die kompletten Metadaten
       return axios.get('/get_json_metadata?type=metadata_complete')
         .then(response => {
           this.jsonMetadata.complete = response.data;
-          console.log('Komplette Metadaten geladen');
+          console.log('Complete metadata loaded');
           return response.data;
         })
         .catch(error => {
-          console.error('Fehler beim Laden der kompletten Metadaten:', error);
+          console.error('Error loading complete metadata:', error);
           return null;
         });
     })
     .finally(() => {
       this.loadingJsonMetadata = false;
-      console.log('JSON-Metadaten-Ladevorgang abgeschlossen');
-      console.log('Verfügbare itemDefs:', this.jsonMetadata.itemDefs?.length || 0);
+      console.log('JSON metadata loading completed');
+      console.log('Available itemDefs:', this.jsonMetadata.itemDefs?.length || 0);
     });
 }
 
@@ -100,11 +100,11 @@ export function loadJsonMetadata() {
 export function loadJsonMetadataType(fileType) {
   return axios.get(`/get_json_metadata?type=${fileType}`)
     .then(response => {
-      console.log(`${fileType} JSON-Daten geladen:`, response.data);
+      console.log(`${fileType} JSON data loaded:`, response.data);
       return response.data;
     })
     .catch(error => {
-      console.error(`Fehler beim Laden von ${fileType}:`, error);
+      console.error(`Error loading ${fileType}:`, error);
       throw error;
     });
 }

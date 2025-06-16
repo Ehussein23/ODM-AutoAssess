@@ -4,7 +4,7 @@ export default {
     <v-card class="mb-6" elevation="1">
       <v-card-title class="d-flex justify-space-between">
         <span>Metadata Structure</span>
-        <v-btn icon>
+        <v-btn icon @click="$emit('show-metadata-dialog')">
           <v-icon>mdi-arrow-expand</v-icon>
         </v-btn>
       </v-card-title>

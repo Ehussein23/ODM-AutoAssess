@@ -68,7 +68,7 @@ export function onFileChange(event) {
 export function handleFileSelection(file) {
   // Prüfen, ob es sich um eine XML-Datei handelt
   if (file.type !== 'text/xml' && !file.name.toLowerCase().endsWith('.xml')) {
-    this.uploadError = 'Bitte nur XML-Dateien hochladen';
+    this.uploadError = 'Please upload only XML files';
     return;
   }
   
@@ -98,7 +98,7 @@ export function removeSelectedFile() {
  */
 export async function uploadFile() {
   if (!this.selectedFile) {
-    this.uploadError = 'Bitte zuerst eine Datei auswählen';
+    this.uploadError = 'Please select a file first';
     return;
   }
 
@@ -141,7 +141,7 @@ export async function uploadFile() {
       this.showSnackbar('File successfully uploaded and metadata updated', 'success');
     }
   } catch (error) {
-    console.error('Upload-Fehler:', error);
+    console.error('Upload error:', error);
     
     // WICHTIG: Upload-Status zurücksetzen
     this.isUploading = false;
@@ -150,7 +150,7 @@ export async function uploadFile() {
     if (error.response && error.response.data && error.response.data.message) {
       this.uploadError = error.response.data.message;
     } else {
-      this.uploadError = 'Fehler beim Hochladen der Datei: ' + (error.message || 'Netzwerkfehler');
+      this.uploadError = 'Error uploading file: ' + (error.message || 'Network error');
     }
   }
 }
