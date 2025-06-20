@@ -196,7 +196,7 @@ new Vue({
         this.textInputValue = this.selectedDetailItem['Answers-Text'] || "";
         this.answerChangeStatus = null;
         this.showDetailDialog = true;
-        console.log('🟢 Neuer Dialog erstellt');
+        console.log('🟢 New dialogue created');
       }, 100);
     },
     
@@ -210,7 +210,7 @@ new Vue({
         this.selectedDetailItem = null;
         this.answerChangeStatus = null;
         this.textInputValue = "";
-        console.log('🟢 Dialog komplett zerstört');
+        console.log('🟢 Dialog completely destroyed');
       }, 100);
     },
     
@@ -235,8 +235,8 @@ new Vue({
           this.loadingMethodsData = false;
         })
         .catch(error => {
-          console.error("Fehler beim Laden der Methods:", error);
-          this.methodsError = "Fehler beim Laden der Daten: " + (error.response?.data?.error || error.message);
+          console.error("Error loading methods:", error);
+          this.methodsError = "Error loading data: " + (error.response?.data?.error || error.message);
           this.loadingMethodsData = false;
           this.methodsData = [];
         });
@@ -253,8 +253,8 @@ new Vue({
           this.loadingConditionsData = false;
         })
         .catch(error => {
-          console.error("Fehler beim Laden der Conditions:", error);
-          this.conditionsError = "Fehler beim Laden der Daten: " + (error.response?.data?.error || error.message);
+          console.error("Error loading conditions:", error);
+          this.conditionsError = "Error loading data: " + (error.response?.data?.error || error.message);
           this.loadingConditionsData = false;
           this.conditionsData = [];
         });
@@ -327,12 +327,12 @@ new Vue({
       console.log('Saving metadata edit');
       
       if (!this.editedFormalExpression || !this.editedFormalExpression.trim()) {
-        this.showSnackbar('Formal Expression darf nicht leer sein');
+        this.showSnackbar('Formal Expression must not be empty');
         return;
       }
       
       if (!this.selectedMetadataItem || !this.selectedMetadataItem.OID) {
-        this.showSnackbar('Fehler: Kein Item zum Speichern ausgewählt');
+        this.showSnackbar('Error: No item to save selected');
         return;
       }
       
@@ -352,7 +352,7 @@ new Vue({
           console.log('Update response:', response.data);
           
           if (response.data.success) {
-            this.showSnackbar("Erfolgreich aktualisiert", "success");
+            this.showSnackbar("Successfully updated", "success");
             
             // Aktualisiere die lokalen Daten
             if (this.editingMetadataType === 'methods') {
@@ -376,13 +376,13 @@ new Vue({
             this.editedFormalExpression = "";
             this.editingMetadataType = "";
           } else {
-            this.showSnackbar("Fehler beim Speichern: " + (response.data.error || 'Unbekannter Fehler'));
+            this.showSnackbar("Error saving: " + (response.data.error || 'Unknown error'));
             this.savingMetadata = false;
           }
         })
         .catch(error => {
-          console.error("Fehler beim Speichern der Änderungen:", error);
-          this.showSnackbar("Fehler beim Speichern: " + (error.response?.data?.error || error.message));
+          console.error("Error saving changes:", error);
+          this.showSnackbar("Error saving: " + (error.response?.data?.error || error.message));
           this.savingMetadata = false;
         });
     },
@@ -450,7 +450,7 @@ new Vue({
     // ===== DIALOG HANDLERS =====
     
     showMetadataStructureDialog() {
-      console.log('Öffne Metadata Structure Dialog');
+      console.log('Open Metadata Structure Dialog');
       
       // Setze die Dialog-Eigenschaften korrekt
       this.showMetadataDialog = true;
@@ -487,7 +487,7 @@ new Vue({
       
       if (!confirmed) return;
       
-      console.log(`Ändere Sprache auf: ${this.selectedLanguage}`);
+      console.log(`Change language to: ${this.selectedLanguage}`);
       this.changingLanguage = true;
       
       axios.post('/change_language', {
@@ -558,7 +558,7 @@ new Vue({
         }
       })
       .catch(error => {
-        console.error('Fehler bei Sprachänderung:', error);
+        console.error('Error changing language:', error);
         this.showSnackbar('Error changing language: ' + (error.response?.data?.message || error.message), 'error');
       })
       .finally(() => {
@@ -802,7 +802,7 @@ new Vue({
     
     // Füge globalen Event-Listener für das Schließen des Dialogs hinzu
     document.addEventListener('close-dialog', () => {
-      console.log('Dialog schließen Event empfangen');
+      console.log('Dialog close event received');
       this.showMetadataDialog = false;
     });
     
@@ -925,21 +925,21 @@ window.testUpdate = function(testCaseIndex, itemIndex = 0) {
   const app = document.getElementById('app').__vue__;
   const testCase = app.testCases_data[testCaseIndex];
   if (!testCase) {
-    console.error("Testfall nicht gefunden:", testCaseIndex);
+    console.error("Test case not found:", testCaseIndex);
     return;
   }
   
-  console.log(`\n=== TEST UPDATE für Testfall ${testCase.test_case_id} (Index: ${testCaseIndex}) ===`);
-  console.log("Testfall-Daten:", testCase);
+  console.log(`\n=== TEST UPDATE for test case ${testCase.test_case_id} (Index: ${testCaseIndex}) ===`);
+  console.log("Test case data:", testCase);
   
   const item = testCase.items[itemIndex];
   if (!item) {
-    console.error(`Item mit Index ${itemIndex} nicht gefunden im Testfall ${testCaseIndex}`);
+    console.error(`Item with index ${itemIndex} not found in test case ${testCaseIndex}`);
     return;
   }
   
   if (!item.available_answers || item.available_answers.length === 0) {
-    console.error("Keine verfügbaren Antworten für dieses Item");
+    console.error("No available answers for this item");
     return;
   }
   
@@ -948,23 +948,23 @@ window.testUpdate = function(testCaseIndex, itemIndex = 0) {
   const availableUnselectedAnswers = item.available_answers.filter(a => !a.selected);
   
   if (availableUnselectedAnswers.length === 0) {
-    console.error("Keine nicht ausgewählten Antworten gefunden");
+    console.error("No unselected answers found");
     return;
   }
   
   const newAnswer = availableUnselectedAnswers[0];
   
-  console.log(`Aktuelle Antwort: ${currentSelectedAnswer ? currentSelectedAnswer.decode : 'Keine'}`);
-  console.log(`Ändere zu: ${newAnswer.decode} (${newAnswer.coded_value})`);
+  console.log(`Current answer: ${currentSelectedAnswer ? currentSelectedAnswer.decode : 'None'}`);
+  console.log(`Change to: ${newAnswer.decode} (${newAnswer.coded_value})`);
   
   // Füge explizit die test_case_id zum Item hinzu
   if (!item.test_case_id) {
-    console.warn("Item hat keine test_case_id! Füge sie hinzu...");
+    console.warn("Item has no test_case_id! Add it...");
     item.test_case_id = testCase.test_case_id;
   }
   
   // Direkter API-Aufruf als Test
-  console.log("Sende direkte API-Anfrage...");
+  console.log("Send direct API request...");
   const updateData = {
     testCaseId: testCase.test_case_id,
     itemOID: item.ItemOID,
@@ -972,20 +972,20 @@ window.testUpdate = function(testCaseIndex, itemIndex = 0) {
     newAnswerText: newAnswer.decode
   };
   
-  console.log("API-Anfrage-Daten:", updateData);
+  console.log("API request data:", updateData);
   
   // API-Direktruf statt über die Vue-Methode
   axios.post('/update_test_case_answer', updateData)
     .then(response => {
-      console.log("API-Antwort:", response.data);
+      console.log("API response:", response.data);
       if (response.data.status === 'success') {
-        console.log("✅ Erfolgreich geändert!");
+        console.log("✅ Successfully changed!");
       } else {
-        console.error("❌ Fehler:", response.data.message);
+        console.error("❌ Error:", response.data.message);
       }
     })
     .catch(error => {
-      console.error("❌ API-Aufruf-Fehler:", error);
+      console.error("❌ API call error:", error);
     });
 };
 
@@ -997,24 +997,24 @@ window.debugTestCases = function() {
     console.log(`\n==== DEBUG TESTCASE ${testCase.test_case_id} (Index: ${index}) ====`);
     
     // Prüfen, ob die erforderlichen Daten vorhanden sind
-    console.log(`Items vorhanden: ${Array.isArray(testCase.items)}`);
-    console.log(`Anzahl Items: ${testCase.items ? testCase.items.length : 0}`);
+    console.log(`Items available: ${Array.isArray(testCase.items)}`);
+    console.log(`Number of items: ${testCase.items ? testCase.items.length : 0}`);
     
     // Erstes Item im Detail
     if (testCase.items && testCase.items.length > 0) {
       const firstItem = testCase.items[0];
-      console.log("Erstes Item:", {
+      console.log("First item:", {
         ItemOID: firstItem.ItemOID,
-        test_case_id: firstItem.test_case_id || 'FEHLT!', // Sollte explizit hinzugefügt worden sein
+        test_case_id: firstItem.test_case_id || 'MISSING!', // Sollte explizit hinzugefügt worden sein
         QuestionText: firstItem.QuestionText?.substr(0, 30) + '...',
         available_answers: firstItem.available_answers ? 
-                          `${firstItem.available_answers.length} Antworten verfügbar` : 
-                          'Keine Antworten verfügbar'
+                          `${firstItem.available_answers.length} answers available` : 
+                          'No answers available'
       });
       
       // Manuellen Test für dieses Item vorbereiten
-      console.log(`\nTest-Anweisung für Konsole:`);
-      console.log(`testUpdate(${index}, 0); // Ändert Antwort von Item ${firstItem.ItemOID}`);
+      console.log(`\nTest instruction for console:`);
+      console.log(`testUpdate(${index}, 0); // Change answer of item ${firstItem.ItemOID}`);
     }
   });
 };

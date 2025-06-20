@@ -24,7 +24,7 @@ export class ExpressionValidator {
     try {
       const tokens = this.tokenize(expression);
       if (!tokens) {
-        errors.push('Tokenisierung fehlgeschlagen');
+        errors.push('Tokenization failed');
         return { isValid: false, errors };
       }
       
@@ -46,7 +46,7 @@ export class ExpressionValidator {
       }
       
     } catch (error) {
-      errors.push(`Validierungsfehler: ${error.message}`);
+      errors.push(`Validation error: ${error.message}`);
     }
     
     return {
@@ -102,7 +102,7 @@ export class ExpressionValidator {
     // Prüfe auf unbekannte Tokens
     for (const token of tokens) {
       if (!this.isValidToken(token)) {
-        return `Unbekanntes Token: '${token}'`;
+        return `Unknown token: '${token}'`;
       }
     }
     
@@ -122,7 +122,7 @@ export class ExpressionValidator {
       } else if (token === ')') {
         depth--;
         if (depth < 0) {
-          return `Schließende Klammer ohne öffnende Klammer an Position ${i}`;
+          return `Closing parenthesis without opening parenthesis at position ${i}`;
         }
         stack.pop();
       }
@@ -130,7 +130,7 @@ export class ExpressionValidator {
     
     if (depth > 0) {
       const unclosed = stack[stack.length - 1];
-      return `Ungeschlossene Klammer an Position ${unclosed.position}`;
+      return `Unclosed parenthesis at position ${unclosed.position}`;
     }
     
     return true;
@@ -146,21 +146,21 @@ export class ExpressionValidator {
       if (binaryOps.includes(token)) {
         // Binäre Operatoren brauchen Operanden auf beiden Seiten
         if (i === 0 || i === tokens.length - 1) {
-          return `Binärer Operator '${token}' benötigt Operanden auf beiden Seiten`;
+          return `Binary operator '${token}' needs operands on both sides`;
         }
         
         const prev = tokens[i - 1];
         const next = tokens[i + 1];
         
         if (binaryOps.includes(prev) || binaryOps.includes(next)) {
-          return `Ungültige Operatorfolge bei '${token}'`;
+          return `Invalid operator sequence for '${token}'`;
         }
       }
       
       if (unaryOps.includes(token)) {
         // Unäre Operatoren brauchen einen Operanden danach
         if (i === tokens.length - 1) {
-          return `Unärer Operator '${token}' benötigt einen Operanden`;
+          return `Unary operator '${token}' needs an operand`;
         }
       }
     }
@@ -177,18 +177,18 @@ export class ExpressionValidator {
       if (functions.includes(token)) {
         // Funktionen müssen von Klammern gefolgt werden
         if (i + 1 >= tokens.length || tokens[i + 1] !== '(') {
-          return `Funktion '${token}' muss von öffnender Klammer gefolgt werden`;
+          return `Function '${token}' must be followed by an opening parenthesis`;
         }
         
         // Finde die schließende Klammer und validiere Parameter
         const closingIndex = this.findMatchingParen(tokens, i + 1);
         if (closingIndex === -1) {
-          return `Fehlende schließende Klammer für Funktion '${token}'`;
+          return `Missing closing parenthesis for function '${token}'`;
         }
         
         const params = tokens.slice(i + 2, closingIndex);
         if (!this.validateFunctionParams(token, params)) {
-          return `Ungültige Parameter für Funktion '${token}'`;
+          return `Invalid parameters for function '${token}'`;
         }
       }
     }
@@ -201,7 +201,7 @@ export class ExpressionValidator {
     
     for (const token of tokens) {
       if (token.startsWith('F.') && !itemPattern.test(token)) {
-        return `Ungültige Item-Referenz: '${token}'. Erwartetes Format: F.X-IG.Y-I.Z`;
+        return `Invalid item reference: '${token}'. Expected format: F.X-IG.Y-I.Z`;
       }
     }
     
@@ -214,24 +214,24 @@ export class ExpressionValidator {
       if (tokens[i] === 'if') {
         // if muss von einer Bedingung in Klammern gefolgt werden
         if (i + 1 >= tokens.length || tokens[i + 1] !== '(') {
-          return `'if' muss von einer Bedingung in Klammern gefolgt werden`;
+          return `'if' must be followed by a condition in parentheses`;
         }
         
         const closingIndex = this.findMatchingParen(tokens, i + 1);
         if (closingIndex === -1) {
-          return `Fehlende schließende Klammer für 'if'-Bedingung`;
+          return `Missing closing parenthesis for 'if' condition`;
         }
         
         // Nach der schließenden Klammer muss ein ':' kommen
         if (closingIndex + 1 >= tokens.length || tokens[closingIndex + 1] !== ':') {
-          return `Nach 'if'-Bedingung muss ':' folgen`;
+          return `After 'if' condition must follow ':'`;
         }
       }
       
       if (tokens[i] === 'else') {
         // else muss von ':' gefolgt werden
         if (i + 1 >= tokens.length || tokens[i + 1] !== ':') {
-          return `'else' muss von ':' gefolgt werden`;
+          return `'else' must be followed by ':'`;
         }
       }
     }

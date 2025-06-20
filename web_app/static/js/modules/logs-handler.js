@@ -19,7 +19,7 @@ export function refreshLogs() {
       }
     })
     .catch(error => {
-      console.error('Fehler beim Laden der Logs:', error);
+      console.error('Error loading logs:', error);
       if (error.response && error.response.data && error.response.data.error) {
         this.logsError = error.response.data.error;
       } else {

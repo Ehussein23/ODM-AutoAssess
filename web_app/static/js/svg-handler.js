@@ -166,7 +166,7 @@ function loadSVG(containerId = 'svg-container') {
                 if (svgElement) {
                     initializeSvgPanZoom(svgElement);
                 } else {
-                    console.error("SVG-Element nicht gefunden!");
+                    console.error("SVG element not found!");
                 }
             }, 100); // Kurze Verzögerung, um das SVG sicher in den DOM zu laden
         })
@@ -201,7 +201,7 @@ function initializeSvgPanZoom(svgElement) {
         });
 
     } catch (error) {
-        console.error("Fehler beim Initialisieren von svgPanZoom:", error);
+        console.error("Error initializing svgPanZoom:", error);
     }
 }
 
