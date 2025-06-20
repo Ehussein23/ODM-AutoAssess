@@ -140,7 +140,7 @@ export function showSnackbar(message, type = 'info') {
  */
 export function terminateAndCleanup() {
   // Bestätigungsdialog anzeigen
-  if (!confirm('Möchten Sie die Anwendung wirklich beenden und alle Daten löschen? Diese Aktion kann nicht rückgängig gemacht werden.')) {
+  if (!confirm('Do you really want to terminate the application and delete all data? This action cannot be undone.')) {
     return; // Abbrechen, wenn der Benutzer nicht bestätigt
   }
   
@@ -152,12 +152,12 @@ export function terminateAndCleanup() {
         window.location.href = '/goodbye';
       } else {
         // Fehler - zeige Fehlermeldung
-        alert('Fehler beim Beenden der Anwendung: ' + (response.data.message || 'Unbekannter Fehler'));
+        alert('Error when terminating the application: ' + (response.data.message || 'Unknown error'));
       }
     })
     .catch(error => {
-      console.error('Fehler beim Beenden der Anwendung:', error);
-      alert('Fehler beim Beenden der Anwendung: ' + (error.response?.data?.message || error.message || 'Unbekannter Fehler'));
+      console.error('Error when terminating the application:', error);
+      alert('Error when terminating the application: ' + (error.response?.data?.message || error.message || 'Unknown error'));
     });
 }
 
@@ -165,7 +165,7 @@ export function terminateAndCleanup() {
  * Anwendung zurücksetzen
  */
 export function resetApplication() {
-  console.log("App wird zurückgesetzt...");
+  console.log("Application is being reset...");
   // Alle relevanten Daten zurücksetzen
   this.testCases_data = null;
   this.selectedDetailItem = null;
@@ -177,7 +177,7 @@ export function resetApplication() {
   
   // Erfolgsmeldung
   this.$vuetify.snackbar = {
-    text: 'Anwendung wurde zurückgesetzt',
+    text: 'Application has been reset',
     color: 'info',
     timeout: 3000,
     show: true

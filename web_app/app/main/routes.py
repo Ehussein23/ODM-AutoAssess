@@ -41,7 +41,11 @@ os.makedirs(STATUS_FOLDER, exist_ok=True)
 task_pid_map = {}
 
 # routes.py
-logging.basicConfig(level=logging.DEBUG, format="%(asctime)s - %(levelname)s - %(message)s")
+logging.basicConfig(level=logging.WARNING, format="%(asctime)s - %(levelname)s - %(message)s")
+
+# HTTP-Request-Logs komplett deaktivieren
+logging.getLogger('werkzeug').setLevel(logging.ERROR)
+logging.getLogger('werkzeug').disabled = True
 
 @main.route('/')
 def index():
@@ -124,7 +128,7 @@ def upload_file():
                 log_path = os.path.abspath(handler.baseFilename)
                 if (os.path.dirname(log_path) == os.path.abspath(log_folder) or
                     os.path.dirname(log_path) == os.path.abspath(user_folder)):
-                    logging.info(f"Schließe Log-Handler für: {log_path}")
+                    logging.info(f"Close log handler for: {log_path}")
                     handler.close()
                     logging.getLogger().removeHandler(handler)
 
@@ -140,9 +144,9 @@ def upload_file():
             if test_cases_path and os.path.exists(test_cases_path):
                 try:
                     os.remove(test_cases_path)
-                    logging.info(f"Testfälle-Datei gelöscht: {test_cases_path}")
+                    logging.info(f"Test cases deleted: {test_cases_path}")
                 except Exception as e:
-                    logging.warning(f"Fehler beim Löschen der Testfälle-Datei: {e}")
+                    logging.warning(f"Error when deleting the test case file: {e}")
             
             # Testfälle aus der Session entfernen
             session['testCases_html'] = ""
@@ -167,11 +171,11 @@ def upload_file():
                 
                 # Versuche, den XML-Inhalt zu parsen
                 ET.fromstring(xml_content)
-                logging.info(f"✅ XML-Syntax ist korrekt für Datei: {xml_file.filename}")
+                logging.info(f"✅ XML syntax is correct for file: {xml_file.filename}")
                 
             except ET.ParseError as e:
                 # Bei Syntaxfehler: Fehler zurückgeben und Verarbeitung stoppen
-                logging.error(f"❌ XML-Syntaxfehler in {xml_file.filename}: {e}")
+                logging.error(f"❌ XML syntax error in {xml_file.filename}: {e}")
                 
                 # Lösche die fehlerhafte Datei
                 if os.path.exists(ODMFilePath):
@@ -179,20 +183,20 @@ def upload_file():
                 
                 return jsonify({
                     'status': 'error',
-                    'message': f'Syntaxfehler in der XML-Datei: {str(e)}',
+                    'message': f'Syntax errors in the XML file: {str(e)}',
                     'error_type': 'xml_syntax_error'
                 }), 400
                 
             except Exception as e:
                 # Andere Fehler beim Lesen der Datei
-                logging.error(f"Fehler beim Lesen der XML-Datei: {e}")
+                logging.error(f"Error when reading the XML file: {e}")
                 
                 if os.path.exists(ODMFilePath):
                     os.remove(ODMFilePath)
                     
                 return jsonify({
                     'status': 'error',
-                    'message': f'Fehler beim Verarbeiten der Datei: {str(e)}'
+                    'message': f'Error when processing the file: {str(e)}'
                 }), 500
 
             num_test_cases = 0  # Keine Testfälle beim Upload generieren
@@ -292,7 +296,7 @@ def upload_file():
                     xml_content = f.read()
                 odm_info, stats = analyze_odm(xml_content)
             except Exception as e:
-                logging.error(f"Fehler beim Analysieren des ODM: {e}")
+                logging.error(f"Error when analyzing the ODM: {e}")
             
             
             selected_language = session.get('selected_language', 'de')
@@ -335,7 +339,7 @@ def get_test_cases():
         if not user_folder:
             return jsonify({
                 'status': 'error',
-                'message': 'Keine Test Cases für diese Session verfügbar'
+                'message': 'No Test Cases available for this session'
             }), 404
             
         json_testcases_path = os.path.join(user_folder, "test_cases.json")
@@ -343,7 +347,7 @@ def get_test_cases():
         if not os.path.exists(json_testcases_path):
             return jsonify({
                 'status': 'info',
-                'message': 'Keine Testfälle vorhanden. Bitte generieren Sie Testfälle.',
+                'message': 'No test cases available. Please generate test cases.',
                 'testCases_data': None
             })
         
@@ -371,7 +375,7 @@ def update_test_case_answer():
         if not data:
             return jsonify({
                 'status': 'error',
-                'message': 'Keine Daten empfangen'
+                'message': 'No data received'
             }), 400
         
         test_case_id = data.get('testCaseId')
@@ -388,14 +392,14 @@ def update_test_case_answer():
         if not user_folder:
             return jsonify({
                 'status': 'error',
-                'message': 'Keine Benutzersitzung gefunden'
+                'message': 'No user session found'
             }), 400
             
         json_file_path = os.path.join(user_folder, "test_cases.json")
         if not os.path.exists(json_file_path):
             return jsonify({
                 'status': 'error',
-                'message': 'Testfall-Datei nicht gefunden'
+                'message': 'Test case file not found'
             }), 404
             
         # JSON-Datei einlesen
@@ -412,7 +416,7 @@ def update_test_case_answer():
         if not test_case:
             return jsonify({
                 'status': 'error',
-                'message': f'Testfall mit ID {test_case_id} nicht gefunden'
+                'message': f'Test case with ID {test_case_id} not found'
             }), 404
             
         # Item finden und aktualisieren
@@ -434,11 +438,11 @@ def update_test_case_answer():
         if not item_updated:
             return jsonify({
                 'status': 'error',
-                'message': f'Item mit OID {item_oid} nicht gefunden'
+                'message': f'Item with OID {item_oid} not found'
             }), 404
             
         # NEUBERECHNUNG VON BEDINGUNGEN UND SCORES
-        logging.info("Neuberechnung aller Bedingungen für den Testfall")
+        logging.info("Recalculation of all conditions for the test case")
         
         # Methoden und Bedingungen aus Session holen
         method_defs = session.get('method_defs', [])
@@ -465,7 +469,7 @@ def update_test_case_answer():
                     from metadata_processing.expression_utils import calculate_method_value
                     
                     # Berechne das Ergebnis der Bedingung
-                    logging.info(f"Berechne Bedingung {pure_condition_oid} neu")
+                    logging.info(f"Recalculate condition {pure_condition_oid}")
                     result = calculate_method_value(condition_def, test_case['items'])
                     
                     if result is not None:
@@ -517,14 +521,14 @@ def update_test_case_answer():
             
         return jsonify({
             'status': 'success',
-            'message': 'Antwort erfolgreich aktualisiert'
+            'message': 'Answer successfully updated'
         })
             
     except Exception as e:
-        logging.error(f"Fehler beim Aktualisieren der Antwort: {e}", exc_info=True)
+        logging.error(f"Error when updating the answer: {e}", exc_info=True)
         return jsonify({
             'status': 'error',
-            'message': f'Serverfehler: {str(e)}'
+            'message': f'Server error: {str(e)}'
         }), 500
 
 
@@ -639,7 +643,7 @@ def serve_allure_report(filename):
     allure_report_folder = os.path.join(user_folder, "allure-report")
 
     if not os.path.exists(allure_report_folder):
-        return jsonify({"error": "Allure Report wurde noch nicht generiert"}), 404
+        return jsonify({"error": "Allure Report was not generated yet"}), 404
 
     return send_from_directory(allure_report_folder, filename)
 
@@ -694,13 +698,13 @@ def recalculate_test_cases():
         # Die vorhandenen Testfälle lesen
         json_test_cases_path = os.path.join(user_folder, "test_cases.json")
         if not os.path.exists(json_test_cases_path):
-            return jsonify({"status": "error", "message": "Keine Testfälle gefunden"}), 404
+            return jsonify({"status": "error", "message": "No test cases found"}), 404
             
         with open(json_test_cases_path, 'r', encoding='utf-8') as file:
             test_cases = json.load(file)
 
         if not all([NewMethodTable, NewConditionTable, test_cases, user_folder]):
-            return jsonify({"status": "error", "message": "Fehlende Daten"}), 400
+            return jsonify({"status": "error", "message": "Missing data"}), 400
 
         # Erstelle Kopie der Testfälle für die Neuberechnung
         recalculated_test_cases = []
@@ -770,12 +774,12 @@ def recalculate_test_cases():
             
         return jsonify({
             "status": "success", 
-            "message": "Testfälle erfolgreich neu berechnet",
+            "message": "Test cases successfully recalculated",
             "recalculated_test_cases": recalculated_test_cases
         }), 200
         
     except Exception as e:
-        logging.error(f"Fehler bei der Neuberechnung der Testfälle: {e}", exc_info=True)
+        logging.error(f"Error when recalculating the test cases: {e}", exc_info=True)
         return jsonify({"status": "error", "message": str(e)}), 500
 
 @main.route('/get_svg', methods=['GET'])
@@ -787,10 +791,10 @@ def get_svg():
         svg_path = session.get('svg_path')
 
         if not ODMFileName or not svg_path:
-            return jsonify({"error": "Kein ODM-Diagramm verfügbar"}), 404
+            return jsonify({"error": "No ODM diagram available"}), 404
 
         if not os.path.exists(svg_path):
-            return jsonify({"error": "SVG-Datei nicht gefunden"}), 404
+            return jsonify({"error": "SVG file not found"}), 404
 
         return send_file(svg_path, mimetype='image/svg+xml')
 
@@ -805,10 +809,10 @@ def download_svg():
         svg_path = session.get('svg_path')
 
         if not ODMFileName or not svg_path:
-            return jsonify({"error": "Kein ODM-Diagramm verfügbar"}), 404
+            return jsonify({"error": "No ODM diagram available"}), 404
 
         if not os.path.exists(svg_path):
-            return jsonify({"error": "SVG-Datei nicht gefunden"}), 404
+            return jsonify({"error": "SVG file not found"}), 404
 
         # Verwendung von download_name statt attachment_filename (für neuere Flask-Versionen)
         return send_file(
@@ -833,7 +837,7 @@ def analyze_odm(xml_content):
     try:
         root = ET.fromstring(xml_content)
     except ET.ParseError as e:
-        raise ValueError("Ungültiger XML-Inhalt") from e
+        raise ValueError("Invalid XML content") from e
 
     # Überprüfe, ob das Root-Element 'ODM' (ohne Namensraum) heißt
     if strip_namespace(root.tag) == 'ODM':
@@ -847,7 +851,7 @@ def analyze_odm(xml_content):
                 break
 
     if odm_elem is None:
-        raise ValueError("Ungültige ODM XML-Datei. Das ODM-Element wurde nicht gefunden.")
+        raise ValueError("Invalid ODM XML file. The ODM element was not found.")
 
     odm_info = {
         'fileOID': odm_elem.attrib.get('FileOID', ''),
@@ -932,14 +936,14 @@ def generate_test_cases_route():
         if not user_folder:
             return jsonify({
                 'status': 'error',
-                'message': 'Keine Benutzersitzung gefunden. Bitte laden Sie zuerst eine ODM-Datei hoch.'
+                'message': 'No user session found. Please upload an ODM file first.'
             })
         
         # Überprüfen, ob die erforderlichen Daten in der Session vorhanden sind
         if not all(key in session for key in ['item_defs', 'code_lists', 'method_defs', 'condition_defs']):
             return jsonify({
                 'status': 'error',
-                'message': 'Bitte laden Sie zuerst eine ODM-Datei hoch.'
+                'message': 'Please upload an ODM file first.'
             })
         
         # Daten aus der Session abrufen
@@ -955,10 +959,10 @@ def generate_test_cases_route():
         json_test_cases_path = os.path.join(user_folder, "test_cases.json")
         
         if not os.path.exists(json_test_cases_path):
-            logging.warning(f"Testfall-JSON-Datei nicht gefunden: {json_test_cases_path}")
+            logging.warning(f"Test case JSON file not found: {json_test_cases_path}")
             return jsonify({
                 'status': 'error',
-                'message': f'Testfälle wurden generiert, aber die JSON-Datei konnte nicht gefunden werden: {json_test_cases_path}'
+                'message': f'Test cases were generated, but the JSON file could not be found: {json_test_cases_path}'
             })
         
         # JSON-Datei lesen
@@ -974,11 +978,11 @@ def generate_test_cases_route():
         session['testcases_path'] = json_test_cases_path
         session['testcases_html_path'] = html_file_path
         
-        success_message = f'{num_test_cases} Testfälle wurden erfolgreich generiert.'
+        success_message = f'{num_test_cases} Test cases were successfully generated.'
         if use_ai:
-            success_message += ' (KI-generierte Daten verwendet)'
+            success_message += ' (AI-generated data used)'
         else:
-            success_message += ' (Zufällige Daten verwendet)'
+            success_message += ' (Random data used)'
         
         return jsonify({
             'status': 'success',
@@ -986,10 +990,10 @@ def generate_test_cases_route():
             'testCases_data': test_cases_data
         })
     except Exception as e:
-        logging.error(f"Fehler beim Generieren der Testfälle: {e}", exc_info=True)
+        logging.error(f"Error when generating the test cases: {e}", exc_info=True)
         return jsonify({
             'status': 'error',
-            'message': f'Fehler beim Generieren der Testfälle: {str(e)}'
+            'message': f'Error when generating the test cases: {str(e)}'
         })
 
 def debug_condition(condition_def, items):
@@ -1009,7 +1013,7 @@ def debug_condition(condition_def, items):
         
         return result
     except Exception as e:
-        logging.error(f"Fehler beim Debuggen der Bedingung: {e}")
+        logging.error(f"Error when debugging the condition: {e}")
         return None
 
 @main.route('/debug_conditions/<test_case_id>', methods=['GET'])
@@ -1018,11 +1022,11 @@ def debug_conditions_route(test_case_id):
     try:
         user_folder = session.get('user_folder')
         if not user_folder:
-            return jsonify({'error': 'Keine Benutzersitzung gefunden'}), 400
+            return jsonify({'error': 'No user session found'}), 400
             
         json_file_path = os.path.join(user_folder, "test_cases.json")
         if not os.path.exists(json_file_path):
-            return jsonify({'error': 'Testfall-Datei nicht gefunden'}), 404
+            return jsonify({'error': 'Test case file not found'}), 404
             
         # JSON-Datei einlesen
         with open(json_file_path, 'r', encoding='utf-8') as f:
@@ -1031,7 +1035,7 @@ def debug_conditions_route(test_case_id):
         # Testfall finden
         test_case = next((tc for tc in test_cases if str(tc.get('test_case_id')) == test_case_id), None)
         if not test_case:
-            return jsonify({'error': f'Testfall mit ID {test_case_id} nicht gefunden'}), 404
+            return jsonify({'error': f'Test case with ID {test_case_id} not found'}), 404
         
         # Bedingungen und Methoden abrufen
         condition_defs = session.get('condition_defs', [])
@@ -1064,7 +1068,7 @@ def debug_conditions_route(test_case_id):
         })
         
     except Exception as e:
-        logging.error(f"Fehler beim Debuggen der Bedingungen: {e}", exc_info=True)
+        logging.error(f"Error when debugging the conditions: {e}", exc_info=True)
         return jsonify({'error': str(e)}), 500
 
 @main.route('/terminate_and_cleanup', methods=['POST'])
@@ -1077,14 +1081,14 @@ def terminate_and_cleanup():
         if not user_folder:
             return jsonify({
                 'status': 'error',
-                'message': 'Keine Benutzersession gefunden'
+                'message': 'No user session found'
             }), 400
         
         # Überprüfen, ob der Ordner existiert und innerhalb des UPLOAD_FOLDER liegt
         if not os.path.exists(user_folder) or not os.path.isdir(user_folder):
             return jsonify({
                 'status': 'error',
-                'message': 'Benutzerordner nicht gefunden'
+                'message': 'User folder not found'
             }), 404
         
         # Sicherstellen, dass der Pfad wirklich innerhalb des UPLOAD_FOLDER liegt
@@ -1094,7 +1098,7 @@ def terminate_and_cleanup():
         if not user_folder_abs.startswith(upload_folder):
             return jsonify({
                 'status': 'error',
-                'message': 'Sicherheitsbeschränkung: Zugriff verweigert'
+                'message': 'Security restriction: Access denied'
             }), 403
         
         # Ordner löschen
@@ -1111,7 +1115,7 @@ def terminate_and_cleanup():
             
             # Ordner löschen
             shutil.rmtree(user_folder)
-            logging.info(f"Benutzerordner gelöscht: {user_folder}")
+            logging.info(f"User folder deleted: {user_folder}")
             
             # Session-Daten löschen
             session.clear()
@@ -1119,7 +1123,7 @@ def terminate_and_cleanup():
             # Geben Sie dem Benutzer mehr Zeit, die Abschiedsseite zu sehen
             def exit_app_delayed():
                 time.sleep(6)  # Längere Verzögerung für die Abschiedsseite
-                logging.info("Beende Anwendung mit os._exit(0)...")
+                logging.info("End application with os._exit(0)...")
                 os._exit(0)  # Hartes Beenden der Anwendung
             
             exit_thread = Thread(target=exit_app_delayed)
@@ -1128,21 +1132,21 @@ def terminate_and_cleanup():
             
             return jsonify({
                 'status': 'success',
-                'message': 'Anwendung wird beendet und Daten wurden gelöscht'
+                'message': 'Application will be terminated and data will be deleted'
             })
                 
         except Exception as e:
-            logging.error(f"Fehler beim Löschen des Ordners: {e}", exc_info=True)
+            logging.error(f"Error when deleting the folder: {e}", exc_info=True)
             return jsonify({
                 'status': 'error',
-                'message': f'Fehler beim Löschen: {str(e)}'
+                'message': f'Error when deleting: {str(e)}'
             }), 500
             
     except Exception as e:
-        logging.error(f"Fehler beim Beenden der Anwendung: {e}", exc_info=True)
+        logging.error(f"Error when terminating the application: {e}", exc_info=True)
         return jsonify({
             'status': 'error',
-            'message': f'Serverfehler: {str(e)}'
+            'message': f'Server error: {str(e)}'
         }), 500
 
 @main.route('/goodbye')
@@ -1276,7 +1280,7 @@ def get_json_metadata():
         
         if not user_folder:
             return jsonify({
-                'error': 'Keine Benutzersitzung gefunden'
+                'error': 'No user session found'
             }), 404
         
         # Bestimme den Dateipfad basierend auf dem file_type
@@ -1290,7 +1294,7 @@ def get_json_metadata():
         
         if not file_path or not os.path.exists(file_path):
             return jsonify({
-                'error': f'JSON-Datei nicht gefunden: {file_type}'
+                'error': f'JSON file not found: {file_type}'
             }), 404
         
         # Lese und sende die JSON-Datei
@@ -1300,7 +1304,7 @@ def get_json_metadata():
         return jsonify(json_data)
         
     except Exception as e:
-        logging.error(f"Fehler beim Abrufen der JSON-Metadaten: {e}", exc_info=True)
+        logging.error(f"Error when retrieving the JSON metadata: {e}", exc_info=True)
         return jsonify({
             'error': str(e)
         }), 500
@@ -1315,7 +1319,7 @@ def download_json_metadata():
         
         if not user_folder:
             return jsonify({
-                'error': 'Keine Benutzersitzung gefunden'
+                'error': 'No user session found'
             }), 404
         
         # Bestimme den Dateipfad basierend auf dem file_type
@@ -1332,7 +1336,7 @@ def download_json_metadata():
         
         if not file_path or not os.path.exists(file_path):
             return jsonify({
-                'error': f'JSON-Datei nicht gefunden: {file_type}'
+                'error': f'JSON file not found: {file_type}'
             }), 404
         
         # Sende die Datei zum Download
@@ -1344,7 +1348,7 @@ def download_json_metadata():
         )
         
     except Exception as e:
-        logging.error(f"Fehler beim Herunterladen der JSON-Metadaten: {e}", exc_info=True)
+        logging.error(f"Error when downloading the JSON metadata: {e}", exc_info=True)
         return jsonify({
             'error': str(e)
         }), 500
@@ -1357,7 +1361,7 @@ def change_language():
         selected_language = data.get('language')
         
         if not selected_language:
-            return jsonify({'status': 'error', 'message': 'Keine Sprache ausgewählt'}), 400
+            return jsonify({'status': 'error', 'message': 'No language selected'}), 400
             
         # Sprache in Session speichern
         session['selected_language'] = selected_language
@@ -1366,7 +1370,7 @@ def change_language():
         xml_path = os.path.join(session.get('user_folder', ''), 'uploaded_ODM_file.xml')
         
         if not os.path.exists(xml_path):
-            return jsonify({'status': 'error', 'message': 'ODM-Datei nicht gefunden'}), 404
+            return jsonify({'status': 'error', 'message': 'ODM file not found'}), 404
             
         # Benutzerordner abrufen
         user_folder = session.get('user_folder')
@@ -1434,7 +1438,7 @@ def change_language():
         
         response_data = {
             'status': 'success',
-            'message': f'Sprache auf {selected_language} geändert',
+            'message': f'Language changed to {selected_language}',
             'metadata_html': metadata_html,
             'table_item_defs_html': table_item_defs_html,
             'table_method_defs_html': table_method_defs_html,
@@ -1447,7 +1451,7 @@ def change_language():
         return jsonify(response_data)
         
     except Exception as e:
-        logging.error(f"Fehler beim Ändern der Sprache: {e}", exc_info=True)
+        logging.error(f"Error when changing the language: {e}", exc_info=True)
         return jsonify({
             'status': 'error',
             'message': str(e)

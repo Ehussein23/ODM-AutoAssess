@@ -89,11 +89,11 @@ def generate_test_cases(item_defs, code_lists, method_defs, condition_defs, user
                                                     if item.get('CodedValue') == str(ai_value)), None)
                                 if selected_item:
                                     random_answer = selected_item
-                                    logging.info(f"Using AI value for {item_oid}: {ai_value}")
+                                    #logging.info(f"Using AI value for {item_oid}: {ai_value}")
                                 else:
                                     # Fallback to random if AI value not found in code list
                                     random_answer = random.choice(code_list_items)
-                                    logging.warning(f"AI value {ai_value} not found in code list for {item_oid}, using random")
+                                    #logging.warning(f"AI value {ai_value} not found in code list for {item_oid}, using random")
                             else:
                                 # Fallback to random selection
                                 random_answer = random.choice(code_list_items)
@@ -109,7 +109,7 @@ def generate_test_cases(item_defs, code_lists, method_defs, condition_defs, user
                     if item_def.get('MethodOID') is None :
                         if ai_value is not None:
                             # Use AI-generated value
-                            logging.info(f"Using AI value for {item_oid}: {ai_value}")
+                            #logging.info(f"Using AI value for {item_oid}: {ai_value}")
                             if item_def['DataType'] == 'boolean':
                                 # Handle boolean AI values
                                 bool_value = ai_value if isinstance(ai_value, bool) else str(ai_value).lower() in ['true', '1']
@@ -333,7 +333,7 @@ def save_test_cases_to_json(file_name, test_cases, user_folder, code_lists):
     import json
     
     file_path = os.path.join(user_folder, file_name)
-    logging.info(f"Speichere JSON in: {file_path}")
+    #logging.info(f"Speichere JSON in: {file_path}")
     
     try:
         structured_data = []
@@ -370,8 +370,8 @@ def save_test_cases_to_json(file_name, test_cases, user_folder, code_lists):
         with open(file_path, 'w', encoding='utf-8') as jsonfile:
             json.dump(structured_data, jsonfile, indent=2, ensure_ascii=False)
         
-        logging.info(f"JSON-Datei wurde erfolgreich erstellt: {file_path}")
+        #logging.info(f"JSON-Datei wurde erfolgreich erstellt: {file_path}")
         return file_path
     except Exception as e:
-        logging.error(f"Fehler beim Speichern der JSON-Datei: {e}", exc_info=True)
+        #logging.error(f"Fehler beim Speichern der JSON-Datei: {e}", exc_info=True)
         return None

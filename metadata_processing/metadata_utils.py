@@ -504,7 +504,7 @@ def extract_metadata(xml_file, num_test_cases, user_folder, language='de'):
             html_file.write(html_content)
             
         # Zusätzlich als JSON speichern
-        logging.info("Speichere Metadaten auch als JSON...")
+        #logging.info("Speichere Metadaten auch als JSON...")
         
         # Sammle alle Metadaten in einem Dictionary
         all_metadata = {
@@ -562,7 +562,7 @@ def extract_metadata(xml_file, num_test_cases, user_folder, language='de'):
         with open(json_measurement_units_path, 'w', encoding='utf-8') as json_file:
             json.dump(measurement_units, json_file, indent=2, ensure_ascii=False)
             
-        logging.info(f"Alle Metadaten wurden erfolgreich als JSON in {user_folder} gespeichert.")
+        #logging.info(f"Alle Metadaten wurden erfolgreich als JSON in {user_folder} gespeichert.")
     
         return ODMFileName, table_item_defs, table_condition_defs, table_method_defs, item_defs, code_lists, method_defs, condition_defs
     except Exception as e:

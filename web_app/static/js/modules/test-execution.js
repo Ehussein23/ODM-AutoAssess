@@ -8,7 +8,7 @@ export function runSeleniumTests() {
   this.allureButtonDisabled = true;
   
   // Benachrichtigung anzeigen
-  this.showSnackbar("Tests werden ausgeführt. Dies kann einige Zeit dauern...");
+  this.showSnackbar("Tests are being executed. This may take some time...");
   
   axios.post("/run_selenium_tests", {})
     .then(response => {
@@ -20,14 +20,14 @@ export function runSeleniumTests() {
           this.checkTestStatus(taskId);
         }, 5000);
       } else {
-        this.showSnackbar("Fehler: " + (response.data.error || "Unbekannter Fehler"));
+        this.showSnackbar("Error: " + (response.data.error || "Unknown error"));
         this.testButtonDisabled = false;
         this.testRunning = false;
       }
     })
     .catch(error => {
-      console.error("Fehler beim Ausführen der Tests:", error);
-      this.showSnackbar("Fehler beim Ausführen der Tests");
+      console.error("Error when executing the tests:", error);
+      this.showSnackbar("Error when executing the tests");
       this.testButtonDisabled = false;
       this.testRunning = false;
     });
@@ -41,7 +41,7 @@ export function checkTestStatus(taskId) {
   // Nach 30 Versuchen (ca. 2,5 Minuten) automatisch abbrechen
   if (this.checkCounter > 30) {
     clearInterval(this.statusCheckInterval);
-    this.showSnackbar("Test-Timeout: Der Vorgang wurde nach 2,5 Minuten automatisch beendet", "error");
+    this.showSnackbar("Test-Timeout: The process was automatically terminated after 2.5 minutes", "error");
     this.testButtonDisabled = false;
     this.testRunning = false;
     this.checkCounter = 0;
@@ -54,28 +54,28 @@ export function checkTestStatus(taskId) {
       
       if (response.data.status === "completed") {
         clearInterval(this.statusCheckInterval);
-        this.showSnackbar("Tests erfolgreich abgeschlossen!");
+        this.showSnackbar("Tests successfully completed!");
         this.allureButtonDisabled = false;
         this.testButtonDisabled = false;
         this.testRunning = false;
         this.checkCounter = 0;
       } else if (response.data.status === "failed") {
         clearInterval(this.statusCheckInterval);
-        this.showSnackbar("Tests fehlgeschlagen!");
+        this.showSnackbar("Tests failed!");
         this.testButtonDisabled = false;
         this.testRunning = false;
         this.checkCounter = 0;
       } else {
         // Zeige den Status an
         if (this.checkCounter % 5 === 0) { // Nur alle 5 Checks anzeigen
-          this.showSnackbar(`Test läuft: ${response.data.state || 'pending'}`);
+          this.showSnackbar(`Test is running: ${response.data.state || 'pending'}`);
         }
       }
     })
     .catch(error => {
-      console.error("Fehler beim Abrufen des Test-Status:", error);
+      console.error("Error when retrieving the test status:", error);
       clearInterval(this.statusCheckInterval);
-      this.showSnackbar("Fehler beim Abrufen des Test-Status");
+      this.showSnackbar("Error when retrieving the test status");
       this.testButtonDisabled = false;
       this.testRunning = false;
       this.checkCounter = 0;
@@ -84,22 +84,22 @@ export function checkTestStatus(taskId) {
 
 export function runAllureServer() {
   this.generatingReport = true;
-  this.showSnackbar("Generiere Testberichte, bitte warten...");
+  this.showSnackbar("Generating test reports, please wait...");
   
   axios.post("/run_allure_server", {})
     .then(response => {
       if (response.data.url) {
-        console.log("Öffne Allure-Bericht unter:", response.data.url);
+        console.log("Open Allure report under:", response.data.url);
         window.open(response.data.url, "_blank");
-        this.showSnackbar("Testberichte sind fertig! Wird in einem neuen Fenster geöffnet.");
+        this.showSnackbar("Test reports are ready! Will be opened in a new window.");
       } else {
-        this.showSnackbar("Fehler beim Generieren des Allure-Berichts: " + response.data.error);
+        this.showSnackbar("Error when generating the Allure report: " + response.data.error);
       }
       this.generatingReport = false;
     })
     .catch(error => {
-      console.error("Fehler:", error);
-      this.showSnackbar("Fehler beim Generieren des Allure-Berichts");
+      console.error("Error:", error);
+      this.showSnackbar("Error when generating the Allure report");
       this.generatingReport = false;
     });
 }
@@ -110,7 +110,7 @@ export function cancelTests() {
     this.statusCheckInterval = null;
   }
   
-  this.showSnackbar("Tests wurden manuell abgebrochen");
+  this.showSnackbar("Tests were manually cancelled");
   this.testButtonDisabled = false;
   this.testRunning = false;
   this.checkCounter = 0;

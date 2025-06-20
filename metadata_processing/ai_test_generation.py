@@ -9,7 +9,7 @@ try:
     GENAI_AVAILABLE = True
 except ImportError:
     GENAI_AVAILABLE = False
-    logging.warning("Google Generative AI not available. Please install: pip install google-generativeai")
+    #logging.warning("Google Generative AI not available. Please install: pip install google-generativeai")
 
 def generate_ai_test_data(item_defs: List[Dict], code_lists: Dict, num_cases: int = 1) -> List[Dict]:
     """
@@ -24,7 +24,7 @@ def generate_ai_test_data(item_defs: List[Dict], code_lists: Dict, num_cases: in
         List of AI-generated test data dictionaries
     """
     if not GENAI_AVAILABLE:
-        logging.warning("Falling back to random generation as AI is not available")
+        #logging.warning("Falling back to random generation as AI is not available")
         return []
     
     # Load API key from environment
@@ -32,7 +32,7 @@ def generate_ai_test_data(item_defs: List[Dict], code_lists: Dict, num_cases: in
     api_key = os.getenv("GEMINI_API_KEY")
     
     if not api_key:
-        logging.warning("GEMINI_API_KEY not found in environment. Falling back to random generation.")
+        #logging.warning("GEMINI_API_KEY not found in environment. Falling back to random generation.")
         return []
     
     try:
@@ -49,7 +49,7 @@ def generate_ai_test_data(item_defs: List[Dict], code_lists: Dict, num_cases: in
         return ai_test_cases
         
     except Exception as e:
-        logging.error(f"Error in AI test generation: {e}")
+        #logging.error(f"Error in AI test generation: {e}")
         return []
 
 def _prepare_ai_context(item_defs: List[Dict], code_lists: Dict) -> Dict:
@@ -118,7 +118,7 @@ def _generate_test_cases_with_ai(model, context: Dict, num_cases: int) -> List[D
                 json_block = response_text[start:end]
                 ai_cases = json.loads(json_block)
             else:
-                logging.error("Could not extract valid JSON from AI response")
+                #logging.error("Could not extract valid JSON from AI response")  
                 return []
         
         # Validate and process the AI response
@@ -127,7 +127,7 @@ def _generate_test_cases_with_ai(model, context: Dict, num_cases: int) -> List[D
         return validated_cases
         
     except Exception as e:
-        logging.error(f"Error generating AI test cases: {e}")
+        #logging.error(f"Error generating AI test cases: {e}")
         return []
 
 def _create_ai_prompt(context: Dict, num_cases: int) -> str:
@@ -196,7 +196,7 @@ def _validate_ai_response(ai_cases: List[Dict], context: Dict) -> List[Dict]:
     
     for case_idx, case in enumerate(ai_cases):
         if not isinstance(case, dict):
-            logging.warning(f"Skipping invalid case {case_idx}: not a dictionary")
+            #logging.warning(f"Skipping invalid case {case_idx}: not a dictionary")
             continue
             
         validated_case = {}

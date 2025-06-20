@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Auf Wiedersehen - ODM-AutoAssess</title>
+  <title>Goodbye - ODM-AutoAssess</title>
   
   <!-- Vuetify CSS -->
   <link href="https://cdn.jsdelivr.net/npm/vuetify@2.x/dist/vuetify.min.css" rel="stylesheet">
@@ -92,13 +92,13 @@
 <body>
   <div class="container">
     <img src="https://cdn-icons-png.flaticon.com/512/5899/5899847.png" alt="Goodbye" class="logo">
-    <h1>Vielen Dank für die Nutzung von ODM-AutoAssess!</h1>
-    <p>Die Anwendung wurde beendet und Ihre Daten wurden erfolgreich gelöscht.</p>
-    <p class="subtext">Die Seite kann jetzt geschlossen werden.</p>
+    <h1>Thank you for using ODM-Autoassess!</h1>
+    <p>The application has been terminated and your data has been successfully deleted.</p>
+    <p class="subtext">The page can now be closed.</p>
     
     <div class="buttons">
-      <a href="javascript:window.close()" class="btn btn-close">Browser schließen</a>
-      <a href="/" class="btn btn-restart">Neue Sitzung starten</a>
+      <a href="javascript:window.close()" class="btn btn-close">Close browser</a>
+      <a href="/" class="btn btn-restart">Start new session</a>
     </div>
   </div>
   
@@ -108,7 +108,7 @@
     const intervalId = setInterval(() => {
       secondsLeft--;
       document.querySelector('.subtext').textContent = 
-        `Die Seite kann jetzt geschlossen werden. (Server wird in ${secondsLeft} Sekunden beendet)`;
+        `The page can now be closed. (Server will be terminated in ${secondsLeft} seconds)`;
       
       if (secondsLeft <= 0) {
         clearInterval(intervalId);

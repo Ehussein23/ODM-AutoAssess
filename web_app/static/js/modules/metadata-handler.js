@@ -19,8 +19,8 @@ export function refreshMetadataDefinitions(type) {
       this.loadingMethodsData = false;
     })
     .catch(error => {
-      console.error("Fehler beim Laden der Methods:", error);
-      this.methodsError = "Fehler beim Laden der Daten: " + (error.response?.data?.error || error.message);
+      console.error("Error when loading the Methods:", error);
+      this.methodsError = "Error when loading the data: " + (error.response?.data?.error || error.message);
       this.loadingMethodsData = false;
     });
   } else if (type === 'conditions') {
@@ -35,8 +35,8 @@ export function refreshMetadataDefinitions(type) {
       this.loadingConditionsData = false;
     })
     .catch(error => {
-      console.error("Fehler beim Laden der Conditions:", error);
-      this.conditionsError = "Fehler beim Laden der Daten: " + (error.response?.data?.error || error.message);
+      console.error("Error when loading the Conditions:", error);
+      this.conditionsError = "Error when loading the data: " + (error.response?.data?.error || error.message);
       this.loadingConditionsData = false;
     });
   }

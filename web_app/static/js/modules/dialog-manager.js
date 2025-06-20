@@ -71,7 +71,7 @@ class DialogManager {
       return false;
     }
 
-    console.log(`Schließe Dialog: ${dialogId}`);
+    console.log(`Close Dialog: ${dialogId}`);
     
     state.isClosing = true;
 

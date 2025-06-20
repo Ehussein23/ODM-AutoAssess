@@ -65,7 +65,7 @@ def save_test_cases_to_html(file_name, test_cases, user_folder):
                     file.write(table_test_case.get_html_string())
                     file.write("<br>")
                 else:
-                    logging.warning(f"Test case {i} ist kein Dictionary")
+                    #logging.warning(f"Test case {i} ist kein Dictionary")
                     continue
 
             file.write("""
@@ -73,7 +73,7 @@ def save_test_cases_to_html(file_name, test_cases, user_folder):
                 </html>
             """)
             
-        logging.info(f"HTML-Datei erfolgreich erstellt: {testCasesFilePath}")
+        #logging.info(f"HTML-Datei erfolgreich erstellt: {testCasesFilePath}")
         
     except Exception as e:
         logging.error(f"Fehler beim Speichern der Testfalltabellen: {e}", exc_info=True)
