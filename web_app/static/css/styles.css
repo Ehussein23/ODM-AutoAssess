@@ -111,3 +111,19 @@
 .v-dialog .v-textarea textarea {
   color: inherit;
 }
+
+/* Formula Builder Styles */
+.formula-builder {
+  max-height: calc(90vh - 200px);
+  overflow-y: auto;
+}
+
+.formula-preview {
+  background-color: #f5f5f5;
+  border: 1px solid #e0e0e0;
+}
+
+.v-expansion-panel-header__icon {
+  order: -1;
+  margin-right: 8px;
+}

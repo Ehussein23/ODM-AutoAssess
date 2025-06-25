@@ -1,5 +1,10 @@
+import FormulaBuilder from './FormulaBuilder.js';
+
 export default {
   name: 'MetadataEditDialog',
+  components: {
+    FormulaBuilder
+  },
   template: `
     <v-dialog 
       :value="showDialog" 
@@ -19,6 +24,19 @@ export default {
         </v-card-title>
         
         <v-card-text class="pa-0" style="height: calc(90vh - 120px);">
+          <v-tabs v-model="editorTab" class="mb-2">
+            <v-tab>
+              <v-icon left>mdi-code-braces</v-icon>
+              Code Editor
+            </v-tab>
+            <v-tab>
+              <v-icon left>mdi-calculator-variant</v-icon>
+              Formula Builder
+            </v-tab>
+          </v-tabs>
+          
+          <v-tabs-items v-model="editorTab">
+            <v-tab-item>
           <v-row no-gutters style="height: 100%;">
             <!-- Left Side: Editor and Tools -->
             <v-col cols="8" class="d-flex flex-column">
@@ -219,6 +237,18 @@ export default {
               </v-card>
             </v-col>
           </v-row>
+            </v-tab-item>
+            
+            <!-- Tab 2: Formula Builder -->
+            <v-tab-item>
+              <formula-builder
+                :available-items="availableItems"
+                :formula-type="editingType === 'methods' ? 'method' : 'condition'"
+                @formula-generated="handleFormulaGenerated"
+                @show-warning="handleFormulaWarning"
+              ></formula-builder>
+            </v-tab-item>
+          </v-tabs-items>
         </v-card-text>
         
         <v-card-actions class="px-4 py-3">
@@ -261,7 +291,7 @@ export default {
       
       // Operators and Functions
       logicalOperators: ['and', 'or', 'not', '==', '!=', '>', '<', '>=', '<=', 'in'],
-      mathematicalOperators: ['+', '*', '/', '**', '%', '(', ')'],
+      mathematicalOperators: ['+', '-', '*', '/', '**', '%', '(', ')'],
       functions: ['isSet()', 'isItemSet()', 'if', 'else'],
       
       // Examples for common patterns
@@ -286,7 +316,8 @@ export default {
           description: 'Multiple conditions combined',
           code: 'if (F.1-IG.1-I.1 == "1" and F.1-IG.1-I.2 > 0): "Met" else: "Not met"'
         }
-      ]
+      ],
+      editorTab: 0
     }
   },
   computed: {
@@ -386,16 +417,22 @@ export default {
     tokenize(text) {
       // Enhanced tokenization for ODM expressions
       const itemPattern = /F\.\d+-IG\.\d+-I\.\d+/g;
-      const operatorPattern = /(==|!=|>=|<=|and|or|not|if|else|isSet|isItemSet|\+|\*|\/|\*\*|%|>|<|\(|\)|:|\?|,)/g;
+      const shortItemPattern = /I\.\d+/g; // NEU: Pattern für kurze Item-Referenzen
+      const operatorPattern = /(==|!=|>=|<=|and|or|not|if|else|isSet|isItemSet|\+|\-|\*|\/|\*\*|%|>|<|\(|\)|:|\?|,)/g;
       const stringPattern = /"[^"]*"/g;
       const numberPattern = /\d+(\.\d+)?/g;
-      const minusPattern = /(?<!\w)-(?!\w)/g; // Standalone minus not part of a word
       
       const tokens = [];
       const allMatches = [];
       
       let match;
+      // Vollständige Item-Referenzen
       while ((match = itemPattern.exec(text)) !== null) {
+        allMatches.push({ type: 'item', value: match[0], index: match.index });
+      }
+      
+      // NEU: Kurze Item-Referenzen (I.1, I.2, etc.)
+      while ((match = shortItemPattern.exec(text)) !== null) {
         allMatches.push({ type: 'item', value: match[0], index: match.index });
       }
       
@@ -411,12 +448,6 @@ export default {
       
       text.replace(numberPattern, (match, offset) => {
         allMatches.push({ type: 'number', value: match, index: offset });
-        return match;
-      });
-      
-      // Handle standalone minus signs (for referencing, not as operators)
-      text.replace(minusPattern, (match, offset) => {
-        allMatches.push({ type: 'reference', value: match, index: offset });
         return match;
       });
       
@@ -468,11 +499,17 @@ export default {
     },
     
     validateItemReferences(tokens) {
-      const itemPattern = /^F\.\d+-IG\.\d+-I\.\d+$/;
+      const fullItemPattern = /^F\.\d+-IG\.\d+-I\.\d+$/;
+      const shortItemPattern = /^I\.\d+$/; // NEU: Pattern für kurze Item-Referenzen
       
       for (const token of tokens) {
-        if (token.startsWith('F.') && !itemPattern.test(token)) {
+        // Prüfe vollständige Item-Referenzen
+        if (token.startsWith('F.') && !fullItemPattern.test(token)) {
           return `Invalid item reference: '${token}'. Expected format: F.X-IG.Y-I.Z`;
+        }
+        // NEU: Prüfe kurze Item-Referenzen
+        if (token.startsWith('I.') && !token.startsWith('IG.') && !shortItemPattern.test(token)) {
+          return `Invalid item reference: '${token}'. Expected format: I.X`;
         }
       }
       return true;
@@ -553,6 +590,23 @@ export default {
     showAutocomplete() {
       // Implementation for autocomplete functionality
       console.log('Autocomplete triggered at position:', this.cursorPosition);
+    },
+    
+    handleFormulaGenerated(formula) {
+      this.editedFormalExpression = formula;
+      this.$emit('update:edited-formal-expression', formula);
+      this.validateExpression(formula);
+      
+      // Optional: Wechsel zurück zum Code Editor Tab
+      this.editorTab = 0;
+      
+      // Feedback anzeigen
+      this.$emit('show-snackbar', 'Formula generated successfully!', 'success');
+    },
+    
+    // NEU: Warning Handler
+    handleFormulaWarning(message) {
+      this.$emit('show-snackbar', message, 'warning');
     }
   },
   watch: {

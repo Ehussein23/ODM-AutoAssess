@@ -68,7 +68,15 @@ def calculate_method_value(Condition_method_def, test_case):
                     found = True
                     expression_Error = False
                     break  # No need to continue searching once a match is found 
-            if expression_Error and len(matching_value) > 2 and matching_value not in keywords_and_operators:
+            # Prüfe ob es eine Zahl ist (auch negative Zahlen und Dezimalzahlen)
+            is_number = False
+            try:
+                float(matching_value)
+                is_number = True
+            except ValueError:
+                is_number = False
+            
+            if expression_Error and len(matching_value) > 2 and matching_value not in keywords_and_operators and not is_number:
                 false_IDs.append(matching_value)                      
             # Convert the value to float (if not already) and append to operand_values
             operand_values.append(matching_value)

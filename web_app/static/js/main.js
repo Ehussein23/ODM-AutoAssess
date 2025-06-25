@@ -24,6 +24,7 @@ import MetadataDialog from './components/shared/MetadataDialog.js';
 import ItemDetailsDialog from './components/shared/ItemDetailsDialog.js';
 import MetadataEditDialog from './components/shared/MetadataEditDialog.js';
 import ConfirmDialog from './components/shared/ConfirmDialog.js';
+import FormulaBuilder from './components/shared/FormulaBuilder.js';
 
 // Neue Vue-Instanz erstellen
 new Vue({
@@ -47,7 +48,8 @@ new Vue({
     MetadataDialog,
     ItemDetailsDialog,
     MetadataEditDialog,
-    ConfirmDialog
+    ConfirmDialog,
+    FormulaBuilder
   },
   
   // Anwendungsdaten aus dem zentralen State
