@@ -14,6 +14,10 @@ async function generateTests(driver, envFilePath) {
     const testGenerator = new extractTestCases();
     const clinicalDataSection = new ClinicalDataSection(global.driver);
     
+    // Hole die ausgewählte Sprache aus der Umgebungsvariable
+    const selectedLanguage = process.env.SELECTED_LANGUAGE || 'de';
+    console.log(`Tests werden mit Sprache durchgeführt: ${selectedLanguage}`);
+    
     let fileName = 'new_test_cases.html'; // Dateiname
     testFilePath = path.join(envFilePath, fileName);
         
@@ -76,7 +80,7 @@ async function generateTests(driver, envFilePath) {
                     console.log("formSelector:", formSelector);
                     console.log("itemFieldSelector:", itemFieldSelector);
 
-                    const isVisible = await checkVisibilityAndClick(driver, studyEventSelector, formSelector, itemFieldSelector, conditionOID, clinicalDataSection, Counter);
+                    const isVisible = await checkVisibilityAndClick(driver, studyEventSelector, formSelector, itemFieldSelector, conditionOID, clinicalDataSection, Counter, selectedLanguage);
 
                     if (isVisible) {
                         await driver.sleep(100);
@@ -97,9 +101,7 @@ async function generateTests(driver, envFilePath) {
                             const cleanAnswersTextAsNumber = Number(cleanAnswersText);
 
                             if (!isNaN(cleanHtmlElementTextAsNumber) && !isNaN(cleanAnswersTextAsNumber)) {
-                                //const tolerance = 0.0001;
                                 expect(cleanHtmlElementTextAsNumber).toBeCloseTo(cleanAnswersTextAsNumber);
-                                //expect(Math.abs(cleanHtmlElementTextAsNumber - cleanAnswersTextAsNumber) < tolerance).toBe(true);
                             } else {
                                 expect(cleanHtmlElementText).toBe(cleanAnswersText);
                             }
@@ -126,7 +128,7 @@ async function generateTests(driver, envFilePath) {
     }
 }
 
-async function checkVisibilityAndClick( driver, studyEventSelector, formSelector, itemFieldSelector, conditionOID, clinicalDataSection, Counter) {
+async function checkVisibilityAndClick(driver, studyEventSelector, formSelector, itemFieldSelector, conditionOID, clinicalDataSection, Counter, selectedLanguage) {
     try {
         const studyEventElement = await driver.findElement(By.css(studyEventSelector));
         await ensureVisible(studyEventElement, "study");
@@ -134,10 +136,11 @@ async function checkVisibilityAndClick( driver, studyEventSelector, formSelector
         const formElement = await driver.findElement(By.css(formSelector));
         await ensureVisible(formElement, "Form"); 
         if(Counter === 0){
-            await clinicalDataSection.selectGermanLanguage();
+            // Verwende die übergebene Sprache
+            await clinicalDataSection.selectLanguage(selectedLanguage);
             await driver.sleep(100);
             await interactWithMessageModal(driver);
-            console.log(Counter);
+            console.log(`Sprache gesetzt auf: ${selectedLanguage}, Counter: ${Counter}`);
         }   
         
         const itemFieldElement = await driver.findElement(By.css(itemFieldSelector));

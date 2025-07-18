@@ -466,11 +466,11 @@ def update_test_case_answer():
                 
                 if condition_def:
                     # Importiere calculate_method_value für die Berechnung
-                    from metadata_processing.expression_utils import calculate_method_value
+                    from metadata_processing.new_expression_utils import recalculate_method_value
                     
                     # Berechne das Ergebnis der Bedingung
                     logging.info(f"Recalculate condition {pure_condition_oid}")
-                    result = calculate_method_value(condition_def, test_case['items'])
+                    result = recalculate_method_value(condition_def, test_case['items'])
                     
                     if result is not None:
                         # WICHTIG: Konsistente Logik mit der Testfallgenerierung verwenden!
@@ -498,10 +498,10 @@ def update_test_case_answer():
                         break
                 
                 if method_def:
-                    from metadata_processing.expression_utils import calculate_method_value
+                    from metadata_processing.new_expression_utils import recalculate_method_value
                     
                     logging.info(f"Berechne Score mit Methode {method_oid} neu")
-                    score = calculate_method_value(method_def, test_case['items'])
+                    score = recalculate_method_value(method_def, test_case['items'])
                     
                     if score is not None:
                         item['Answers-Text'] = score
@@ -570,13 +570,17 @@ def run_selenium_tests_route():
         user_folder, log_folder, allure_results_folder, new_methods_conditions_folder, user_id = get_user_folder(UPLOAD_FOLDER)
         delete_all_files_in_folder(allure_results_folder)
         
+        # Hole die ausgewählte Sprache aus der Session
+        selected_language = session.get('selected_language', 'de')
 
         project_dir = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..', '..'))
         
-        # Run task asynchronously
-        task = run_selenium_tests.apply_async(args=[project_dir, user_id, user_folder, log_folder, allure_results_folder])
+        # Run task asynchronously mit Sprache
+        task = run_selenium_tests.apply_async(
+            args=[project_dir, user_id, user_folder, log_folder, allure_results_folder, selected_language]
+        )
 
-        logging.info(f"✅ Celery task started with Task ID: {task.id}")
+        logging.info(f"✅ Celery task started with Task ID: {task.id} and language: {selected_language}")
 
         return jsonify({'status': 'Testing started', 'task_id': task.id})  # Return Celery Task ID
 
@@ -728,9 +732,10 @@ def recalculate_test_cases():
                     method_def = next((md for md in NewMethodTable if md.get('OID') == method_oid), None)
                     
                     if method_def:
-                        from metadata_processing.expression_utils import calculate_method_value
+                        # WICHTIG: Verwende die neue recalculate_method_value Funktion!
+                        from metadata_processing.new_expression_utils import recalculate_method_value
                         
-                        score = calculate_method_value(method_def, test_case['items'])
+                        score = recalculate_method_value(method_def, test_case['items'])
                         
                         if score is not None:
                             new_item['Answers-Text'] = score
@@ -746,9 +751,10 @@ def recalculate_test_cases():
                     condition_def = next((cd for cd in NewConditionTable if cd.get('OID') == pure_condition_oid), None)
                     
                     if condition_def:
-                        from metadata_processing.expression_utils import calculate_method_value
+                        # WICHTIG: Verwende auch hier die neue Funktion!
+                        from metadata_processing.new_expression_utils import recalculate_method_value
                         
-                        result = calculate_method_value(condition_def, test_case['items'])
+                        result = recalculate_method_value(condition_def, test_case['items'])
                         
                         if result is not None:
                             if not result:
@@ -999,10 +1005,10 @@ def generate_test_cases_route():
 def debug_condition(condition_def, items):
     """Debug-Funktion, um zu verstehen, wie eine Bedingung ausgewertet wird."""
     try:
-        from metadata_processing.expression_utils import calculate_method_value
+        from metadata_processing.new_expression_utils import recalculate_method_value
         
         # Original-Berechnung
-        result = calculate_method_value(condition_def, items)
+        result = recalculate_method_value(condition_def, items)
         
         # Debug-Ausgaben
         logging.info(f"Debug Bedingung: {condition_def.get('OID')}")

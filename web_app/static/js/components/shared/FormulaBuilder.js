@@ -16,8 +16,7 @@ export default {
           class="mb-3"
         >
           <v-icon left small>mdi-information</v-icon>
-          This builder generates OpenEDC-compatible formulas. Some mathematical functions 
-          like Math.sqrt or Math.pow are not supported by OpenEDC.
+          This builder generates Python-compatible formulas using the statistics library for advanced operations.
         </v-alert>
         
         <!-- Step 1: Select Items -->
@@ -90,16 +89,8 @@ export default {
                 <v-divider class="my-3"></v-divider>
                 
                 <div class="text-subtitle-2 mb-2">Advanced Operations</div>
-                <v-radio value="median" label="Median" disabled>
-                  <template v-slot:label>
-                    <span class="grey--text">Median </span>
-                  </template>
-                </v-radio>
-                <v-radio value="stdev" label="Standard Deviation" disabled>
-                  <template v-slot:label>
-                    <span class="grey--text">Standard Deviation </span>
-                  </template>
-                </v-radio>
+                <v-radio value="median" label="Median (Python statistics.median)"></v-radio>
+                <v-radio value="stdev" label="Standard Deviation (Python statistics.stdev)"></v-radio>
                 <v-radio value="percentage" label="Percentage of Maximum"></v-radio>
               </v-radio-group>
             </v-expansion-panel-content>
@@ -357,12 +348,12 @@ export default {
           return itemRefs.join(' * ');
           
         case 'median':
-          this.$emit('show-warning', 'Median calculation is not directly supported in OpenEDC. Consider using average instead.');
-          return `(${itemRefs.join(' + ')}) / ${itemRefs.length}`;
+          // Python statistics.median syntax
+          return `statistics.median([${itemRefs.join(', ')}])`;
           
         case 'stdev':
-          this.$emit('show-warning', 'Standard deviation is not directly supported in OpenEDC. Consider using a simpler calculation.');
-          return `(${itemRefs.join(' + ')}) / ${itemRefs.length}`;
+          // Python statistics.stdev syntax
+          return `statistics.stdev([${itemRefs.join(', ')}])`;
           
         case 'percentage':
           const maxPossible = itemRefs.length * 5; // Assuming 5-point scale

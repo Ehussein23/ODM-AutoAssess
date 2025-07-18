@@ -73,3 +73,78 @@
   color: var(--text-secondary);
   margin-bottom: 20px;
 } 
+
+/* =============== TEST CASE TABLE ENHANCEMENTS =============== */
+/* Hervorhebung für bestimmte Spalten */
+.test-case-table .highlighted-column {
+  background-color: #E3F2FD;
+  padding: 8px 12px;
+  border-radius: 4px;
+  font-weight: 500;
+  width: 100%;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+}
+
+/* Dunklerer Hintergrund beim Hover */
+.test-case-table tbody tr:hover .highlighted-column {
+  background-color: #BBDEFB;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.15);
+}
+
+/* Alternative: Direkte Spalten-Hervorhebung über CSS */
+.test-case-table td:nth-child(2), /* Question Text */
+.test-case-table td:nth-child(3), /* Answers Text */
+.test-case-table td:nth-child(5) { /* Coded Value */
+  background-color: #E3F2FD !important;
+  font-weight: 500;
+}
+
+/* Header-Hervorhebung */
+.test-case-table th:nth-child(2),
+.test-case-table th:nth-child(3),
+.test-case-table th:nth-child(5) {
+  background-color: #1976D2 !important;
+  color: white !important;
+  font-weight: 600 !important;
+}
+
+/* Dark Theme Anpassungen */
+[data-theme="dark"] .test-case-table .highlighted-column {
+  background-color: #1565C0;
+  color: #FFFFFF;
+}
+
+[data-theme="dark"] .test-case-table td:nth-child(2),
+[data-theme="dark"] .test-case-table td:nth-child(3),
+[data-theme="dark"] .test-case-table td:nth-child(5) {
+  background-color: #1565C0 !important;
+  color: #FFFFFF !important;
+}
+
+[data-theme="dark"] .test-case-table th:nth-child(2),
+[data-theme="dark"] .test-case-table th:nth-child(3),
+[data-theme="dark"] .test-case-table th:nth-child(5) {
+  background-color: #0D47A1 !important;
+  color: #FFFFFF !important;
+}
+
+/* Suchfeld Styling */
+.v-expansion-panel-content .v-text-field {
+  max-width: 400px;
+}
+
+/* Verbesserte Tabellen-Darstellung */
+.test-case-table {
+  border: 1px solid var(--border-color);
+}
+
+.test-case-table tbody tr {
+  transition: background-color 0.2s ease;
+}
+
+/* Filter-Highlight für Suchergebnisse */
+.test-case-table .v-data-table__wrapper mark {
+  background-color: #ffeb3b;
+  padding: 2px;
+  border-radius: 2px;
+} 

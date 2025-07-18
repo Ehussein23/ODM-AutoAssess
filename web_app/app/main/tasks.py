@@ -3,18 +3,20 @@ import time
 import logging
 import sys
 from subprocess import Popen
-from app.celery_config import celery  # ✅ Correct: Import the already initialized celery
+from app.celery_config import celery
+from flask import session
  
 STATUS_FOLDER = "/tmp/test_status"  
 os.makedirs(STATUS_FOLDER, exist_ok=True)
 
 @celery.task(bind=True, acks_late=True)
-def run_selenium_tests(self, project_dir, user_id, user_folder, log_folder, allure_results_folder):
-    logging.info(f"🚀 run_selenium_tests() started for Task ID: {user_id}")
+def run_selenium_tests(self, project_dir, user_id, user_folder, log_folder, allure_results_folder, selected_language='de'):
+    logging.info(f"🚀 run_selenium_tests() started for Task ID: {user_id} with language: {selected_language}")
 
     status_file = os.path.join(STATUS_FOLDER, f"status_{user_id}.txt")
     os.environ['FILE_PATH'] = user_folder
-    #project_dir = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..', '..'))
+    os.environ['SELECTED_LANGUAGE'] = selected_language  # Sprache als Umgebungsvariable setzen
+    
     is_windows = sys.platform == "win32"
     command = ['npx', '--no-install', 'jest']
     if not is_windows:

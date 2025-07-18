@@ -67,25 +67,43 @@ class ClinicalDataSection {
     }
 
     async selectGermanLanguage() {
+        // Diese Methode bleibt für Rückwärtskompatibilität
+        await this.selectLanguage('de');
+    }
+
+    async selectLanguage(languageCode) {
         const languageSelectElement = await this.driver.findElement(By.id(this.languageSelectId));
         const selectElement = await languageSelectElement.findElement(By.id("language-select-inner"));
-        //await SelectElement.sendKeys('de'); // 'de' is the value of the German option
 
         const optionElements = await selectElement.findElements(By.css('option'));
+
+        // Map von Sprachcodes zu möglichen Texten
+        const languageMap = {
+            'de': ['Deutsch', 'German'],
+            'en': ['English', 'Englisch'],
+            'fr': ['Français', 'French', 'Französisch'],
+            'es': ['Español', 'Spanish', 'Spanisch'],
+            'it': ['Italiano', 'Italian', 'Italienisch'],
+            // Weitere Sprachen können hier hinzugefügt werden
+        };
+
+        const expectedTexts = languageMap[languageCode] || [];
 
         // Iterate over each option element to find the one with the desired value
         for (const optionElement of optionElements) {
             const optionValue = await optionElement.getAttribute('value');
             const optionText = await optionElement.getText();
 
-            // If the option value matches the desired value, select it and break the loop
-            if (optionText === 'Deutsch' || optionText === 'German') {
+            // Prüfe ob der Text oder der Value dem gewünschten Sprachcode entspricht
+            if (optionValue === languageCode || expectedTexts.includes(optionText)) {
                 await selectElement.click();
                 await selectElement.sendKeys(optionValue);
+                console.log(`Sprache gewählt: ${languageCode} (${optionText})`);
+                break;
             }
         }
 
-        // Click the dropdown to open it
+        // Click the dropdown to close it
         await selectElement.click();
     }
 
