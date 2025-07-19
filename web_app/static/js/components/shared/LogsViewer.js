@@ -5,6 +5,10 @@ export default {
       <v-card-title>
         <span class="headline">Log Details</span>
         <v-spacer></v-spacer>
+        <v-btn text color="warning" @click="$emit('clear-logs')" class="mr-2" v-if="logContent">
+          <v-icon left>mdi-delete</v-icon>
+          Clear
+        </v-btn>
         <v-btn text color="primary" @click="$emit('refresh-logs')" class="mr-2">
           <v-icon left>mdi-refresh</v-icon>
           Refresh

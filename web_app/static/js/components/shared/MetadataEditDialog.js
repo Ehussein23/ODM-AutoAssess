@@ -304,17 +304,17 @@ export default {
         {
           title: 'Conditional Calculation',
           description: 'Calculation only when all items are set',
-          code: 'isSet(F.1-IG.1-I.1) and isSet(F.1-IG.1-I.2) ? (F.1-IG.1-I.1 + F.1-IG.1-I.2) * 4 : undefined'
+          code: '(F.1-IG.1-I.1 + F.1-IG.1-I.2) * 4 if isSet(F.1-IG.1-I.1) and isSet(F.1-IG.1-I.2) else undefined'
         },
         {
           title: 'If-Else Condition',
           description: 'Conditional logic with if-else',
-          code: 'if (F.1-IG.1-I.1 == "1"): "Yes" else: "No"'
+          code: '"Yes" if F.1-IG.1-I.1 == "1" else "No"'
         },
         {
           title: 'Complex Condition',
           description: 'Multiple conditions combined',
-          code: 'if (F.1-IG.1-I.1 == "1" and F.1-IG.1-I.2 > 0): "Met" else: "Not met"'
+          code: '"Met" if F.1-IG.1-I.1 == "1" and F.1-IG.1-I.2 > 0 else "Not met"'
         }
       ],
       editorTab: 0

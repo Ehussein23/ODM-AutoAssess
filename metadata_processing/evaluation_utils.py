@@ -1,14 +1,31 @@
+import math
+import statistics  # Neuer Import
 from metadata_processing.logging_utils import logging
 from metadata_processing.globals import keywords_and_operators
 
 def evaluate_expression(expr):
     try:
-        ##print(expr)
         logging.info(f"evaluate expression: {expr}")
 
         if expr.isdigit() or expr.isalpha():
             return expr
         
+        # Spezialbehandlung für statistics.* Funktionen
+        # Wenn die Expression statistics-Funktionen enthält, evaluiere sie direkt
+        if 'statistics.' in expr:
+            # Erstelle einen sicheren namespace für eval
+            safe_namespace = {
+                'math': math,
+                'statistics': statistics,
+                '__builtins__': {},
+                'None': None,
+                'undefined': None
+            }
+            result = eval(expr, safe_namespace)
+            logging.info(f"expression_result: {result}")
+            return result
+        
+        # Existierender Code für andere Expressions...
         # Find the innermost parentheses and evaluate their content
         start = expr.rfind('(')  # Find the last opening parenthesis
         end = expr.find(')', start)  # Find the closing parenthesis corresponding to the last opening parenthesis
@@ -20,15 +37,12 @@ def evaluate_expression(expr):
 
         elif start == -1 and end == -1:
             result = math_eval(expr)
-
-            ##print(result)
             logging.info(f"expression_result: {result}")
             return result
 
         # Recursive call for the remaining expression
         return evaluate_expression(expr)
     except Exception as e:
-        # Handle exceptions here, you can ##print an error message or log the exception
         logging.error(f"Error evaluating calculation expressions. Check formula syntax! {e}", exc_info=True)
         return None
 
@@ -70,7 +84,16 @@ def math_eval(expr):
             if answer2.isalpha() and answer2 not in keywords_and_operators:
                 answer2 = f'"{answer2}"'
 
-        result = eval(expr)  
+        # Erstelle einen sicheren namespace für eval
+        safe_namespace = {
+            'math': math,
+            'statistics': statistics,
+            '__builtins__': {},  # Sicherheit: keine built-ins
+            'None': None,
+            'undefined': None
+        }
+        
+        result = eval(expr, safe_namespace)
 
         if if_condition:
             if result is True or bool(result) is True:

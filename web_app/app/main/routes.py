@@ -41,11 +41,11 @@ os.makedirs(STATUS_FOLDER, exist_ok=True)
 task_pid_map = {}
 
 # routes.py
-logging.basicConfig(level=logging.WARNING, format="%(asctime)s - %(levelname)s - %(message)s")
+logging.basicConfig(level=logging.DEBUG, format="%(asctime)s - %(levelname)s - %(message)s")
 
 # HTTP-Request-Logs komplett deaktivieren
-logging.getLogger('werkzeug').setLevel(logging.ERROR)
-logging.getLogger('werkzeug').disabled = True
+#logging.getLogger('werkzeug').setLevel(logging.ERROR)
+#logging.getLogger('werkzeug').disabled = True
 
 @main.route('/')
 def index():
@@ -466,11 +466,11 @@ def update_test_case_answer():
                 
                 if condition_def:
                     # Importiere calculate_method_value für die Berechnung
-                    from metadata_processing.new_expression_utils import recalculate_method_value
+                    from metadata_processing.expression_utils import calculate_method_value
                     
                     # Berechne das Ergebnis der Bedingung
                     logging.info(f"Recalculate condition {pure_condition_oid}")
-                    result = recalculate_method_value(condition_def, test_case['items'])
+                    result = calculate_method_value(condition_def, test_case['items'])
                     
                     if result is not None:
                         # WICHTIG: Konsistente Logik mit der Testfallgenerierung verwenden!
@@ -498,10 +498,10 @@ def update_test_case_answer():
                         break
                 
                 if method_def:
-                    from metadata_processing.new_expression_utils import recalculate_method_value
+                    from metadata_processing.expression_utils import calculate_method_value
                     
                     logging.info(f"Berechne Score mit Methode {method_oid} neu")
-                    score = recalculate_method_value(method_def, test_case['items'])
+                    score = calculate_method_value(method_def, test_case['items'])
                     
                     if score is not None:
                         item['Answers-Text'] = score
@@ -732,10 +732,9 @@ def recalculate_test_cases():
                     method_def = next((md for md in NewMethodTable if md.get('OID') == method_oid), None)
                     
                     if method_def:
-                        # WICHTIG: Verwende die neue recalculate_method_value Funktion!
-                        from metadata_processing.new_expression_utils import recalculate_method_value
+                        from metadata_processing.expression_utils import calculate_method_value
                         
-                        score = recalculate_method_value(method_def, test_case['items'])
+                        score = calculate_method_value(method_def, test_case['items'])
                         
                         if score is not None:
                             new_item['Answers-Text'] = score
@@ -751,10 +750,9 @@ def recalculate_test_cases():
                     condition_def = next((cd for cd in NewConditionTable if cd.get('OID') == pure_condition_oid), None)
                     
                     if condition_def:
-                        # WICHTIG: Verwende auch hier die neue Funktion!
-                        from metadata_processing.new_expression_utils import recalculate_method_value
+                        from metadata_processing.expression_utils import calculate_method_value
                         
-                        result = recalculate_method_value(condition_def, test_case['items'])
+                        result = calculate_method_value(condition_def, test_case['items'])
                         
                         if result is not None:
                             if not result:
@@ -1005,10 +1003,10 @@ def generate_test_cases_route():
 def debug_condition(condition_def, items):
     """Debug-Funktion, um zu verstehen, wie eine Bedingung ausgewertet wird."""
     try:
-        from metadata_processing.new_expression_utils import recalculate_method_value
+        from metadata_processing.expression_utils import calculate_method_value
         
         # Original-Berechnung
-        result = recalculate_method_value(condition_def, items)
+        result = calculate_method_value(condition_def, items)
         
         # Debug-Ausgaben
         logging.info(f"Debug Bedingung: {condition_def.get('OID')}")
@@ -1580,6 +1578,54 @@ def reset_session():
         return jsonify({
             'status': 'error',
             'message': f'Error resetting session: {str(e)}'
+        }), 500
+
+@main.route('/clear_logs', methods=['POST'])
+def clear_logs():
+    """Clear the log file for the current user session."""
+    try:
+        log_folder = session.get('log_folder')
+        
+        if not log_folder:
+            return jsonify({
+                'status': 'error',
+                'message': 'Log folder not set for this session'
+            }), 400
+            
+        log_path = os.path.join(log_folder, "log_file.log")
+        
+        if os.path.exists(log_path):
+            # Close any existing log handlers for this file
+            for handler in logging.getLogger().handlers[:]:
+                if isinstance(handler, logging.FileHandler):
+                    if os.path.abspath(handler.baseFilename) == os.path.abspath(log_path):
+                        handler.close()
+                        logging.getLogger().removeHandler(handler)
+            
+            # Clear the log file by opening it in write mode
+            with open(log_path, 'w', encoding='utf-8') as f:
+                f.write('')  # Write empty string to clear the file
+                
+            # Re-initialize logging to the same file
+            initialize_logging(log_folder)
+            
+            logging.info("Log file cleared by user")
+            
+            return jsonify({
+                'status': 'success',
+                'message': 'Logs cleared successfully'
+            }), 200
+        else:
+            return jsonify({
+                'status': 'success',
+                'message': 'No logs to clear'
+            }), 200
+            
+    except Exception as e:
+        logging.error(f"Error clearing logs: {e}", exc_info=True)
+        return jsonify({
+            'status': 'error',
+            'message': f'Error clearing logs: {str(e)}'
         }), 500
 
 

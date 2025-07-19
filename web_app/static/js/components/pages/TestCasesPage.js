@@ -38,6 +38,7 @@ export default {
           @show-item-details="$emit('show-item-details', $event)"
           @refresh-logs="$emit('refresh-logs')"
           @download-logs="$emit('download-logs')"
+          @clear-logs="$emit('clear-logs')"
         ></test-cases-tabs>
         
         <!-- Empty State -->

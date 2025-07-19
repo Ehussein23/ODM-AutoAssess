@@ -56,3 +56,38 @@ export function downloadLogs() {
   document.body.removeChild(a);
   URL.revokeObjectURL(url);
 }
+
+/**
+ * Clear logs on server
+ */
+export function clearLogs() {
+  // Show confirmation dialog first
+  this.showConfirmDialog({
+    title: 'Clear Logs',
+    message: 'Are you sure you want to clear all logs? This action cannot be undone.',
+    icon: 'mdi-delete',
+    iconColor: 'warning',
+    confirmText: 'Clear Logs',
+    confirmColor: 'warning'
+  }).then(confirmed => {
+    if (!confirmed) return;
+    
+    // Clear logs on server
+    axios.post('/clear_logs')
+      .then(response => {
+        if (response.data.status === 'success') {
+          this.showSnackbar('Logs cleared successfully', 'success');
+          // Clear local log content
+          this.logContent = '';
+          // Optionally refresh to show empty state
+          this.refreshLogs();
+        } else {
+          this.showSnackbar('Error clearing logs: ' + response.data.message, 'error');
+        }
+      })
+      .catch(error => {
+        console.error('Error clearing logs:', error);
+        this.showSnackbar('Failed to clear logs: ' + (error.response?.data?.message || error.message), 'error');
+      });
+  });
+}

@@ -50,6 +50,7 @@ export default {
               :logs-error="logsError"
               @refresh-logs="$emit('refresh-logs')"
               @download-logs="$emit('download-logs')"
+              @clear-logs="$emit('clear-logs')"
             ></logs-viewer>
           </div>
         </v-tab-item>

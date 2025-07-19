@@ -16,7 +16,8 @@ export default {
           class="mb-3"
         >
           <v-icon left small>mdi-information</v-icon>
-          This builder generates Python-compatible formulas using the statistics library for advanced operations.
+          This builder generates OpenEDC-compatible formulas. Some mathematical functions 
+          like Math.sqrt or Math.pow are not supported by OpenEDC.
         </v-alert>
         
         <!-- Step 1: Select Items -->
@@ -89,8 +90,16 @@ export default {
                 <v-divider class="my-3"></v-divider>
                 
                 <div class="text-subtitle-2 mb-2">Advanced Operations</div>
-                <v-radio value="median" label="Median (Python statistics.median)"></v-radio>
-                <v-radio value="stdev" label="Standard Deviation (Python statistics.stdev)"></v-radio>
+                <v-radio value="median" label="Median">
+                  <template v-slot:label>
+                    <span>Median</span>
+                  </template>
+                </v-radio>
+                <v-radio value="stdev" label="Standard Deviation">
+                  <template v-slot:label>
+                    <span>Standard Deviation</span>
+                  </template>
+                </v-radio>
                 <v-radio value="percentage" label="Percentage of Maximum"></v-radio>
               </v-radio-group>
             </v-expansion-panel-content>
@@ -342,17 +351,18 @@ export default {
           return this.buildMaxFormula(itemRefs);
           
         case 'count':
-          return itemRefs.map(ref => `(isSet(${ref}) ? 1 : 0)`).join(' + ');
+          // Python-Syntax verwenden
+          return itemRefs.map(ref => `(1 if isSet(${ref}) else 0)`).join(' + ');
           
         case 'product':
           return itemRefs.join(' * ');
           
         case 'median':
-          // Python statistics.median syntax
+          // Python-kompatible Syntax für Median
           return `statistics.median([${itemRefs.join(', ')}])`;
           
         case 'stdev':
-          // Python statistics.stdev syntax
+          // Python-kompatible Syntax für Standardabweichung
           return `statistics.stdev([${itemRefs.join(', ')}])`;
           
         case 'percentage':
@@ -367,11 +377,12 @@ export default {
     buildMinFormula(itemRefs) {
       if (itemRefs.length === 1) return itemRefs[0];
       if (itemRefs.length === 2) {
-        return `(${itemRefs[0]} < ${itemRefs[1]} ? ${itemRefs[0]} : ${itemRefs[1]})`;
+        // Python-Syntax für Minimum
+        return `(${itemRefs[0]} if ${itemRefs[0]} < ${itemRefs[1]} else ${itemRefs[1]})`;
       }
       let formula = itemRefs[0];
       for (let i = 1; i < itemRefs.length; i++) {
-        formula = `(${formula} < ${itemRefs[i]} ? ${formula} : ${itemRefs[i]})`;
+        formula = `(${formula} if ${formula} < ${itemRefs[i]} else ${itemRefs[i]})`;
       }
       return formula;
     },
@@ -379,11 +390,12 @@ export default {
     buildMaxFormula(itemRefs) {
       if (itemRefs.length === 1) return itemRefs[0];
       if (itemRefs.length === 2) {
-        return `(${itemRefs[0]} > ${itemRefs[1]} ? ${itemRefs[0]} : ${itemRefs[1]})`;
+        // Python-Syntax für Maximum
+        return `(${itemRefs[0]} if ${itemRefs[0]} > ${itemRefs[1]} else ${itemRefs[1]})`;
       }
       let formula = itemRefs[0];
       for (let i = 1; i < itemRefs.length; i++) {
-        formula = `(${formula} > ${itemRefs[i]} ? ${formula} : ${itemRefs[i]})`;
+        formula = `(${formula} if ${formula} > ${itemRefs[i]} else ${itemRefs[i]})`;
       }
       return formula;
     },
@@ -425,20 +437,23 @@ export default {
       
       switch (this.conditionType) {
         case 'all_filled':
-          condition = itemRefs.map(ref => `isSet(${ref})`).join(' && ');
+          // Python-Syntax: and statt &&
+          condition = itemRefs.map(ref => `isSet(${ref})`).join(' and ');
           break;
           
         case 'min_filled':
-          const countExpression = itemRefs.map(ref => `(isSet(${ref}) ? 1 : 0)`).join(' + ');
+          // Python-Syntax: (1 if condition else 0) statt (condition ? 1 : 0)
+          const countExpression = itemRefs.map(ref => `(1 if isSet(${ref}) else 0)`).join(' + ');
           condition = `(${countExpression}) >= ${this.minItemsRequired}`;
           break;
           
         case 'custom_condition':
-          condition = 'true'; // Placeholder
+          condition = 'True'; // Python verwendet True mit Großbuchstaben
           break;
       }
       
-      return `${condition} ? ${formula} : ${this.elseValue}`;
+      // Python-Syntax: formula if condition else value
+      return `${formula} if ${condition} else ${this.elseValue}`;
     },
     
     calculateExample(values) {
