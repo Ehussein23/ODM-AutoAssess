@@ -1,0 +1,66 @@
+/* =============== ABOUT PAGE STYLES =============== */
+
+.about-timeline .v-timeline-item__dot {
+  box-shadow: 0 3px 6px rgba(0,0,0,0.16);
+}
+
+.tech-chips .v-chip {
+  margin: 4px;
+  transition: transform 0.2s;
+}
+
+.tech-chips .v-chip:hover {
+  transform: scale(1.05);
+}
+
+.feature-card {
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.feature-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
+
+/* Additional About Page Styles */
+.about-card {
+  border-radius: 12px;
+}
+
+.about-step-card {
+  margin-bottom: 16px;
+  border-radius: 8px;
+}
+
+.about-section-card {
+  margin-bottom: 8px;
+}
+
+.about-section-card:hover {
+  background-color: rgba(0, 0, 0, 0.02);
+}
+
+/* Timeline specific improvements */
+.v-timeline-item__body {
+  margin-top: 8px;
+}
+
+.v-timeline-item__dot {
+  margin-top: 8px;
+}
+
+/* Tab content padding */
+.v-tabs-items .v-tab-item {
+  min-height: 400px;
+}
+
+/* Responsive adjustments */
+@media (max-width: 960px) {
+  .about-timeline .v-timeline-item__opposite {
+    display: none;
+  }
+  
+  .tech-chips {
+    text-align: center;
+  }
+} 

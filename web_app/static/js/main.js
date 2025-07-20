@@ -580,6 +580,12 @@ new Vue({
     },
 
     // ===== NAVIGATION METHODS =====
+    navigateToPage(pageName) {
+      console.log('Navigating to page:', pageName);
+      this.currentPage = pageName;
+    },
+
+    // ===== NAVIGATION METHODS =====
     navigateToPanel(panelType, oid) {
       console.log('Navigating to panel:', panelType, oid);
       // Zuerst zum Metadata-Tab wechseln und JSON View aktivieren
