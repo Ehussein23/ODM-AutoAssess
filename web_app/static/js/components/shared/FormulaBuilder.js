@@ -16,8 +16,7 @@ export default {
           class="mb-3"
         >
           <v-icon left small>mdi-information</v-icon>
-          This builder generates OpenEDC-compatible formulas. Some mathematical functions 
-          like Math.sqrt or Math.pow are not supported by OpenEDC.
+          This builder generates python-compatible formulas.
         </v-alert>
         
         <!-- Step 1: Select Items -->

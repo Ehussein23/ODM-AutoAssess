@@ -44,7 +44,7 @@ export default {
                       <v-icon size="80" color="primary">mdi-auto-fix</v-icon>
                       <h1 class="text-h3 primary--text mt-3">ODM-AutoAssess</h1>
                       <v-chip color="primary" text-color="white" large>
-                        Version 1.0.0
+                        Version 2.0.0
                       </v-chip>
                     </div>
                     
@@ -218,7 +218,7 @@ export default {
                             <p><strong>Institution:</strong> University of Heidelberg</p>
                             <p><strong>Department:</strong> Medical Informatics</p>
                             <p><strong>Project Type:</strong> Master's Thesis Project</p>
-                            <p><strong>Year:</strong> 2024</p>
+                            <p><strong>Year:</strong> 2025</p>
                             <p><strong>Purpose:</strong> Automated ODM validation and testing</p>
                           </v-card-text>
                         </v-card>
