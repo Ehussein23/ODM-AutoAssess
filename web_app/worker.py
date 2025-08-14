@@ -9,6 +9,9 @@ from app.main.tasks import run_selenium_tests
 from app import create_app  # ✅ Import create_app to initialize Flask & Celery
 app, celery = create_app()  # ✅ Get Celery instance from create_app()
 
+# In worker.py vor dem Start des Workers
+os.environ["PATH"] = "C:\\Program Files\\nodejs;" + os.environ["PATH"]
+
 if __name__ == "__main__":
     pool_type = "solo" if sys.platform == "win32" else "threads" #"prefork"
     print(f"Starting Celery with pool: {pool_type}")

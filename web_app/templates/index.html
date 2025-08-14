@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<<<<<<< HEAD
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>ODM-AutoAssess</title> 
@@ -237,6 +238,313 @@
     <script src="{{ url_for('static', filename='js/autocomplete.js') }}"></script>
     <script src="{{ url_for('static', filename='js/tableData.js') }}"></script>
     <script src="{{ url_for('static', filename='js/recalculate.js') }}"></script>
+=======
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ODM-AutoAssess</title>
+>>>>>>> remotes/origin/Beshrkaadan_Masterarbeit_Neu
   
+  <!-- Vuetify CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/vuetify@2.x/dist/vuetify.min.css" rel="stylesheet">
+  
+  <!-- Material Design Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/@mdi/font@6.x/css/materialdesignicons.min.css" rel="stylesheet">
+  
+  <!-- Google Fonts - Roboto -->
+  <link href="https://fonts.googleapis.com/css?family=Roboto:100,300,400,500,700,900" rel="stylesheet">
+  
+  <!-- SVG-Pan-Zoom Bibliothek -->
+  <script src="https://cdn.jsdelivr.net/npm/svg-pan-zoom@3.6.1/dist/svg-pan-zoom.min.js"></script>
+  
+  <!-- Eigene CSS-Datei -->
+  <link href="{{ url_for('static', filename='css/styles.css') }}" rel="stylesheet">
+  
+</head>
+<body>
+  <script>
+    var initialODMInfo = {{ odm_info|tojson|safe }};
+    var initialStats = {{ stats|tojson|safe }};
+    var initialMetadataHtml = {{ html_content_1|tojson|safe }};
+    var initialTestCasesHtml = {{ html_content_2|tojson|safe }};
+    var initialTableConditionDefsHtml = {{ table_condition_defs_html|tojson|safe }};
+    var initialTableMethodDefsHtml = {{ table_method_defs_html|tojson|safe }};
+  </script>
+  
+
+  {% raw %}
+  <div id="app" v-cloak>
+    <!-- Verstecktes Datei-Input-Feld -->
+    <input 
+      type="file" 
+      ref="fileInput" 
+      name="xml_file" 
+      accept=".xml" 
+      style="display: none" 
+      @change="onFileChange" 
+    />
+    <v-app>
+      <!-- Seitenleiste -->
+      <v-navigation-drawer
+        v-bind:class="[darkMode ? 'dark-sidebar' : 'light-sidebar']"
+        permanent
+        app
+      >
+        <v-list-item>
+          <v-list-item-content>
+            <v-list-item-title class="text-h6" v-bind:class="[darkMode ? 'dark-text' : 'light-text']">
+              ODM-AutoAssess
+            </v-list-item-title>
+          </v-list-item-content>
+        </v-list-item>
+
+        <v-divider class="my-2"></v-divider>
+
+        <v-list nav dense>
+          <v-list-item 
+            @click="currentPage = 'home'" 
+            v-bind:class="[{ 'nav-active': currentPage === 'home' }, darkMode ? '' : 'light-text']"
+          >
+            <v-list-item-icon>
+              <v-icon v-bind:class="[darkMode ? '' : 'light-text']">mdi-home</v-icon>
+            </v-list-item-icon>
+            <v-list-item-content>
+              <v-list-item-title v-bind:class="[darkMode ? '' : 'light-text']">Home</v-list-item-title>
+            </v-list-item-content>
+          </v-list-item>
+
+          <!-- Metadata Tab -->
+          <v-list-item 
+            @click="currentPage = 'metadata'" 
+            v-bind:class="[{ 'nav-active': currentPage === 'metadata' }, darkMode ? '' : 'light-text']"
+          >
+            <v-list-item-icon>
+              <v-icon v-bind:class="[darkMode ? '' : 'light-text']">mdi-database</v-icon>
+            </v-list-item-icon>
+            <v-list-item-content>
+              <v-list-item-title v-bind:class="[darkMode ? '' : 'light-text']">Metadata</v-list-item-title>
+            </v-list-item-content>
+          </v-list-item>
+          
+          <!-- Test Cases Tab -->
+          <v-list-item 
+            @click="currentPage = 'test-cases'" 
+            v-bind:class="[{ 'nav-active': currentPage === 'test-cases' }, darkMode ? '' : 'light-text']"
+          >
+            <v-list-item-icon>
+              <v-icon v-bind:class="[darkMode ? '' : 'light-text']">mdi-format-list-checks</v-icon>
+            </v-list-item-icon>
+            <v-list-item-content>
+              <v-list-item-title v-bind:class="[darkMode ? '' : 'light-text']">Test cases</v-list-item-title>
+            </v-list-item-content>
+          </v-list-item>
+
+          <v-list-item 
+            @click="currentPage = 'documentation'" 
+            v-bind:class="[{ 'nav-active': currentPage === 'documentation' }, darkMode ? '' : 'light-text']"
+          >
+            <v-list-item-icon>
+              <v-icon v-bind:class="[darkMode ? '' : 'light-text']">mdi-book-open-variant</v-icon>
+            </v-list-item-icon>
+            <v-list-item-content>
+              <v-list-item-title v-bind:class="[darkMode ? '' : 'light-text']">Documentation</v-list-item-title>
+            </v-list-item-content>
+          </v-list-item>
+
+          <v-list-item 
+            @click="currentPage = 'about'" 
+            v-bind:class="[{ 'nav-active': currentPage === 'about' }, darkMode ? '' : 'light-text']"
+          >
+            <v-list-item-icon>
+              <v-icon v-bind:class="[darkMode ? '' : 'light-text']">mdi-information-outline</v-icon>
+            </v-list-item-icon>
+            <v-list-item-content>
+              <v-list-item-title v-bind:class="[darkMode ? '' : 'light-text']">About this App</v-list-item-title>
+            </v-list-item-content>
+          </v-list-item>
+        </v-list>
+        
+        <template v-slot:append>
+          <div class="pa-2">
+            <v-divider class="mb-3"></v-divider>
+            
+            <!-- Divider als visueller Trenner -->
+            <v-divider class="mb-10"></v-divider>
+
+            <!-- Theme Toggle Button -->
+            <div class="d-flex justify-center mb-2">
+              <div 
+                class="theme-toggle-btn"
+                v-bind:class="[darkMode ? 'dark' : 'light']"
+                @click="toggleTheme()"
+              >
+                <v-icon left v-if="darkMode">mdi-weather-night</v-icon>
+                <v-icon left v-else>mdi-white-balance-sunny</v-icon>
+                {{ darkMode ? 'Dark Mode' : 'Light Mode' }}
+              </div>
+            </div>
+            
+            <!-- Divider als visueller Trenner -->
+            <v-divider class="mb-10"></v-divider>
+
+            <!-- Beenden-Button -->
+            <div class="d-flex justify-center mt-4">
+              <v-btn 
+                color="error" 
+                class="terminate-btn"
+                @click="terminateAndCleanup"
+              >
+                <v-icon left>mdi-close-circle</v-icon>
+                Exit application
+              </v-btn>
+            </div>
+          </div>
+        </template>
+      </v-navigation-drawer>
+
+      <!-- Hauptinhalt -->
+      <v-main v-bind:class="[darkMode ? 'dark-content' : 'light-content']">
+        <v-container fluid class="pa-0">
+          <!-- Dynamische Komponenten basierend auf currentPage -->
+          <component 
+            :is="currentPageComponent"
+            v-bind="currentPageProps"
+            @browse-files="browseFiles"
+            @file-selected="handleFileSelected"
+            @file-removed="handleFileRemoved"
+            @upload-file="uploadFile"
+            @upload-error="handleUploadError"
+            @cancel-upload="cancelUpload"
+            @show-metadata-dialog="showMetadataStructureDialog"
+            @generate-test-cases="generateTestCases"
+            @run-selenium-tests="runSeleniumTests"
+            @run-allure-server="runAllureServer"
+            @update:num-test-cases="numTestCases = $event"
+            @update:test-cases-tab="testCasesTab = $event"
+            @show-item-details="showItemDetails"
+            @refresh-logs="refreshLogs"
+            @download-logs="downloadLogs"
+            @go-to-upload="currentPage = 'home'"
+            @update:metadata-main-tab="metadataMainTab = $event"
+            @update:metadata-redef-tab="metadataRedefTab = $event"
+            @load-svg="loadSvgContent"
+            @zoom-in="zoomIn"
+            @zoom-out="zoomOut"
+            @reset-zoom="resetZoom"
+            @download-png="downloadPng"
+            @update:selected-language="selectedLanguage = $event"
+            @change-language="changeLanguage"
+            @download-json="downloadJsonFile"
+            @navigate-to-panel="navigateToPanel"
+            @navigate-to-page="navigateToPage"
+            @refresh-metadata-definitions="refreshMetadataDefinitions"
+            @edit-metadata-item="editMetadataItem"
+            @reset-session="handleResetSession"
+            @show-snackbar="showSnackbar"
+          ></component>
+          
+          
+        </v-container>
+        
+        <!-- EINZIGE DIALOG-DEFINITIONEN (die doppelten am Ende entfernt!) -->
+        <metadata-dialog
+          :show-dialog="showMetadataDialog"
+          @update:show-dialog="showMetadataDialog = $event"
+          :dialog-fullscreen="dialogFullscreen"
+          :dialog-resizable="dialogResizable"
+          :metadata-view-mode="metadataViewMode"
+          @update:metadata-view-mode="metadataViewMode = $event"
+          :metadata-html="metadata_html"
+          :svg-content="svgContent"
+          :loading-svg="loadingSvg"
+          :svg-error="svgError"
+          :svg-loaded="svgLoaded"
+          @toggle-dialog-resize="toggleDialogResize"
+          @toggle-dialog-fullscreen="toggleDialogFullscreen"
+          @load-svg="loadSvgContent"
+          @zoom-in="zoomIn"
+          @zoom-out="zoomOut"
+          @reset-zoom="resetZoom"
+          @download-png="downloadPng"
+        ></metadata-dialog>
+        
+        <item-details-dialog
+          v-if="showDetailDialog && selectedDetailItem"
+          :key="selectedDetailItem ? selectedDetailItem.ItemOID : 'empty'"
+          :show-dialog="showDetailDialog"
+          @update:show-dialog="showDetailDialog = $event"
+          :selected-item="selectedDetailItem"
+          :text-input-value="textInputValue"
+          @update:text-input-value="textInputValue = $event"
+          :answer-change-status="answerChangeStatus"
+          @change-answer="changeAnswer"
+          @save-text-answer="saveTextAnswer"
+        ></item-details-dialog>
+        
+        <metadata-edit-dialog
+          :show-dialog="showMetadataEditDialog"
+          @update:show-dialog="showMetadataEditDialog = $event"
+          :selected-item="selectedMetadataItem"
+          :editing-type="editingMetadataType"
+          :edited-formal-expression="editedFormalExpression"
+          @update:edited-formal-expression="editedFormalExpression = $event"
+          :saving-metadata="savingMetadata"
+          :available-items="jsonMetadata.itemDefs || []"
+          @cancel-edit="cancelMetadataEdit"
+          @save-edit="saveMetadataEdit"
+          @show-snackbar="showSnackbar"
+        ></metadata-edit-dialog>
+        
+        <!-- Confirm Dialog -->
+        <confirm-dialog
+          v-model="confirmDialog.show"
+          :title="confirmDialog.title"
+          :message="confirmDialog.message"
+          :confirm-text="confirmDialog.confirmText"
+          :confirm-color="confirmDialog.confirmColor"
+          :icon="confirmDialog.icon"
+          :icon-color="confirmDialog.iconColor"
+          @confirm="handleConfirmDialogConfirm"
+          @cancel="handleConfirmDialogCancel"
+        ></confirm-dialog>
+        
+        <!-- Vuetify Snackbar für Feedback-Meldungen -->
+        <v-snackbar
+          v-model="snackbar.show"
+          :timeout="snackbar.timeout"
+          :color="snackbar.color"
+          top
+          right
+        >
+          {{ snackbar.message }}
+          <template v-slot:action="{ attrs }">
+            <v-btn
+              text
+              v-bind="attrs"
+              @click="snackbar.show = false"
+            >
+              close
+            </v-btn>
+          </template>
+        </v-snackbar>
+      </v-main>
+    </v-app>
+  </div>
+  {% endraw %}
+
+  <!-- Vue.js -->
+  <script src="https://cdn.jsdelivr.net/npm/vue@2.x/dist/vue.js"></script>
+  
+  <!-- Vuetify -->
+  <script src="https://cdn.jsdelivr.net/npm/vuetify@2.x/dist/vuetify.js"></script>
+  
+  <!-- Axios einbinden -->
+  <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+  
+  <!-- Eigenes JavaScript -->
+  <script type="module" src="{{ url_for('static', filename='js/main.js') }}"></script>
+
+  <!-- SVG-Pan-Zoom Bibliothek -->
+  <script src="https://cdn.jsdelivr.net/npm/svg-pan-zoom@3.6.1/dist/svg-pan-zoom.min.js"></script>
+
 </body>
 </html>

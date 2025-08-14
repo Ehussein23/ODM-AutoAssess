@@ -1,0 +1,120 @@
+/* =============== KARTEN =============== */
+.v-card {
+  background-color: var(--background-primary) !important;
+  color: var(--text-primary) !important;
+  box-shadow: var(--card-shadow) !important;
+}
+
+/* =============== STATISTIK-KARTEN =============== */
+.stat-card {
+  border-radius: 8px;
+  background-color: var(--background-primary);
+  color: var(--text-primary);
+  box-shadow: var(--card-shadow);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  text-align: center;
+  height: 100%;
+}
+
+.stat-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1) !important;
+}
+
+.stat-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 50px;
+  height: 50px;
+  border-radius: 8px;
+  font-size: 36px;
+  margin-bottom: 10px;
+  color: var(--text-primary);
+}
+
+.stat-value {
+  font-size: 54px;
+  font-weight: 700;
+  line-height: 1;
+  margin-bottom: 8px;
+  color: var(--text-primary);
+}
+
+.stat-label {
+  font-size: 16px;
+  color: var(--text-secondary);
+}
+
+/* Farb-Leisten für die Statistik-Karten */
+.blue-progress-bar {
+  height: 4px;
+  background-color: var(--primary-color);
+  border-radius: 0 0 8px 8px;
+}
+
+.green-progress-bar {
+  height: 4px;
+  background-color: var(--success-color);
+  border-radius: 0 0 8px 8px;
+}
+
+.cyan-progress-bar {
+  height: 4px;
+  background-color: var(--info-color);
+  border-radius: 0 0 8px 8px;
+}
+
+.amber-progress-bar {
+  height: 4px;
+  background-color: var(--warning-color);
+  border-radius: 0 0 8px 8px;
+}
+
+/* About Page Styles */
+.about-card {
+  border-radius: 16px !important;
+  background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+}
+
+.tech-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+/* Export Cards */
+.export-card {
+  cursor: pointer;
+  transition: all 0.3s ease;
+  border-radius: 12px !important;
+  height: 200px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.export-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 25px rgba(0,0,0,0.15) !important;
+}
+
+.selected-format {
+  border: 3px solid #1976d2 !important;
+  background: linear-gradient(135deg, #e3f2fd 0%, #bbdefb 100%) !important;
+}
+
+.preview-card {
+  min-height: 300px;
+  background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+}
+
+.preview-details {
+  background: rgba(255, 255, 255, 0.8);
+  border-radius: 8px;
+  padding: 12px;
+}
+
+.download-section {
+  background: linear-gradient(135deg, #e8f5e8 0%, #c8e6c9 100%);
+} 

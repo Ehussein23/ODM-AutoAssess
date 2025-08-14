@@ -1,4 +1,6 @@
 import re
+import math
+import statistics  # Neue Import-Zeile
 from metadata_processing.logging_utils import logging
 from metadata_processing.evaluation_utils import evaluate_expression
 
@@ -16,6 +18,7 @@ def recalculate_method_value(Condition_method_def, test_case):
         item_values = extract_item_values(test_case)
         expression_string = replace_items(expression_parts, item_values)
         expression_string = convert_conditional_expression(expression_string)
+<<<<<<< HEAD
 
         # If there are multiple items to calculate, split and process each
         # Assuming multiple expressions are separated by ';'
@@ -44,6 +47,31 @@ def recalculate_method_value(Condition_method_def, test_case):
             return list(results.values())[0]
         return results
 
+=======
+        
+        local_namespace = {
+            'math': math,
+            'statistics': statistics,  # Statistics-Modul hinzufügen
+            'result': None  # Placeholder für das Ergebnis
+        }
+        
+        # Execute the code - füge das result= prefix hinzu wenn es fehlt
+        if not expression_string.strip().startswith('result'):
+            expression_string = f"result = {expression_string}"
+            
+        logging.info(f"Executing the expression: {expression_string}")
+        exec(expression_string, local_namespace, local_namespace)
+        # Now you can access the value of 'result'
+        result = local_namespace.get('result')
+        logging.info(f"Result of the expression: {result}")
+        
+        # Check if the result is a float or an int and format accordingly
+        if isinstance(result, float):
+            result = round(result, 2)  # Round to 2 decimal places
+      
+        return result
+        
+>>>>>>> remotes/origin/Beshrkaadan_Masterarbeit_Neu
     except Exception as e:
         logging.error(
             f"{expression_OID}_expression: {expression_parts},\n"
@@ -81,6 +109,14 @@ def convert_conditional_expression(expression):
         if '^' in expression :
             expression = expression.replace("^", "**")
 
+        # Konvertiere statistics.function([items]) Syntax wenn nötig
+        # z.B. "statistics.median([I.1, I.2, I.3])" bleibt unverändert
+        
+        # Stelle sicher dass Listen-Syntax korrekt ist
+        if 'statistics.median' in expression or 'statistics.stdev' in expression:
+            # Die Syntax sollte bereits korrekt sein vom Frontend
+            pass
+            
         return expression
     except Exception as e:
         # Error handling and logging of errors

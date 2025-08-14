@@ -1,0 +1,56 @@
+/* =============== EXECUTION LOGS =============== */
+/* Log Container */
+.logs-container {
+  background-color: var(--background-primary);
+  color: var(--text-primary);
+  border-radius: 4px;
+  overflow: auto;
+  max-height: 70vh;
+  padding: 8px;
+  font-family: "Consolas", "Monaco", "Lucida Console", monospace;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+/* Log Styling */
+.logs-container pre {
+  margin: 0;
+  padding: 0;
+  white-space: pre-wrap;
+  word-wrap: break-word;
+  background-color: var(--background-primary);
+  color: var(--text-primary);
+}
+
+/* Dark Mode für Logs */
+[data-theme="dark"] .logs-container {
+  background-color: var(--background-secondary);
+}
+
+[data-theme="dark"] .logs-container pre {
+  background-color: var(--background-secondary);
+}
+
+/* Farbige Log-Einträge für verschiedene Levels */
+.logs-container .log-info {
+  color: var(--info-color);
+}
+
+.logs-container .log-warning {
+  color: var(--warning-color);
+}
+
+.logs-container .log-error {
+  color: var(--error-color) !important;
+  font-weight: bold;
+}
+
+/* Spezifische Überschreibung für Error-Span-Tags */
+.logs-container span[style*="color: red"] {
+  color: var(--error-color) !important;
+}
+
+/* Hover-Effekt für Log-Zeilen */
+.logs-container pre > div:hover {
+  background-color: var(--highlight-bg);
+} 

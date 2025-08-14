@@ -1,0 +1,57 @@
+export default {
+  name: 'LogsViewer',
+  template: `
+    <v-card>
+      <v-card-title>
+        <span class="headline">Log Details</span>
+        <v-spacer></v-spacer>
+        <v-btn text color="warning" @click="$emit('clear-logs')" class="mr-2" v-if="logContent">
+          <v-icon left>mdi-delete</v-icon>
+          Clear
+        </v-btn>
+        <v-btn text color="primary" @click="$emit('refresh-logs')" class="mr-2">
+          <v-icon left>mdi-refresh</v-icon>
+          Refresh
+        </v-btn>
+        <v-btn text color="primary" @click="$emit('download-logs')" v-if="logContent">
+          <v-icon left>mdi-download</v-icon>
+          Download
+        </v-btn>
+      </v-card-title>
+      
+      <v-divider></v-divider>
+      
+      <v-card-text>
+        <!-- Loading indicator -->
+        <div v-if="logsLoading" class="text-center py-5">
+          <v-progress-circular indeterminate color="primary"></v-progress-circular>
+          <div class="mt-3">Loading logs...</div>
+        </div>
+        
+        <!-- Error message -->
+        <div v-else-if="logsError" class="text-center py-5">
+          <v-icon color="error" size="64">mdi-alert-circle-outline</v-icon>
+          <h3 class="mt-3 error--text">{{ logsError }}</h3>
+          <v-btn color="primary" class="mt-4" @click="$emit('refresh-logs')">
+            Try Again
+          </v-btn>
+        </div>
+        
+        <!-- Log content -->
+        <div v-else-if="logContent" class="logs-container" v-html="logContent"></div>
+        
+        <!-- No logs available -->
+        <div v-else class="text-center py-5">
+          <v-icon size="64" color="grey lighten-1">mdi-file-document-outline</v-icon>
+          <h3 class="mt-3 grey--text text--darken-1">No Logs Available</h3>
+          <p class="grey--text">Execute tests to generate logs or upload an ODM file.</p>
+        </div>
+      </v-card-text>
+    </v-card>
+  `,
+  props: {
+    logContent: String,
+    logsLoading: Boolean,
+    logsError: String
+  }
+}
