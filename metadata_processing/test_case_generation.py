@@ -31,14 +31,10 @@ def generate_test_cases(item_defs, code_lists, method_defs, condition_defs, user
 
             logging.info(f"......................... Testcase {i} ...............................")
 
-<<<<<<< HEAD
-            # Initialize an empty list for the order of item definitions
-=======
             # Get AI data for this test case if available
             ai_case_data = ai_test_data[i-1] if i <= len(ai_test_data) else {}
 
             # Initialisiere eine leere Liste fuer die Reihenfolge der Item-Definitionen
->>>>>>> remotes/origin/Beshrkaadan_Masterarbeit_Neu
             item_oid_order = []
             # List for items where ConditionOID is None
             items_with_none_condition_oid = []
@@ -278,11 +274,7 @@ def generate_test_cases(item_defs, code_lists, method_defs, condition_defs, user
                 
                 test_case.append(test_item)
 
-<<<<<<< HEAD
-            # Iterate over items_with_group_form_condition_oid to find matching test items and update them accordingly
-=======
             # Iteriere ueber items_with_group_form_condition_oid, um passende Testelemente zu finden und sie entsprechend zu aktualisieren
->>>>>>> remotes/origin/Beshrkaadan_Masterarbeit_Neu
             for item_def in items_with_group_form_condition_oid:
                 test_items = [test_item for test_item in test_case if test_item.get('ItemOID') == item_def.get('OID')]
                 for test_item in test_items:
@@ -305,11 +297,7 @@ def generate_test_cases(item_defs, code_lists, method_defs, condition_defs, user
                     # Replace the current test_item in test_case
                     test_case[test_case.index(test_item)] = test_item
 
-<<<<<<< HEAD
-            # Sort test_cases according to the original order of the item definitions
-=======
             # Sortiere test_cases entsprechend der originalen Reihenfolge der Item-Definitionen
->>>>>>> remotes/origin/Beshrkaadan_Masterarbeit_Neu
             test_case = sorted(test_case, key=lambda x: item_oid_order.index(x['ItemOID']))
             
             test_cases.append(test_case)
@@ -336,8 +324,6 @@ def generate_test_cases(item_defs, code_lists, method_defs, condition_defs, user
     except Exception as e:
         # Error handling and logging of errors
         logging.error(f"Error executing the program: {e}", exc_info=True)
-<<<<<<< HEAD
-=======
 
 
 def save_test_cases_to_json(file_name, test_cases, user_folder, code_lists):
@@ -389,4 +375,3 @@ def save_test_cases_to_json(file_name, test_cases, user_folder, code_lists):
     except Exception as e:
         #logging.error(f"Fehler beim Speichern der JSON-Datei: {e}", exc_info=True)
         return None
->>>>>>> remotes/origin/Beshrkaadan_Masterarbeit_Neu

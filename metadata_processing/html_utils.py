@@ -38,11 +38,7 @@ def save_test_cases_to_html(file_name, test_cases, user_folder):
                 <body>
             """)
             
-<<<<<<< HEAD
-            # Write the HTML code for each table
-=======
             # Schreiben Sie den HTML-Code für jede Tabelle
->>>>>>> remotes/origin/Beshrkaadan_Masterarbeit_Neu
             for i, test_case in enumerate(test_cases, start=1):
                 # Überprüfen Sie, ob test_case ein Dictionary ist
                 if isinstance(test_case, dict):
@@ -80,9 +76,4 @@ def save_test_cases_to_html(file_name, test_cases, user_folder):
         #logging.info(f"HTML-Datei erfolgreich erstellt: {testCasesFilePath}")
         
     except Exception as e:
-<<<<<<< HEAD
-        # Error handling and logging of errors
-        logging.error(f"Error while saving the test case tables: {e}", exc_info=True)
-=======
         logging.error(f"Fehler beim Speichern der Testfalltabellen: {e}", exc_info=True)
->>>>>>> remotes/origin/Beshrkaadan_Masterarbeit_Neu

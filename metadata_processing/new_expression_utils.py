@@ -18,36 +18,6 @@ def recalculate_method_value(Condition_method_def, test_case):
         item_values = extract_item_values(test_case)
         expression_string = replace_items(expression_parts, item_values)
         expression_string = convert_conditional_expression(expression_string)
-<<<<<<< HEAD
-
-        # If there are multiple items to calculate, split and process each
-        # Assuming multiple expressions are separated by ';'
-        expressions = [expr.strip() for expr in expression_string.split(';') if expr.strip()]
-        for idx, expr in enumerate(expressions):
-            local_namespace = {}
-            try:
-                logging.info(f"Executing the expression: {expr}")
-                exec(expr, {}, local_namespace)
-                result = local_namespace.get('result')
-                logging.info(f"Result of the expression: {result}")
-                if isinstance(result, float):
-                    result = round(result, 2)
-                results[f"result_{idx+1}"] = result
-            except Exception as e:
-                logging.error(
-                    f"{expression_OID}_expression: {expr},\n"
-                    f"operand_values: {item_values}\n"
-                    f"Error in calculating the method or conditional value: {e}",
-                    exc_info=False
-                )
-                results[f"result_{idx+1}"] = None
-
-        # If only one expression, return the single result for compatibility
-        if len(results) == 1:
-            return list(results.values())[0]
-        return results
-
-=======
         
         local_namespace = {
             'math': math,
@@ -71,7 +41,6 @@ def recalculate_method_value(Condition_method_def, test_case):
       
         return result
         
->>>>>>> remotes/origin/Beshrkaadan_Masterarbeit_Neu
     except Exception as e:
         logging.error(
             f"{expression_OID}_expression: {expression_parts},\n"

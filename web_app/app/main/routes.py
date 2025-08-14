@@ -559,12 +559,9 @@ def download_file():
         flash(str(e), 'error')
         return redirect(url_for('main.index'))
 
-<<<<<<< HEAD
-=======
 
 
 
->>>>>>> remotes/origin/Beshrkaadan_Masterarbeit_Neu
 @main.route('/run_selenium_tests', methods=['POST'])
 def run_selenium_tests_route():
     try:
@@ -653,11 +650,8 @@ def serve_allure_report(filename):
     allure_report_folder = os.path.join(user_folder, "allure-report")
 
     if not os.path.exists(allure_report_folder):
-<<<<<<< HEAD
         return jsonify({"error": "Allure report has not been generated yet"}), 404
-=======
-        return jsonify({"error": "Allure Report was not generated yet"}), 404
->>>>>>> remotes/origin/Beshrkaadan_Masterarbeit_Neu
+
 
     return send_from_directory(allure_report_folder, filename)
 
@@ -717,64 +711,6 @@ def recalculate_test_cases():
         with open(json_test_cases_path, 'r', encoding='utf-8') as file:
             test_cases = json.load(file)
 
-<<<<<<< HEAD
-        if not all([NewMethodTable, NewConditionTable, table_testCases, user_folder]):
-            return jsonify({"status": "error", "message": "Missing table data"}), 400
-
-        new_test_cases_path = os.path.join(user_folder, "new_test_cases.html")
-        
-        recalculate_test_cases_logic(NewMethodTable, NewConditionTable, table_testCases, user_folder)
-        new_test_cases = read_content_from_file(new_test_cases_path)
-
-        return jsonify({"status": "success", "new_test_cases_html": new_test_cases}), 200
-    except Exception as e:
-        return jsonify({"status": "error", "message": str(e)}), 500
-
-@main.route('/update_formal_expression', methods=['POST'])
-def update_formal_expression():
-    """Saves the new Formal Expressions as JSON and generates new HTML files."""
-    try:
-        new_methods_coditions_folder = session.get('new_methods_coditions_folder')
-        if not new_methods_coditions_folder:
-            return jsonify({"status": "error", "message": "Session folder path missing"}), 400
-
-        data = request.get_json()
-        if not data:
-            return jsonify({"status": "error", "message": "Missing data"}), 400
-
-        method_table_path = os.path.join(new_methods_coditions_folder, 'method_table.json')
-        condition_table_path = os.path.join(new_methods_coditions_folder, 'condition_table.json')
-        method_defs_html_path = os.path.join(new_methods_coditions_folder, "table_method_defs.html")
-        condition_defs_html_path = os.path.join(new_methods_coditions_folder, "table_condition_defs.html")
-
-        if 'methodTable' in data and 'conditionTable' in data:
-            methodTable = data['methodTable']
-            conditionTable = data['conditionTable']
-
-            # 🔹 Save JSON files
-            with open(method_table_path, 'w', encoding='utf-8') as file:
-                json.dump(methodTable, file, indent=4)
-
-            with open(condition_table_path, 'w', encoding='utf-8') as file:
-                json.dump(conditionTable, file, indent=4)
-
-            # 🔹 Generate new HTML files based on the JSON
-            table_method_defs_html = convert_json_to_html(method_table_path)
-            table_condition_defs_html = convert_json_to_html(condition_table_path)
-
-            # 🔹 Save the new HTML files
-            with open(method_defs_html_path, 'w', encoding='utf-8') as file:
-                file.write(table_method_defs_html)
-
-            with open(condition_defs_html_path, 'w', encoding='utf-8') as file:
-                file.write(table_condition_defs_html)
-
-            return jsonify({"status": "success", "message": "Tables updated and saved"}), 200
-
-        return jsonify({"status": "error", "message": "Invalid data format"}), 400
-
-    except Exception as e:
-=======
         if not all([NewMethodTable, NewConditionTable, test_cases, user_folder]):
             return jsonify({"status": "error", "message": "Missing data"}), 400
 
@@ -852,7 +788,6 @@ def update_formal_expression():
         
     except Exception as e:
         logging.error(f"Error when recalculating the test cases: {e}", exc_info=True)
->>>>>>> remotes/origin/Beshrkaadan_Masterarbeit_Neu
         return jsonify({"status": "error", "message": str(e)}), 500
 
 @main.route('/get_svg', methods=['GET'])
@@ -873,8 +808,6 @@ def get_svg():
 
     except Exception as e:
         return jsonify({"error": str(e)}), 500
-<<<<<<< HEAD
-=======
 
 @main.route('/download_svg', methods=['GET'])
 def download_svg():
@@ -1700,4 +1633,3 @@ def clear_logs():
         }), 500
 
 
->>>>>>> remotes/origin/Beshrkaadan_Masterarbeit_Neu

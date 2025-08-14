@@ -2,42 +2,17 @@ import xml.etree.ElementTree as ET
 from graphviz import Digraph
 import logging
 
-<<<<<<< HEAD
-# Set up logging
-logging.basicConfig(level=logging.ERROR, format='%(asctime)s %(levelname)s:%(message)s')
-
-# Function to parse the XML file
-def parse_metadata_er_diagram(xml_file, ODMFileName):
-    try:
-        tree = ET.parse(xml_file)
-        root = tree.getroot()
-    except ET.ParseError as e:
-        logging.error(f"XML parsing error: {e}")
-        return
-    except FileNotFoundError:
-        logging.error(f"File not found: {xml_file}")
-        return
-    except Exception as e:
-        logging.error(f"Unexpected error while reading XML: {e}")
-        return
-
-    namespaces = {'odm': 'http://www.cdisc.org/ns/odm/v1.3'}  # XML namespace
-=======
 # Funktion zum Parsen der XML-Datei
 def parse_metadata_er_diagram(xml_file, ODMFileName, language='de'):
     tree = ET.parse(xml_file)
     root = tree.getroot()
     namespaces = {'odm': 'http://www.cdisc.org/ns/odm/v1.3'}  # XML-Namespace
->>>>>>> remotes/origin/Beshrkaadan_Masterarbeit_Neu
 
     entities = []
     relationships = []
     conditions = {}
     methods = {}
 
-<<<<<<< HEAD
-    # Color mapping for different entity types
-=======
     # Hilfsfunktion zum Abrufen von übersetztem Text
     def get_translated_text(element, language='de'):
         """Holt den übersetzten Text für die angegebene Sprache."""
@@ -50,7 +25,6 @@ def parse_metadata_er_diagram(xml_file, ODMFileName, language='de'):
         return first_text.text if first_text is not None else ""
 
     # Farbzuordnung für verschiedene Entitätsarten
->>>>>>> remotes/origin/Beshrkaadan_Masterarbeit_Neu
     entity_colors = {
         "Study": "#A3C1AD",        # dark green
         "StudyEvent": "#FFB6C1",   # light red
@@ -59,8 +33,8 @@ def parse_metadata_er_diagram(xml_file, ODMFileName, language='de'):
         "Item": "#D8BFD8",         # lilac
         "CodeList": "#B8E986",     # light green
         "CodeListItem": "#FFE4E1", # pink
-        "Method": "#FFFACD",        # yellow
-        "Condition": "#D3D3D3"      # light gray
+        "Method": "#FFFACD",       # yellow
+        "Condition": "#D3D3D3"     # light gray
     }
 
     # Read conditions (OID → Name + Formal Expression)
@@ -160,28 +134,22 @@ def parse_metadata_er_diagram(xml_file, ODMFileName, language='de'):
     # ItemDef entities
     item_oids = []
     for item in root.findall(".//odm:ItemDef", namespaces):
-<<<<<<< HEAD
         try:
             item_oid = item.attrib["OID"]
             item_name = item.attrib.get("Name", item_oid)
+
+            # Versuche, die übersetzte Frage zu bekommen
+            question_elem = item.find(".//odm:Question", namespaces)
+            if question_elem is not None:
+                item_question = get_translated_text(question_elem, language)
+                # Verwende die Frage als Name, falls verfügbar
+                if item_question:
+                    item_name = item_question[:50] + "..." if len(item_question) > 50 else item_question
+
             entities.append({"type": "Item", "name": item_name, "oid": item_oid})
             item_oids.append(item_oid)
-=======
-        item_oid = item.attrib["OID"]
-        item_name = item.attrib.get("Name", item_oid)
-        
-        # Versuche, die übersetzte Frage zu bekommen
-        question_elem = item.find(".//odm:Question", namespaces)
-        if question_elem is not None:
-            item_question = get_translated_text(question_elem, language)
-            # Verwende die Frage als Name, falls verfügbar
-            if item_question:
-                item_name = item_question[:50] + "..." if len(item_question) > 50 else item_question
-        
-        entities.append({"type": "Item", "name": item_name, "oid": item_oid})
-        item_oids.append(item_oid)
->>>>>>> remotes/origin/Beshrkaadan_Masterarbeit_Neu
 
+            # Beziehungen zu ItemGroups + Methods
             for group in root.findall(".//odm:ItemGroupDef", namespaces):
                 for item_ref in group.findall(".//odm:ItemRef", namespaces):
                     if item_ref.attrib.get("ItemOID") == item_oid:
@@ -200,7 +168,12 @@ def parse_metadata_er_diagram(xml_file, ODMFileName, language='de'):
 
                         if method_oid and method_oid in methods:
                             method = methods[method_oid]
-                            entities.append({"type": "Method", "name": method["name"], "oid": method_oid, "expression": method["expression"]})
+                            entities.append({
+                                "type": "Method",
+                                "name": method["name"],
+                                "oid": method_oid,
+                                "expression": method["expression"]
+                            })
                             relationships.append((item_oid, method_oid, None, None))
         except Exception as e:
             logging.error(f"Error parsing ItemDef: {e}")
@@ -214,45 +187,35 @@ def parse_metadata_er_diagram(xml_file, ODMFileName, language='de'):
             entities.append({"type": "CodeList", "name": codelist_name, "oid": codelist_oid})
             codelist_oids.append(codelist_oid)
 
+            # Beziehungen Item → CodeList
             for item in root.findall(".//odm:ItemDef", namespaces):
                 for codelist_ref in item.findall(".//odm:CodeListRef", namespaces):
                     if codelist_ref.attrib.get("CodeListOID") == codelist_oid:
                         relationships.append((item.attrib["OID"], codelist_oid, None, None))
 
-<<<<<<< HEAD
+            # CodeListItem-Knoten
             for codelist_item in codelist.findall(".//odm:CodeListItem", namespaces):
-                coded_value = codelist_item.attrib.get("CodedValue", "UnknownValue")
+                coded_value = codelist_item.attrib["CodedValue"]
+
+                # Versuche, den übersetzten Decode-Text zu bekommen
+                decode_elem = codelist_item.find(".//odm:Decode", namespaces)
+                decode_text = coded_value  # Fallback
+                if decode_elem is not None:
+                    translated_decode = get_translated_text(decode_elem, language)
+                    if translated_decode:
+                        decode_text = translated_decode
+
                 codelist_item_oid = f"{codelist_oid}_{coded_value}"
-                entities.append({"type": "CodeListItem", "name": coded_value, "oid": codelist_item_oid})
+                entities.append({"type": "CodeListItem", "name": decode_text, "oid": codelist_item_oid})
                 relationships.append((codelist_oid, codelist_item_oid, None, None))
         except Exception as e:
             logging.error(f"Error parsing CodeList: {e}")
 
-    try:
-        generate_er_diagram(
-            entities, relationships, study_event_oids, form_oids,
-            item_group_oids, item_oids, codelist_oids, entity_colors, ODMFileName
-        )
-    except Exception as e:
-        logging.error(f"Error generating ER diagram: {e}")
-=======
-        for codelist_item in codelist.findall(".//odm:CodeListItem", namespaces):
-            coded_value = codelist_item.attrib["CodedValue"]
-            
-            # Versuche, den übersetzten Decode-Text zu bekommen
-            decode_elem = codelist_item.find(".//odm:Decode", namespaces)
-            decode_text = coded_value  # Fallback
-            if decode_elem is not None:
-                translated_decode = get_translated_text(decode_elem, language)
-                if translated_decode:
-                    decode_text = translated_decode
-            
-            codelist_item_oid = f"{codelist_oid}_{coded_value}"
-            entities.append({"type": "CodeListItem", "name": decode_text, "oid": codelist_item_oid})
-            relationships.append((codelist_oid, codelist_item_oid, None, None))
-
-    generate_er_diagram(entities, relationships, study_event_oids, form_oids, item_group_oids, item_oids, codelist_oids, entity_colors, ODMFileName)
->>>>>>> remotes/origin/Beshrkaadan_Masterarbeit_Neu
+    generate_er_diagram(
+        entities, relationships,
+        study_event_oids, form_oids, item_group_oids, item_oids, codelist_oids,
+        entity_colors, ODMFileName
+    )
 
 # Create diagram with Graphviz
 def generate_er_diagram(entities, relationships, study_event_oids, form_oids, item_group_oids, item_oids, codelist_oids, entity_colors, output_file):

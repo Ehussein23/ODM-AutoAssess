@@ -8,12 +8,6 @@ from metadata_processing.logging_utils import logging, initialize_logging
 from metadata_processing.pretty_table_utils import create_pretty_table, add_data_to_table
 from metadata_processing.er_diagram import parse_metadata_er_diagram
 
-<<<<<<< HEAD
-def extract_metadata(xml_file, num_test_cases, user_folder):
-    try:
-        tree = ET.parse(xml_file)
-        root = tree.getroot()
-=======
 def get_translated_text(element, xpath, ns, lang='de'):
     """Extrahiert Text in der angegebenen Sprache (Standard: Deutsch)"""
     # Suche nach Text in der gewünschten Sprache
@@ -42,7 +36,6 @@ def extract_metadata(xml_file, num_test_cases, user_folder, language='de'):
             logging.error(f"Unerwarteter Fehler beim Parsen der XML-Datei: {e}")
             raise ValueError(f"Fehler beim Verarbeiten der XML-Datei: {str(e)}")
             
->>>>>>> remotes/origin/Beshrkaadan_Masterarbeit_Neu
         user_folder = user_folder
 
         # Namespace
@@ -159,14 +152,8 @@ def extract_metadata(xml_file, num_test_cases, user_folder, language='de'):
                 'Name': item_group_def.get('Name'),
                 'Repeating': item_group_def.get('Repeating'),
                 'SASDatasetName': item_group_def.get('SASDatasetName'),
-<<<<<<< HEAD
-                'Comment': item_group_def.get('Comment'),
-                'Description': item_group_def.find('./odm:Description/odm:TranslatedText', ns).text if item_group_def.find('./odm:Description/odm:TranslatedText', ns) is not None else '-',
-                'FormsOID': forms_oid_list[0] if forms_oid_list else '-',  # Use the first element or '-' if empty
-=======
                 'Comment': get_translated_text(item_group_def, './odm:Description/odm:TranslatedText', ns, language),
                 'FormsOID': forms_oid_list[0] if forms_oid_list else '-',  # Verwenden Sie das erste Element oder '-' falls leer
->>>>>>> remotes/origin/Beshrkaadan_Masterarbeit_Neu
                 'ItemRefs': [
                     {
                         'OrderNumber': item_ref.get('OrderNumber'),
@@ -320,15 +307,9 @@ def extract_metadata(xml_file, num_test_cases, user_folder, language='de'):
             condition_info = {
                 'OID': condition_def.get('OID'),
                 'Name': condition_def.get('Name'),
-<<<<<<< HEAD
-                'Description': condition_def.find('./odm:Description/odm:TranslatedText', ns).text if condition_def.find('./odm:Description/odm:TranslatedText', ns) is not None else '-',
-                'FormalExpression': condition_def.find('./odm:FormalExpression', ns).text if condition_def.find('./odm:FormalExpression', ns) is not None else '-',
-                # Add more relevant information if needed
-=======
                 'Description': get_translated_text(condition_def, './odm:Description/odm:TranslatedText', ns, language),
                 'FormalExpression': get_translated_text(condition_def, './odm:FormalExpression', ns, language),
                 # Fuegen Sie weitere relevante Informationen hinzu
->>>>>>> remotes/origin/Beshrkaadan_Masterarbeit_Neu
                 'InUseStatus': '-'
             }
             condition_defs.append(condition_info)
@@ -478,19 +459,6 @@ def extract_metadata(xml_file, num_test_cases, user_folder, language='de'):
             <title>ODM Metadata Tables</title>
             </head>
             <body>
-<<<<<<< HEAD
-            <h2 class="table-title">ODM Information</h2>
-            <table>
-                <tr>
-                <th>Attribute</th>
-                <th>Value</th>
-                </tr>
-                {"".join(f"<tr><td>{key}</td><td>{value}</td></tr>" for key, value in odm_info.items())}
-            </table>
-
-            <h2 class="table-title">Study Events</h2>
-            {table_study_events.get_html_string()}
-=======
                 
                 <h2 class="table-title">ODM Information</h2>
                 <table>
@@ -503,7 +471,6 @@ def extract_metadata(xml_file, num_test_cases, user_folder, language='de'):
                 
                 <h2 class="table-title">Study Events</h2>
                 {table_study_events.get_html_string()}
->>>>>>> remotes/origin/Beshrkaadan_Masterarbeit_Neu
 
             <h2 class="table-title">Forms</h2>
             {table_forms.get_html_string()}
@@ -538,37 +505,6 @@ def extract_metadata(xml_file, num_test_cases, user_folder, language='de'):
         MetaFilePath = os.path.join(user_folder, f"{ODMFileName}_metadata.html")
         with open(MetaFilePath, 'w', encoding='utf-8') as html_file:
             html_file.write(html_content)
-<<<<<<< HEAD
-
-        
-        try:
-            num_test_cases = num_test_cases  # Number of desired test cases
-            generate_test_cases(item_defs, code_lists, method_defs, condition_defs, user_folder, num_test_cases)
-        except Exception as test_case_error:
-            logging.error(f"Error generating test cases: {test_case_error}", exc_info=True)
-        
-        try:
-            svg_path = os.path.join(user_folder, ODMFileName)
-            parse_metadata_er_diagram(xml_file, svg_path)
-        except Exception as er_diagram_error:
-            logging.error(f"Error generating ER diagram: {er_diagram_error}", exc_info=True)
-
-        
-        # # Identify the handler
-        # root_logger = logging.getLogger()
-        # file_handler = None
-        # for handler in root_logger.handlers:
-        #     if isinstance(handler, logging.FileHandler):
-        #         file_handler = handler
-        #         break
-
-        # # Close the handler if it exists
-        # if file_handler:
-        #     file_handler.close()
-        #     root_logger.removeHandler(file_handler)
-       
-        return ODMFileName, table_item_defs, table_condition_defs, table_method_defs
-=======
             
         # Zusätzlich als JSON speichern
         #logging.info("Speichere Metadaten auch als JSON...")
@@ -632,7 +568,6 @@ def extract_metadata(xml_file, num_test_cases, user_folder, language='de'):
         #logging.info(f"Alle Metadaten wurden erfolgreich als JSON in {user_folder} gespeichert.")
     
         return ODMFileName, table_item_defs, table_condition_defs, table_method_defs, item_defs, code_lists, method_defs, condition_defs
->>>>>>> remotes/origin/Beshrkaadan_Masterarbeit_Neu
     except Exception as e:
         # Error handling and logging of errors
         logging.error(f"Error executing the program: {e}", exc_info=True)
