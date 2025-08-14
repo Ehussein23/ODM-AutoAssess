@@ -10,9 +10,15 @@ export default {
             label="Number of Test-Cases"
             type="number"
             min="1"
-            max="100"
+            max="30"
             outlined
             dense
+            :rules="[
+              v => !!v || 'Please enter a number',
+              v => Number.isInteger(+v) || 'Only whole numbers are allowed',
+              v => v > 0 || 'Only positive numbers are allowed',
+              v => v <= 30 || 'Maximum 30 is allowed'
+            ]"
           ></v-text-field>
         </v-col>
         <v-col cols="auto">
