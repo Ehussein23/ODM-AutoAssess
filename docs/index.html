@@ -1,0 +1,3439 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DQM Tool - Complete JavaScript Documentation</title>
+    <style>
+        :root {
+            --primary: #1976d2;
+            --secondary: #448aff;
+            --accent: #ff5252;
+            --bg-light: #f5f5f5;
+            --bg-dark: #263238;
+            --text-primary: #212121;
+            --text-secondary: #757575;
+            --border-color: #e0e0e0;
+            --code-bg: #f8f9fa;
+            --success: #4caf50;
+            --warning: #ff9800;
+            --error: #f44336;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            line-height: 1.6;
+            color: var(--text-primary);
+            background: var(--bg-light);
+        }
+
+        .header {
+            background: var(--primary);
+            color: white;
+            padding: 2rem 0;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .header p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+
+        .nav {
+            background: white;
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .nav-inner {
+            display: flex;
+            gap: 2rem;
+            overflow-x: auto;
+            padding: 0 20px;
+        }
+
+        .nav a {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 500;
+            white-space: nowrap;
+            padding: 0.5rem 0;
+            border-bottom: 2px solid transparent;
+            transition: all 0.3s;
+        }
+
+        .nav a:hover {
+            border-bottom-color: var(--primary);
+        }
+
+        .nav a.active {
+            color: var(--accent);
+            border-bottom-color: var(--accent);
+        }
+
+        .content {
+            padding: 2rem 0;
+        }
+
+        .section {
+            background: white;
+            border-radius: 8px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+
+        .section h2 {
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid var(--border-color);
+        }
+
+        .section h3 {
+            color: var(--text-primary);
+            margin: 1.5rem 0 1rem;
+        }
+
+        .code-block {
+            background: var(--code-bg);
+            border-left: 4px solid var(--primary);
+            padding: 1rem;
+            margin: 1rem 0;
+            border-radius: 4px;
+            overflow-x: auto;
+            font-family: "Courier New", Courier, monospace;
+            white-space: pre;
+            overflow-x: auto;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 1.5rem;
+            margin: 1.5rem 0;
+        }
+
+        .card {
+            background: white;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 1.5rem;
+            transition: all 0.3s;
+        }
+
+        .card:hover {
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            transform: translateY(-2px);
+        }
+
+        .card h4 {
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .card .badge {
+            display: inline-block;
+            background: var(--secondary);
+            color: white;
+            padding: 0.2rem 0.6rem;
+            border-radius: 12px;
+            font-size: 0.8rem;
+            margin-right: 0.5rem;
+        }
+
+        .function-signature {
+            background: #e3f2fd;
+            padding: 1rem;
+            border-radius: 4px;
+            margin: 0.5rem 0;
+            font-family: monospace;
+        }
+
+        .param {
+            color: #d73a49;
+        }
+
+        .return-type {
+            color: #28a745;
+        }
+
+        .optional {
+            opacity: 0.7;
+        }
+
+        .tabs {
+            display: flex;
+            border-bottom: 2px solid var(--border-color);
+            margin-bottom: 1.5rem;
+        }
+
+        .tab {
+            padding: 0.75rem 1.5rem;
+            cursor: pointer;
+            background: none;
+            border: none;
+            font-size: 1rem;
+            color: var(--text-secondary);
+            transition: all 0.3s;
+        }
+
+        .tab.active {
+            color: var(--primary);
+            border-bottom: 2px solid var(--primary);
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        .tree {
+            font-family: monospace;
+            line-height: 1.8;
+        }
+
+        .tree-item {
+            padding-left: 1.5rem;
+        }
+
+        .method-list {
+            list-style: none;
+        }
+
+        .method-list li {
+            padding: 0.75rem 0;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .method-list li:last-child {
+            border-bottom: none;
+        }
+
+        .highlight {
+            background: #fff3cd;
+            padding: 0.2rem 0.4rem;
+            border-radius: 3px;
+        }
+
+        .example {
+            background: #f8f9fa;
+            border: 1px solid var(--border-color);
+            border-radius: 4px;
+            padding: 1rem;
+            margin: 1rem 0;
+        }
+
+        .example h5 {
+            color: var(--text-secondary);
+            margin-bottom: 0.5rem;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1rem 0;
+        }
+
+        th, td {
+            padding: 0.75rem;
+            text-align: left;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        th {
+            background: var(--bg-light);
+            font-weight: 600;
+        }
+
+        .search-box {
+            position: relative;
+            margin-bottom: 2rem;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 0.75rem 1rem 0.75rem 3rem;
+            border: 2px solid var(--border-color);
+            border-radius: 8px;
+            font-size: 1rem;
+        }
+
+        .search-box::before {
+            content: "🔍";
+            position: absolute;
+            left: 1rem;
+            top: 50%;
+            transform: translateY(-50%);
+        }
+
+        .footer {
+            background: var(--bg-dark);
+            color: white;
+            padding: 2rem 0;
+            margin-top: 4rem;
+            text-align: center;
+        }
+
+        @media (max-width: 768px) {
+            .grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .nav-inner {
+                gap: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <h1>📚 DQM Tool JavaScript Documentation</h1>
+            <p>Complete reference for the ODM AutoAssess frontend architecture</p>
+        </div>
+    </header>
+
+    <nav class="nav">
+        <div class="nav-inner container">
+            <a href="#overview" class="active">Overview</a>
+            <a href="#architecture">Architecture</a>
+            <a href="#component-architecture">Component Architecture</a>
+            <a href="#main-app">Main App</a>
+            <a href="#modules">Modules</a>
+            <a href="#components">Components</a>
+            <a href="#state">State Management</a>
+            <a href="#api">API Integration</a>
+            <a href="#responsive-design">Responsive Design</a>
+            <a href="#error-handling">Error Handling</a>
+            <a href="#data-visualization">Data Visualization</a>
+            <a href="#integration-challenges">Integration Challenges</a>
+            <a href="#examples">Examples</a>
+        </div>
+    </nav>
+
+    <main class="content container">
+        <!-- Search Box -->
+        <div class="search-box">
+            <input type="text" id="searchInput" placeholder="Search documentation...">
+        </div>
+
+        <!-- Overview Section -->
+        <section id="overview" class="section">
+            <h2>📋 Overview</h2>
+            
+            <p>The DQM Tool is a comprehensive web application for clinical data quality management, built with modern JavaScript technologies.</p>
+            
+            <div class="grid">
+                <div class="card">
+                    <h4>🎯 Purpose</h4>
+                    <p>Automated validation and testing of ODM (Operational Data Model) clinical data files with intelligent test case generation.</p>
+                </div>
+                
+                <div class="card">
+                    <h4>🛠️ Technology Stack</h4>
+                    <ul>
+                        <li>Vue.js 2.x (Progressive Framework)</li>
+                        <li>Vuetify 2.x (Material Design)</li>
+                        <li>Axios (HTTP Client)</li>
+                        <li>ES6 Modules (No bundler)</li>
+                    </ul>
+                </div>
+                
+                <div class="card">
+                    <h4>✨ Key Features</h4>
+                    <ul>
+                        <li>ODM File Processing</li>
+                        <li>Interactive Metadata Visualization</li>
+                        <li>Formula Editor with Validation</li>
+                        <li>Automated Test Generation</li>
+                        <li>Selenium Test Execution</li>
+                    </ul>
+                </div>
+            </div>
+
+            <h3>Project Statistics</h3>
+            <table>
+                <tr>
+                    <th>Category</th>
+                    <th>Count</th>
+                    <th>Description</th>
+                </tr>
+                <tr>
+                    <td>Modules</td>
+                    <td>10</td>
+                    <td>Business logic modules</td>
+                </tr>
+                <tr>
+                    <td>Components</td>
+                    <td>22</td>
+                    <td>Vue.js components (5 pages, 17 shared)</td>
+                </tr>
+                <tr>
+                    <td>Lines of Code</td>
+                    <td>~5,000</td>
+                    <td>JavaScript code excluding libraries</td>
+                </tr>
+                <tr>
+                    <td>API Endpoints</td>
+                    <td>15+</td>
+                    <td>Backend integration points</td>
+                </tr>
+            </table>
+        </section>
+
+        <!-- Architecture Section -->
+        <section id="architecture" class="section">
+            <h2>🏗️ Architecture</h2>
+            
+            <h3>Directory Structure</h3>
+            <pre class="code-block"><code>
+web_app/static/js/
+├── main.js                      # Main Vue application
+├── store/
+│   └── state.js                 # Global state management
+├── modules/                     # Business logic modules
+│   ├── ui-utils.js             # UI helper functions
+│   ├── file-upload.js          # File handling logic
+│   ├── svg-handler.js          # SVG visualization
+│   ├── test-cases.js           # Test case operations
+│   ├── test-execution.js       # Selenium integration
+│   ├── metadata-handler.js     # Metadata management
+│   ├── json-handler.js         # JSON processing
+│   ├── logs-handler.js         # Log management
+│   ├── dialog-manager.js       # Dialog utilities
+│   └── expression-validator.js # Formula validation
+├── components/                  # Vue components
+│   ├── pages/                  # Page components
+│   │   ├── HomePage.js
+│   │   ├── TestCasesPage.js
+│   │   ├── MetadataPage.js
+│   │   ├── DocumentationPage.js
+│   │   └── AboutPage.js
+│   └── shared/                 # Reusable components
+│       ├── FormulaBuilder.js
+│       ├── MetadataEditDialog.js
+│       ├── MetadataDefinitionTable.js
+│       ├── JsonMetadataViewer.js
+│       ├── TestCaseTable.js
+│       ├── SvgViewer.js
+│       ├── MetadataStructureCard.js
+│       ├── ConfirmDialog.js
+│       ├── FileUpload.js
+│       ├── ItemDetailsDialog.js
+│       ├── OdmInfoCard.js
+│       ├── MetadataDialog.js
+│       ├── LogsViewer.js
+│       ├── TestCasesTabs.js
+│       ├── TestCasesControls.js
+│       ├── StatisticsCards.js
+│       └── EmptyState.js
+└── _alt/                       # Legacy/alternative implementations
+            </code></pre>
+
+            <h3>Architecture Diagram</h3>
+            <pre class="code-block"><code>
+┌─────────────────────────────────────────────────────────────────┐
+│                        Vue.js Application                        │
+│                          (main.js)                               │
+├─────────────────────────────────────────────────────────────────┤
+│                                                                  │
+│  ┌───────────────┐  ┌────────────────┐  ┌──────────────────┐  │
+│  │    Router     │  │     Store      │  │    Event Bus     │  │
+│  │  (Pages)      │  │   (state.js)   │  │  (Vue instance)  │  │
+│  └───────────────┘  └────────────────┘  └──────────────────┘  │
+│                                                                  │
+├─────────────────────────────────────────────────────────────────┤
+│                         Components Layer                         │
+│  ┌─────────────────────────┐  ┌─────────────────────────────┐ │
+│  │     Page Components     │  │    Shared Components         │ │
+│  │  - HomePage             │  │  - Dialogs                   │ │
+│  │  - TestCasesPage        │  │  - Forms                     │ │
+│  │  - MetadataPage         │  │  - Tables                    │ │
+│  │  - DocumentationPage    │  │  - Visualizations            │ │
+│  │  - AboutPage            │  │  - Controls                  │ │
+│  └─────────────────────────┘  └─────────────────────────────┘ │
+├─────────────────────────────────────────────────────────────────┤
+│                         Modules Layer                            │
+│  ┌──────────────┐ ┌──────────────┐ ┌────────────────────────┐ │
+│  │ UI Utils     │ │ File Upload  │ │ Metadata Handler       │ │
+│  │ SVG Handler  │ │ Test Cases   │ │ Expression Validator   │ │
+│  │ JSON Handler │ │ Logs Handler │ │ Dialog Manager         │ │
+│  └──────────────┘ └──────────────┘ └────────────────────────┘ │
+├─────────────────────────────────────────────────────────────────┤
+│                      External Services                           │
+│  ┌──────────────┐ ┌──────────────┐ ┌────────────────────────┐ │
+│  │  Flask API   │ │    Redis     │ │   Selenium Grid        │ │
+│  │  (Backend)   │ │  (Queue)     │ │   (Test Execution)     │ │
+│  └──────────────┘ └──────────────┘ └────────────────────────┘ │
+└─────────────────────────────────────────────────────────────────┘
+            </code></pre>
+
+            <h3>Data Flow</h3>
+            <div class="example">
+                <h5>Example: File Upload Flow</h5>
+                <ol>
+                    <li>User selects ODM file in <code>FileUpload</code> component</li>
+                    <li>Component emits <code>file-selected</code> event</li>
+                    <li><code>HomePage</code> catches event and calls <code>uploadOdmFile()</code></li>
+                    <li><code>file-upload.js</code> module handles API communication</li>
+                    <li>Response updates global state in <code>state.js</code></li>
+                    <li>All components react to state changes</li>
+                </ol>
+            </div>
+        </section>
+
+        <!-- Main App Section -->
+        <section id="main-app" class="section">
+            <h2>⚡ Main Application (main.js)</h2>
+            
+            <p>The main Vue instance that orchestrates the entire application.</p>
+
+            <h3>Initialization</h3>
+            <pre class="code-block"><code>
+// Main Vue instance
+new Vue({
+    el: '#app',
+    vuetify: new Vuetify({
+        theme: { dark: false }
+    }),
+    components: {
+        // Page Components
+        HomePage, TestCasesPage, MetadataPage, 
+        DocumentationPage, AboutPage,
+        // Shared Components
+        MetadataDialog, ItemDetailsDialog, 
+        MetadataEditDialog, ConfirmDialog, FormulaBuilder
+    },
+    data: { ...state }, // reactive base data
+    computed: { /* ... */ }, // derived values ​​with internal cache
+    methods: { /* ... */ }, // functions for UI logic and events
+    mounted() { /* ... */ }, // hook after mounting into the DOM
+    watch: { /* ... */ } // observer for targeted side effects
+});
+            </code></pre>
+
+            <h3>Core Methods</h3>
+            <ul class="method-list">
+                <li>
+                    <div class="function-signature">
+                        showItemDetails(<span class="param">item: Object</span>): <span class="return-type">void</span>
+                    </div>
+                    <p>Opens a dialog to display detailed information about a metadata item.</p>
+                </li>
+                <li>
+                    <div class="function-signature">
+                        editMetadataItem(<span class="param">item: Object</span>, <span class="param">type: string</span>): <span class="return-type">void</span>
+                    </div>
+                    <p>Opens the metadata editing dialog for methods or conditions.</p>
+                </li>
+                <li>
+                    <div class="function-signature">
+                        saveMetadataEdit(): <span class="return-type">Promise&lt;void&gt;</span>
+                    </div>
+                    <p>Saves edited metadata to the backend and triggers test case recalculation.</p>
+                </li>
+                <li>
+                    <div class="function-signature">
+                        recalculateTestCases(): <span class="return-type">Promise&lt;void&gt;</span>
+                    </div>
+                    <p>Recalculates all test cases based on updated metadata definitions.</p>
+                </li>
+                <li>
+                    <div class="function-signature">
+                        showConfirmDialog(<span class="param">options: DialogOptions</span>): <span class="return-type">Promise&lt;boolean&gt;</span>
+                    </div>
+                    <p>Shows a confirmation dialog and returns user's choice.</p>
+                </li>
+            </ul>
+
+            <h3>Computed Properties</h3>
+            <table>
+                <tr>
+                    <th>Property</th>
+                    <th>Type</th>
+                    <th>Description</th>
+                </tr>
+                <tr>
+                    <td>currentPageComponent</td>
+                    <td>string</td>
+                    <td>Active page component name based on currentPage</td>
+                </tr>
+                <tr>
+                    <td>currentPageProps</td>
+                    <td>object</td>
+                    <td>Props to pass to the current page component</td>
+                </tr>
+                <tr>
+                    <td>hasTestCases</td>
+                    <td>boolean</td>
+                    <td>Whether test cases have been generated</td>
+                </tr>
+                <tr>
+                    <td>themeButtonClass</td>
+                    <td>string</td>
+                    <td>CSS class for theme toggle button</td>
+                </tr>
+                <tr>
+                    <td>sidebarClass</td>
+                    <td>string</td>
+                    <td>CSS class for sidebar</td>
+                </tr>
+                <tr>
+                    <td>contentClass</td>
+                    <td>string</td>
+                    <td>CSS class for content</td>
+                </tr>
+                <tr>
+                    <td>headerClass</td>
+                    <td>string</td>
+                    <td>CSS class for header</td>
+                </tr>
+            </table>
+        </section>
+
+        <!-- Modules Section -->
+        <section id="modules" class="section">
+            <h2>🧩 Modules Reference</h2>
+            
+            <div class="tabs">
+                <button class="tab active" onclick="showTab('ui-utils')">UI Utils</button>
+                <button class="tab" onclick="showTab('file-upload')">File Upload</button>
+                <button class="tab" onclick="showTab('svg-handler')">SVG Handler</button>
+                <button class="tab" onclick="showTab('test-cases')">Test Cases</button>
+                <button class="tab" onclick="showTab('metadata')">Metadata</button>
+                <button class="tab" onclick="showTab('others')">Others</button>
+            </div>
+
+            <!-- UI Utils Tab -->
+            <div id="ui-utils" class="tab-content active">
+                <h3>🎨 ui-utils.js</h3>
+                <p>User interface utilities for theme management, dialogs, and general UI operations.</p>
+                
+                <h4>Exported Functions</h4>
+                <ul class="method-list">
+                    <li>
+                        <div class="function-signature">
+                            applyTheme(): <span class="return-type">void</span>
+                        </div>
+                        <p>Applies the current theme (dark/light) to the application.</p>
+                        <div class="example">
+                            <h5>Example:</h5>
+                            <pre>this.applyTheme(); // Updates Vuetify theme and CSS variables</pre>
+                        </div>
+                    </li>
+                    <li>
+                        <div class="function-signature">
+                            toggleTheme(): <span class="return-type">void</span>
+                        </div>
+                        <p>Toggles between dark and light theme.</p>
+                    </li>
+                    <li>
+                        <div class="function-signature">
+                            toggleDialogFullscreen(): <span class="return-type">void</span>
+                        </div>
+                        <p>Toggles dialog fullscreen mode.</p>
+                    </li>
+                    <li>
+                        <div class="function-signature">
+                            toggleDialogResize(): <span class="return-type">void</span>
+                        </div>
+                        <p>Toggles dialog resize mode.</p>
+                    </li>
+                    <li>
+                        <div class="function-signature">
+                            initResizable(): <span class="return-type">void</span>
+                        </div>
+                        <p>Initializes resizable functionality for dialogs.</p>
+                    </li>
+                    <li>
+                        <div class="function-signature">
+                            showSnackbar(<span class="param">message: string</span>, <span class="param optional">type?: string</span>): <span class="return-type">void</span>
+                        </div>
+                        <p>Shows a snackbar notification. Type can be 'success', 'error', or 'info'.</p>
+                    </li>
+                    <li>
+                        <div class="function-signature">
+                            terminateAndCleanup(): <span class="return-type">void</span>
+                        </div>
+                        <p>Terminates the application and cleans up all data.</p>
+                    </li>
+                    <li>
+                        <div class="function-signature">
+                            resetApplication(): <span class="return-type">void</span>
+                        </div>
+                        <p>Resets the application to its initial state.</p>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- File Upload Tab -->
+            <div id="file-upload" class="tab-content">
+                <h3>📁 file-upload.js</h3>
+                <p>Manages file upload and drag-and-drop functionality for ODM XML files.</p>
+                
+                <h4>Exported Functions</h4>
+                <ul class="method-list">
+                    <li>
+                        <div class="function-signature">
+                            initDragAndDrop(): <span class="return-type">void</span>
+                        </div>
+                        <p>Initializes drag-and-drop event listeners on <code>.file-upload-area</code> and invokes <code>handleFileSelection</code> when a file is dropped.</p>
+                    </li>
+                    <li>
+                        <div class="function-signature">
+                            browseFiles(): <span class="return-type">void</span>
+                        </div>
+                        <p>Triggers a click on the hidden file input (<code>this.$refs.fileInput</code>) to open the file browser.</p>
+                    </li>
+                    <li>
+                        <div class="function-signature">
+                            onFileChange(<span class="param">event: Event</span>): <span class="return-type">void</span>
+                        </div>
+                        <p>Handles the change event of the file input and passes the selected file to <code>handleFileSelection</code>.</p>
+                    </li>
+                    <li>
+                        <div class="function-signature">
+                            handleFileSelection(<span class="param">file: File</span>): <span class="return-type">void</span>
+                        </div>
+                        <p>Validates that the file is an XML file, then sets <code>selectedFile</code>, <code>fileName</code> and resets upload status flags.</p>
+                    </li>
+                    <li>
+                        <div class="function-signature">
+                            removeSelectedFile(): <span class="return-type">void</span>
+                        </div>
+                        <p>Clears the selected file from state and resets all upload-related flags and messages.</p>
+                    </li>
+                    <li>
+                        <div class="function-signature">
+                            uploadFile(): <span class="return-type">Promise&lt;void&gt;</span>
+                        </div>
+                        <p>Uploads the selected file using <code>axios.post</code>, updates <code>uploadProgress</code>, sets flags, and injects returned metadata.</p>
+                        <div class="example">
+                            <h5>Usage:</h5>
+                            <pre>await this.uploadFile();
+            // Updates: uploadProgress, isUploading, uploadSuccess, uploadError,
+            //          odmInfo, stats, metadata_html</pre>
+                        </div>
+                    </li>
+                    <li>
+                        <div class="function-signature">
+                            cancelUpload(): <span class="return-type">void</span>
+                        </div>
+                        <p>Cancels the upload by calling <code>removeSelectedFile</code>.</p>
+                    </li>
+                </ul>
+
+                <h4>State Updates</h4>
+                <table>
+                    <tr>
+                        <th>Property</th>
+                        <th>Description</th>
+                    </tr>
+                    <tr>
+                        <td>selectedFile</td>
+                        <td>The currently selected file (<code>File</code>).</td>
+                    </tr>
+                    <tr>
+                        <td>fileName</td>
+                        <td>Name of the selected file.</td>
+                    </tr>
+                    <tr>
+                        <td>uploadError</td>
+                        <td>Error message for invalid file type or upload failure.</td>
+                    </tr>
+                    <tr>
+                        <td>uploadSuccess</td>
+                        <td>Flag indicating whether the upload succeeded.</td>
+                    </tr>
+                    <tr>
+                        <td>uploadProgress</td>
+                        <td>Upload progress percentage (0–100).</td>
+                    </tr>
+                    <tr>
+                        <td>isUploading</td>
+                        <td>Flag indicating that an upload is in progress.</td>
+                    </tr>
+                    <tr>
+                        <td>odmInfo</td>
+                        <td>ODM metadata returned from the server.</td>
+                    </tr>
+                    <tr>
+                        <td>stats</td>
+                        <td>Statistics returned from the server.</td>
+                    </tr>
+                    <tr>
+                        <td>metadata_html</td>
+                        <td>HTML markup for metadata returned from the server.</td>
+                    </tr>
+                </table>
+            </div>
+
+
+            <!-- SVG Handler Tab -->
+            <div id="svg-handler" class="tab-content">
+                <h3>🎯 svg-handler.js</h3>
+                <p>Manages loading, interactive controls, and export of SVG diagrams for metadata visualization.</p>
+                
+                <h4>Exported Functions</h4>
+                <ul class="method-list">
+                    <li>
+                        <div class="function-signature">
+                            loadSvg(): <span class="return-type">Promise&lt;void&gt;</span>
+                        </div>
+                        <p>Fetches the SVG from <code>/get_svg</code>, injects it into <code>#svg-container</code>, and initializes pan/zoom.</p>
+                    </li>
+                    <li>
+                        <div class="function-signature">
+                            initializeSvgPanZoom(<span class="param">svgElement: SVGSVGElement</span>): <span class="return-type">Object|null</span>
+                        </div>
+                        <p>Sets up svgPanZoom on the provided <code>svgElement</code>, with resize handling.</p>
+                    </li>
+                    <li>
+                        <div class="function-signature">
+                            downloadSvg(): <span class="return-type">void</span>
+                        </div>
+                        <p>Triggers a download of the raw SVG via redirect to <code>/download_svg</code>.</p>
+                    </li>
+                    <li>
+                        <div class="function-signature">
+                            downloadPng(): <span class="return-type">void</span>
+                        </div>
+                        <p>Renders the current SVG into a canvas and downloads it as a PNG file.</p>
+                    </li>
+                    <li>
+                        <div class="function-signature">
+                            getSvgContainerStyle(): <span class="return-type">Object</span>
+                        </div>
+                        <p>Returns inline style object for the SVG container, adapting to fullscreen or dialog mode.</p>
+                    </li>
+                    <li>
+                        <div class="function-signature">
+                            loadSvgContent(): <span class="return-type">Promise&lt;void&gt;</span>
+                        </div>
+                        <p>Fetches SVG text into <code>this.svgContent</code>, inserts it into <code>#er-model-svg-container</code> and initializes pan/zoom.</p>
+                    </li>
+                    <li>
+                        <div class="function-signature">
+                            zoomIn(): <span class="return-type">void</span>
+                        </div>
+                        <p>Zooms in on the SVG via svgPanZoom instance or manual transform fallback.</p>
+                    </li>
+                    <li>
+                        <div class="function-signature">
+                            zoomOut(): <span class="return-type">void</span>
+                        </div>
+                        <p>Zooms out on the SVG via svgPanZoom instance or manual transform fallback.</p>
+                    </li>
+                    <li>
+                        <div class="function-signature">
+                            resetZoom(): <span class="return-type">void</span>
+                        </div>
+                        <p>Resets zoom and centering on the SVG via svgPanZoom instance or manual transform fallback.</p>
+                    </li>
+                    <li>
+                        <div class="function-signature">
+                            applyZoom(<span class="param">svgElement: SVGSVGElement</span>, <span class="param">zoomLevel: number</span>): <span class="return-type">void</span>
+                        </div>
+                        <p>Applies a <code>scale(zoomLevel)</code> transform to the <code>svgElement</code> as fallback when svgPanZoom is unavailable.</p>
+                    </li>
+                </ul>
+
+                <h4>Features</h4>
+                <div class="grid">
+                    <div class="card">
+                        <h4>Dynamic Loading</h4>
+                        <p>Fetch and inject SVG content on demand, with error handling.</p>
+                    </div>
+                    <div class="card">
+                        <h4>Pan &amp; Zoom</h4>
+                        <p>Interactive controls (mouse wheel, drag) via svgPanZoom or manual fallback.</p>
+                    </div>
+                    <div class="card">
+                        <h4>Export Options</h4>
+                        <p>Download as raw SVG or rasterize to PNG for sharing.</p>
+                    </div>
+                    <div class="card">
+                        <h4>Responsive Resize</h4>
+                        <p>Automatically fits and centers SVG on window resize.</p>
+                    </div>
+                </div>
+            </div>
+
+
+            <!-- Test Cases Tab -->
+            <div id="test-cases" class="tab-content">
+                <h3>🧪 test-cases.js</h3>
+                <p>Handles generation, updating, and management of test cases based on ODM metadata.</p>
+                
+                <h4>Exported Functions</h4>
+                <ul class="method-list">
+                    <li>
+                        <div class="function-signature">
+                            changeAnswer(<span class="param">item: Object</span>, <span class="param">newAnswer: Object</span>, <span class="param">customText?: string</span>): <span class="return-type">Promise&lt;void&gt;</span>
+                        </div>
+                        <p>Prompts confirmation and updates the answer for a given test case item, recalculating scores.</p>
+                    </li>
+                    <li>
+                        <div class="function-signature">
+                            findTestCaseIndex(<span class="param">itemOID: string</span>): <span class="return-type">number</span>
+                        </div>
+                        <p>Returns the index of the test case containing the specified ItemOID, or –1 if not found.</p>
+                    </li>
+                    <li>
+                        <div class="function-signature">
+                            updateLocalAnswer(<span class="param">testCaseIndex: number</span>, <span class="param">itemOID: string</span>, <span class="param">newAnswer: Object</span>): <span class="return-type">void</span>
+                        </div>
+                        <p>Applies the new answer to local testCases_data, ensuring Vue reactivity is preserved.</p>
+                    </li>
+                    <li>
+                        <div class="function-signature">
+                            preprocessTestCaseData(<span class="param">testCases: Object[]</span>): <span class="return-type">Object[]</span>
+                        </div>
+                        <p>Adds <code>test_case_id</code> to each item and returns the enhanced array for display.</p>
+                    </li>
+                    <li>
+                        <div class="function-signature">
+                            refreshTestCases(): <span class="return-type">Promise&lt;void&gt;</span>
+                        </div>
+                        <p>Fetches the latest test cases from the backend and reprocesses them for the UI.</p>
+                    </li>
+                    <li>
+                        <div class="function-signature">
+                            findItemById(<span class="param">itemOID: string</span>, <span class="param">testCaseId: string</span>): <span class="return-type">Object|null</span>
+                        </div>
+                        <p>Locates and returns a single item by its ItemOID within a specified test case.</p>
+                    </li>
+                    <li>
+                        <div class="function-signature">
+                            generateTestCases(): <span class="return-type">Promise&lt;void&gt;</span>
+                        </div>
+                        <p>Prompts confirmation and generates new test cases on the server based on the selected count.</p>
+                    </li>
+                    <li>
+                        <div class="function-signature">
+                            forceReactivityUpdate(): <span class="return-type">void</span>
+                        </div>
+                        <p>Forces a deep re-render of <code>testCases_data</code> by replacing it with a new object reference.</p>
+                    </li>
+                    <li>
+                        <div class="function-signature">
+                            forceReloadTestCases(): <span class="return-type">void</span>
+                        </div>
+                        <p>Reloads test cases from the backend and shows an informational snackbar.</p>
+                    </li>
+                    <li>
+                        <div class="function-signature">
+                            saveTextAnswer(): <span class="return-type">void</span>
+                        </div>
+                        <p>Validates text input and calls <code>changeAnswer</code> with the entered value.</p>
+                    </li>
+                </ul>
+
+                <h4>Test Case &amp; Item Structure</h4>
+                <pre class="code-block"><code>
+            {
+            test_case_id: "TC123",
+            items: [
+                {
+                FormOID: "F.VS",
+                FormName: "Vital Signs",
+                ItemGroupOID: "IG.VS",
+                ItemOID: "I.SYSBP",
+                ItemName: "Systolic Blood Pressure",
+                DataType: "integer",
+                Value: 120,
+                "Answers-Text": "Normal",
+                CodedValue: "0",
+                TestScenario: "Valid value test",
+                ExpectedResult: "Pass",
+                test_case_id: "TC123"
+                },
+                // …other items
+            ]
+            }
+                </code></pre>
+            </div>
+
+
+            <!-- Metadata Tab -->
+            <div id="metadata" class="tab-content">
+                <h3>📋 metadata-handler.js</h3>
+                <p>Handles metadata fetching, editing, and formula operations.</p>
+                
+                <h4>Exported Functions</h4>
+                <ul class="method-list">
+                    <li>
+                        <div class="function-signature">
+                            refreshMetadataDefinitions(<span class="param">type: string</span>): <span class="return-type">void</span>
+                        </div>
+                        <p>Fetches either method or condition definitions from the server and updates local state.</p>
+                    </li>
+                    <li>
+                        <div class="function-signature">
+                            editMetadataItem(<span class="param">item: Object</span>, <span class="param">type: string</span>): <span class="return-type">void</span>
+                        </div>
+                        <p>Opens the edit dialog for the given metadata item (deep-copies item into local state).</p>
+                    </li>
+                    <li>
+                        <div class="function-signature">
+                            cancelMetadataEdit(): <span class="return-type">void</span>
+                        </div>
+                        <p>Closes the edit dialog and discards any unsaved changes.</p>
+                    </li>
+                    <li>
+                        <div class="function-signature">
+                            saveMetadataEdit(): <span class="return-type">Promise&lt;void&gt;</span>
+                        </div>
+                        <p>Validates and submits the edited expression to the backend, updates local data, and triggers test-case recalculation.</p>
+                    </li>
+                    <li>
+                        <div class="function-signature">
+                            recalculateTestCases(): <span class="return-type">void</span>
+                        </div>
+                        <p>Requests server to recalculate test cases after metadata changes, then displays results.</p>
+                    </li>
+                    <li>
+                        <div class="function-signature">
+                            navigateToPanel(<span class="param">panelType: string</span>, <span class="param">oid?: string</span>): <span class="return-type">void</span>
+                        </div>
+                        <p>Switches to the metadata JSON tab, expands the specified panel, and optionally highlights an OID.</p>
+                    </li>
+                    <li>
+                        <div class="function-signature">
+                            insertItemIntoExpression(<span class="param">itemId: string</span>): <span class="return-type">void</span>
+                        </div>
+                        <p>Inserts the given ItemOID into the formula editor at the cursor position.</p>
+                    </li>
+                    <li>
+                        <div class="function-signature">
+                            insertOperator(<span class="param">operator: string</span>): <span class="return-type">void</span>
+                        </div>
+                        <p>Inserts an operator (e.g., <code>(</code>, <code>+</code>) into the formula editor and positions the cursor appropriately.</p>
+                    </li>
+                </ul>
+
+                <h4>Metadata Types</h4>
+                <div class="grid">
+                    <div class="card">
+                        <h4>Methods</h4>
+                        <p>Calculation formulas for derived values.</p>
+                        <pre class="code-block"><code>Example: BMI = weight / (height^2)</code></pre>
+                    </div>
+                    <div class="card">
+                        <h4>Conditions</h4>
+                        <p>Logical rules for data validation.</p>
+                        <pre class="code-block"><code>Example: IF age &gt;= 18 THEN adult</code></pre>
+                    </div>
+                </div>
+            </div>
+
+
+            <!-- Others Tab -->
+            <div id="others" class="tab-content">
+                <h3>📦 Other Modules</h3>
+                
+                <div class="grid">
+                    <div class="card">
+                        <h4>🚀 test-execution.js</h4>
+                        <p>Selenium test execution and monitoring</p>
+                        <ul>
+                            <li>runSeleniumTests()</li>
+                            <li>checkTestStatus()</li>
+                            <li>runAllureServer()</li>
+                            <li>cancelTests()</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="card">
+                        <h4>📝 logs-handler.js</h4>
+                        <p>Application logging and display</p>
+                        <ul>
+                            <li>refreshLogs()</li>
+                            <li>downloadLogs()</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="card">
+                        <h4>📊 json-handler.js</h4>
+                        <p>JSON data processing utilities</p>
+                        <ul>
+                            <li>loadJsonMetadata()</li>
+                            <li>loadJsonMetadataType()</li>
+                            <li>downloadJsonFile()</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="card">
+                        <h4>🔧 expression-validator.js</h4>
+                        <p>Formula expression validation</p>
+                        <ul>
+                            <li>validate()</li>
+                            <li>tokenize()</li>
+                            <li>validateSyntax()</li>
+                            <li>validateParentheses()</li>
+                            <li>validateOperators()</li>
+                            <li>validateFunctions()</li>
+                            <li>validateItemReferences()</li>
+                            <li>validateIfElseStructure()</li>
+                            <li>validateFunctionParams()</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="card">
+                        <h4>💬 dialog-manager.js</h4>
+                        <p>Dialog utilities and management</p>
+                        <ul>
+                            <li>registerDialog()</li>
+                            <li>openDialog()</li>
+                            <li>closeDialog()</li>
+                            <li>closeOtherDialogs()</li>
+                            <li>closeAllDialogs()</li>
+                            <li>updateVueState()</li>
+                            <li>isDialogOpen()</li>
+                            <li>handleEscapeKey()</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Components Section -->
+        <section id="components" class="section">
+            <h2>🔧 Vue Components</h2>
+            
+            <h3>Component Architecture</h3>
+            <pre class="code-block"><code>
+Component Structure:
+├── Template (HTML)
+├── Script
+│   ├── Props
+│   ├── Data
+│   ├── Computed
+│   ├── Methods
+│   └── Lifecycle Hooks
+└── Style (Scoped CSS)
+            </code></pre>
+
+            <h3>Page Components</h3>
+            <div class="grid">
+                <div class="card">
+                    <h4>🏠 HomePage.js</h4>
+                    <span class="badge">~169 lines</span>
+                    <p>Main landing page: orchestrates file upload, session reset, and overview panels.</p>
+                  
+                    <h5>Props</h5>
+                    <ul>
+                      <li><code>odmInfo</code> <small>(Object, default: {})</small></li>
+                      <li><code>stats</code> <small>(Object, default: {})</small></li>
+                      <li><code>darkMode</code> <small>(Boolean)</small></li>
+                      <li><code>isUploading</code> <small>(Boolean)</small></li>
+                      <li><code>uploadProgress</code> <small>(Number)</small></li>
+                      <li><code>uploadError</code> <small>(String)</small></li>
+                      <li><code>uploadSuccess</code> <small>(Boolean)</small></li>
+                    </ul>
+                  
+                    <h5>Computed</h5>
+                    <ul>
+                      <li><code>hasData</code> <small>() → <code>Boolean</code></small>  
+                        Returns <code>true</code> if <code>odmInfo</code> has any keys.</li>
+                    </ul>
+                  
+                    <h5>Methods</h5>
+                    <ul>
+                      <li><code>resetSession()</code> <small>→ <code>Promise<void></code></small>  
+                        Opens confirmation &rarr; calls <code>/reset_session</code>.  
+                        On success emits <code>reset-session</code> & <code>show-snackbar</code>, then reloads.</li>
+                      <li><code>handleFileUpload()</code> <small>→ <code>Promise<void></code></small>  
+                        Validates <code>selectedFile</code>, prompts confirmation, then emits <code>upload-file</code>.</li>
+                    </ul>
+                  
+                    <h5>Emitted Events</h5>
+                    <ul>
+                      <li><code>file-selected</code> – payload: <code>File</code></li>
+                      <li><code>file-removed</code> – no payload</li>
+                      <li><code>upload-file</code> – no payload</li>
+                      <li><code>cancel-upload</code> – no payload</li>
+                      <li><code>upload-error</code> – payload: <code>String</code> (error message)</li>
+                      <li><code>reset-session</code> – no payload</li>
+                      <li><code>show-snackbar</code> – payload: <code>{ message: String, color: String }</code></li>
+                    </ul>
+                  
+                    <h5>Child Components</h5>
+                    <ul>
+                      <li><code>file-upload-component</code> – handles the file-input UI</li>
+                      <li><code>statistics-cards</code> – shows summary metrics</li>
+                      <li><code>metadata-structure-card</code> – displays ODM structure</li>
+                      <li><code>odm-info-card</code> – shows basic ODM info</li>
+                    </ul>
+                  </div>
+                  
+
+                  <div class="card">
+                    <h4>🧪 TestCasesPage.js</h4>
+                    <span class="badge">~80 lines</span>
+                    <p>Manages test‐case generation, execution controls, and tabbed views of results.</p>
+                  
+                    <h5>Props</h5>
+                    <ul>
+                      <li><code>odmInfo</code> <small>(Object)</small></li>
+                      <li><code>numTestCases</code> <small>(Number)</small></li>
+                      <li><code>generatingTestCases</code> <small>(Boolean)</small></li>
+                      <li><code>testRunning</code> <small>(Boolean)</small></li>
+                      <li><code>generatingReport</code> <small>(Boolean)</small></li>
+                      <li><code>testButtonDisabled</code> <small>(Boolean)</small></li>
+                      <li><code>allureButtonDisabled</code> <small>(Boolean)</small></li>
+                      <li><code>testCasesError</code> <small>(String)</small></li>
+                      <li><code>hasTestCases</code> <small>(Boolean)</small></li>
+                      <li><code>recalculatedTestCases</code> <small>(Array)</small></li>
+                      <li><code>testCasesTab</code> <small>(Number)</small></li>
+                      <li><code>testCasesData</code> <small>(Array)</small></li>
+                      <li><code>logContent</code> <small>(String)</small></li>
+                      <li><code>logsLoading</code> <small>(Boolean)</small></li>
+                      <li><code>logsError</code> <small>(String)</small></li>
+                    </ul>
+                  
+                    <h5>Emitted Events</h5>
+                    <ul>
+                      <li><code>generate-test-cases</code> – payload: <code>Number</code> (count)</li>
+                      <li><code>run-selenium-tests</code> – no payload</li>
+                      <li><code>run-allure-server</code> – no payload</li>
+                      <li><code>update:num-test-cases</code> – payload: <code>Number</code></li>
+                      <li><code>update:test-cases-tab</code> – payload: <code>Number</code></li>
+                      <li><code>show-item-details</code> – payload: <code>Object</code> (item)</li>
+                      <li><code>refresh-logs</code> – no payload</li>
+                      <li><code>download-logs</code> – no payload</li>
+                      <li><code>go-to-upload</code> – no payload</li>
+                    </ul>
+                  
+                    <h5>Child Components</h5>
+                    <ul>
+                      <li><code>test-cases-controls</code> – UI for generating/running tests & starting report</li>
+                      <li><code>test-cases-tabs</code> – tabbed display of cases, recalculated sets & logs</li>
+                      <li><code>empty-state</code> – fallback when no cases are available</li>
+                    </ul>
+                  </div>
+                  
+                <!-- Metadata Page -->
+                <div class="card">
+                    <h4>🗂 MetadataPage.js</h4>
+                    <span class="badge">~125 lines</span>
+                    <p>Page for viewing and editing metadata: SVG tree, JSON view, and redefinition panels.</p>
+                
+                    <h5>Props</h5>
+                    <ul>
+                    <li><code>metadataMainTab</code> <small>(Number)</small></li>
+                    <li><code>metadataRedefTab</code> <small>(Number)</small></li>
+                    <li><code>svgContent</code> <small>(String)</small></li>
+                    <li><code>loadingSvg</code> <small>(Boolean)</small></li>
+                    <li><code>svgError</code> <small>(String)</small></li>
+                    <li><code>svgLoaded</code> <small>(Boolean)</small></li>
+                    <li><code>jsonMetadata</code> <small>(Object)</small></li>
+                    <li><code>loadingJsonMetadata</code> <small>(Boolean)</small></li>
+                    <li><code>stats</code> <small>(Object)</small></li>
+                    <li><code>selectedLanguage</code> <small>(String)</small></li>
+                    <li><code>changingLanguage</code> <small>(Boolean)</small></li>
+                    <li><code>methodsData</code> <small>(Array)</small></li>
+                    <li><code>loadingMethodsData</code> <small>(Boolean)</small></li>
+                    <li><code>methodsError</code> <small>(String)</small></li>
+                    <li><code>conditionsData</code> <small>(Array)</small></li>
+                    <li><code>loadingConditionsData</code> <small>(Boolean)</small></li>
+                    <li><code>conditionsError</code> <small>(String)</small></li>
+                    </ul>
+                
+                    <h5>Emitted Events</h5>
+                    <ul>
+                    <li><code>update:metadata-main-tab</code> — payload: <code>Number</code></li>
+                    <li><code>load-svg</code> — no payload</li>
+                    <li><code>zoom-in</code> — no payload</li>
+                    <li><code>zoom-out</code> — no payload</li>
+                    <li><code>reset-zoom</code> — no payload</li>
+                    <li><code>download-png</code> — no payload</li>
+                    <li><code>update:metadata-redef-tab</code> — payload: <code>Number</code></li>
+                    <li><code>refresh-metadata-definitions</code> — payload: <code>'methods' | 'conditions'</code></li>
+                    <li><code>edit-metadata-item</code> — payload: <code>{ item: Object, type: 'methods' | 'conditions' }</code></li>
+                    <li><code>update:selected-language</code> — payload: <code>String</code></li>
+                    <li><code>change-language</code> — no payload</li>
+                    <li><code>download-json</code> — payload: <code>any</code></li>
+                    <li><code>navigate-to-panel</code> — payload: <code>{ panelType: String, oid?: String }</code></li>
+                    </ul>
+                
+                    <h5>Child Components</h5>
+                    <ul>
+                    <li><code>svg-viewer</code> — displays and controls SVG tree diagram</li>
+                    <li><code>json-metadata-viewer</code> — shows metadata in JSON with language switch</li>
+                    <li><code>metadata-definition-table</code> — table for editing method/condition definitions</li>
+                    </ul>
+                </div>
+  
+
+                <div class="card">
+                    <h4>📄 DocumentationPage.js</h4>
+                    <span class="badge">~500 lines</span>
+                    <p>Documentation & Export Center: select format &amp; content, preview, and download reports.</p>
+                  
+                    <h5>Props</h5>
+                    <ul>
+                      <li><code>odmInfo</code> <small>(Object)</small></li>
+                      <li><code>selectedLanguage</code> <small>(String)</small></li>
+                    </ul>
+                  
+                    <h5>Data</h5>
+                    <ul>
+                      <li><code>selectedFormat</code> <small>(String|null)</small> – currently chosen export format (<code>html</code>, <code>pdf</code>, <code>word</code>)</li>
+                      <li><code>selectedOption</code> <small>(String|null)</small> – content option under the chosen format</li>
+                      <li><code>downloading</code> <small>(Boolean)</small> – download in progress flag</li>
+                      <li><code>recentDownloads</code> <small>(Array)</small> – list of the last 5 downloads</li>
+                      <li><code>exportOptions</code> <small>(Array)</small> – definitions of available content options</li>
+                    </ul>
+                  
+                    <h5>Methods</h5>
+                    <ul>
+                      <li>
+                        <code>selectFormat(<span class="param">format: String</span>)</code><br>
+                        Sets <code>selectedFormat</code> and resets <code>selectedOption</code>.
+                      </li>
+                      <li>
+                        <code>getSelectedOptionData()</code> → <code>Object</code><br>
+                        Returns the metadata for the current <code>selectedOption</code>.
+                      </li>
+                      <li>
+                        <code>downloadFile()</code> <small>async</small><br>
+                        Builds form data, POSTs to <code>/download_file</code>, handles file blob, triggers download, updates history, and shows notifications.
+                      </li>
+                      <li>
+                        <code>addToRecentDownloads()</code><br>
+                        Prepends the last download info to <code>recentDownloads</code>, keeping only the 5 most recent.
+                      </li>
+                      <li>
+                        <code>showSuccessMessage(<span class="param">message: String</span>)</code><br>
+                        Displays a transient green toast with the given message.
+                      </li>
+                      <li>
+                        <code>showErrorMessage(<span class="param">message: String</span>)</code><br>
+                        Displays a transient red toast with the given message.
+                      </li>
+                    </ul>
+                  
+                    <h5>Emitted Events</h5>
+                    <p><small>— this component does not emit any custom events; all actions are internal</small></p>
+                  
+                    <h5>Vuetify Components Used</h5>
+                    <ul>
+                      <li><code>v-alert</code>, <code>v-card</code>, <code>v-icon</code>, <code>v-chip</code>, <code>v-row</code>, <code>v-col</code>, <code>v-btn</code>, <code>v-list</code>, etc.</li>
+                    </ul>
+                  </div>
+                  
+
+                  <div class="card">
+                    <h4>ℹ️ AboutPage.js</h4>
+                    <span class="badge">~120 lines</span>
+                    <p>Shows app overview: purpose, features, development context, and tech stack.</p>
+                  
+                    <h5>Data</h5>
+                    <ul>
+                      <li><code>features</code> <small>(Array&lt;String&gt;)</small> – list of feature descriptions</li>
+                      <li><code>technologies</code> <small>(Array&lt;{ name: String, color: String, icon: String }&gt;)</small> – tech stack items for display as chips</li>
+                    </ul>
+                  
+                    <h5>Child Components &amp; Vuetify Elements</h5>
+                    <ul>
+                      <li><code>v-icon</code> – page and section icons</li>
+                      <li><code>v-card</code>, <code>v-card-title</code>, <code>v-card-text</code> – card layout</li>
+                      <li><code>v-chip</code> – version badge &amp; tech stack labels</li>
+                      <li><code>v-list</code>, <code>v-list-item</code> – features list</li>
+                      <li><code>v-row</code>, <code>v-col</code> – responsive grid layout</li>
+                      <li><code>v-divider</code> – section separator</li>
+                    </ul>
+                  </div>
+                  
+            </div>
+
+            <h3>Shared Components</h3>
+            
+            <h4>Dialog Components</h4>
+            <div class="grid">
+                <div class="card">
+                    <h4>🔧 MetadataEditDialog.js</h4>
+                    <span class="badge">~626 lines</span>
+                    <p>Modal dialog for editing a metadata definition (method or condition) with dual‐mode code editor and formula builder.</p>
+                  
+                    <h5>Props</h5>
+                    <ul>
+                      <li><code>showDialog</code> <small>(Boolean)</small> — controls dialog visibility</li>
+                      <li><code>selectedItem</code> <small>(Object)</small> — metadata item being edited (<code>OID</code>, <code>FormalExpression</code>, etc.)</li>
+                      <li><code>editingType</code> <small>(String)</small> — either <code>'methods'</code> or <code>'conditions'</code></li>
+                      <li><code>editedFormalExpression</code> <small>(String)</small> — current expression text</li>
+                      <li><code>savingMetadata</code> <small>(Boolean)</small> — save-in-progress flag</li>
+                      <li><code>availableItems</code> <small>(Array&lt;Object&gt;)</small> — list of items usable in expressions</li>
+                    </ul>
+                  
+                    <h5>Data</h5>
+                    <ul>
+                      <li><code>validationErrors</code> <small>(Array&lt;String&gt;)</small> — collected syntax/semantic errors</li>
+                      <li><code>cursorPosition</code> <small>(Number)</small> — current cursor index in the textarea</li>
+                      <li><code>itemSearchQuery</code> <small>(String)</small> — filter text for item list</li>
+                      <li><code>logicalOperators</code> <small>(Array&lt;String&gt;)</small> — e.g. <code>['and','or','not',…]</code></li>
+                      <li><code>mathematicalOperators</code> <small>(Array&lt;String&gt;)</small> — e.g. <code>['+','-','*',…]</code></li>
+                      <li><code>functions</code> <small>(Array&lt;String&gt;)</small> — e.g. <code>['isSet()','if',…]</code></li>
+                      <li><code>examples</code> <small>(Array&lt;Object&gt;)</small> — predefined code snippets with titles & descriptions</li>
+                      <li><code>editorTab</code> <small>(Number)</small> — 0 = Code Editor, 1 = Formula Builder</li>
+                    </ul>
+                  
+                    <h5>Computed</h5>
+                    <ul>
+                      <li><code>filteredItems</code> <small>() → Array&lt;Object&gt;</small>  
+                        Returns <code>availableItems</code> filtered by <code>itemSearchQuery</code>.</li>
+                    </ul>
+                  
+                    <h5>Methods</h5>
+                    <ul>
+                      <li><code>onExpressionChange(value: String)</code> — emit updated text and re-validate</li>
+                      <li><code>onKeyDown(event)</code> — intercept Ctrl+Space for autocomplete</li>
+                      <li><code>updateCursorPosition()</code> — record caret position in textarea</li>
+                      <li><code>validateExpression(expr: String)</code> → Boolean — runs <code>performValidation</code> and populates <code>validationErrors</code></li>
+                      <li><code>performValidation(text: String)</code> → Array&lt;String&gt; — tokenizes & applies rules (<code>validateParentheses</code>, <code>validateOperators</code>, <code>validateFunctions</code>, <code>validateItemReferences</code>)</li>
+                      <li><code>tokenize(text: String)</code> → Array&lt;String&gt; — splits expression into tokens</li>
+                      <li><code>validateParentheses(tokens)</code> — checks matching parentheses</li>
+                      <li><code>validateOperators(tokens)</code> — checks operator placement</li>
+                      <li><code>validateFunctions(tokens)</code> — ensures functions have parentheses</li>
+                      <li><code>validateItemReferences(tokens)</code> — enforces valid <code>F.X-IG.Y-I.Z</code> or <code>I.Z</code> formats</li>
+                      <li><code>validateCurrentExpression()</code> — shows a success snackbar if no errors</li>
+                      <li><code>insertOperator(op: String)</code>, <code>insertFunction(func: String)</code>, <code>insertItemReference(item)</code>, <code>insertExample(code: String)</code> — helpers to inject text at cursor</li>
+                      <li><code>insertAtCursor(text: String)</code> — low-level insertion logic preserving cursor</li>
+                      <li><code>getItemReference(item)</code> → String — builds <code>F.X-IG.Y-I.Z</code> reference</li>
+                      <li><code>getDataTypeColor(type: String)</code> → String — maps data types to chip colors</li>
+                      <li><code>showAutocomplete()</code> — placeholder for future autocomplete</li>
+                      <li><code>handleFormulaGenerated(formula: String)</code> — switch from builder to code editor, emit updated expression and success snackbar</li>
+                      <li><code>handleFormulaWarning(message: String)</code> — emit warning snackbar</li>
+                    </ul>
+                  
+                    <h5>Emitted Events</h5>
+                    <ul>
+                      <li><code>update:show-dialog</code> — payload: <code>Boolean</code></li>
+                      <li><code>cancel-edit</code> — no payload (close without saving)</li>
+                      <li><code>update:edited-formal-expression</code> — payload: <code>String</code> (new expression)</li>
+                      <li><code>save-edit</code> — no payload (trigger save in parent)</li>
+                      <li><code>show-snackbar</code> — payload: <code>{ message: String, color: String }</code></li>
+                    </ul>
+                  
+                    <h5>Child Components</h5>
+                    <ul>
+                      <li><code>FormulaBuilder</code> — visual formula-builder interface with event hooks <code>formula-generated</code> and <code>show-warning</code>.</li>
+                    </ul>
+                  </div>
+                  
+
+                  <div class="card">
+                    <h4>📋 ItemDetailsDialog.js</h4>
+                    <span class="badge">~194 lines</span>
+                    <p>Modal dialog showing question details and handling answer selection or text input.</p>
+                  
+                    <h5>Props</h5>
+                    <ul>
+                      <li><code>showDialog</code> <small>(Boolean)</small> — controls visibility from parent</li>
+                      <li><code>selectedItem</code> <small>(Object)</small> — the item being displayed (including <code>ItemOID</code>, <code>available_answers</code>, etc.)</li>
+                      <li><code>textInputValue</code> <small>(String)</small> — current value of the free‐text answer field</li>
+                      <li><code>answerChangeStatus</code> <small>(Object)</small> — status/message after an answer change (<code>{ type, message }</code>)</li>
+                    </ul>
+                  
+                    <h5>Data</h5>
+                    <ul>
+                      <li><code>internalDialogState</code> <small>(Boolean)</small> — bound to <code>v-model</code> of the dialog for smooth open/close</li>
+                      <li><code>dialogVisible</code> <small>(Boolean)</small> — actually renders the dialog in the DOM</li>
+                      <li><code>dialogKey</code> <small>(Number)</small> — unique key to force re-creation on open</li>
+                    </ul>
+                  
+                    <h5>Methods</h5>
+                    <ul>
+                      <li><code>openDialog()</code> — initializes <code>dialogKey</code> &amp; shows the dialog</li>
+                      <li><code>closeDialog()</code> — hides the dialog gracefully before removing it</li>
+                      <li><code>forceClose()</code> — immediately closes and emits <code>update:show-dialog</code> = <code>false</code></li>
+                      <li><code>handleAnswerClick(<span class="param">answer: Object</span>)</code> — emits <code>change-answer</code> with <code>selectedItem</code> &amp; the clicked answer</li>
+                      <li><code>handleSaveTextAnswer()</code> — emits <code>save-text-answer</code> to save manual text input</li>
+                    </ul>
+                  
+                    <h5>Emitted Events</h5>
+                    <ul>
+                      <li><code>update:show-dialog</code> — <small>payload: Boolean</small></li>
+                      <li><code>change-answer</code> — <small>payload: (<code>selectedItem: Object</code>, <code>answer: Object</code>)</small></li>
+                      <li><code>save-text-answer</code> — <small>no payload</small></li>
+                    </ul>
+                  
+                    <h5>Child Components</h5>
+                    <ul>
+                      <li><code>v-dialog</code>, <code>v-card</code>, <code>v-list</code>, <code>v-btn</code>, etc. — Vuetify components for layout and controls</li>
+                    </ul>
+                  </div>
+                  
+
+                  <div class="card">
+                    <h4>❓ ConfirmDialog.js</h4>
+                    <span class="badge">~113 lines</span>
+                    <p>Reusable confirmation dialog with customizable title, message, icon, and buttons.</p>
+                  
+                    <h5>Props</h5>
+                    <ul>
+                      <li><code>value</code> <small>(Boolean)</small> – controls dialog visibility</li>
+                      <li><code>title</code> <small>(String, default: "Confirm Action")</small> – heading text</li>
+                      <li><code>message</code> <small>(String, default: "Are you sure you want to proceed?")</small> – body text</li>
+                      <li><code>confirmText</code> <small>(String, default: "Confirm")</small> – text on confirm button</li>
+                      <li><code>confirmColor</code> <small>(String, default: "primary")</small> – color of confirm button</li>
+                      <li><code>icon</code> <small>(String, default: "mdi-alert-circle")</small> – name of the leading icon</li>
+                      <li><code>iconColor</code> <small>(String, default: "warning")</small> – color of the icon</li>
+                    </ul>
+                  
+                    <h5>Computed</h5>
+                    <ul>
+                      <li><code>dialog</code> (<code>get/set</code>)  
+                        — proxies <code>value</code> prop to enable <code>v-model</code> binding</li>
+                    </ul>
+                  
+                    <h5>Methods</h5>
+                    <ul>
+                      <li><code>confirm()</code> — emits <code>'confirm'</code> and closes dialog</li>
+                      <li><code>cancel()</code> — emits <code>'cancel'</code> and closes dialog</li>
+                    </ul>
+                  
+                    <h5>Emitted Events</h5>
+                    <ul>
+                      <li><code>input</code> — payload: <code>Boolean</code> (new visibility state)</li>
+                      <li><code>confirm</code> — no payload (user confirmed action)</li>
+                      <li><code>cancel</code> — no payload (user cancelled action)</li>
+                    </ul>
+                  
+                    <h5>Child Components</h5>
+                    <ul>
+                      <li>Uses Vuetify components: <code>v-dialog</code>, <code>v-card</code>, <code>v-card-title</code>, <code>v-card-text</code>, <code>v-card-actions</code>, <code>v-btn</code>, <code>v-icon</code>.</li>
+                    </ul>
+                  </div>
+                  
+                  <div class="card">
+                    <h4>📑 MetadataDialog.js</h4>
+                    <span class="badge">~80 lines</span>
+                    <p>Resizable/fullscreen dialog for viewing metadata in Data or Tree (ER-Model) mode with toolbar controls.</p>
+                  
+                    <h5>Props</h5>
+                    <ul>
+                      <li><code>showDialog</code> <small>(Boolean)</small> — controls dialog visibility</li>
+                      <li><code>dialogFullscreen</code> <small>(Boolean)</small> — toggles fullscreen mode</li>
+                      <li><code>dialogResizable</code> <small>(Boolean)</small> — enables dialog resize handles</li>
+                      <li><code>metadataViewMode</code> <small>(String)</small> — either <code>'data'</code> or <code>'ermodel'</code></li>
+                      <li><code>metadataHtml</code> <small>(String)</small> — raw HTML for Data View</li>
+                      <li><code>svgContent</code> <small>(String)</small> — SVG markup for ER-Model view</li>
+                      <li><code>loadingSvg</code> <small>(Boolean)</small> — SVG loading flag</li>
+                      <li><code>svgError</code> <small>(String)</small> — SVG load error message</li>
+                      <li><code>svgLoaded</code> <small>(Boolean)</small> — true after SVG is injected & initialized</li>
+                    </ul>
+                  
+                    <h5>Emitted Events</h5>
+                    <ul>
+                      <li><code>update:show-dialog</code> — <small>payload: Boolean</small></li>
+                      <li><code>update:metadata-view-mode</code> — <small>payload: String</small></li>
+                      <li><code>toggle-dialog-resize</code> — no payload</li>
+                      <li><code>toggle-dialog-fullscreen</code> — no payload</li>
+                      <li><code>load-svg</code> — no payload</li>
+                      <li><code>zoom-in</code> — no payload</li>
+                      <li><code>zoom-out</code> — no payload</li>
+                      <li><code>reset-zoom</code> — no payload</li>
+                      <li><code>download-png</code> — no payload</li>
+                    </ul>
+                  
+                    <h5>Methods</h5>
+                    <ul>
+                      <li><code>getSvgContainerStyle()</code> → <code>String</code><br>
+                        Returns inline style for SVG container height based on <code>dialogFullscreen</code>.</li>
+                    </ul>
+                  
+                    <h5>Child Components &amp; Vuetify Usage</h5>
+                    <ul>
+                      <li><code>svg-viewer</code> — renders the SVG with pan/zoom & export controls</li>
+                      <li>Uses Vuetify components: <code>v-dialog</code>, <code>v-card</code>, <code>v-tabs</code>, <code>v-btn-toggle</code>, <code>v-btn</code>, <code>v-icon</code>, <code>v-divider</code>, etc.</li>
+                    </ul>
+                  </div>
+                  
+                  
+            
+
+
+
+
+
+            </div>
+
+            <h4>Data Display Components</h4>
+            <div class="grid">
+                <div class="card">
+                    <h4>📊 JsonMetadataViewer.js</h4>
+                    <span class="badge">~610 lines</span>
+                    <p>Displays ODM metadata as expandable tables and allows language switching and JSON downloads.</p>
+                  
+                    <h5>Props</h5>
+                    <ul>
+                      <li><code>jsonMetadata</code> <small>(Object)</small> – full metadata object with keys like <code>odmInfo</code>, <code>studyEvents</code>, etc.</li>
+                      <li><code>loadingJsonMetadata</code> <small>(Boolean)</small> – whether the JSON is currently being fetched</li>
+                      <li><code>stats</code> <small>(Object)</small> – includes <code>available_languages</code> array for the language selector</li>
+                      <li><code>selectedLanguage</code> <small>(String)</small> – current language code</li>
+                      <li><code>changingLanguage</code> <small>(Boolean)</small> – flag while the language change is being applied</li>
+                    </ul>
+                  
+                    <h5>Computed</h5>
+                    <ul>
+                      <li><code>languageItems</code> <small>() → Array&lt;{ value: String, text: String }&gt;</small>  
+                        Maps <code>stats.available_languages</code> to a list of readable language names for the <code>v-select</code>.</li>
+                    </ul>
+                  
+                    <h5>Emitted Events</h5>
+                    <ul>
+                      <li><code>update:selected-language</code> — <small>payload: String</small> (new language code)</li>
+                      <li><code>change-language</code> — <small>no payload</small> (apply the selected language)</li>
+                      <li><code>download-json</code> — <small>payload: String</small> (section key, e.g. <code>'odm_info'</code>, <code>'study_events'</code>, etc.)</li>
+                      <li><code>navigate-to-panel</code> — <small>payload: (panelType: String, oid: String)</small> (scroll to & highlight the given panel entry)</li>
+                    </ul>
+                  
+                    <h5>Child Vuetify Components</h5>
+                    <ul>
+                      <li><code>v-progress-circular</code> – loading spinner</li>
+                      <li><code>v-select</code>, <code>v-btn</code> – language selector &amp; action button</li>
+                      <li><code>v-expansion-panels</code>, <code>v-expansion-panel</code> – collapsible sections</li>
+                      <li><code>v-simple-table</code> – key/value table for <code>odmInfo</code></li>
+                      <li><code>v-data-table</code> – paginated, expandable tables for each metadata category</li>
+                    </ul>
+                  </div>
+                  
+
+                  <div class="card">
+                    <h4>📊 TestCaseTable.js</h4>
+                    <span class="badge">~120 lines</span>
+                    <p>Expandable panels showing original or recalculated test cases with a detailed data table.</p>
+                  
+                    <h5>Props</h5>
+                    <ul>
+                      <li><code>testCases</code> <small>(Array&lt;Object&gt;, default: [])</small> — list of test case objects</li>
+                      <li><code>isRecalculated</code> <small>(Boolean, default: false)</small> — indicates "recalculated" mode</li>
+                    </ul>
+                  
+                    <h5>Computed</h5>
+                    <ul>
+                      <li><code>tableHeaders()</code> → <code>Array&lt;Object&gt;</code><br>
+                        Builds column definitions, adding a "Details" action column only when <code>isRecalculated</code> is <code>false</code>.</li>
+                    </ul>
+                  
+                    <h5>Data</h5>
+                    <ul>
+                      <li><code>detailsButtonDisabled</code> <small>(Boolean)</small> — disables the Details button briefly after click</li>
+                      <li><code>detailsButtonLoading</code> <small>(Boolean)</small> — shows loading state on Details button</li>
+                      <li><code>clickTimeout</code> <small>(Number|null)</small> — holds timeout ID for debouncing clicks</li>
+                    </ul>
+                  
+                    <h5>Methods</h5>
+                    <ul>
+                      <li><code>getItemsWithTestCaseId(<span class="param">testCase: Object</span>)</code> → <code>Array&lt;Object&gt;</code><br>
+                        Returns each item from <code>testCase.items</code> augmented with its <code>test_case_id</code>.</li>
+                      <li><code>handleDetailsClick(<span class="param">item: Object</span>)</code><br>
+                        Debounces and disables the Details button, then emits <code>show-item-details</code> with the clicked item.</li>
+                    </ul>
+                  
+                    <h5>Lifecycle</h5>
+                    <ul>
+                      <li><code>beforeDestroy()</code> — clears any pending <code>clickTimeout</code> to avoid leaks.</li>
+                    </ul>
+                  
+                    <h5>Emitted Events</h5>
+                    <ul>
+                      <li><code>show-item-details</code> — <small>payload: Object (the item clicked)</small></li>
+                    </ul>
+                  
+                    <h5>Child Components &amp; Vuetify</h5>
+                    <ul>
+                      <li><code>v-expansion-panels</code>, <code>v-expansion-panel</code> — group test cases</li>
+                      <li><code>v-data-table</code> — displays paginated, dense rows with custom slots for chips and actions</li>
+                      <li><code>v-icon</code>, <code>v-chip</code>, <code>v-btn</code> — UI elements for status, tags, and action button</li>
+                    </ul>
+                  </div>
+                  
+
+                  <div class="card">
+                    <h4>🛠 MetadataDefinitionTable.js</h4>
+                    <span class="badge">~90 lines</span>
+                    <p>Displays a table of metadata definitions (methods or conditions) with refresh and edit capabilities.</p>
+                  
+                    <h5>Props</h5>
+                    <ul>
+                      <li><code>title</code> <small>(String)</small> — heading text for the table</li>
+                      <li><code>data</code> <small>(Array&lt;Object&gt;, default: [])</small> — list of definition objects to display</li>
+                      <li><code>loading</code> <small>(Boolean)</small> — whether the data is currently loading</li>
+                      <li><code>error</code> <small>(String)</small> — error message, if loading failed</li>
+                      <li><code>type</code> <small>(String)</small> — either <code>'methods'</code> or <code>'conditions'</code>, controls extra columns</li>
+                    </ul>
+                  
+                    <h5>Computed</h5>
+                    <ul>
+                      <li><code>tableHeaders()</code> → <code>Array&lt;Object&gt;</code><br>
+                        Builds column definitions: always includes <code>OID</code>, <code>Name</code>, <code>Description</code>, <code>FormalExpression</code>, <code>Status</code>, and <code>Actions</code>; adds a <code>Type</code> column when <code>type==='methods'</code>.</li>
+                    </ul>
+                  
+                    <h5>Methods</h5>
+                    <ul>
+                      <li><code>handleEditClick(<span class="param">item: Object</span>)</code><br>
+                        Emits <code>'edit-item'</code> with the given item to open the edit dialog.</li>
+                    </ul>
+                  
+                    <h5>Emitted Events</h5>
+                    <ul>
+                      <li><code>refresh</code> — no payload; triggered by the Refresh button</li>
+                      <li><code>edit-item</code> — payload: <code>Object</code> (the selected definition)</li>
+                    </ul>
+                  
+                    <h5>Child Components &amp; Vuetify</h5>
+                    <ul>
+                      <li><code>v-card</code>, <code>v-card-title</code>, <code>v-card-text</code></li>
+                      <li><code>v-btn</code>, <code>v-icon</code> — for refresh and edit actions</li>
+                      <li><code>v-progress-circular</code> — loading spinner</li>
+                      <li><code>v-data-table</code> — paginated, sortable table</li>
+                      <li><code>v-tooltip</code> — for showing full formal expressions on hover</li>
+                      <li><code>v-chip</code> — for status badges</li>
+                    </ul>
+                  </div>
+                  
+            </div>
+
+            <h4>Input Components</h4>
+            <div class="grid">
+                <div class="card">
+                    <h4>🧩 FormulaBuilder.js</h4>
+                    <span class="badge">~510 lines</span>
+                    <p>Guided UI for constructing OpenEDC-compatible formulas with preview and example calculations.</p>
+                  
+                    <h5>Props</h5>
+                    <ul>
+                      <li><code>availableItems</code> <small>(Array&lt;Object&gt;, default: [])</small> — items you can include in the formula</li>
+                      <li><code>formulaType</code> <small>(String, default: 'method')</small> — 'method' or 'condition', affects default behavior</li>
+                    </ul>
+                  
+                    <h5>Data</h5>
+                    <ul>
+                      <li><code>expandedPanels</code> <small>(Array&lt;Number&gt;)</small> — which steps (1–4) are currently open</li>
+                      <li><code>itemSearch</code> <small>(String)</small> — filter text for the item list</li>
+                      <li><code>selectedItems</code> <small>(Array&lt;Object&gt;)</small> — items chosen in Step 1</li>
+                      <li><code>selectedOperation</code> <small>(String)</small> — basic or advanced operation chosen in Step 2</li>
+                      <li><code>additionalOps</code> <small>(Object)</small> — multiply/divide/add/round options in Step 3</li>
+                      <li><code>conditionType</code> <small>(String)</small> — condition option in Step 4</li>
+                      <li><code>minItemsRequired</code> <small>(Number)</small> — for 'min_filled' condition</li>
+                      <li><code>elseValue</code> <small>(String)</small> — fallback return value if condition fails</li>
+                      <li><code>exampleValues</code> <small>(Object)</small> — internal sample values for preview</li>
+                    </ul>
+                  
+                    <h5>Computed</h5>
+                    <ul>
+                      <li><code>filteredItems()</code> → Array&lt;Object&gt;  
+                        Filters <code>availableItems</code> by <code>itemSearch</code>.</li>
+                      <li><code>canGenerateFormula()</code> → Boolean  
+                        True if at least one item is selected and an operation is chosen.</li>
+                      <li><code>generatedFormula()</code> → String  
+                        Builds the complete formula string combining base operation, additionalOps, and condition.</li>
+                      <li><code>exampleCalculation()</code> → String  
+                        Simulates the formula on dummy values for preview.</li>
+                    </ul>
+                  
+                    <h5>Methods</h5>
+                    <ul>
+                      <li><code>getItemReference(item: Object)</code> → String  
+                        Returns full or short item OID reference.</li>
+                      <li><code>selectAllItems()</code>, <code>clearAllItems()</code>  
+                        Bulk-select or clear Step 1 selections.</li>
+                      <li><code>buildBaseFormula()</code> → String  
+                        Constructs the core sum/average/min/max/count/product/percentage expression.</li>
+                      <li><code>buildMinFormula(itemRefs: String[])</code> / <code>buildMaxFormula(itemRefs: String[])</code>  
+                        Helper to nest conditional min/max logic for multiple items.</li>
+                      <li><code>applyAdditionalOperations(formula: String)</code> → String  
+                        Wraps formula in parentheses and appends multiply/divide/add; emits warning for rounding.</li>
+                      <li><code>applyConditions(formula: String)</code> → String  
+                        Prepends condition check (all_filled, min_filled, or custom) and adds ternary fallback.</li>
+                      <li><code>calculateExample(values: Number[])</code> → mixed  
+                        Executes a sample calculation for the selected operation.</li>
+                      <li><code>applyFormula()</code>  
+                        Emits <code>'formula-generated'</code> with the built formula.</li>
+                      <li><code>resetBuilder()</code>  
+                        Clears all selections and resets controls to defaults.</li>
+                    </ul>
+                  
+                    <h5>Emitted Events</h5>
+                    <ul>
+                      <li><code>show-warning</code> — <small>payload: String</small> (warning message about unsupported features)</li>
+                      <li><code>formula-generated</code> — <small>payload: String</small> (the final formula)</li>
+                    </ul>
+                  
+                    <h5>Child Components &amp; Vuetify Usage</h5>
+                    <ul>
+                      <li><code>v-alert</code> — info notice about compatibility</li>
+                      <li><code>v-expansion-panels</code> / <code>v-expansion-panel</code> — steps 1–4 UI</li>
+                      <li><code>v-virtual-scroll</code>, <code>v-checkbox</code> — searchable item picker</li>
+                      <li><code>v-radio-group</code>, <code>v-radio</code> — operation &amp; condition selectors</li>
+                      <li><code>v-text-field</code>, <code>v-btn</code>, <code>v-icon</code>, <code>v-chip</code> — controls &amp; tags</li>
+                      <li><code>v-card</code>, <code>v-textarea</code> — preview area</li>
+                    </ul>
+                  </div>
+                  
+
+                  <div class="card">
+                    <h4>📂 FileUpload.js</h4>
+                    <span class="badge">~216 lines</span>
+                    <p>Handles drag-and-drop and browse interactions for selecting and uploading XML files.</p>
+                  
+                    <h5>Props</h5>
+                    <ul>
+                      <li><code>isUploading</code> <small>(Boolean)</small> — upload-in-progress flag</li>
+                      <li><code>uploadProgress</code> <small>(Number)</small> — percentage 0–100</li>
+                      <li><code>uploadError</code> <small>(String)</small> — error message if upload or validation fails</li>
+                      <li><code>uploadSuccess</code> <small>(Boolean)</small> — whether the last upload succeeded</li>
+                    </ul>
+                  
+                    <h5>Data</h5>
+                    <ul>
+                      <li><code>dragActive</code> <small>(Boolean)</small> — highlights drop zone on drag-over</li>
+                      <li><code>selectedFile</code> <small>(File|null)</small> — currently chosen file object</li>
+                      <li><code>fileName</code> <small>(String)</small> — name of the selected file</li>
+                    </ul>
+                  
+                    <h5>Methods</h5>
+                    <ul>
+                      <li><code>browseFiles()</code> — triggers the hidden file input click</li>
+                      <li><code>onDrop(event)</code> — handles drop, validates file, and emits <code>file-selected</code></li>
+                      <li><code>onDragOver(event)</code>, <code>onDragEnter(event)</code>, <code>onDragLeave(event)</code> — manage <code>dragActive</code> state</li>
+                      <li><code>isValidFile(file: File)</code> → Boolean — checks MIME type or <code>.xml</code> extension</li>
+                      <li><code>handleFileSelection(file: File)</code> — sets <code>selectedFile</code>, <code>fileName</code> and emits <code>file-selected</code></li>
+                      <li><code>removeSelectedFile()</code> — clears selection and emits <code>file-removed</code></li>
+                      <li><code>uploadFile()</code> — emits <code>upload-file</code> with the selected file</li>
+                      <li><code>cancelUpload()</code> — clears selection and emits <code>cancel-upload</code></li>
+                    </ul>
+                  
+                    <h5>Emitted Events</h5>
+                    <ul>
+                      <li><code>file-selected</code> — <small>payload: <code>File</code></small></li>
+                      <li><code>file-removed</code> — <small>no payload</small></li>
+                      <li><code>upload-file</code> — <small>payload: <code>File</code></small></li>
+                      <li><code>cancel-upload</code> — <small>no payload</small></li>
+                      <li><code>upload-error</code> — <small>payload: <code>String</code> (validation or upload error)</small></li>
+                    </ul>
+                  
+                    <h5>Lifecycle Hooks</h5>
+                    <ul>
+                      <li><code>mounted()</code> — attaches listener to hidden file input for browse selection</li>
+                    </ul>
+                  
+                    <h5>Child Components &amp; Vuetify</h5>
+                    <ul>
+                      <li><code>v-expansion-panels</code>, <code>v-expansion-panel</code> — toggleable upload section</li>
+                      <li><code>v-icon</code>, <code>v-chip</code> — UI indicators</li>
+                      <li><code>v-btn</code> — browse, import, and cancel buttons</li>
+                      <li><code>v-progress-linear</code> — upload progress bar</li>
+                      <li><code>v-alert</code> — error and success messages</li>
+                    </ul>
+                  </div>
+                  
+            </div>
+
+            <h4>Visualization Components</h4>
+            <div class="grid">
+                <div class="card">
+                    <h4>SvgViewer.js</h4>
+                    <span class="badge">78 lines</span>
+                    <h5>SVG diagram container</h5>
+                    <ul>
+                        <li>Pan & zoom controls</li>
+                        <li>Fullscreen mode</li>
+                        <li>Export functionality</li>
+                    </ul>
+                </div>
+                  
+                <div class="card">
+                    <h4>StatisticsCards.js</h4>
+                    <span class="badge">97 lines</span>
+                    <h5>Stats display cards</h5>
+                    <ul>
+                        <li>Form count</li>
+                        <li>Item count</li>
+                        <li>Test coverage</li>
+                        <li>Success rate</li>
+                    </ul>
+                </div>
+                
+                <div class="card">
+                    <h4>LogsViewer.js</h4>
+                    <span class="badge">55 lines</span>
+                    <h5>Log details viewer</h5>
+                    <ul>
+                        <li>Log content viewer</li>
+                        <li>Log loading state</li>
+                        <li>Log error handling</li>
+                    </ul>
+                </div>
+            </div>
+
+            <h3>Component Communication Pattern</h3>
+            <pre class="code-block"><code>
+// Parent to Child: Props
+&lt;TestCaseTable 
+    :test-cases="testCasesData"
+    :loading="isLoading"
+    @row-click="handleRowClick"
+/&gt;
+
+// Child to Parent: Events
+this.$emit('row-click', selectedRow);
+
+// Global State Access
+computed: {
+    testCases() {
+        return this.$root.testCases_data;
+    }
+}
+
+// Method Calls
+this.$root.showItemDetails(item);
+            </code></pre>
+        </section>
+
+        <!-- State Management Section -->
+        <section id="state" class="section">
+            <h2>📊 State Management</h2>
+            
+            <h3>Custom State Management (No Vuex/Pinia)</h3>
+            <div class="example">
+                <p>The project deliberately uses <strong>no Vuex or Pinia</strong>, but a custom central state store in <code>state.js</code>:</p>
+            </div>
+            
+            <h3>Benefits of Custom State Store</h3>
+            <div class="grid">
+                <div class="card">
+                    <h4>✅ Simplicity</h4>
+                    <p>Direct access without Actions/Mutations</p>
+                </div>
+                <div class="card">
+                    <h4>✅ Less Boilerplate</h4>
+                    <p>No need to define Actions, Getters, Mutations</p>
+                </div>
+                <div class="card">
+                    <h4>✅ Flexibility</h4>
+                    <p>Direct access to Vue reactivity</p>
+                </div>
+                <div class="card">
+                    <h4>⚠️ Disadvantages</h4>
+                    <p>Less structured, harder to debug</p>
+                </div>
+            </div>
+
+            <h3>State Access Patterns</h3>
+            <pre class="code-block"><code>
+// Direct access in components
+computed: {
+  testCases() {
+    return this.$root.testCases_data;
+  },
+  isLoading() {
+    return this.$root.isUploading || this.$root.generatingTestCases;
+  }
+},
+
+// State changes
+methods: {
+  updateTestCases(newData) {
+    // Direct change triggers Vue reactivity
+    this.$root.testCases_data = newData;
+    this.$root.hasTestCases = true;
+  }
+}
+            </code></pre>
+            
+            <h3>Global State Structure (<code>state.js</code>)</h3>
+            <pre class="code-block"><code>
+          export default {
+            // UI Controls
+            darkMode: false,
+            currentPage: 'home',
+            showUploadDialog: false,
+            showMetadataDialog: false,
+            showDetailDialog: false,
+            showMetadataEditDialog: false,
+            dialogFullscreen: false,
+            dialogResizable: false,
+            dialogHeight: '80vh',
+            dialogWidth: '1200px',
+            snackbar: {
+              show: false,
+              message: '',
+              color: 'info',
+              timeout: 3000
+            },
+          
+            // ODM File & XML/SVG
+            selectedFile: null,
+            fileName: '',
+            isUploading: false,
+            uploadProgress: 0,
+            uploadSuccess: false,
+            uploadError: '',
+            xmlLoaded: false,
+            xmlContent: null,
+            loadingSvg: false,
+            svgLoaded: false,
+            svgError: null,
+            svgContent: null,
+            metadataViewMode: 'data',
+          
+            // ODM Metadata & JSON
+            initialMetadataHtml: '',
+            metadata_html: '',
+            jsonMetadata: {
+              odmInfo: null,
+              studyEvents: null,
+              forms: null,
+              itemGroupDefs: null,
+              itemDefs: null,
+              codeLists: null,
+              methodDefs: null,
+              conditionDefs: null,
+              measurementUnits: null,
+              complete: null
+            },
+            loadingJsonMetadata: false,
+            stats: {
+              forms: null,
+              itemGroups: null,
+              items: null,
+              languages: null,
+              codeLists: null,
+              codeListItems: null,
+              conditions: null,
+              methods: null
+            },
+            availableLanguages: [],
+            selectedLanguage: 'de',
+            loadingLanguages: false,
+            languagesError: null,
+            changingLanguage: false,
+          
+            // Test Cases
+            testCases_data: null,
+            testCases_html: '',
+            numTestCases: 1,
+            generatingTestCases: false,
+            testCasesError: '',
+            testCasesTab: 0,
+            recalculatedTestCases: null,
+            showRecalculatedTestCases: false,
+          
+            // Answer Editing
+            answerChangeStatus: null,
+            updatingAnswer: false,
+          
+            // Metadata Redefinition
+            metadataRedefinitionsTab: 0,
+            methodsData: [],
+            conditionsData: [],
+            loadingMethodsData: false,
+            loadingConditionsData: false,
+            methodsError: null,
+            conditionsError: null,
+          
+            // Formula Builder & Expression Helpers
+            itemsData: null,
+            loadingItemsData: false,
+            expressionItemIds: [],
+            expressionItemDetails: [],
+          
+            // Logs & Reports
+            logContent: null,
+            logsLoading: false,
+            logsError: null,
+            testRunning: false,
+            testButtonDisabled: false,
+            allureButtonDisabled: true,
+            generatingReport: false,
+            statusCheckInterval: null,
+            checkCounter: 0,
+          
+            // Zoom Controls
+            zoomLevel: 1,
+            zoomStep: 0.2,
+            minZoom: 0.5,
+            maxZoom: 3,
+          
+            // Dialog & Page Tabs
+            metadataMainTab: 0,
+            metadataRedefTab: 0,
+            metadataTab: 0,
+          
+            // Text Inputs
+            textInputValue: ''
+          };
+            </code></pre>
+          
+
+            <h3>State Categories</h3>
+            <div class="grid">
+                <div class="card">
+                    <h4>Application State</h4>
+                    <p>Core application settings and navigation</p>
+                    <ul>
+                        <li><code>currentPage</code> - Active page</li>
+                        <li><code>darkMode</code> - Theme setting</li>
+                        <li><code>selectedLanguage</code> - UI language</li>
+                    </ul>
+                </div>
+
+                <div class="card">
+                    <h4>Data State</h4>
+                    <p>Main application data</p>
+                    <ul>
+                        <li><code>odmInfo</code> - ODM file metadata</li>
+                        <li><code>testCases_data</code> - Test cases</li>
+                        <li><code>jsonMetadata</code> - Parsed metadata</li>
+                    </ul>
+                </div>
+
+                <div class="card">
+                    <h4>UI State</h4>
+                    <p>User interface status</p>
+                    <ul>
+                        <li><code>showDetailDialog</code> - Dialog visibility</li>
+                        <li><code>selectedDetailItem</code> - Selected item</li>
+                        <li><code>testCasesTab</code> - Active tab</li>
+                    </ul>
+                </div>
+
+                <div class="card">
+                    <h4>Loading State</h4>
+                    <p>Async operation status</p>
+                    <ul>
+                        <li><code>isUploading</code> - File upload</li>
+                        <li><code>generatingTestCases</code> - Generation</li>
+                        <li><code>testRunning</code> - Test execution</li>
+                    </ul>
+                </div>
+            </div>
+
+            <h3>State Management Patterns</h3>
+            <div class="example">
+                <h5>Direct State Access</h5>
+                <pre>// In any component
+this.$root.testCases_data = newData;</pre>
+            </div>
+
+            <div class="example">
+                <h5>Computed Properties</h5>
+                <pre>computed: {
+    hasData() {
+        return this.$root.odmInfo !== null;
+    }
+}</pre>
+            </div>
+
+            <div class="example">
+                <h5>Watchers</h5>
+                <pre>watch: {
+    '$root.currentPage'(newPage) {
+        console.log('Page changed to:', newPage);
+    }
+}</pre>
+            </div>
+        </section>
+
+        <!-- API Integration Section -->
+        <section id="api" class="section">
+            <h2>🌐 API Integration</h2>
+            
+            <h3>RESTful API Communication</h3>
+            <div class="example">
+                <p>The frontend communicates with the Flask backend through <strong>RESTful API endpoints</strong> using <strong>Axios</strong> for HTTP requests.</p>
+            </div>
+            
+            <h3>API Route Overview</h3>
+            <table>
+                <tr>
+                    <th>Method</th>
+                    <th>Route</th>
+                    <th>Purpose</th>
+                    <th>Frontend Module</th>
+                </tr>
+                <tr>
+                    <td>POST</td>
+                    <td>/upload</td>
+                    <td>Upload ODM file</td>
+                    <td>file-upload.js</td>
+                </tr>
+                <tr>
+                    <td>POST</td>
+                    <td>/generate_test_cases</td>
+                    <td>Generate test cases</td>
+                    <td>test-cases.js</td>
+                </tr>
+                <tr>
+                    <td>GET</td>
+                    <td>/get_test_cases</td>
+                    <td>Retrieve test cases</td>
+                    <td>test-cases.js</td>
+                </tr>
+                <tr>
+                    <td>POST</td>
+                    <td>/update_test_case_answer</td>
+                    <td>Update test case answer</td>
+                    <td>test-cases.js</td>
+                </tr>
+                <tr>
+                    <td>POST</td>
+                    <td>/run_selenium_tests</td>
+                    <td>Start Selenium tests</td>
+                    <td>test-execution.js</td>
+                </tr>
+                <tr>
+                    <td>GET</td>
+                    <td>/get_metadata_definitions</td>
+                    <td>Get metadata definitions</td>
+                    <td>metadata-handler.js</td>
+                </tr>
+                <tr>
+                    <td>POST</td>
+                    <td>/update_metadata_definition</td>
+                    <td>Update metadata</td>
+                    <td>metadata-handler.js</td>
+                </tr>
+                <tr>
+                    <td>POST</td>
+                    <td>/recalculate_test_cases</td>
+                    <td>Recalculate test cases</td>
+                    <td>metadata-handler.js</td>
+                </tr>
+                <tr>
+                    <td>GET</td>
+                    <td>/get_svg</td>
+                    <td>Get ER diagram</td>
+                    <td>svg-handler.js</td>
+                </tr>
+                <tr>
+                    <td>GET</td>
+                    <td>/get_json_metadata</td>
+                    <td>Get JSON metadata</td>
+                    <td>json-handler.js</td>
+                </tr>
+                <tr>
+                    <td>POST</td>
+                    <td>/change_language</td>
+                    <td>Change language</td>
+                    <td>main.js</td>
+                </tr>
+                <tr>
+                    <td>GET</td>
+                    <td>/get_logs</td>
+                    <td>Get logs</td>
+                    <td>logs-handler.js</td>
+                </tr>
+                <tr>
+                    <td>POST</td>
+                    <td>/reset_session</td>
+                    <td>Reset session</td>
+                    <td>HomePage.js</td>
+                </tr>
+            </table>
+
+            <h3>Axios Configuration and Error Handling</h3>
+            <pre class="code-block"><code>
+// Example: File upload with progress
+const response = await axios.post('/upload', formData, {
+  headers: {
+    'Content-Type': 'multipart/form-data'
+  },
+  onUploadProgress: (progressEvent) => {
+    const percentCompleted = Math.round(
+      (progressEvent.loaded * 100) / progressEvent.total
+    );
+    this.uploadProgress = percentCompleted;
+  }
+});
+
+// Error handling
+.catch(error => {
+  console.error('Upload failed:', error);
+  this.uploadError = error.response?.data?.error || error.message;
+  this.showSnackbar('Upload failed: ' + this.uploadError, 'error');
+});
+            </code></pre>
+            
+            <h3>Backend Endpoints</h3>
+            <table>
+                <tr>
+                    <th>Method</th>
+                    <th>Endpoint</th>
+                    <th>Description</th>
+                    <th>Request/Response</th>
+                </tr>
+                <tr>
+                    <td><span class="badge">POST</span></td>
+                    <td>/upload_odm</td>
+                    <td>Upload ODM file</td>
+                    <td>FormData → {status, odm_info, stats}</td>
+                </tr>
+                <tr>
+                    <td><span class="badge">POST</span></td>
+                    <td>/generate_test_cases</td>
+                    <td>Generate test cases</td>
+                    <td>{} → {status, num_test_cases}</td>
+                </tr>
+                <tr>
+                    <td><span class="badge">GET</span></td>
+                    <td>/get_test_cases</td>
+                    <td>Retrieve test cases</td>
+                    <td>- → {test_cases: Array}</td>
+                </tr>
+                <tr>
+                    <td><span class="badge">POST</span></td>
+                    <td>/run_selenium_tests</td>
+                    <td>Execute tests</td>
+                    <td>{} → {status, task_id}</td>
+                </tr>
+                <tr>
+                    <td><span class="badge">POST</span></td>
+                    <td>/update_metadata_definition</td>
+                    <td>Update metadata</td>
+                    <td>{type, oid, formalExpression} → {success}</td>
+                </tr>
+                <tr>
+                    <td><span class="badge">GET</span></td>
+                    <td>/get_metadata_definitions</td>
+                    <td>Get definitions</td>
+                    <td>?type=methods → {definitions: Array}</td>
+                </tr>
+                <tr>
+                    <td><span class="badge">GET</span></td>
+                    <td>/get_svg_content</td>
+                    <td>Get ER diagram</td>
+                    <td>- → {svg_content: string}</td>
+                </tr>
+                <tr>
+                    <td><span class="badge">GET</span></td>
+                    <td>/get_json_metadata</td>
+                    <td>Get metadata JSON</td>
+                    <td>- → {metadata: Object}</td>
+                </tr>
+                <tr>
+                    <td><span class="badge">POST</span></td>
+                    <td>/change_language</td>
+                    <td>Change UI language</td>
+                    <td>{language} → {status}</td>
+                </tr>
+                <tr>
+                    <td><span class="badge">GET</span></td>
+                    <td>/get_logs</td>
+                    <td>Get application logs</td>
+                    <td>- → {logs: string}</td>
+                </tr>
+            </table>
+
+            <h3>API Call Examples</h3>
+            
+            <h4>File Upload with Progress</h4>
+            <pre class="code-block"><code>
+const formData = new FormData();
+formData.append('file', this.selectedFile);
+
+axios.post('/upload_odm', formData, {
+    headers: {
+        'Content-Type': 'multipart/form-data'
+    },
+    onUploadProgress: (e) => {
+        this.uploadProgress = Math.round((e.loaded * 100) / e.total);
+    }
+})
+.then(response => {
+    if (response.data.status === 'success') {
+        this.odmInfo = response.data.odm_info;
+        this.stats = response.data.stats;
+        this.uploadSuccess = true;
+    }
+})
+.catch(error => {
+    this.uploadError = error.response?.data?.error || 'Upload failed';
+})
+.finally(() => {
+    this.isUploading = false;
+});
+            </code></pre>
+
+            <h4>Async Task Monitoring</h4>
+            <pre class="code-block"><code>
+// Start async task
+axios.post('/run_selenium_tests')
+    .then(response => {
+        const taskId = response.data.task_id;
+        this.monitorTask(taskId);
+    });
+
+// Monitor task progress
+monitorTask(taskId) {
+    const interval = setInterval(() => {
+        axios.get(`/task_status/${taskId}`)
+            .then(response => {
+                if (response.data.state === 'SUCCESS') {
+                    clearInterval(interval);
+                    this.handleTaskComplete(response.data.result);
+                } else if (response.data.state === 'FAILURE') {
+                    clearInterval(interval);
+                    this.handleTaskError(response.data.error);
+                }
+                // Update progress
+                this.taskProgress = response.data.progress || 0;
+            });
+    }, 1000); // Poll every second
+}
+            </code></pre>
+
+            <h3>Error Handling</h3>
+            <pre class="code-block"><code>
+// Global error interceptor
+axios.interceptors.response.use(
+    response => response,
+    error => {
+        if (error.response) {
+            // Server responded with error
+            switch (error.response.status) {
+                case 400:
+                    this.$root.showSnackbar('Invalid request', 'error');
+                    break;
+                case 404:
+                    this.$root.showSnackbar('Resource not found', 'error');
+                    break;
+                case 500:
+                    this.$root.showSnackbar('Server error', 'error');
+                    break;
+            }
+        } else if (error.request) {
+            // No response received
+            this.$root.showSnackbar('Network error', 'error');
+        }
+        return Promise.reject(error);
+    }
+);
+            </code></pre>
+        </section>
+
+        
+
+        <!-- Examples Section -->
+        <section id="examples" class="section">
+            <h2>💡 Code Examples</h2>
+            
+            <h3>Complete Workflow Example</h3>
+            <div class="code-block">
+// 1. Upload ODM File
+async function processOdmFile(file) {
+    try {
+        // Set loading state
+        this.isUploading = true;
+        this.uploadError = '';
+        
+        // Create form data
+        const formData = new FormData();
+        formData.append('file', file);
+        
+        // Upload file
+        const uploadResponse = await axios.post('/upload_odm', formData, {
+            headers: { 'Content-Type': 'multipart/form-data' },
+            onUploadProgress: (e) => {
+                this.uploadProgress = Math.round((e.loaded * 100) / e.total);
+            }
+        });
+        
+        if (uploadResponse.data.status !== 'success') {
+            throw new Error(uploadResponse.data.error);
+        }
+        
+        // Update state with file info
+        this.odmInfo = uploadResponse.data.odm_info;
+        this.stats = uploadResponse.data.stats;
+        
+        // 2. Generate Test Cases
+        this.generatingTestCases = true;
+        const testResponse = await axios.post('/generate_test_cases');
+        
+        if (testResponse.data.status === 'success') {
+            this.numTestCases = testResponse.data.num_test_cases;
+            
+            // 3. Load test cases
+            await this.refreshTestCases();
+            
+            // 4. Navigate to test cases page
+            this.currentPage = 'test-cases';
+            
+            this.showSnackbar('File processed successfully!', 'success');
+        }
+        
+    } catch (error) {
+        console.error('Error processing file:', error);
+        this.uploadError = error.message;
+        this.showSnackbar('Error: ' + error.message, 'error');
+    } finally {
+        this.isUploading = false;
+        this.generatingTestCases = false;
+    }
+}
+            </code></pre>
+
+            <h3>Custom Component Example</h3>
+            <pre class="code-block"><code>
+// Simple Status Card Component
+Vue.component('status-card', {
+    props: {
+        title: String,
+        value: [String, Number],
+        icon: String,
+        color: {
+            type: String,
+            default: 'primary'
+        },
+        loading: Boolean
+    },
+    template: `
+        &lt;v-card class="ma-2" :color="color" dark&gt;
+            &lt;v-card-text&gt;
+                &lt;div class="d-flex align-center"&gt;
+                    &lt;v-icon large class="mr-3"&gt;{{ icon }}&lt;/v-icon&gt;
+                    &lt;div&gt;
+                        &lt;div class="text-h6"&gt;{{ title }}&lt;/div&gt;
+                        &lt;div class="text-h4" v-if="!loading"&gt;{{ value }}&lt;/div&gt;
+                        &lt;v-progress-circular v-else indeterminate&gt;&lt;/v-progress-circular&gt;
+                    &lt;/div&gt;
+                &lt;/div&gt;
+            &lt;/v-card-text&gt;
+        &lt;/v-card&gt;
+    `
+});
+
+// Usage
+&lt;status-card 
+    title="Test Cases" 
+    :value="numTestCases" 
+    icon="mdi-test-tube"
+    color="success"
+    :loading="generatingTestCases"
+/&gt;
+            </code></pre>
+
+            <h3>Formula Validation Example</h3>
+            <pre class="code-block"><code>
+// Validate and parse a formula expression
+function validateFormula(expression, availableItems) {
+    const errors = [];
+    const warnings = [];
+    
+    // Check for empty expression
+    if (!expression || expression.trim() === '') {
+        errors.push('Expression cannot be empty');
+        return { valid: false, errors, warnings };
+    }
+    
+    // Extract item references (e.g., I.WEIGHT, I.HEIGHT)
+    const itemRegex = /I\.[A-Z0-9_]+/g;
+    const referencedItems = expression.match(itemRegex) || [];
+    
+    // Validate each referenced item
+    referencedItems.forEach(itemRef => {
+        if (!availableItems.some(item => item.OID === itemRef)) {
+            errors.push(`Unknown item reference: ${itemRef}`);
+        }
+    });
+    
+    // Check for balanced parentheses
+    let parenCount = 0;
+    for (let char of expression) {
+        if (char === '(') parenCount++;
+        if (char === ')') parenCount--;
+        if (parenCount < 0) {
+            errors.push('Unbalanced parentheses');
+            break;
+        }
+    }
+    if (parenCount !== 0) {
+        errors.push('Unbalanced parentheses');
+    }
+    
+    // Validate operators
+    const validOperators = ['+', '-', '*', '/', '^', '>', '<', '>=', '<=', '==', '!='];
+    const operatorRegex = /[\+\-\*\/\^<>=!]+/g;
+    const operators = expression.match(operatorRegex) || [];
+    
+    operators.forEach(op => {
+        if (!validOperators.includes(op)) {
+            warnings.push(`Unusual operator: ${op}`);
+        }
+    });
+    
+    // Check for common functions
+    const functionRegex = /\b(SUM|AVG|MIN|MAX|COUNT|IF|ROUND)\b/gi;
+    const functions = expression.match(functionRegex) || [];
+    
+    // Return validation result
+    return {
+        valid: errors.length === 0,
+        errors,
+        warnings,
+        referencedItems,
+        functions
+    };
+}
+
+// Example usage
+const result = validateFormula(
+    'IF(I.AGE >= 18, I.WEIGHT / (I.HEIGHT * I.HEIGHT), 0)',
+    availableItems
+);
+
+if (result.valid) {
+    console.log('Formula is valid!');
+    console.log('Referenced items:', result.referencedItems);
+    console.log('Used functions:', result.functions);
+} else {
+    console.error('Formula errors:', result.errors);
+}
+            </code></pre>
+
+            <h3>Event Bus Pattern Example</h3>
+            <pre class="code-block"><code>
+// Create a global event bus
+const EventBus = new Vue();
+
+// In component A - emit event
+methods: {
+    updateData() {
+        const newData = { /* ... */ };
+        EventBus.$emit('data-updated', newData);
+    }
+}
+
+// In component B - listen for event
+mounted() {
+    EventBus.$on('data-updated', (data) => {
+        console.log('Received updated data:', data);
+        this.processNewData(data);
+    });
+},
+beforeDestroy() {
+    // Clean up listener
+    EventBus.$off('data-updated');
+}
+            </code></pre>
+        </section>
+
+        <!-- Component Architecture Section -->
+        <section id="component-architecture" class="section">
+            <h2>🔧 Component Architecture Details</h2>
+            
+            <h3>JavaScript-based Components (No .vue Files)</h3>
+            <div class="example">
+                <p>The project deliberately uses <strong>no Single File Components (.vue)</strong>, but JavaScript-based components with template strings:</p>
+                <pre class="code-block"><code>
+// Example: HomePage.js
+export default {
+  name: 'HomePage',
+  template: `
+    &lt;div&gt;
+      &lt;!-- HTML template as string --&gt;
+      &lt;v-card&gt;
+        &lt;v-card-title&gt;{{ title }}&lt;/v-card-title&gt;
+        &lt;v-card-text&gt;{{ content }}&lt;/v-card-text&gt;
+      &lt;/v-card&gt;
+    &lt;/div&gt;
+  `,
+  props: {
+    title: String,
+    content: String
+  },
+  data() {
+    return {
+      // Local data
+    }
+  },
+  methods: {
+    // Methods
+  }
+}
+        </code></pre>
+            </div>
+
+            <h3>Architecture Benefits</h3>
+            <div class="grid">
+                <div class="card">
+                    <h4>✅ No Build Tools Required</h4>
+                    <p>Direct execution in browser without Webpack/Vite</p>
+                </div>
+                <div class="card">
+                    <h4>✅ Simple Development</h4>
+                    <p>Fast iteration without compilation step</p>
+                </div>
+                <div class="card">
+                    <h4>✅ Clear Modularization</h4>
+                    <p>ES6 modules with explicit imports</p>
+                </div>
+                <div class="card">
+                    <h4>⚠️ Limitations</h4>
+                    <p>No scoped CSS, less IDE support</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Responsive Design Section -->
+        <section id="responsive-design" class="section">
+            <h2>📱 Responsive Design & Accessibility</h2>
+            
+            <h3>Vuetify Grid System</h3>
+            <pre class="code-block"><code>
+// Responsive column layout
+&lt;v-row&gt;
+  &lt;v-col cols="12" md="6" lg="4"&gt;
+    &lt;!-- Mobile: 12 columns, Tablet: 6, Desktop: 4 --&gt;
+  &lt;/v-col&gt;
+&lt;/v-row&gt;
+
+// Breakpoint-conditional display
+&lt;v-btn class="d-none d-md-flex"&gt;Desktop Only&lt;/v-btn&gt;
+&lt;v-icon class="d-md-none"&gt;Mobile Only&lt;/v-icon&gt;
+    </code></pre>
+
+            <h3>Accessibility Features</h3>
+            <div class="grid">
+                <div class="card">
+                    <h4>🎯 ARIA Labels</h4>
+                    <pre class="code-block"><code>&lt;v-btn 
+  aria-label="Upload ODM file"
+  @click="uploadFile"&gt;
+  &lt;v-icon&gt;mdi-upload&lt;/v-icon&gt;
+&lt;/v-btn&gt;</code></pre>
+                </div>
+                <div class="card">
+                    <h4>⌨️ Keyboard Navigation</h4>
+                    <pre class="code-block"><code>// Escape key for dialogs
+@keydown.esc="closeDialog"
+
+// Tab navigation
+tabindex="0"</code></pre>
+                </div>
+                <div class="card">
+                    <h4>🎨 Contrast & Themes</h4>
+                    <pre class="code-block"><code>// Dark/Light mode toggle
+vuetify: new Vuetify({
+  theme: {
+    dark: this.darkMode,
+    themes: {
+      light: { /* colors */ },
+      dark: { /* colors */ }
+    }
+  }
+})</code></pre>
+                </div>
+            </div>
+        </section>
+
+        <!-- Error Handling Section -->
+        <section id="error-handling" class="section">
+            <h2>🚨 Error Handling & User Feedback</h2>
+            
+            <h3>Backend Error Handling</h3>
+            <pre class="code-block"><code>
+// Standardized error handling
+axios.post('/api/endpoint', data)
+  .then(response => {
+    if (response.data.status === 'success') {
+      this.showSnackbar('Successfully saved', 'success');
+    } else {
+      throw new Error(response.data.error || 'Unknown error');
+    }
+  })
+  .catch(error => {
+    console.error('API Error:', error);
+    
+    let errorMessage = 'An error occurred';
+    
+    if (error.response) {
+      // Server response with error code
+      errorMessage = error.response.data?.error || 
+                    `Server error: ${error.response.status}`;
+    } else if (error.request) {
+      // Network error
+      errorMessage = 'Network error - Please check connection';
+    }
+    
+    this.showSnackbar(errorMessage, 'error');
+  });
+    </code></pre>
+
+            <h3>Feedback Mechanisms</h3>
+            <div class="grid">
+                <div class="card">
+                    <h4>📱 Vuetify Snackbar</h4>
+                    <pre class="code-block"><code>showSnackbar(message, type = 'info') {
+  this.snackbar = {
+    show: true,
+    message: message,
+    color: type === 'success' ? 'success' : 
+           type === 'error' ? 'error' : 'info',
+    timeout: 3000
+  };
+}</code></pre>
+                </div>
+                <div class="card">
+                    <h4>🔄 Loading States</h4>
+                    <pre class="code-block"><code>// Button with loading
+&lt;v-btn 
+  :loading="isUploading"
+  :disabled="!selectedFile"
+  @click="uploadFile"&gt;
+  Upload
+&lt;/v-btn&gt;
+
+// Progress bar
+&lt;v-progress-linear 
+  v-if="isUploading"
+  :value="uploadProgress"&gt;
+&lt;/v-progress-linear&gt;</code></pre>
+                </div>
+                <div class="card">
+                    <h4>⚠️ Inline Errors</h4>
+                    <pre class="code-block"><code>&lt;v-alert 
+  v-if="uploadError"
+  type="error"
+  dismissible&gt;
+  {{ uploadError }}
+&lt;/v-alert&gt;</code></pre>
+                </div>
+                <div class="card">
+                    <h4>✅ Confirm Dialogs</h4>
+                    <pre class="code-block"><code>async showConfirmDialog(options) {
+  return new Promise((resolve) => {
+    this.confirmDialog = {
+      show: true,
+      title: options.title,
+      message: options.message,
+      action: resolve
+    };
+  });
+}</code></pre>
+                </div>
+            </div>
+        </section>
+
+        <!-- Data Visualization Section -->
+        <section id="data-visualization" class="section">
+            <h2>📊 Data Visualization</h2>
+            
+            <h3>Visualization Components</h3>
+            <div class="grid">
+                <div class="card">
+                    <h4>📈 Vuetify Tables</h4>
+                    <pre class="code-block"><code>&lt;v-data-table
+  :headers="headers"
+  :items="testCases"
+  :search="search"
+  class="elevation-1"&gt;
+  &lt;template v-slot:item.status="{ item }"&gt;
+    &lt;v-chip 
+      :color="getStatusColor(item.status)"
+      small&gt;
+      {{ item.status }}
+    &lt;/v-chip&gt;
+  &lt;/template&gt;
+&lt;/v-data-table&gt;</code></pre>
+                </div>
+                <div class="card">
+                    <h4>🗂️ ER Diagrams (SVG)</h4>
+                    <pre class="code-block"><code>// SVG-based metadata visualization
+&lt;div id="svg-container"&gt;
+  &lt;!-- SVG is dynamically injected --&gt;
+&lt;/div&gt;
+
+// Pan & zoom functionality
+initializeSvgPanZoom(svgElement) {
+  return svgPanZoom(svgElement, {
+    zoomEnabled: true,
+    panEnabled: true,
+    controlIconsEnabled: true
+  });
+}</code></pre>
+                </div>
+                <div class="card">
+                    <h4>📋 JSON-Viewer</h4>
+                    <pre class="code-block"><code>&lt;v-expansion-panels&gt;
+  &lt;v-expansion-panel 
+    v-for="(section, key) in jsonMetadata" 
+    :key="key"&gt;
+    &lt;v-expansion-panel-header&gt;
+      {{ formatSectionName(key) }}
+    &lt;/v-expansion-panel-header&gt;
+    &lt;v-expansion-panel-content&gt;
+      &lt;pre&gt;{{ JSON.stringify(section, null, 2) }}&lt;/pre&gt;
+    &lt;/v-expansion-panel-content&gt;
+  &lt;/v-expansion-panel&gt;
+&lt;/v-expansion-panels&gt;</code></pre>
+                </div>
+                <div class="card">
+                    <h4>📊 Statistics Cards</h4>
+                    <pre class="code-block"><code>&lt;v-row&gt;
+  &lt;v-col 
+    v-for="stat in statistics" 
+    :key="stat.key"
+    cols="12" sm="6" md="3"&gt;
+    &lt;v-card :color="stat.color" dark&gt;
+      &lt;v-card-text&gt;
+        &lt;v-icon large&gt;{{ stat.icon }}&lt;/v-icon&gt;
+        &lt;div class="text-h3"&gt;{{ stat.value }}&lt;/div&gt;
+        &lt;div&gt;{{ stat.label }}&lt;/div&gt;
+      &lt;/v-card-text&gt;
+    &lt;/v-card&gt;
+  &lt;/v-col&gt;
+&lt;/v-row&gt;</code></pre>
+                </div>
+            </div>
+
+            <h3>Validation Logic</h3>
+            <div class="example">
+                <h5>Backend vs Frontend Validation</h5>
+                <p><strong>Main validation is backend-side:</strong></p>
+                <ul>
+                    <li>XML syntax validation on upload</li>
+                    <li>Formula expressions validated in backend</li>
+                    <li>Business logic and data integrity</li>
+                </ul>
+                
+                <p><strong>Frontend validation for UX:</strong></p>
+                <pre class="code-block"><code>
+// expression-validator.js for local validation
+validateExpression(expression) {
+  const errors = [];
+  
+  // Syntax checks
+  if (!expression.trim()) {
+    errors.push('Expression cannot be empty');
+  }
+  
+  // Parentheses validation
+  if (!this.validateParentheses(expression)) {
+    errors.push('Unbalanced parentheses');
+  }
+  
+  // Item reference validation
+  const itemRefs = expression.match(/I\.[A-Z0-9_]+/g) || [];
+  itemRefs.forEach(ref => {
+    if (!this.availableItems.some(item => item.OID === ref)) {
+      errors.push(`Unknown item reference: ${ref}`);
+    }
+  });
+  
+  return errors;
+}
+        </code></pre>
+            </div>
+        </section>
+
+        <!-- Integration Challenges Section -->
+        <section id="integration-challenges" class="section">
+            <h2>⚙️ Integration Challenges</h2>
+            
+            <h3>Solved Technical Challenges</h3>
+            <div class="grid">
+                <div class="card">
+                    <h4>🔄 Session Management</h4>
+                    <p><strong>Problem:</strong> Multiple users, separate data</p>
+                    <p><strong>Solution:</strong> Flask sessions with unique user folders</p>
+                    <pre class="code-block"><code>// Backend: unique folders per session
+user_folder = f"user_{session_id}"
+session['user_folder'] = user_folder
+
+// Frontend: session-based API calls
+axios.defaults.withCredentials = true;</code></pre>
+                </div>
+                
+                <div class="card">
+                    <h4>📂 File Upload with Progress</h4>
+                    <p><strong>Problem:</strong> Large XML files, user feedback</p>
+                    <p><strong>Solution:</strong> FormData with onUploadProgress</p>
+                    <pre class="code-block"><code>axios.post('/upload', formData, {
+  onUploadProgress: (progressEvent) => {
+    const percentCompleted = Math.round(
+      (progressEvent.loaded * 100) / progressEvent.total
+    );
+    this.uploadProgress = percentCompleted;
+  }
+});</code></pre>
+                </div>
+                
+                <div class="card">
+                    <h4>⏰ Asynchronous Test Execution</h4>
+                    <p><strong>Problem:</strong> Long-running Selenium tests</p>
+                    <p><strong>Solution:</strong> Celery + Polling</p>
+                    <pre class="code-block"><code>// Start async task
+const response = await axios.post('/run_selenium_tests');
+const taskId = response.data.task_id;
+
+// Poll for status
+const interval = setInterval(async () => {
+  const status = await axios.get(`/test_status/${taskId}`);
+  if (status.data.state === 'SUCCESS') {
+    clearInterval(interval);
+    this.handleTestComplete(status.data);
+  }
+}, 1000);</code></pre>
+                </div>
+                
+                <div class="card">
+                    <h4>💾 Large Data Sets</h4>
+                    <p><strong>Problem:</strong> Many test cases, slow UI</p>
+                    <p><strong>Solution:</strong> JSON instead of HTML, pagination</p>
+                    <pre class="code-block"><code>// JSON instead of HTML for better performance
+&lt;v-data-table
+  :items="testCases"
+  :items-per-page="50"
+  :server-items-length="totalItems"
+  @pagination="loadPage"&gt;
+&lt;/v-data-table&gt;</code></pre>
+                </div>
+                
+                <div class="card">
+                    <h4>🔄 Reactive Data Updates</h4>
+                    <p><strong>Problem:</strong> Test cases after metadata changes</p>
+                    <p><strong>Solution:</strong> Automatic recalculation</p>
+                    <pre class="code-block"><code>async saveMetadataEdit() {
+  await axios.post('/update_metadata_definition', data);
+  
+  // Automatic recalculation
+  await this.recalculateTestCases();
+  
+  // UI update
+  this.refreshTestCases();
+}</code></pre>
+                </div>
+                
+                <div class="card">
+                    <h4>🌐 Multi-language Support</h4>
+                    <p><strong>Problem:</strong> ODM content in various languages</p>
+                    <p><strong>Solution:</strong> Backend language processing</p>
+                    <pre class="code-block"><code>async changeLanguage() {
+  this.changingLanguage = true;
+  
+  await axios.post('/change_language', {
+    language: this.selectedLanguage
+  });
+  
+  // Reload all data
+  await this.loadJsonMetadata();
+  await this.refreshTestCases();
+  
+  this.changingLanguage = false;
+}</code></pre>
+                </div>
+            </div>
+
+            <h3>Architecture Specifics</h3>
+            <div class="example">
+                <h5>Why No Standard Build Tools?</h5>
+                <ul>
+                    <li><strong>Simplicity:</strong> Direct browser start without compilation</li>
+                    <li><strong>Debugging:</strong> Original files in browser</li>
+                    <li><strong>Flexibility:</strong> Dynamic component loading</li>
+                    <li><strong>Compatibility:</strong> Works in any environment</li>
+                </ul>
+                
+                <pre class="code-block"><code>
+// Dynamic component loading
+components: {
+  'svg-viewer': () => import('../shared/SvgViewer.js'),
+  'test-cases-table': () => import('../shared/TestCaseTable.js')
+}
+        </code></pre>
+            </div>
+        </section>
+
+        <!-- Examples Section -->
+        <section id="examples" class="section">
+            <h2>💡 Code Examples</h2>
+            
+            <h3>Complete Workflow Example</h3>
+            <pre class="code-block"><code>
+// 1. Upload ODM File
+async function processOdmFile(file) {
+    try {
+        // Set loading state
+        this.isUploading = true;
+        this.uploadError = '';
+        
+        // Create form data
+        const formData = new FormData();
+        formData.append('file', file);
+        
+        // Upload file
+        const uploadResponse = await axios.post('/upload', formData, {
+            headers: { 'Content-Type': 'multipart/form-data' },
+            onUploadProgress: (e) => {
+                this.uploadProgress = Math.round((e.loaded * 100) / e.total);
+            }
+        });
+        
+        if (uploadResponse.data.status !== 'success') {
+            throw new Error(uploadResponse.data.error);
+        }
+        
+        // Update state with file info
+        this.odmInfo = uploadResponse.data.odm_info;
+        this.stats = uploadResponse.data.stats;
+        
+        // 2. Generate Test Cases
+        this.generatingTestCases = true;
+        const testResponse = await axios.post('/generate_test_cases');
+        
+        if (testResponse.data.status === 'success') {
+            this.numTestCases = testResponse.data.num_test_cases;
+            
+            // 3. Load test cases
+            await this.refreshTestCases();
+            
+            // 4. Navigate to test cases page
+            this.currentPage = 'test-cases';
+            
+            this.showSnackbar('File processed successfully!', 'success');
+        }
+        
+    } catch (error) {
+        console.error('Error processing file:', error);
+        this.uploadError = error.message;
+        this.showSnackbar('Error: ' + error.message, 'error');
+    } finally {
+        this.isUploading = false;
+        this.generatingTestCases = false;
+    }
+}
+            </code></pre>
+
+            <h3>Custom Component Example</h3>
+            <pre class="code-block"><code>
+// Simple Status Card Component
+Vue.component('status-card', {
+    props: {
+        title: String,
+        value: [String, Number],
+        icon: String,
+        color: {
+            type: String,
+            default: 'primary'
+        },
+        loading: Boolean
+    },
+    template: `
+        &lt;v-card class="ma-2" :color="color" dark&gt;
+            &lt;v-card-text&gt;
+                &lt;div class="d-flex align-center"&gt;
+                    &lt;v-icon large class="mr-3"&gt;{{ icon }}&lt;/v-icon&gt;
+                    &lt;div&gt;
+                        &lt;div class="text-h6"&gt;{{ title }}&lt;/div&gt;
+                        &lt;div class="text-h4" v-if="!loading"&gt;{{ value }}&lt;/div&gt;
+                        &lt;v-progress-circular v-else indeterminate&gt;&lt;/v-progress-circular&gt;
+                    &lt;/div&gt;
+                &lt;/div&gt;
+            &lt;/v-card-text&gt;
+        &lt;/v-card&gt;
+    `
+});
+
+// Usage
+&lt;status-card 
+    title="Test Cases" 
+    :value="numTestCases" 
+    icon="mdi-test-tube"
+    color="success"
+    :loading="generatingTestCases"
+/&gt;
+            </code></pre>
+
+            <h3>Formula Validation Example</h3>
+            <pre class="code-block"><code>
+// Validate and parse a formula expression
+function validateFormula(expression, availableItems) {
+    const errors = [];
+    const warnings = [];
+    
+    // Check for empty expression
+    if (!expression || expression.trim() === '') {
+        errors.push('Expression cannot be empty');
+        return { valid: false, errors, warnings };
+    }
+    
+    // Extract item references (e.g., I.WEIGHT, I.HEIGHT)
+    const itemRegex = /I\.[A-Z0-9_]+/g;
+    const referencedItems = expression.match(itemRegex) || [];
+    
+    // Validate each referenced item
+    referencedItems.forEach(itemRef => {
+        if (!availableItems.some(item => item.OID === itemRef)) {
+            errors.push(`Unknown item reference: ${itemRef}`);
+        }
+    });
+    
+    // Check for balanced parentheses
+    let parenCount = 0;
+    for (let char of expression) {
+        if (char === '(') parenCount++;
+        if (char === ')') parenCount--;
+        if (parenCount < 0) {
+            errors.push('Unbalanced parentheses');
+            break;
+        }
+    }
+    if (parenCount !== 0) {
+        errors.push('Unbalanced parentheses');
+    }
+    
+    // Validate operators
+    const validOperators = ['+', '-', '*', '/', '^', '>', '<', '>=', '<=', '==', '!='];
+    const operatorRegex = /[\+\-\*\/\^<>=!]+/g;
+    const operators = expression.match(operatorRegex) || [];
+    
+    operators.forEach(op => {
+        if (!validOperators.includes(op)) {
+            warnings.push(`Unusual operator: ${op}`);
+        }
+    });
+    
+    // Check for common functions
+    const functionRegex = /\b(SUM|AVG|MIN|MAX|COUNT|IF|ROUND)\b/gi;
+    const functions = expression.match(functionRegex) || [];
+    
+    // Return validation result
+    return {
+        valid: errors.length === 0,
+        errors,
+        warnings,
+        referencedItems,
+        functions
+    };
+}
+
+// Example usage
+const result = validateFormula(
+    'IF(I.AGE >= 18, I.WEIGHT / (I.HEIGHT * I.HEIGHT), 0)',
+    availableItems
+);
+
+if (result.valid) {
+    console.log('Formula is valid!');
+    console.log('Referenced items:', result.referencedItems);
+    console.log('Used functions:', result.functions);
+} else {
+    console.error('Formula errors:', result.errors);
+}
+            </code></pre>
+
+            <h3>Event Bus Pattern Example</h3>
+            <pre class="code-block"><code>
+// Create a global event bus
+const EventBus = new Vue();
+
+// In component A - emit event
+methods: {
+    updateData() {
+        const newData = { /* ... */ };
+        EventBus.$emit('data-updated', newData);
+    }
+}
+
+// In component B - listen for event
+mounted() {
+    EventBus.$on('data-updated', (data) => {
+        console.log('Received updated data:', data);
+        this.processNewData(data);
+    });
+},
+beforeDestroy() {
+    // Clean up listener
+    EventBus.$off('data-updated');
+}
+            </code></pre>
+
+            <h3>Best Practices & Guidelines</h3>
+            
+            <div class="grid">
+                <div class="card">
+                    <h4>🎯 Code Organization</h4>
+                    <ul>
+                        <li>One component per file</li>
+                        <li>Descriptive file names</li>
+                        <li>Logical folder structure</li>
+                        <li>Consistent naming conventions</li>
+                    </ul>
+                </div>
+
+                <div class="card">
+                    <h4>🔧 Component Design</h4>
+                    <ul>
+                        <li>Single responsibility principle</li>
+                        <li>Props for input, events for output</li>
+                        <li>Minimize direct state access</li>
+                        <li>Use computed properties</li>
+                    </ul>
+                </div>
+
+                <div class="card">
+                    <h4>⚡ Performance</h4>
+                    <ul>
+                        <li>Lazy load large components</li>
+                        <li>Debounce expensive operations</li>
+                        <li>Use v-show vs v-if appropriately</li>
+                        <li>Minimize watchers</li>
+                    </ul>
+                </div>
+
+                <div class="card">
+                    <h4>🛡️ Error Handling</h4>
+                    <ul>
+                        <li>Always handle promises</li>
+                        <li>User-friendly error messages</li>
+                        <li>Graceful degradation</li>
+                        <li>Log errors for debugging</li>
+                    </ul>
+                </div>
+            </div>
+
+            <h3>Code Style Guide</h3>
+            <pre class="code-block"><code>
+// ✅ Good
+const processData = async (data) => {
+    try {
+        validateData(data);
+        const result = await apiCall(data);
+        return formatResult(result);
+    } catch (error) {
+        console.error('Process failed:', error);
+        throw new Error(`Failed to process: ${error.message}`);
+    }
+};
+
+// ❌ Bad
+function process(d) {
+    return apiCall(d).then(r => r);
+}
+            </code></pre>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>📚 DQM Tool JavaScript Documentation v1.0</p>
+            <p>Generated on <span id="date"></span></p>
+        </div>
+    </footer>
+
+    <script>
+        // Set current date
+        document.getElementById('date').textContent = new Date().toLocaleDateString();
+
+        // Search functionality
+        const searchInput = document.getElementById('searchInput');
+        searchInput.addEventListener('input', (e) => {
+            const searchTerm = e.target.value.toLowerCase();
+            const sections = document.querySelectorAll('.section');
+            
+            sections.forEach(section => {
+                const text = section.textContent.toLowerCase();
+                section.style.display = text.includes(searchTerm) ? 'block' : 'none';
+            });
+        });
+
+        // Tab functionality
+        function showTab(tabName) {
+            // Hide all tab contents
+            document.querySelectorAll('.tab-content').forEach(content => {
+                content.classList.remove('active');
+            });
+            
+            // Remove active class from all tabs
+            document.querySelectorAll('.tab').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            
+            // Show selected tab content
+            document.getElementById(tabName).classList.add('active');
+            
+            // Add active class to clicked tab
+            event.target.classList.add('active');
+        }
+
+        // Smooth scrolling for navigation
+        document.querySelectorAll('.nav a').forEach(link => {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+                const targetId = link.getAttribute('href').substring(1);
+                const targetSection = document.getElementById(targetId);
+                
+                if (targetSection) {
+                    targetSection.scrollIntoView({ behavior: 'smooth' });
+                    
+                    // Update active nav link
+                    document.querySelectorAll('.nav a').forEach(a => a.classList.remove('active'));
+                    link.classList.add('active');
+                }
+            });
+        });
+
+        // Syntax highlighting (simple version)
+        // Verbesserte Syntax-Highlighting-Funktion
+        document.querySelectorAll('.code-block').forEach(block => {
+        // 1) Nur den reinen Text (ohne vorhandene <span>-Tags) einlesen
+        let code = block.textContent;
+        let html = code;
+
+        // 2) Kommentare hervorheben (erst)
+        html = html.replace(/(\/\/.*$)/gm,
+            '<span style="color: #6a737d;">$1</span>');
+
+        // 3) String-Literale hervorheben
+        html = html.replace(/(["'])(?:(?=(\\?))\2.)*?\1/g,
+            '<span style="color: #032f62;">$&</span>');
+
+        // 4) Keywords hervorheben
+        const keywords = [
+            'const','let','var','function','async','await','return',
+            'if','else','for','while','try','catch','throw','new',
+            'import','export','from','class','extends'
+        ];
+        keywords.forEach(kw => {
+            const re = new RegExp(`\\b${kw}\\b`, 'g');
+            html = html.replace(re,
+            `<span style="color: #d73a49; font-weight: bold;">${kw}</span>`);
+        });
+
+        // 5) Einmalig das komplett markierte HTML zurückschreiben
+        block.innerHTML = html;
+        });
+
+    </script>
+</body>
+</html>
