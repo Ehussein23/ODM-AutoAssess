@@ -1,7 +1,7 @@
 export default {
   name: 'DocumentationPage',
   template: `
-    <div class="page-content">
+    <div class="page-content  pl-2">
       <div class="page-title">
         <v-icon large color="primary">mdi-download-multiple</v-icon>
         Documentation & Export Center

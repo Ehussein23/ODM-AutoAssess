@@ -1,7 +1,7 @@
 export default {
   name: 'HomePage',
   template: `
-    <div>
+    <div class="page-content  pl-2">
       <div class="page-title d-flex justify-space-between align-center">
         <div>
           <v-icon large>mdi-home</v-icon>

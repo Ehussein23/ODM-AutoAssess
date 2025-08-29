@@ -1,7 +1,7 @@
 export default {
   name: 'AboutPage',
   template: `
-    <div class="page-content">
+    <div class="page-content  pl-2">
       <div class="page-title">
         <v-icon large color="primary">mdi-information-outline</v-icon>
         About ODM-AutoAssess
