@@ -280,10 +280,23 @@ def upload_file():
             session['table_method_defs_path'] = method_defs_html_path
             session['table_condition_defs_path'] = condition_defs_html_path
             session['svg_path'] = os.path.join(user_folder, f"{ODMFileName}.svg")
-            session['item_defs'] = item_defs
-            session['code_lists'] = code_lists
-            session['method_defs'] = method_defs
-            session['condition_defs'] = condition_defs
+            
+            #session['item_defs'] = item_defs
+            #session['code_lists'] = code_lists
+            #session['method_defs'] = method_defs
+            #session['condition_defs'] = condition_defs
+            # Neu: große Strukturen in Dateien ablegen
+            with open(os.path.join(user_folder, 'item_defs.json'), 'w', encoding='utf-8') as f:
+                json.dump(item_defs, f, ensure_ascii=False, indent=2)
+
+            with open(os.path.join(user_folder, 'code_lists.json'), 'w', encoding='utf-8') as f:
+                json.dump(code_lists, f, ensure_ascii=False, indent=2)
+
+            with open(os.path.join(user_folder, 'method_defs.json'), 'w', encoding='utf-8') as f:
+                json.dump(method_defs, f, ensure_ascii=False, indent=2)
+
+            with open(os.path.join(user_folder, 'condition_defs.json'), 'w', encoding='utf-8') as f:
+                json.dump(condition_defs, f, ensure_ascii=False, indent=2)
 
             # Extrahiere ODM-Informationen für JSON-Antwort
             odm_info = None
@@ -947,6 +960,8 @@ def generate_test_cases_route():
                 'message': 'No user session found. Please upload an ODM file first.'
             })
         
+        
+        """
         # Überprüfen, ob die erforderlichen Daten in der Session vorhanden sind
         if not all(key in session for key in ['item_defs', 'code_lists', 'method_defs', 'condition_defs']):
             return jsonify({
@@ -959,7 +974,17 @@ def generate_test_cases_route():
         code_lists = session.get('code_lists')
         method_defs = session.get('method_defs')
         condition_defs = session.get('condition_defs')
-        
+        """
+        # Laden aus Dateien im user_folder
+        def load_json(path):
+            with open(path, 'r', encoding='utf-8') as f:
+                return json.load(f)
+
+        item_defs = load_json(os.path.join(user_folder, 'item_defs.json'))
+        code_lists = load_json(os.path.join(user_folder, 'code_lists.json'))
+        method_defs = load_json(os.path.join(user_folder, 'method_defs.json'))
+        condition_defs = load_json(os.path.join(user_folder, 'condition_defs.json'))
+
         # Testfälle generieren (mit AI-Option)
         result = generate_test_cases(item_defs, code_lists, method_defs, condition_defs, user_folder, num_test_cases, use_ai)
         
@@ -1046,8 +1071,25 @@ def debug_conditions_route(test_case_id):
             return jsonify({'error': f'Test case with ID {test_case_id} not found'}), 404
         
         # Bedingungen und Methoden abrufen
-        condition_defs = session.get('condition_defs', [])
-        method_defs = session.get('method_defs', [])
+        #condition_defs = session.get('condition_defs', [])
+        #method_defs = session.get('method_defs', [])
+        
+        # Bevorzugt die Roh-Definitionen
+        method_defs_path = os.path.join(user_folder, 'method_defs.json')
+        condition_defs_path = os.path.join(user_folder, 'condition_defs.json')
+
+        if os.path.exists(method_defs_path):
+            with open(method_defs_path, 'r', encoding='utf-8') as f:
+                method_defs = json.load(f)
+        else:
+            method_defs = []
+
+        if os.path.exists(condition_defs_path):
+            with open(condition_defs_path, 'r', encoding='utf-8') as f:
+                condition_defs = json.load(f)
+        else:
+            condition_defs = []
+
         
         # Alle Items mit Bedingungen herausfiltern
         items_with_conditions = [item for item in test_case['items'] if item.get('ConditionOID') != '-']
@@ -1412,12 +1454,28 @@ def change_language():
         table_condition_defs_html = read_content_from_file(condition_defs_html_path)
         table_item_defs_html = read_content_from_file(item_defs_html_path)
         
+        def load_json(path):
+            with open(path, 'r', encoding='utf-8') as f:
+                return json.load(f)
+                
         # Aktualisiere auch die Items in der Session
-        session['item_defs'] = item_defs
-        session['code_lists'] = code_lists
-        session['method_defs'] = method_defs
+        #session['item_defs'] = item_defs
+        #session['code_lists'] = code_lists
+        #session['method_defs'] = method_defs
+        session['item_defs'] = load_json(os.path.join(user_folder, 'item_defs.json'))
+        session['code_lists'] = load_json(os.path.join(user_folder, 'code_lists.json'))
+        session['method_defs'] = load_json(os.path.join(user_folder, 'method_defs.json'))
         session['condition_defs'] = condition_defs
         
+        with open(os.path.join(user_folder, 'item_defs.json'), 'w', encoding='utf-8') as f:
+            json.dump(item_defs, f, ensure_ascii=False, indent=2)
+        with open(os.path.join(user_folder, 'code_lists.json'), 'w', encoding='utf-8') as f:
+            json.dump(code_lists, f, ensure_ascii=False, indent=2)
+        with open(os.path.join(user_folder, 'method_defs.json'), 'w', encoding='utf-8') as f:
+            json.dump(method_defs, f, ensure_ascii=False, indent=2)
+        with open(os.path.join(user_folder, 'condition_defs.json'), 'w', encoding='utf-8') as f:
+            json.dump(condition_defs, f, ensure_ascii=False, indent=2)
+
         # Vorhandene Testfälle aktualisieren (wenn vorhanden)
         test_cases_data = None
         json_test_cases_path = os.path.join(user_folder, "test_cases.json")

@@ -202,12 +202,12 @@ export default {
               </v-card>
               
               <!-- Examples -->
-              <v-card flat class="ma-2" style="max-height: 200px;">
+              <v-card flat class="ma-2">
                 <v-card-title class="py-2">
                   <v-icon left>mdi-lightbulb-outline</v-icon>
                   Examples
                 </v-card-title>
-                <v-card-text style="overflow-y: auto;">
+                <v-card-text style="max-height: 200px; overflow-y: auto;">
                   <v-expansion-panels accordion dense>
                     <v-expansion-panel
                       v-for="example in examples"
