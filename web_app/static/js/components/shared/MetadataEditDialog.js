@@ -317,6 +317,7 @@ export default {
           code: '"Met" if F.1-IG.1-I.1 == "1" and F.1-IG.1-I.2 > 0 else "Not met"'
         }
       ],
+      
       editorTab: 0
     }
   },
@@ -414,47 +415,103 @@ export default {
       return errors;
     },
     
-    tokenize(text) {
-      // Enhanced tokenization for ODM expressions
-      const itemPattern = /F\.\d+-IG\.\d+-I\.\d+/g;
-      const shortItemPattern = /I\.\d+/g; // NEU: Pattern für kurze Item-Referenzen
-      const operatorPattern = /(==|!=|>=|<=|and|or|not|if|else|isSet|isItemSet|\+|\-|\*|\/|\*\*|%|>|<|\(|\)|:|\?|,)/g;
-      const stringPattern = /"[^"]*"/g;
-      const numberPattern = /\d+(\.\d+)?/g;
+    // KORRIGIERT: Operator-Validierung - bessere Logik für zusammenhängende Ausdrücke
+    validateOperators(tokens) {
+      const operators = ['==', '!=', '>=', '<=', '>', '<', '+', '*', '/', '//', '**', '%', 'and', 'or'];
       
-      const tokens = [];
+      for (let i = 0; i < tokens.length; i++) {
+        if (operators.includes(tokens[i])) {
+          // Spezialbehandlung für verschiedene Kontexte
+          const prevToken = tokens[i - 1];
+          const nextToken = tokens[i + 1];
+          
+          // Erlaube Operatoren nach '=' (result = ...)
+          if (prevToken === '=') {
+            continue;
+          }
+          
+          // Erlaube Operatoren zwischen Items und Zahlen
+          if (prevToken && (prevToken.startsWith('Item') || /^\d+$/.test(prevToken) || prevToken === ')')) {
+            if (nextToken && (nextToken.startsWith('Item') || /^\d+$/.test(nextToken) || nextToken === '(')) {
+              continue;
+            }
+          }
+          
+          // Prüfe ob Operator am Anfang oder Ende steht
+          if (i === 0 || i === tokens.length - 1) {
+            return `Operator '${tokens[i]}' kann nicht am Anfang oder Ende stehen.`;
+          }
+          
+          // Prüfe ob zwei Operatoren aufeinander folgen (außer bei speziellen Fällen)
+          if (tokens[i] === 'is' && tokens[i + 1] === 'not') {
+            i++; // Überspringe 'not' da es Teil von 'is not' ist
+            continue;
+          }
+          
+          // Vermeide doppelte Operatoren
+          if (operators.includes(prevToken) && prevToken !== '=' && tokens[i] !== '=') {
+            return `Ungültige Operator-Sequenz bei '${tokens[i]}'.`;
+          }
+        }
+      }
+      return true;
+    },
+
+    // KORRIGIERT: Bessere Tokenization die auch Leerzeichen berücksichtigt
+    tokenize(text) {
+      // Entferne führende/nachfolgende Leerzeichen
+      text = text.trim();
+      
+      // KORRIGIERT: Besserer Regex der Items und Operatoren korrekt trennt
+      const patterns = [
+        { type: 'item', regex: /Item\d+/g },
+        { type: 'keyword', regex: /\b(result|None|True|False|if|else|elif|and|or|not|is|in)\b/g },
+        { type: 'function', regex: /\b(isItemSet|len|abs|min|max|sum|round|int|float|str|all|any|math\.sqrt)\b/g },
+        { type: 'operator', regex: /(==|!=|>=|<=|\/\/|\*\*|\+|\-|\*|\/|%|>|<|=)/g },
+        { type: 'punctuation', regex: /[\(\)\[\],:\?]/g },
+        { type: 'string', regex: /("""[\s\S]*?"""|'''[\s\S]*?'''|"[^"]*"|'[^']*')/g },
+        { type: 'number', regex: /\d+(?:\.\d+)?/g }
+      ];
+      
       const allMatches = [];
       
-      let match;
-      // Vollständige Item-Referenzen
-      while ((match = itemPattern.exec(text)) !== null) {
-        allMatches.push({ type: 'item', value: match[0], index: match.index });
+      // Sammle alle Matches
+      for (const pattern of patterns) {
+        let match;
+        while ((match = pattern.regex.exec(text)) !== null) {
+          allMatches.push({
+            type: pattern.type,
+            value: match[0],
+            index: match.index,
+            length: match[0].length
+          });
+        }
       }
       
-      // NEU: Kurze Item-Referenzen (I.1, I.2, etc.)
-      while ((match = shortItemPattern.exec(text)) !== null) {
-        allMatches.push({ type: 'item', value: match[0], index: match.index });
-      }
-      
-      text.replace(operatorPattern, (match, p1, offset) => {
-        allMatches.push({ type: 'operator', value: match, index: offset });
-        return match;
-      });
-      
-      text.replace(stringPattern, (match, offset) => {
-        allMatches.push({ type: 'string', value: match, index: offset });
-        return match;
-      });
-      
-      text.replace(numberPattern, (match, offset) => {
-        allMatches.push({ type: 'number', value: match, index: offset });
-        return match;
-      });
-      
-      // Sort by position
+      // Sortiere nach Position
       allMatches.sort((a, b) => a.index - b.index);
       
-      return allMatches.map(match => match.value);
+      // Entferne überlappende Matches (längere haben Priorität)
+      const filteredMatches = [];
+      for (let i = 0; i < allMatches.length; i++) {
+        const current = allMatches[i];
+        let isOverlapped = false;
+        
+        for (let j = 0; j < filteredMatches.length; j++) {
+          const existing = filteredMatches[j];
+          if (current.index < existing.index + existing.length && 
+              current.index + current.length > existing.index) {
+            isOverlapped = true;
+            break;
+          }
+        }
+        
+        if (!isOverlapped) {
+          filteredMatches.push(current);
+        }
+      }
+      
+      return filteredMatches.map(match => match.value);
     },
     
     validateParentheses(tokens) {
@@ -465,24 +522,6 @@ export default {
         if (depth < 0) return 'Closing parenthesis without opening parenthesis found.';
       }
       return depth === 0 ? true : 'Unequal number of opening and closing parentheses.';
-    },
-    
-    validateOperators(tokens) {
-      const operators = ['==', '!=', '>=', '<=', '>', '<', '+', '*', '/', '**', '%', 'and', 'or'];
-      
-      for (let i = 0; i < tokens.length; i++) {
-        if (operators.includes(tokens[i])) {
-          // Check if operator is at beginning or end
-          if (i === 0 || i === tokens.length - 1) {
-            return `Operator '${tokens[i]}' cannot be at the beginning or end.`;
-          }
-          // Check if two operators follow each other
-          if (operators.includes(tokens[i - 1]) || operators.includes(tokens[i + 1])) {
-            return `Invalid operator sequence at '${tokens[i]}'.`;
-          }
-        }
-      }
-      return true;
     },
     
     validateFunctions(tokens) {
@@ -541,7 +580,7 @@ export default {
     },
     
     insertItemReference(item) {
-      const reference = this.getItemReference(item);
+      const reference = this.getItemCodeReference(item);
       this.insertAtCursor(reference);
     },
     
@@ -570,7 +609,33 @@ export default {
     },
     
     getItemReference(item) {
-      // Create reference in format F.X-IG.Y-I.Z
+      // Erstelle Item1, Item2, etc. Referenz basierend auf der Position in der Liste
+      const itemIndex = this.availableItems.findIndex(availableItem => 
+        availableItem.OID === item.OID && 
+        availableItem.GroupOID === item.GroupOID && 
+        availableItem.FormsOID === item.FormsOID
+      );
+      
+      if (itemIndex !== -1) {
+        return `Item ${itemIndex + 1}`;  // "Item 1", "Item 2" mit Leerzeichen für Anzeige
+      }
+      
+      // Fallback zu ODM-Format wenn nicht gefunden
+      return `${item.FormsOID}-${item.GroupOID}-${item.OID}`;
+    },
+
+    // NEU: Separate Funktion für Code-Insertion (ohne Leerzeichen)
+    getItemCodeReference(item) {
+      const itemIndex = this.availableItems.findIndex(availableItem => 
+        availableItem.OID === item.OID && 
+        availableItem.GroupOID === item.GroupOID && 
+        availableItem.FormsOID === item.FormsOID
+      );
+      
+      if (itemIndex !== -1) {
+        return `Item${itemIndex + 1}`;  // Item1, Item2 ohne Leerzeichen für Code
+      }
+      
       return `${item.FormsOID}-${item.GroupOID}-${item.OID}`;
     },
     

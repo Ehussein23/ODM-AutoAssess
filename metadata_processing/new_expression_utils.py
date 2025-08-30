@@ -6,6 +6,7 @@ from metadata_processing.evaluation_utils import evaluate_expression
 
 def recalculate_method_value(Condition_method_def, test_case):
     results = {}
+    expression_string = ""  # NEU: Initialisiere Variable
     try:
         expression_parts = Condition_method_def.get('FormalExpression', '')
         if not expression_parts:
@@ -16,6 +17,8 @@ def recalculate_method_value(Condition_method_def, test_case):
         logging.info(f"{expression_OID}_expression: {expression_parts}")
 
         item_values = extract_item_values(test_case)
+        logging.info(f"Extracted item values: {item_values}")  # NEU: Debug-Info
+        
         expression_string = replace_items(expression_parts, item_values)
         expression_string = convert_conditional_expression(expression_string)
         
@@ -43,10 +46,10 @@ def recalculate_method_value(Condition_method_def, test_case):
         
     except Exception as e:
         logging.error(
-            f"{expression_OID}_expression: {expression_parts},\n"
-            f"operand_values: {expression_string}\n"
+            f"{Condition_method_def.get('OID', 'Unknown')}_expression: {expression_parts},\n"
+            f"operand_values: {expression_string}\n"  # Variable ist jetzt immer definiert
             f"Error in calculating the method or conditional value: {e}",
-            exc_info=False
+            exc_info=True
         )
         return None
 
@@ -104,14 +107,16 @@ def allItemsSet(expression):
 def extract_item_values(test_case):
     item_values = {}
     
+    logging.info(f"Processing test case with {len(test_case)} items")  # NEU: Debug-Info
+    
     for item in test_case:
         Item = item.get('Item')
-        #print(f"Processing item: {Item}")
+        logging.info(f"Processing item: {Item}")  # NEU: Debug-Info
         value = item.get('CodedValue', None)
-        #print(f"Extracted value for {Item}: {value}")
+        logging.info(f"Extracted value for {Item}: {value}")  # NEU: Debug-Info
 
-        if value is None:
-            # If the value is None, simply store it as None
+        if value is None or value == '' or value == '-':
+            # If the value is None, empty, or dash, store as None
             item_values[Item] = None
         else:
             try:
@@ -131,7 +136,7 @@ def extract_item_values(test_case):
                 else:
                     num_value = value
                 item_values[Item] = num_value  # Number remains unchanged
-                #print(f"Converted value for {Item}: {num_value}")
+                logging.info(f"Converted value for {Item}: {num_value}")
             except ValueError:
                 # If the conversion fails, the value remains a string
                 item_values[Item] = value  # String remains a string
@@ -145,22 +150,40 @@ def replace_items(expression, item_values):
     :param item_values: A dictionary with the values for the items, e.g. {'Item1': 5, 'Item2': "hello"}
     :return: Expression with replaced values
     """
-    for item, value in item_values.items():
-        # Use regex to replace only whole words (to avoid partial replacements)
-        pattern = r'\b{}\b'.format(re.escape(item))
-        if isinstance(value, int):
-            # Remove leading zeros from integers
-            value_str = str(int(value))
-            expression = re.sub(pattern, value_str, expression)
-        elif isinstance(value, float):
-            # Remove leading zeros from float integer part
-            value_str = str(float(value))
-            expression = re.sub(pattern, value_str, expression)
-        elif isinstance(value, str):
-            # String is replaced as a string (with quotes)
-            expression = re.sub(pattern, f'"{value}"', expression)
-        else:
-            logging.error(f"Unsupported data type for item {item}: {type(value)}")
-            raise ValueError(f"Unsupported data type for item {item}: {type(value)}")
+    logging.info(f"Replacing items in expression: {expression}")
+    logging.info(f"Available item values: {item_values}")
     
+    for item, value in item_values.items():
+        # NEU: Prüfe auf None oder leere Items
+        if item is None or item == '':
+            continue
+            
+        # Use regex to replace only whole words (to avoid partial replacements)
+        try:
+            pattern = r'\b{}\b'.format(re.escape(str(item)))  # NEU: Konvertiere zu String
+            
+            if value is None:
+                # NEU: Behandle None-Werte explizit
+                expression = re.sub(pattern, 'None', expression)
+            elif isinstance(value, int):
+                # Remove leading zeros from integers
+                value_str = str(int(value))
+                expression = re.sub(pattern, value_str, expression)
+            elif isinstance(value, float):
+                # Remove leading zeros from float integer part
+                value_str = str(float(value))
+                expression = re.sub(pattern, value_str, expression)
+            elif isinstance(value, str):
+                # String is replaced as a string (with quotes)
+                expression = re.sub(pattern, f'"{value}"', expression)
+            else:
+                # NEU: Behandle unbekannte Datentypen
+                logging.warning(f"Unknown data type for item {item}: {type(value)}, treating as string")
+                expression = re.sub(pattern, f'"{str(value)}"', expression)
+                
+        except Exception as e:
+            logging.error(f"Error replacing item {item} with value {value}: {e}")
+            continue
+    
+    logging.info(f"Expression after replacement: {expression}")
     return expression

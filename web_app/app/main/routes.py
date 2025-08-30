@@ -727,76 +727,54 @@ def recalculate_test_cases():
         if not all([NewMethodTable, NewConditionTable, test_cases, user_folder]):
             return jsonify({"status": "error", "message": "Missing data"}), 400
 
-        # Erstelle Kopie der Testfälle für die Neuberechnung
-        recalculated_test_cases = []
+        # NEU: Verwende die korrigierte recalculate_test_cases_logic Funktion
+        from metadata_processing.recalculate_testcases_logic import recalculate_test_cases_logic
         
-        # Jetzt die Testfälle neu berechnen
-        for test_case in test_cases:
-            # Kopie des Testfalls erstellen
-            new_test_case = {
-                "test_case_id": test_case["test_case_id"],
-                "items": []
+        # KORRIGIERT: Lade item_defs aus der korrekten Datei
+        item_defs_path = os.path.join(user_folder, 'item_defs.json')
+        if not os.path.exists(item_defs_path):
+            return jsonify({"status": "error", "message": "Item definitions not found"}), 404
+            
+        with open(item_defs_path, 'r', encoding='utf-8') as file:
+            item_defs = json.load(file)
+        
+        logging.info(f"Loaded {len(item_defs)} item definitions")
+        
+        # Rufe die korrigierte Funktion auf
+        recalculated_test_cases = recalculate_test_cases_logic(
+            NewMethodTable, 
+            NewConditionTable, 
+            item_defs, 
+            user_folder
+        )
+        
+        if not recalculated_test_cases:
+            return jsonify({"status": "error", "message": "No test cases were recalculated"}), 500
+        
+        # Konvertiere zurück zum erwarteten Format für das Frontend
+        formatted_test_cases = []
+        for i, test_case in enumerate(recalculated_test_cases):
+            formatted_test_case = {
+                "test_case_id": i + 1,
+                "items": test_case
             }
-            
-            # Alle Items kopieren
-            for item in test_case["items"]:
-                new_item = item.copy()
-                
-                # Methoden neu berechnen
-                method_oid = item.get('MethodOID')
-                if method_oid and method_oid != '-':
-                    # Finde die passende Methodendefinition
-                    method_def = next((md for md in NewMethodTable if md.get('OID') == method_oid), None)
-                    
-                    if method_def:
-                        from metadata_processing.expression_utils import calculate_method_value
-                        
-                        score = calculate_method_value(method_def, test_case['items'])
-                        
-                        if score is not None:
-                            new_item['Answers-Text'] = score
-                            new_item['CodedValue'] = score
-                
-                # Bedingungen neu berechnen
-                condition_oid = item.get('ConditionOID')
-                if condition_oid and condition_oid != '-' and isinstance(condition_oid, str) and ' Condition ' in condition_oid:
-                    # Extrahiere die reine OID ohne den Status
-                    pure_condition_oid = condition_oid.split(' Condition ')[0]
-                    
-                    # Finde die Definition der Bedingung
-                    condition_def = next((cd for cd in NewConditionTable if cd.get('OID') == pure_condition_oid), None)
-                    
-                    if condition_def:
-                        from metadata_processing.expression_utils import calculate_method_value
-                        
-                        result = calculate_method_value(condition_def, test_case['items'])
-                        
-                        if result is not None:
-                            if not result:
-                                new_item['ConditionOID'] = f"{pure_condition_oid} Condition is met"
-                            else:
-                                new_item['ConditionOID'] = f"{pure_condition_oid} Condition is not met"
-                        else:
-                            new_item['ConditionOID'] = f"{pure_condition_oid} Condition can not be calculated"
-                
-                new_test_case["items"].append(new_item)
-            
-            recalculated_test_cases.append(new_test_case)
-        
-        # Speichere die neu berechneten Testfälle
-        recalculated_test_cases_path = os.path.join(user_folder, "new_test_cases.json")
-        with open(recalculated_test_cases_path, 'w', encoding='utf-8') as file:
-            json.dump(recalculated_test_cases, file, indent=2, ensure_ascii=False)
-        
-        # Erstelle HTML-Datei für die neu berechneten Testfälle
+            formatted_test_cases.append(formatted_test_case)
+
+        # Speichere HTML und JSON Versionen
         from metadata_processing.html_utils import save_test_cases_to_html
-        recalculated_html_path = os.path.join(user_folder, "new_test_cases.html")
         save_test_cases_to_html("new_test_cases.html", recalculated_test_cases, user_folder)
+        
+        # Speichere auch JSON für Debugging
+        recalculated_json_path = os.path.join(user_folder, 'recalculated_test_cases.json')
+        with open(recalculated_json_path, 'w', encoding='utf-8') as f:
+            json.dump(formatted_test_cases, f, indent=2, ensure_ascii=False)
+        
+        logging.info(f"Successfully recalculated {len(formatted_test_cases)} test cases")
             
         return jsonify({
             "status": "success", 
             "message": "Test cases successfully recalculated",
-            "recalculated_test_cases": recalculated_test_cases
+            "recalculated_test_cases": formatted_test_cases
         }), 200
         
     except Exception as e:

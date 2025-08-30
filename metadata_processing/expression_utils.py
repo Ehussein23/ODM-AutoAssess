@@ -8,116 +8,45 @@ from metadata_processing.globals import keywords_and_operators
 def calculate_method_value(Condition_method_def, test_case):
     global keywords_and_operators
     try:
-        # Aktualisierter Regex, der auch Kommas und eckige Klammern erkennt
-        expression_parts = re.findall(r'[\w.]+|[ - ]|[+\-*/^()<>=:?!&|,\[\]]', Condition_method_def.get('FormalExpression', ''))
+        # KORRIGIERT: Besserer Regex für Python-Expressions mit Item1, Item2, etc.
+        expression_parts = re.findall(r'Item\d+|result|[a-zA-Z_]\w*|[+\-*/=()<>=:?!&|,\[\]]|\d+(?:\.\d+)?|"[^"]*"|\'[^\']*\'|\s+', Condition_method_def.get('FormalExpression', ''))
         
         if not expression_parts:
             logging.info(f"Error: {'Empty calculation expression!!'}")
             return None
             
         expression_OID = Condition_method_def.get('OID')
-        # Here the minus sign is connected with the previous and subsequent part
+        
+        # KORRIGIERT: Bessere Token-Verarbeitung für Python-Syntax
         merged_parts = []
-        current_part = ''
-
+        
         for part in expression_parts:
-            if part in ['(', ')', '[', ']', ',']:  # Behandle diese als separate Tokens
-                if current_part:
-                    merged_parts.append(current_part)
-                    current_part = ''
+            # Überspringe Leerzeichen
+            if part.isspace():
+                continue
+            # Behandle spezielle Zeichen als separate Tokens
+            if part in ['(', ')', '[', ']', ',', '+', '-', '*', '/', '=', '>', '<', '!', '?', ':']:
                 merged_parts.append(part)
-            elif part == '-':
-                current_part += part
-            elif part.isspace():
-                if current_part:
-                    merged_parts.append(current_part)
-                    current_part = ''
-            else:
-                current_part += part
-
-        if current_part:
-            merged_parts.append(current_part)
+            # Behandle Wörter und Zahlen
+            elif part.strip():
+                merged_parts.append(part.strip())
 
         logging.info(f"{expression_OID}_expression: {merged_parts}")
 
-        # Spezieller Code für statistics-Funktionen
-        operand_values = []
-        false_IDs = []
-        expression_Error = True 
+        # NEU: Direkte Weiterleitung an new_expression_utils
+        # Erstelle temporäre Method-Definition für recalculate_method_value
+        temp_method_def = {
+            'OID': expression_OID,
+            'FormalExpression': Condition_method_def.get('FormalExpression', '')
+        }
         
-        skip_validation = False
-        for i, part in enumerate(merged_parts):
-            matching_value = part
-            
-            # Spezielle Behandlung für statistics.* Funktionen
-            if part.startswith('statistics.'):
-                skip_validation = True
-                expression_Error = False
-            
-            if skip_validation and part in ['[', ']', ',', '(', ')']:
-                expression_Error = False
-            else:
-                skip_validation = False
-                
-            # Iterate over ItemOID and CodedValue in parallel
-            found = False
-            for item in test_case:
-                item_oid = item.get('ItemOID', [])
-                coded_value = item.get('CodedValue', [])
-                if isinstance(item_oid, str) and part.endswith(item_oid):
-                    matching_value = coded_value
-                    found = True
-                    expression_Error = False
-                    break
-                    
-            # Check if it's a number
-            is_number = False
-            try:
-                float(matching_value)
-                is_number = True
-            except ValueError:
-                is_number = False
-            
-            # Validate only if not a special token
-            if expression_Error and len(matching_value) > 2 and matching_value not in keywords_and_operators and not is_number and not matching_value.startswith('statistics.') and matching_value not in ['[', ']', ',', '(', ')']:
-                false_IDs.append(matching_value)
-                
-            operand_values.append(matching_value)
-
-        if false_IDs:
-            false_IDs_str = ', '.join(false_IDs)
-            logging.error(f"expression_Error: Wrong expression definition [{false_IDs_str}] {'is' if len(false_IDs) == 1 else 'are'} not valid ID{'s' if len(false_IDs) != 1 else ''}")
-
-        expression_string = ' '.join(map(str, operand_values))
-        
-        # WICHTIG: Entferne Leerzeichen um Klammern, Kommas etc. für korrekte Python-Syntax
-        # Aber nur bei statistics-Funktionen
-        if 'statistics.' in expression_string:
-            # Entferne Leerzeichen vor/nach bestimmten Zeichen
-            expression_string = expression_string.replace(' (', '(')
-            expression_string = expression_string.replace('( ', '(')
-            expression_string = expression_string.replace(' )', ')')
-            expression_string = expression_string.replace(') ', ')')
-            expression_string = expression_string.replace(' [', '[')
-            expression_string = expression_string.replace('[ ', '[')
-            expression_string = expression_string.replace(' ]', ']')
-            expression_string = expression_string.replace('] ', ']')
-            expression_string = expression_string.replace(' ,', ',')
-            expression_string = expression_string.replace(', ', ',')
-        
-        logging.info(f"expression_Value: {expression_string}")
-  
-        expression_string = convert_conditional_expression(expression_string)
-        result = evaluate_expression(expression_string)
-      
+        from metadata_processing.new_expression_utils import recalculate_method_value
+        result = recalculate_method_value(temp_method_def, test_case)
         return result
     
     except Exception as e:
-        # Handle exceptions here, you can #print an error message or log the exception
         logging.error(
-            f"{expression_OID}_expression: {merged_parts},\n"
-            f"operand_values: {expression_string}\n"
-            f"Error in calculating the method or conditional value: {e}",
+            f"{Condition_method_def.get('OID', 'Unknown')}_expression error: {e}",
             exc_info=True
         )
         return None
