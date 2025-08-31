@@ -59,7 +59,12 @@ def generate_test_cases(item_defs, code_lists, method_defs, condition_defs, user
                     items_with_group_form_condition_oid.append(item_def)
 
             for item_def in items_with_none_condition_oid:                                     
+                # NEU: Erstelle Item-Namen basierend auf der Reihenfolge
+                item_index = len(test_case) + 1
+                item_name = f"Item{item_index}"
+                
                 test_item = {
+                    'Item': item_name,  # NEU: Füge Item-Namen hinzu
                     'CodeList' : item_def.get('CodeListRef', None),
                     'GroupOID': item_def.get('GroupOID', '-'),    
                     'ItemOID': item_def.get('OID', '-'),        

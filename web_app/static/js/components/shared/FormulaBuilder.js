@@ -53,7 +53,7 @@ export default {
                   >
                     <template v-slot:label>
                       <div>
-                        <strong>{{ getItemReference(item) }}</strong>
+                        <strong>{{ getItemDisplayName(item) }}</strong>
                         <br>
                         <span class="text-caption">{{ item.Name || item.Question }}</span>
                       </div>
@@ -303,7 +303,8 @@ export default {
       formula = this.applyAdditionalOperations(formula);
       formula = this.applyConditions(formula);
       
-      return formula;
+      // NEU: Füge 'result =' Prefix hinzu für Python-Kompatibilität
+      return `result = ${formula}`;
     },
     
     exampleCalculation() {
@@ -317,12 +318,37 @@ export default {
     }
   },
   methods: {
+    // KORRIGIERT: Item-Referenz für Item1, Item2 Format
     getItemReference(item) {
-      // Support both full format and short format
-      if (item.FormsOID && item.GroupOID && item.OID) {
-        return `${item.FormsOID}-${item.GroupOID}-${item.OID}`;
+      // Erstelle Item1, Item2, etc. Referenz basierend auf der Position in availableItems
+      const itemIndex = this.availableItems.findIndex(availableItem => 
+        availableItem.OID === item.OID && 
+        availableItem.GroupOID === item.GroupOID && 
+        availableItem.FormsOID === item.FormsOID
+      );
+      
+      if (itemIndex !== -1) {
+        return `Item${itemIndex + 1}`;  // Item1, Item2, etc.
       }
-      return item.OID || '';
+      
+      // Fallback zu ODM-Format wenn nicht gefunden
+      return `${item.FormsOID}-${item.GroupOID}-${item.OID}`;
+    },
+    
+    // KORRIGIERT: Item-Display-Name für die Liste
+    getItemDisplayName(item) {
+      // Zeige "Item 1", "Item 2" mit Leerzeichen in der UI
+      const itemIndex = this.availableItems.findIndex(availableItem => 
+        availableItem.OID === item.OID && 
+        availableItem.GroupOID === item.GroupOID && 
+        availableItem.FormsOID === item.FormsOID
+      );
+      
+      if (itemIndex !== -1) {
+        return `Item ${itemIndex + 1}`;  // "Item 1", "Item 2" für Anzeige
+      }
+      
+      return `${item.FormsOID}-${item.GroupOID}-${item.OID}`;
     },
     
     selectAllItems() {
@@ -373,30 +399,15 @@ export default {
       }
     },
     
+    // KORRIGIERT: Python-kompatible Funktionen
     buildMinFormula(itemRefs) {
-      if (itemRefs.length === 1) return itemRefs[0];
-      if (itemRefs.length === 2) {
-        // Python-Syntax für Minimum
-        return `(${itemRefs[0]} if ${itemRefs[0]} < ${itemRefs[1]} else ${itemRefs[1]})`;
-      }
-      let formula = itemRefs[0];
-      for (let i = 1; i < itemRefs.length; i++) {
-        formula = `(${formula} if ${formula} < ${itemRefs[i]} else ${itemRefs[i]})`;
-      }
-      return formula;
+      // Python min() Funktion verwenden
+      return `min([${itemRefs.join(', ')}])`;
     },
     
     buildMaxFormula(itemRefs) {
-      if (itemRefs.length === 1) return itemRefs[0];
-      if (itemRefs.length === 2) {
-        // Python-Syntax für Maximum
-        return `(${itemRefs[0]} if ${itemRefs[0]} > ${itemRefs[1]} else ${itemRefs[1]})`;
-      }
-      let formula = itemRefs[0];
-      for (let i = 1; i < itemRefs.length; i++) {
-        formula = `(${formula} if ${formula} > ${itemRefs[i]} else ${itemRefs[i]})`;
-      }
-      return formula;
+      // Python max() Funktion verwenden
+      return `max([${itemRefs.join(', ')}])`;
     },
     
     applyAdditionalOperations(formula) {
@@ -426,33 +437,35 @@ export default {
       return result;
     },
     
+    // KORRIGIERT: Python-kompatible Bedingungen
     applyConditions(formula) {
       if (this.conditionType === 'none') {
         return formula;
       }
       
-      let condition = '';
       const itemRefs = this.selectedItems.map(item => this.getItemReference(item));
+      let condition;
       
       switch (this.conditionType) {
         case 'all_filled':
-          // Python-Syntax: and statt &&
-          condition = itemRefs.map(ref => `isSet(${ref})`).join(' and ');
+          // Python: all(x is not None for x in [Item1, Item2, ...])
+          condition = `all(x is not None for x in [${itemRefs.join(', ')}])`;
           break;
-          
-        case 'min_filled':
-          // Python-Syntax: (1 if condition else 0) statt (condition ? 1 : 0)
-          const countExpression = itemRefs.map(ref => `(1 if isSet(${ref}) else 0)`).join(' + ');
-          condition = `(${countExpression}) >= ${this.minItemsRequired}`;
+        case 'any_filled':
+          // Python: any(x is not None for x in [Item1, Item2, ...])
+          condition = `any(x is not None for x in [${itemRefs.join(', ')}])`;
           break;
-          
-        case 'custom_condition':
-          condition = 'True'; // Python verwendet True mit Großbuchstaben
+        case 'min_items':
+          // Python: sum(1 for x in [Item1, Item2, ...] if x is not None) >= min_required
+          condition = `sum(1 for x in [${itemRefs.join(', ')}] if x is not None) >= ${this.minItemsRequired}`;
+          break;
+        default:
+          condition = 'True';
           break;
       }
       
-      // Python-Syntax: formula if condition else value
-      return `${formula} if ${condition} else ${this.elseValue}`;
+      // Python if-else Syntax: formula if condition else else_value
+      return `${formula} if ${condition} else ${this.elseValue || 'None'}`;
     },
     
     calculateExample(values) {

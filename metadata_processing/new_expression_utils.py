@@ -6,7 +6,7 @@ from metadata_processing.evaluation_utils import evaluate_expression
 
 def recalculate_method_value(Condition_method_def, test_case):
     results = {}
-    expression_string = ""  # NEU: Initialisiere Variable
+    expression_string = ""
     try:
         expression_parts = Condition_method_def.get('FormalExpression', '')
         if not expression_parts:
@@ -17,82 +17,121 @@ def recalculate_method_value(Condition_method_def, test_case):
         logging.info(f"{expression_OID}_expression: {expression_parts}")
 
         item_values = extract_item_values(test_case)
-        logging.info(f"Extracted item values: {item_values}")  # NEU: Debug-Info
+        logging.info(f"Extracted item values: {item_values}")
         
         expression_string = replace_items(expression_parts, item_values)
         expression_string = convert_conditional_expression(expression_string)
         
+        if expression_string is None:
+            logging.error("convert_conditional_expression returned None")
+            return None
+        
         local_namespace = {
             'math': math,
-            'statistics': statistics,  # Statistics-Modul hinzufügen
-            'result': None  # Placeholder für das Ergebnis
+            'statistics': statistics,
+            'result': None
         }
         
-        # Execute the code - füge das result= prefix hinzu wenn es fehlt
-        if not expression_string.strip().startswith('result'):
-            expression_string = f"result = {expression_string}"
+        # KORRIGIERT: Bessere Behandlung von Multi-Line vs Single-Line Code
+        if '\n' in expression_string or ('if ' in expression_string and ':' in expression_string and 'else:' in expression_string):
+            # Multi-Line Code - NICHT result= prefix hinzufügen
+            if 'result' not in expression_string:
+                logging.error("Multi-line code must contain 'result' assignment")
+                return None
+            final_expression = expression_string
+        else:
+            # Single-Line Code - füge result= prefix hinzu wenn es fehlt
+            if not expression_string.strip().startswith('result'):
+                final_expression = f"result = {expression_string}"
+            else:
+                final_expression = expression_string
             
-        logging.info(f"Executing the expression: {expression_string}")
-        exec(expression_string, local_namespace, local_namespace)
-        # Now you can access the value of 'result'
+        logging.info(f"Executing the expression: {final_expression}")
+        exec(final_expression, local_namespace, local_namespace)
         result = local_namespace.get('result')
         logging.info(f"Result of the expression: {result}")
         
-        # Check if the result is a float or an int and format accordingly
         if isinstance(result, float):
-            result = round(result, 2)  # Round to 2 decimal places
+            result = round(result, 2)
       
         return result
         
     except Exception as e:
         logging.error(
             f"{Condition_method_def.get('OID', 'Unknown')}_expression: {expression_parts},\n"
-            f"operand_values: {expression_string}\n"  # Variable ist jetzt immer definiert
+            f"operand_values: {expression_string}\n"
             f"Error in calculating the method or conditional value: {e}",
             exc_info=True
         )
         return None
 
 def convert_conditional_expression(expression):
-    # Remove spaces from the expression
     try:
-        if 'isItemSet' in expression:
-            expression = allItemsSet(expression)
-
-        if ('isSet' in expression):            
-            def evaluate_isSet(match):
-                    value = int(match.group(1))  # Extract the value from the parentheses
-                    return str(int(value is not None))  # Convert to True or False
-
-            # Replace isSet expressions with True or False depending on the value in the parentheses
-            expression = re.sub(r'isSet\s*\((.*?)\)', lambda match: evaluate_isSet(match), expression)
-
-        if '! (' in expression or '!(' in expression:
-            # Search for '!' within parentheses and replace it with 'not'
-            expression = expression.replace('! (', 'not (') 
-        if 'AND' in expression or '&&' in expression :
-            expression = expression.replace("AND", "and")
-        if '&&' in expression :
-            expression = expression.replace("&&", "and")
-        if 'OR' in expression or '||' in expression :
-            expression = expression.replace("OR", "or")
-        if '||' in expression :
-            expression = expression.replace("||", "or")
-        if '^' in expression :
-            expression = expression.replace("^", "**")
-
-        # Konvertiere statistics.function([items]) Syntax wenn nötig
-        # z.B. "statistics.median([I.1, I.2, I.3])" bleibt unverändert
-        
-        # Stelle sicher dass Listen-Syntax korrekt ist
-        if 'statistics.median' in expression or 'statistics.stdev' in expression:
-            # Die Syntax sollte bereits korrekt sein vom Frontend
-            pass
+        if expression is None:
+            logging.error("Expression is None in convert_conditional_expression")
+            return None
             
+        logging.info(f"Converting conditional expression: {expression}")
+        
+        # NEU: Bessere isSet-Behandlung für bereits ersetzte Werte
+        if 'isSet' in expression:
+            def evaluate_isSet(match):
+                try:
+                    content = match.group(1).strip()
+                    # Wenn es bereits ein Wert ist (Zahl), prüfe ob es None ist
+                    if content == 'None':
+                        return '0'  # False
+                    elif content.replace('.', '').replace('-', '').isdigit():
+                        return '1'  # True - Wert ist vorhanden
+                    else:
+                        # Für andere Fälle (sollte nicht auftreten nach replace_items)
+                        return '0'
+                except Exception as e:
+                    logging.error(f"Error evaluating isSet: {e}")
+                    return '0'
+
+            expression = re.sub(r'isSet\s*\((.*?)\)', evaluate_isSet, expression)
+
+        # Convert operators to Python
+        if '!' in expression:
+            expression = expression.replace('!', 'not ')
+        if 'AND' in expression:
+            expression = expression.replace("AND", "and")
+        if 'OR' in expression:
+            expression = expression.replace("OR", "or")
+        if '^' in expression:
+            expression = expression.replace("^", "**")
+        
+        # NEU: Convert ternary operator korrekt
+        if '?' in expression and ':' in expression:
+            try:
+                # Finde die Position von ? und :
+                question_pos = expression.find('?')
+                colon_pos = expression.find(':', question_pos)
+                
+                if question_pos != -1 and colon_pos != -1:
+                    condition = expression[:question_pos].strip()
+                    value1 = expression[question_pos+1:colon_pos].strip()
+                    value2 = expression[colon_pos+1:].strip()
+                    
+                    # Entferne äußere Klammern wenn vorhanden
+                    if condition.startswith('(') and condition.endswith(')'):
+                        condition = condition[1:-1]
+                    if value2.endswith(')'):
+                        value2 = value2[:-1]
+                    
+                    # Python if-else Syntax
+                    expression = f"{value1} if ({condition}) else {value2}"
+                    
+            except Exception as e:
+                logging.error(f"Error converting ternary operator: {e}")
+
+        logging.info(f"Converted expression: {expression}")
         return expression
+        
     except Exception as e:
-        # Error handling and logging of errors
-        logging.error("Error in converting the calculation expression")
+        logging.error(f"Error in converting the calculation expression: {e}", exc_info=True)
+        return None
 
 def allItemsSet(expression):
     def allItems(items):
@@ -146,39 +185,67 @@ def extract_item_values(test_case):
 def replace_items(expression, item_values):
     """
     Replaces the items (e.g. Item1, Item2) with numeric values or strings.
-    :param expression: The expression to be replaced (as a string)
-    :param item_values: A dictionary with the values for the items, e.g. {'Item1': 5, 'Item2': "hello"}
-    :return: Expression with replaced values
+    Also replaces ODM-format references (F.X-IG.Y-I.Z) with Item values.
     """
     logging.info(f"Replacing items in expression: {expression}")
     logging.info(f"Available item values: {item_values}")
     
-    for item, value in item_values.items():
-        # NEU: Prüfe auf None oder leere Items
-        if item is None or item == '':
-            continue
-            
-        # Use regex to replace only whole words (to avoid partial replacements)
-        try:
-            pattern = r'\b{}\b'.format(re.escape(str(item)))  # NEU: Konvertiere zu String
+    # NEU: Erstelle Mapping von ODM-Referenzen zu Item-Namen
+    odm_to_item_mapping = {}
+    
+    # Durchsuche item_values nach Item1, Item2, etc. und erstelle Reverse-Mapping
+    for item_name, value in item_values.items():
+        if item_name and item_name.startswith('Item'):
+            # Extrahiere Nummer aus ItemX
+            try:
+                item_number = int(item_name.replace('Item', ''))
+                # Erstelle mögliche ODM-Referenzen für dieses Item
+                # Format: F.1-IG.1-I.X
+                odm_ref = f"F.1-IG.1-I.{item_number}"
+                odm_to_item_mapping[odm_ref] = item_name
+                
+                # Auch kurze Referenzen: I.X
+                short_ref = f"I.{item_number}"
+                odm_to_item_mapping[short_ref] = item_name
+                
+            except ValueError:
+                continue
+    
+    logging.info(f"ODM to Item mapping: {odm_to_item_mapping}")
+    
+    # Erst ODM-Referenzen durch Item-Namen ersetzen
+    for odm_ref, item_name in odm_to_item_mapping.items():
+        if item_name in item_values:
+            value = item_values[item_name]
+            # Escape ODM-Referenz für Regex (wegen Punkten und Bindestrichen)
+            escaped_odm = re.escape(odm_ref)
+            pattern = r'\b{}\b'.format(escaped_odm)
             
             if value is None:
-                # NEU: Behandle None-Werte explizit
+                expression = re.sub(pattern, 'None', expression)
+            elif isinstance(value, (int, float)):
+                expression = re.sub(pattern, str(value), expression)
+            elif isinstance(value, str):
+                expression = re.sub(pattern, f'"{value}"', expression)
+    
+    # Dann normale Item1, Item2, etc. ersetzen
+    for item, value in item_values.items():
+        if item is None or item == '' or not item.startswith('Item'):
+            continue
+            
+        try:
+            pattern = r'\b{}\b'.format(re.escape(str(item)))
+            
+            if value is None:
                 expression = re.sub(pattern, 'None', expression)
             elif isinstance(value, int):
-                # Remove leading zeros from integers
-                value_str = str(int(value))
-                expression = re.sub(pattern, value_str, expression)
+                expression = re.sub(pattern, str(int(value)), expression)
             elif isinstance(value, float):
-                # Remove leading zeros from float integer part
-                value_str = str(float(value))
-                expression = re.sub(pattern, value_str, expression)
+                expression = re.sub(pattern, str(float(value)), expression)
             elif isinstance(value, str):
-                # String is replaced as a string (with quotes)
                 expression = re.sub(pattern, f'"{value}"', expression)
             else:
-                # NEU: Behandle unbekannte Datentypen
-                logging.warning(f"Unknown data type for item {item}: {type(value)}, treating as string")
+                logging.warning(f"Unknown data type for item {item}: {type(value)}")
                 expression = re.sub(pattern, f'"{str(value)}"', expression)
                 
         except Exception as e:
