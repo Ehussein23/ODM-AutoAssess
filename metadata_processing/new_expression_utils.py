@@ -26,29 +26,26 @@ def recalculate_method_value(Condition_method_def, test_case):
             logging.error("convert_conditional_expression returned None")
             return None
         
+        is_condition = (
+            'ConditionDef' in str(Condition_method_def) or 
+            Condition_method_def.get('Type') == 'Condition' or
+            expression_OID.startswith('C.')
+        )
+        
         local_namespace = {
             'math': math,
             'statistics': statistics,
-            'result': None
+            'all': all, 'any': any,
+            'result': None  # IMMER result verwenden
         }
         
-        # KORRIGIERT: Bessere Behandlung von Multi-Line vs Single-Line Code
-        if '\n' in expression_string or ('if ' in expression_string and ':' in expression_string and 'else:' in expression_string):
-            # Multi-Line Code - NICHT result= prefix hinzufügen
-            if 'result' not in expression_string:
-                logging.error("Multi-line code must contain 'result' assignment")
-                return None
-            final_expression = expression_string
-        else:
-            # Single-Line Code - füge result= prefix hinzu wenn es fehlt
-            if not expression_string.strip().startswith('result'):
-                final_expression = f"result = {expression_string}"
-            else:
-                final_expression = expression_string
+        # ENTFERNE die method_result/condition_result Logik komplett
+        if not expression_string.strip().startswith('result'):
+            expression_string = f"result = {expression_string}"
             
-        logging.info(f"Executing the expression: {final_expression}")
-        exec(final_expression, local_namespace, local_namespace)
+        exec(expression_string, local_namespace, local_namespace)
         result = local_namespace.get('result')
+        
         logging.info(f"Result of the expression: {result}")
         
         if isinstance(result, float):

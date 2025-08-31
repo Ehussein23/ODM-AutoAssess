@@ -292,7 +292,10 @@ export default {
       // Operators and Functions
       logicalOperators: ['and', 'or', 'not', '==', '!=', '>', '<', '>=', '<=', 'in'],
       mathematicalOperators: ['+', '-', '*', '/', '**', '%', '(', ')'],
-      functions: ['isSet()', 'isItemSet()', 'if', 'else'],
+      functions: [
+        'len()', 'abs()', 'min()', 'max()', 'sum()', 'round()', 
+        'int()', 'float()', 'str()', 'all()', 'any()', 'math.sqrt()'
+      ],
       
       // Examples for common patterns
       examples: [

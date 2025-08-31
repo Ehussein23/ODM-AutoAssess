@@ -148,6 +148,32 @@ def generate_test_cases(item_defs, code_lists, method_defs, condition_defs, user
                                 test_item['Answers-Text'] = (random_answer)
                                 test_item['CodedValue'] = (random_answer)
                          
+                # KORRIGIERT: Methods berechnen unabhängig von Conditions
+                if item_def['MethodOID'] is not None and item_def['MethodOID'] != '-':
+                    for method_def in method_defs:
+                        if method_def ['OID'] == item_def ['MethodOID']:
+                            result = calculate_method_value(method_def, test_case)
+                            if result is not None:
+                                test_item['Answers-Text'] = str(result)
+                                test_item['CodedValue'] = result
+                            else:
+                                test_item['Answers-Text'] = 'Insufficient calculation !..Please check your definition..!'
+                                test_item['CodedValue'] = 'Insufficient calculation !..Please check your definition..!'
+                            break
+
+                # NEU: Conditions AUCH berechnen (unabhängig von Methods)
+                if item_def.get('ConditionOID') is not None and item_def.get('ConditionOID') != '-':
+                    for condition_def in condition_defs:
+                        if condition_def['OID'] == item_def['ConditionOID']:
+                            result = calculate_method_value(condition_def, test_case)
+                            if result is True:
+                                test_item['ConditionOID'] = f"{item_def['ConditionOID']} Condition is met"
+                            elif result is False:
+                                test_item['ConditionOID'] = f"{item_def['ConditionOID']} Condition is not met"
+                            else:
+                                test_item['ConditionOID'] = f"{item_def['ConditionOID']} Condition can not be calculated"
+                            break
+            
                 test_case.append(test_item)
             
             for item_def in items_with_condition_oid:                                     

@@ -486,7 +486,7 @@ def update_test_case_answer():
                     if result is not None:
                         # WICHTIG: Konsistente Logik mit der Testfallgenerierung verwenden!
                         # Wenn result False ist, ist die Bedingung erfüllt
-                        if not result:
+                        if result:
                             item['ConditionOID'] = f"{pure_condition_oid} Condition is met"
                             logging.info(f"Bedingung {pure_condition_oid} ist erfüllt (result: {result})")
                         else:
