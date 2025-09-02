@@ -205,9 +205,25 @@ export default {
               <v-card flat class="ma-2">
                 <v-card-title class="py-2">
                   <v-icon left>mdi-lightbulb-outline</v-icon>
-                  Examples
+                  Guidelines & Examples
                 </v-card-title>
-                <v-card-text style="max-height: 200px; overflow-y: auto;">
+                <v-card-text style="max-height: 300px; overflow-y: auto;">
+                  <!-- Guidelines Section -->
+                  <v-card flat outlined class="mb-3">
+                    <v-card-subtitle class="pb-1">
+                      <v-icon small left>mdi-information</v-icon>
+                      Guidelines
+                    </v-card-subtitle>
+                    <v-card-text class="pt-0">
+                      <ul class="text-caption">
+                        <li v-for="guideline in guidelines" :key="guideline" class="mb-1">
+                          {{ guideline }}
+                        </li>
+                      </ul>
+                    </v-card-text>
+                  </v-card>
+                  
+                  <!-- Examples Section -->
                   <v-expansion-panels accordion dense>
                     <v-expansion-panel
                       v-for="example in examples"
@@ -218,9 +234,7 @@ export default {
                       </v-expansion-panel-header>
                       <v-expansion-panel-content>
                         <div class="text-caption mb-2">{{ example.description }}</div>
-                        <code class="text-caption" style="background: #f5f5f5; padding: 4px; border-radius: 4px; display: block;">
-                          {{ example.code }}
-                        </code>
+                        <code class="text-caption" style="background: #f5f5f5; padding: 4px; border-radius: 4px; display: block; white-space: pre-wrap;">{{ example.code }}</code>
                         <v-btn
                           x-small
                           text
@@ -297,27 +311,93 @@ export default {
         'int()', 'float()', 'str()', 'all()', 'any()', 'math.sqrt()'
       ],
       
+      // Guidelines und Examples für korrekte Python-Syntax  
+      guidelines: [
+        'The editor uses the same syntax as the Python programming language',
+        'Use Item1, Item2, Item3, etc., which will appear in the Item-dropdown menu below as you type',
+        'Be careful with the difference between "True" as a string and True as a Boolean',
+        'Define result as the final output of your calculation. Otherwise the calculation will not work‼️'
+      ],
+      
       // Examples for common patterns
       examples: [
         {
-          title: 'Simple Calculation',
-          description: 'Addition of multiple items',
-          code: 'F.1-IG.1-I.1 + F.1-IG.1-I.2 + F.1-IG.1-I.3'
-        },
-        {
           title: 'Conditional Calculation',
           description: 'Calculation only when all items are set',
-          code: '(F.1-IG.1-I.1 + F.1-IG.1-I.2) * 4 if isSet(F.1-IG.1-I.1) and isSet(F.1-IG.1-I.2) else undefined'
+          code: `if (Item1 and Item2 and Item3):
+    result = Item1 + Item2
+else:
+    result = None`
         },
         {
-          title: 'If-Else Condition',
-          description: 'Conditional logic with if-else',
-          code: '"Yes" if F.1-IG.1-I.1 == "1" else "No"'
+          title: 'Alternative Conditional Check',
+          description: 'Check if items are not None',
+          code: `if (Item1 is not None and Item2 is not None and Item3 is not None):
+    result = Item1 + Item2
+else:
+    result = None`
         },
         {
-          title: 'Complex Condition',
-          description: 'Multiple conditions combined',
-          code: '"Met" if F.1-IG.1-I.1 == "1" and F.1-IG.1-I.2 > 0 else "Not met"'
+          title: 'Boolean Result',
+          description: 'Boolean result based on set items',
+          code: `if (Item1 is not None and Item2 is not None and Item3 is not None and Item4 is not None and Item5 is not None):
+    result = True
+else:
+    result = False`
+        },
+        {
+          title: 'Multiplication and Division',
+          description: 'Multiplication and Division',
+          code: 'result = (Item1 * Item2) / Item3'
+        },
+        {
+          title: 'Calculating an Average',
+          description: 'Calculating an Average',
+          code: 'result = (Item1 + Item2 + Item3 + Item4 + Item5) / 5'
+        },
+        {
+          title: 'Checking a Minimum Value',
+          description: 'Checking a Minimum Value',
+          code: `if (Item1 == 10):
+    result = Item1
+else:
+    result = None`
+        },
+        {
+          title: 'Concatenating Strings',
+          description: 'Concatenating Strings',
+          code: 'result = Item1 + " " + Item2'
+        },
+        {
+          title: 'Checking for Null Values',
+          description: 'Checking for Null Values',
+          code: `if (Item1 is not None):
+    result = Item1
+else:
+    result = None`
+        },
+        {
+          title: 'Calculating a Difference',
+          description: 'Calculating a Difference',
+          code: `if (Item1 >= Item2):
+    result = Item1 - Item2
+else:
+    result = None`
+        },
+        {
+          title: 'Calculating a Square Root',
+          description: 'Calculating a Square Root',
+          code: 'result = math.sqrt(Item1)'
+        },
+        {
+          title: 'Multiple Conditions',
+          description: 'Multiple Conditions',
+          code: `if (Item1 > 11):
+    result = "greater than 10"
+elif (Item1 < 5):
+    result = "less than 5"
+else:
+    result = "between 5 and 10"`
         }
       ],
       
@@ -528,7 +608,7 @@ export default {
     },
     
     validateFunctions(tokens) {
-      const functions = ['isSet', 'isItemSet'];
+      const functions = ['len', 'abs', 'min', 'max', 'sum', 'round', 'int', 'float', 'str', 'all', 'any', 'math.sqrt'];
       
       for (let i = 0; i < tokens.length; i++) {
         if (functions.includes(tokens[i])) {
@@ -569,17 +649,7 @@ export default {
     },
     
     insertFunction(func) {
-      if (func === 'isSet()' || func === 'isItemSet()') {
-        this.insertAtCursor(func.replace('()', '('));
-        // Set cursor between parentheses
-        this.$nextTick(() => {
-          const textarea = this.$refs.expressionEditor.$refs.input;
-          const pos = textarea.selectionStart;
-          textarea.setSelectionRange(pos, pos);
-        });
-      } else {
-        this.insertAtCursor(func);
-      }
+      this.insertAtCursor(func);
     },
     
     insertItemReference(item) {
