@@ -5,6 +5,8 @@ from metadata_processing.logging_utils import logging
 from metadata_processing.evaluation_utils import evaluate_expression
 from metadata_processing.globals import keywords_and_operators
 
+print("*** EXPRESSION_UTILS LOADED - NEW VERSION ***")  # Debug-Zeile
+
 def calculate_method_value(Condition_method_def, test_case):
     global keywords_and_operators
     try:

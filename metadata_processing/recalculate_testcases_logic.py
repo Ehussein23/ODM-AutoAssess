@@ -96,13 +96,34 @@ def recalculate_test_cases_logic(method_defs, condition_defs, item_defs, user_fo
                             test_item['CodedValue'] = f'Calculation error: {e}'
                         break
 
-            # NEU: Verarbeite Conditions
+            # NEU: Verarbeite Conditions AUCH
             items_with_conditions = [item for item in test_case if 
                                    item.get('ConditionOID') != 'None' or 
                                    item.get('GroupConditionOID') != 'None' or 
                                    item.get('FormConditionOID') != 'None']
             
-            # ... condition processing logic can be added here if needed ...
+            for test_item in items_with_conditions:
+                condition_oid = test_item.get('ConditionOID')
+                if condition_oid and condition_oid != 'None' and not condition_oid.endswith(' Condition is met') and not condition_oid.endswith(' Condition is not met'):
+                    # Finde die passende Condition-Definition
+                    for condition_def in condition_defs:
+                        if condition_def['OID'] == condition_oid:
+                            try:
+                                logging.info(f"Calculating condition {condition_oid} for item {test_item['Item']}")
+                                result = recalculate_method_value(condition_def, test_case)
+                                
+                                if result is True:
+                                    test_item['ConditionOID'] = f"{condition_oid} Condition is met"
+                                elif result is False:
+                                    test_item['ConditionOID'] = f"{condition_oid} Condition is not met"
+                                else:
+                                    test_item['ConditionOID'] = f"{condition_oid} Condition can not be calculated"
+                                    
+                                logging.info(f"Condition result for {test_item['Item']}: {result}")
+                            except Exception as e:
+                                logging.error(f"Condition calculation error for {test_item['Item']}: {e}")
+                                test_item['ConditionOID'] = f"{condition_oid} Condition can not be calculated"
+                            break
             
             test_cases.append(test_case)
         

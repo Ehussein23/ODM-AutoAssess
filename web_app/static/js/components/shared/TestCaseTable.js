@@ -42,12 +42,12 @@ export default {
                     {{ item[header.value] }}
                   </div>
                   
-                  <!-- ConditionOID mit Chip -->
+                  <!-- ConditionOID mit dynamischer Farbe -->
                   <div v-else-if="header.value === 'ConditionOID'">
                     <v-chip 
                       v-if="item.ConditionOID && item.ConditionOID !== '-'" 
                       small 
-                      color="warning" 
+                      :color="getConditionColor(item.ConditionOID)" 
                       text-color="white"
                     >
                       {{ item.ConditionOID }}
@@ -220,6 +220,20 @@ export default {
           this.detailsButtonLoading = false;
         }, 1000);
       }, 100);
+    },
+
+    getConditionColor(conditionText) {
+      if (!conditionText) return 'warning';
+      
+      const text = conditionText.toLowerCase();
+      if (text.includes('is met')) {
+        return 'success';  // Grün für erfüllte Bedingungen
+      } else if (text.includes('is not met')) {
+        return 'error';    // Rot für nicht erfüllte Bedingungen
+      } else if (text.includes('can not be calculated')) {
+        return 'grey';     // Grau für nicht berechenbare Bedingungen
+      }
+      return 'warning';    // Orange als Fallback
     }
   },
   

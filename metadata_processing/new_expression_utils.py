@@ -39,8 +39,15 @@ def recalculate_method_value(Condition_method_def, test_case):
             'result': None  # IMMER result verwenden
         }
         
-        # ENTFERNE die method_result/condition_result Logik komplett
-        if not expression_string.strip().startswith('result'):
+        # KORRIGIERT: Behandle bereits vorhandene Zuweisungen
+        if expression_string.strip().startswith('condition_result'):
+            # Ersetze condition_result mit result
+            expression_string = expression_string.replace('condition_result', 'result')
+        elif expression_string.strip().startswith('method_result'):
+            # Ersetze method_result mit result  
+            expression_string = expression_string.replace('method_result', 'result')
+        elif not expression_string.strip().startswith('result'):
+            # Nur wenn noch keine Zuweisung vorhanden ist
             expression_string = f"result = {expression_string}"
             
         exec(expression_string, local_namespace, local_namespace)

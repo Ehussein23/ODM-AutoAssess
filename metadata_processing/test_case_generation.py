@@ -208,7 +208,7 @@ def generate_test_cases(item_defs, code_lists, method_defs, condition_defs, user
                         if condition_def ['OID'] == item_def ['ConditionOID']:
                             result = calculate_method_value(condition_def, test_case)
                             # Condition is met 
-                            if not result and result is not None:
+                            if result and result is not None:
                                 test_item['ConditionOID'] = (f"{item_def['ConditionOID']} Condition is met")
                                 
                                 # Check if AI generated data for this item
@@ -287,7 +287,7 @@ def generate_test_cases(item_defs, code_lists, method_defs, condition_defs, user
                                     test_item['Answers-Text'] = ('-')
                                     test_item['CodedValue'] = ('-')
                             # Condition is not met 
-                            elif result and result is not None:
+                            elif not result and result is not None:
                                 test_item['ConditionOID'] = (f"{item_def['ConditionOID']} Condition is not met")
                                 test_item['Answers-Text'] += (f" {result} (Item is not visible)")
                                 if isinstance(result, (int, float)):  # Check if result is a number
