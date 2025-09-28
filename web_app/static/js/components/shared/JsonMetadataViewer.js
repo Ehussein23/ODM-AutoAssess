@@ -8,32 +8,30 @@ export default {
       </div>
       
       <div v-else>
-        <div class="d-flex align-center justify-space-between mb-4 pa-4">
-          <div class="d-flex align-center flex-grow-1">
-            <v-select
-              v-if="stats && stats.available_languages && stats.available_languages.length > 0"
-              :value="selectedLanguage"
-              @input="$emit('update:selected-language', $event)"
-              :items="languageItems"
-              item-text="text"
-              item-value="value"
-              label="Select Language"
-              dense
-              outlined
-              class="mr-4"
-              style="max-width: 300px; min-width: 200px;"
-            ></v-select>
-            
-            <v-btn 
-              color="primary" 
-              :loading="changingLanguage" 
-              :disabled="changingLanguage" 
-              @click="$emit('change-language')"
-            >
-              <v-icon left>mdi-translate</v-icon>
-              Use Language
-            </v-btn>
-          </div>
+        <div class="d-flex mb-4 pa-4" style="align-items: baseline;">
+          <v-select
+            v-if="stats && stats.available_languages && stats.available_languages.length > 0"
+            :value="selectedLanguage"
+            @input="$emit('update:selected-language', $event)"
+            :items="languageItems"
+            item-text="text"
+            item-value="value"
+            label="Select Language"
+            dense
+            outlined
+            class="mr-4"
+            style="max-width: 300px; min-width: 200px;"
+          ></v-select>
+
+          <v-btn 
+            color="primary" 
+            :loading="changingLanguage" 
+            :disabled="changingLanguage" 
+            @click="$emit('change-language')"
+          >
+            <v-icon left>mdi-translate</v-icon>
+            Use Language
+          </v-btn>
         </div>
         
         <v-expansion-panels>
