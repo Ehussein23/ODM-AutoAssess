@@ -217,7 +217,7 @@ export default {
                           <v-card-text>
                             <p><strong>Institution:</strong> University of Heidelberg</p>
                             <p><strong>Department:</strong> Medical Informatics</p>
-                            <p><strong>Project Type:</strong> Master's Thesis Project</p>
+                            <p><strong>Project Type:</strong> Research Project</p>
                             <p><strong>Year:</strong> 2025</p>
                             <p><strong>Purpose:</strong> Automated ODM validation and testing</p>
                           </v-card-text>

@@ -26,7 +26,7 @@ export default {
         
         <!-- Test Cases Tabs -->
         <test-cases-tabs
-          v-if="hasTestCases || recalculatedTestCases"
+          v-if="hasTestCases || (recalculatedTestCases)"
           :test-cases-tab="testCasesTab"
           :test-cases-data="testCasesData"
           :recalculated-test-cases="recalculatedTestCases"

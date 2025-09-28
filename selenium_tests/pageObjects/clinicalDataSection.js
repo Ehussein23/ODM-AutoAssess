@@ -79,12 +79,36 @@ class ClinicalDataSection {
 
         // Map von Sprachcodes zu möglichen Texten
         const languageMap = {
-            'de': ['Deutsch', 'German'],
             'en': ['English', 'Englisch'],
+            'de': ['Deutsch', 'German'],
             'fr': ['Français', 'French', 'Französisch'],
-            'es': ['Español', 'Spanish', 'Spanisch'],
             'it': ['Italiano', 'Italian', 'Italienisch'],
-            // Weitere Sprachen können hier hinzugefügt werden
+            'cs': ['Čeština', 'Czech', 'Tschechisch'],
+            'es': ['Español', 'Spanish', 'Spanisch'],
+            'pt': ['Português', 'Portuguese', 'Portugiesisch'],
+            'nl': ['Nederlands', 'Dutch', 'Niederländisch'],
+            'ja': ['日本語', 'Japanese', 'Japanisch'],
+            'pl': ['Polski', 'Polish', 'Polnisch'],
+            'fi': ['Suomi', 'Finnish', 'Finnisch'],
+            'tr': ['Türkçe', 'Turkish', 'Türkisch'],
+            'sv': ['Svenska', 'Swedish', 'Schwedisch'],
+            'sq': ['Shqip', 'Albanian', 'Albanisch'],
+            'bg': ['Български', 'Bulgarian', 'Bulgarisch'],
+            'da': ['Dansk', 'Danish', 'Dänisch'],
+            'el': ['Ελληνικά', 'Greek', 'Griechisch'],
+            'hu': ['Magyar', 'Hungarian', 'Ungarisch'],
+            'is': ['Íslenska', 'Icelandic', 'Isländisch'],
+            'lt': ['Lietuvių', 'Lithuanian', 'Litauisch'],
+            'ro': ['Română', 'Romanian', 'Rumänisch'],
+            'ru': ['Русский', 'Russian', 'Russisch'],
+            'sl': ['Slovenščina', 'Slovenian', 'Slowenisch'],
+            'th': ['ไทย', 'Thai', 'Thailändisch'],
+            'tl': ['Tagalog', 'Tagalog', 'Philippinisch'],
+            'no': ['Norsk', 'Norwegian', 'Norwegisch'],
+            'am': ['አማርኛ', 'Amharic', 'Amharisch'],
+            'zh': ['中文', 'Chinese', 'Chinesisch'],
+            'sw': ['Kiswahili', 'Swahili', 'Suaheli'],
+            'bn': ['বাংলা', 'Bengali', 'Bengalisch']
         };
 
         const expectedTexts = languageMap[languageCode] || [];
@@ -94,14 +118,8 @@ class ClinicalDataSection {
             const optionValue = await optionElement.getAttribute('value');
             const optionText = await optionElement.getText();
 
-<<<<<<< HEAD
-            // If the option value matches the desired value, select it and break the loop
-            //if (optionText === 'Deutsch' || optionText === 'German') {
-            if (optionText === 'Englisch' || optionText === 'english') {
-=======
             // Prüfe ob der Text oder der Value dem gewünschten Sprachcode entspricht
             if (optionValue === languageCode || expectedTexts.includes(optionText)) {
->>>>>>> remotes/origin/Beshrkaadan_Masterarbeit_Neu
                 await selectElement.click();
                 await selectElement.sendKeys(optionValue);
                 console.log(`Sprache gewählt: ${languageCode} (${optionText})`);

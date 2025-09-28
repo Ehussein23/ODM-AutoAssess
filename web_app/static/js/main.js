@@ -423,7 +423,7 @@ new Vue({
           this.showSnackbar('Error recalculating test cases: ' + (error.message || 'Unknown error'), 'error');
         })
         .finally(() => {
-          this.recalculatingTestCases = false;
+          //this.recalculatingTestCases = false;
         });
     },
     
@@ -555,6 +555,18 @@ new Vue({
           
           // Erfolgsmeldung anzeigen
           this.showSnackbar(`Language successfully changed to ${this.selectedLanguage}`, 'success');
+          axios.post('/recalculate_test_cases')
+          .then(res => {
+            if (res.data.status === 'success') {
+              this.recalculatedTestCases = res.data.recalculated_test_cases;
+              this.showRecalculatedTestCases = true;
+            } else {
+              console.error('Error recalculating test cases after language change:', res.data.message);
+            }
+          })
+          .catch(err => {
+            console.error('API error recalculating test cases after language change:', err);
+          });
         } else {
           this.showSnackbar('Error changing language', 'error');
         }
@@ -807,6 +819,17 @@ new Vue({
     } else {
       this.refreshTestCases();
     }
+
+    // 👇 Recalculated Test Cases beim Initial-Load nachladen
+    axios.post('/recalculate_test_cases')
+    .then(res => {
+      if (res.data.status === 'success') {
+        this.recalculatedTestCases = res.data.recalculated_test_cases;
+      }
+    })
+    .catch(err => {
+      console.error('Error loading recalculated test cases on mount:', err);
+    });
     
     // Füge globalen Event-Listener für das Schließen des Dialogs hinzu
     document.addEventListener('close-dialog', () => {
