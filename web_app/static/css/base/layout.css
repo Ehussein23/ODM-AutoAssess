@@ -52,4 +52,51 @@
 .page-title .v-icon {
   margin-right: 12px;
   color: var(--primary-color) !important;
+}
+
+/* =============== COMPREHENSIVE DARK MODE FIXES =============== */
+/* Global text color fixes for dark mode */
+[data-theme="dark"] p,
+[data-theme="dark"] span,
+[data-theme="dark"] div:not(.v-card):not(.v-btn):not(.v-chip) {
+  color: var(--text-primary) !important;
+}
+
+/* Vuetify typography classes in dark mode */
+[data-theme="dark"] .text-h1,
+[data-theme="dark"] .text-h2,
+[data-theme="dark"] .text-h3,
+[data-theme="dark"] .text-h4,
+[data-theme="dark"] .text-h5,
+[data-theme="dark"] .text-h6 {
+  color: var(--text-primary) !important;
+}
+
+[data-theme="dark"] .text-subtitle-1,
+[data-theme="dark"] .text-subtitle-2,
+[data-theme="dark"] .text-body-1,
+[data-theme="dark"] .text-body-2,
+[data-theme="dark"] .text-button,
+[data-theme="dark"] .text-caption,
+[data-theme="dark"] .text-overline {
+  color: var(--text-secondary) !important;
+}
+
+/* Strong and bold text in dark mode */
+[data-theme="dark"] strong,
+[data-theme="dark"] .font-weight-bold,
+[data-theme="dark"] .font-weight-medium {
+  color: var(--text-primary) !important;
+}
+
+/* Page content container */
+[data-theme="dark"] .page-content {
+  color: var(--text-primary) !important;
+}
+
+/* General card content */
+[data-theme="dark"] .v-card-text p,
+[data-theme="dark"] .v-card-text span,
+[data-theme="dark"] .v-card-text div {
+  color: inherit !important;
 } 

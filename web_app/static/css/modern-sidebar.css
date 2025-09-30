@@ -4,20 +4,20 @@
   top: 0;
   left: 0;
   height: 100vh;
-  background: linear-gradient(180deg, #fafafa 0%, #f5f5f5 100%);
-  border-right: 1px solid #e0e0e0;
+  background: var(--gradient-background);
+  border-right: 1px solid var(--border-color);
   z-index: 1000;
   transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-  box-shadow: 2px 0 8px rgba(0, 0, 0, 0.1);
+  box-shadow: 2px 0 15px rgba(var(--primary-rgb), 0.1);
   overflow-y: auto;
   overflow-x: hidden;
 }
 
 /* Dark theme support */
 [data-theme="dark"] .modern-sidebar {
-  background: linear-gradient(180deg, #1e1e1e 0%, #2d2d30 100%);
-  border-right: 1px solid #404040;
-  box-shadow: 2px 0 8px rgba(0, 0, 0, 0.3);
+  background: var(--gradient-background);
+  border-right: 1px solid var(--border-color);
+  box-shadow: 2px 0 15px rgba(0, 0, 0, 0.4);
 }
 
 .modern-sidebar.full {
@@ -34,15 +34,15 @@
 
 /* Iconic Sidebar Header */
 .iconic-sidebar-header {
-  border-bottom: 1px solid #e0e0e0;
-  background: #ffffff;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  border-bottom: 1px solid var(--border-color);
+  background: linear-gradient(135deg, rgba(var(--primary-rgb), 0.02) 0%, rgba(var(--accent-rgb), 0.02) 100%);
+  box-shadow: 0 2px 10px rgba(var(--primary-rgb), 0.05);
 }
 
 /* Dark theme header */
 [data-theme="dark"] .iconic-sidebar-header {
-  border-bottom: 1px solid #404040;
-  background: #252526;
+  border-bottom: 1px solid var(--border-color);
+  background: linear-gradient(135deg, rgba(var(--primary-rgb), 0.05) 0%, rgba(var(--accent-rgb), 0.05) 100%);
 }
 
 /* Iconic Logo Container */
@@ -59,9 +59,9 @@
   position: absolute;
   width: 36px;
   height: 36px;
-  background: linear-gradient(135deg, #1976d2, #42a5f5);
+  background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
   border-radius: 50%;
-  box-shadow: 0 2px 8px rgba(25, 118, 210, 0.3);
+  box-shadow: 0 2px 8px rgba(var(--primary-rgb), 0.3);
   animation: pulse-glow 3s ease-in-out infinite;
 }
 
@@ -76,7 +76,7 @@
   position: absolute;
   bottom: -2px;
   right: -2px;
-  color: #ffd700 !important;
+  color: var(--accent-color) !important;
   background: rgba(0, 0, 0, 0.5);
   border-radius: 50%;
   padding: 2px;
@@ -98,8 +98,8 @@
 }
 
 .logo-odm {
-  color: #1976d2;
-  background: linear-gradient(135deg, #1976d2, #42a5f5);
+  color: var(--primary-color);
+  background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
@@ -107,14 +107,19 @@
 }
 
 .logo-separator {
-  color: #ff5722;
+  color: var(--accent-color);
   margin: 0 4px;
   font-weight: 300;
   animation: separator-pulse 2s ease-in-out infinite;
+  text-shadow: 0 0 8px rgba(var(--accent-rgb), 0.3);
 }
 
 .logo-autoassess {
-  color: #424242;
+  color: var(--text-primary);
+  background: linear-gradient(135deg, var(--secondary-color), var(--accent-color));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
   font-weight: 700;
 }
 
@@ -125,7 +130,7 @@
 
 .iconic-logo-subtitle {
   font-size: 10px;
-  color: #1976d2;
+  color: var(--primary-color);
   font-weight: 600;
   line-height: 1;
   margin-top: 2px;
@@ -133,10 +138,21 @@
   align-items: center;
   text-transform: uppercase;
   letter-spacing: 0.5px;
+  background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
 }
 
 .subtitle-icon {
-  color: #4caf50 !important;
+  color: var(--success-color) !important;
+  opacity: 1 !important;
+  display: inline-flex !important;
+  visibility: visible !important;
+  font-size: 12px !important;
+  width: 12px !important;
+  height: 12px !important;
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.1));
 }
 
 /* Logo positioning adjustments for mini mode */
@@ -157,6 +173,34 @@
 /* Hide title text in mini mode */
 .v-navigation-drawer--mini-variant .logo-text-container {
   display: none;
+}
+
+/* Ensure subtitle icon is always visible when text is visible */
+.logo-text-container .subtitle-icon {
+  color: var(--success-color) !important;
+  opacity: 1 !important;
+  display: inline-flex !important;
+  visibility: visible !important;
+}
+
+/* Additional shield icon visibility fixes */
+.iconic-logo-subtitle .v-icon.subtitle-icon {
+  color: var(--success-color) !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  min-width: 12px !important;
+  max-width: 12px !important;
+  min-height: 12px !important;
+  max-height: 12px !important;
+}
+
+/* Force visibility for MDI icons */
+.iconic-logo-subtitle .mdi-shield-check::before {
+  content: "\F0565" !important;
+  font-family: "Material Design Icons" !important;
+  color: var(--success-color) !important;
+  font-size: 12px !important;
 }
 
 /* Show title text on hover over mini sidebar */
@@ -198,11 +242,11 @@
 /* Animations */
 @keyframes pulse-glow {
   0%, 100% {
-    box-shadow: 0 2px 8px rgba(25, 118, 210, 0.3);
+    box-shadow: 0 2px 8px rgba(var(--primary-rgb), 0.3);
     transform: scale(1);
   }
   50% {
-    box-shadow: 0 4px 16px rgba(25, 118, 210, 0.4);
+    box-shadow: 0 4px 16px rgba(var(--primary-rgb), 0.4);
     transform: scale(1.02);
   }
 }
@@ -221,7 +265,7 @@
 /* Hover Effects */
 .iconic-app-logo:hover .logo-background-circle {
   animation-duration: 1s;
-  box-shadow: 0 4px 20px rgba(25, 118, 210, 0.5);
+  box-shadow: 0 4px 20px rgba(var(--primary-rgb), 0.5);
 }
 
 .iconic-app-logo:hover .iconic-logo-title {
@@ -230,7 +274,7 @@
 
 .mini-logo-container:hover .mini-logo-background {
   transform: scale(1.1);
-  box-shadow: 0 4px 16px rgba(25, 118, 210, 0.5);
+  box-shadow: 0 4px 16px rgba(var(--primary-rgb), 0.5);
 }
 
 /* Navigation Styles */
@@ -246,7 +290,7 @@
 }
 
 .nav-item:hover {
-  background-color: rgba(25, 118, 210, 0.08);
+  background-color: var(--primary-hover);
 }
 
 /* Mini mode navigation adjustments */
@@ -291,8 +335,8 @@
 }
 
 .nav-item-active {
-  background-color: rgba(25, 118, 210, 0.12);
-  color: #1976d2 !important;
+  background: linear-gradient(135deg, rgba(var(--primary-rgb), 0.12) 0%, rgba(var(--accent-rgb), 0.08) 100%);
+  color: var(--primary-color) !important;
 }
 
 .nav-item-active::before {
@@ -301,19 +345,20 @@
   left: 0;
   top: 50%;
   transform: translateY(-50%);
-  width: 3px;
-  height: 24px;
-  background-color: #1976d2;
+  width: 4px;
+  height: 28px;
+  background: var(--gradient-secondary);
   border-radius: 0 2px 2px 0;
+  box-shadow: 0 2px 8px rgba(var(--primary-rgb), 0.3);
 }
 
 .nav-item-active .nav-title {
-  color: #1976d2 !important;
+  color: var(--primary-color) !important;
   font-weight: 600;
 }
 
 .nav-item-active .v-icon {
-  color: #1976d2 !important;
+  color: var(--primary-color) !important;
 }
 
 /* Active tab label */
@@ -332,32 +377,111 @@
 
 /* Dark theme navigation */
 [data-theme="dark"] .nav-item:hover {
-  background-color: rgba(66, 165, 245, 0.08);
+  background-color: var(--primary-hover);
 }
 
 [data-theme="dark"] .nav-item-active {
-  background-color: rgba(66, 165, 245, 0.12);
-  color: #42a5f5 !important;
+  background: linear-gradient(135deg, rgba(var(--primary-rgb), 0.15) 0%, rgba(var(--accent-rgb), 0.1) 100%);
+  color: var(--primary-color) !important;
 }
 
 [data-theme="dark"] .nav-item-active::before {
-  background-color: #42a5f5;
+  background: var(--gradient-secondary);
 }
 
 [data-theme="dark"] .nav-item-active .nav-title {
-  color: #42a5f5 !important;
+  color: var(--primary-color) !important;
 }
 
 [data-theme="dark"] .nav-item-active .v-icon {
-  color: #42a5f5 !important;
+  color: var(--primary-color) !important;
 }
 
 [data-theme="dark"] .nav-item-active .nav-title::after {
-  color: #42a5f5;
+  color: var(--primary-color);
 }
 
 [data-theme="dark"] .nav-title {
   color: #cccccc;
+}
+
+/* =============== ENHANCED DARK MODE SIDEBAR FIXES =============== */
+/* Logo title text in dark mode - Start Page Style */
+[data-theme="dark"] .logo-odm {
+  color: var(--primary-color) !important;
+  background: linear-gradient(135deg, var(--primary-color), var(--secondary-color)) !important;
+  -webkit-background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+  background-clip: text !important;
+}
+
+[data-theme="dark"] .logo-autoassess {
+  color: var(--text-primary) !important;
+  background: linear-gradient(135deg, var(--secondary-color), var(--accent-color)) !important;
+  -webkit-background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+  background-clip: text !important;
+}
+
+[data-theme="dark"] .logo-separator {
+  color: var(--accent-color) !important;
+  text-shadow: 0 0 10px rgba(var(--accent-rgb), 0.5);
+}
+
+/* Subtitle in dark mode */
+[data-theme="dark"] .iconic-logo-subtitle {
+  color: var(--text-secondary) !important;
+}
+
+[data-theme="dark"] .subtitle-icon {
+  color: var(--success-color) !important;
+  opacity: 1 !important;
+  display: inline-flex !important;
+  visibility: visible !important;
+  font-size: 12px !important;
+  width: 12px !important;
+  height: 12px !important;
+  filter: drop-shadow(0 1px 3px rgba(0, 0, 0, 0.5));
+}
+
+/* Navigation icons in dark mode */
+[data-theme="dark"] .nav-item .v-icon {
+  color: var(--text-secondary) !important;
+}
+
+[data-theme="dark"] .nav-item:hover .v-icon {
+  color: var(--primary-color) !important;
+}
+
+/* Navigation titles in dark mode */
+[data-theme="dark"] .nav-title {
+  color: var(--text-secondary) !important;
+}
+
+[data-theme="dark"] .nav-item:hover .nav-title {
+  color: var(--text-primary) !important;
+}
+
+[data-theme="dark"] .nav-subtitle {
+  color: var(--text-secondary) !important;
+  opacity: 0.8;
+}
+
+[data-theme="dark"] .nav-item:hover .nav-subtitle {
+  color: var(--text-secondary) !important;
+  opacity: 1;
+}
+
+/* Toggle button in dark mode */
+[data-theme="dark"] .sidebar-toggle-btn {
+  background: rgba(var(--primary-rgb), 0.1) !important;
+  border: 1px solid rgba(var(--primary-rgb), 0.2) !important;
+  color: var(--text-primary) !important;
+}
+
+[data-theme="dark"] .sidebar-toggle-btn:hover {
+  background: rgba(var(--primary-rgb), 0.2) !important;
+  color: var(--primary-color) !important;
 }
 
 /* Sidebar Footer */

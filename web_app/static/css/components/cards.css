@@ -142,4 +142,29 @@
 
 .download-section {
   background: linear-gradient(135deg, #e8f5e8 0%, #c8e6c9 100%);
+}
+
+/* =============== DARK MODE FIXES FOR PREVIEW CARDS =============== */
+[data-theme="dark"] .preview-card {
+  background: linear-gradient(135deg, var(--background-secondary) 0%, var(--background-tertiary) 100%) !important;
+  color: var(--text-primary) !important;
+}
+
+[data-theme="dark"] .preview-details {
+  background: rgba(var(--background-tertiary-rgb), 0.8) !important;
+  color: var(--text-primary) !important;
+}
+
+[data-theme="dark"] .export-card {
+  background-color: var(--background-tertiary) !important;
+  color: var(--text-primary) !important;
+}
+
+[data-theme="dark"] .selected-format {
+  background: linear-gradient(135deg, rgba(var(--primary-rgb), 0.2) 0%, rgba(var(--primary-rgb), 0.3) 100%) !important;
+  border-color: var(--primary-color) !important;
+}
+
+[data-theme="dark"] .download-section {
+  background: linear-gradient(135deg, rgba(var(--success-rgb), 0.1) 0%, rgba(var(--success-rgb), 0.2) 100%) !important;
 } 

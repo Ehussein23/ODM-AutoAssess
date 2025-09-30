@@ -1,6 +1,6 @@
 /* =============== DOCUMENTATION PAGE =============== */
 .download-info h3 {
-  color: #2e7d32;
+  color: var(--success-color);
 }
 
 /* Animation for format selection */
@@ -12,4 +12,164 @@
 
 .export-card.selected-format {
   animation: pulse 0.6s ease-in-out;
+}
+
+/* Dark Mode Fixes for Documentation Page */
+[data-theme="dark"] .v-card {
+  background-color: var(--background-secondary) !important;
+  color: var(--text-primary) !important;
+}
+
+[data-theme="dark"] .v-card-title,
+[data-theme="dark"] .v-card-text {
+  color: var(--text-primary) !important;
+}
+
+[data-theme="dark"] .text-body-1,
+[data-theme="dark"] .text-body-2 {
+  color: var(--text-secondary) !important;
+}
+
+[data-theme="dark"] .v-alert {
+  background-color: var(--background-tertiary) !important;
+  color: var(--text-primary) !important;
+}
+
+[data-theme="dark"] .v-alert .v-alert__content {
+  color: var(--text-primary) !important;
+}
+
+[data-theme="dark"] .export-card {
+  background-color: var(--background-tertiary) !important;
+  border: 1px solid var(--border-color) !important;
+}
+
+[data-theme="dark"] .export-card:hover {
+  background-color: var(--background-secondary) !important;
+  box-shadow: 0 4px 20px rgba(var(--primary-rgb), 0.15) !important;
+}
+
+[data-theme="dark"] .v-stepper {
+  background-color: var(--background-secondary) !important;
+}
+
+[data-theme="dark"] .v-stepper-header {
+  background-color: var(--background-tertiary) !important;
+}
+
+[data-theme="dark"] .v-stepper-step__step {
+  background-color: var(--primary-color) !important;
+  color: white !important;
+}
+
+[data-theme="dark"] .v-stepper-content {
+  color: var(--text-secondary) !important;
+}
+
+/* Page Title and General Text Styling */
+[data-theme="dark"] .page-title {
+  color: var(--text-primary) !important;
+}
+
+[data-theme="dark"] .page-content {
+  color: var(--text-primary) !important;
+}
+
+[data-theme="dark"] .text-h4,
+[data-theme="dark"] .text-h5,
+[data-theme="dark"] .text-h6 {
+  color: var(--text-primary) !important;
+}
+
+[data-theme="dark"] .text-body-1,
+[data-theme="dark"] .text-body-2 {
+  color: var(--text-secondary) !important;
+}
+
+[data-theme="dark"] .text-caption {
+  color: var(--text-secondary) !important;
+}
+
+/* Button Text in Dark Mode */
+[data-theme="dark"] .v-btn:not(.v-btn--text):not(.v-btn--outlined) {
+  color: white !important;
+}
+
+[data-theme="dark"] .v-btn--outlined {
+  border-color: var(--primary-color) !important;
+  color: var(--primary-color) !important;
+}
+
+/* Chip styling in dark mode */
+[data-theme="dark"] .v-chip {
+  background-color: var(--background-tertiary) !important;
+  color: var(--text-primary) !important;
+}
+
+/* List items in dark mode */
+[data-theme="dark"] .v-list-item-title {
+  color: var(--text-primary) !important;
+}
+
+[data-theme="dark"] .v-list-item-subtitle {
+  color: var(--text-secondary) !important;
+}
+
+/* =============== PREVIEW SECTION DARK MODE FIXES =============== */
+/* Preview card styling */
+[data-theme="dark"] .preview-card {
+  background-color: var(--background-tertiary) !important;
+  border-color: var(--border-color) !important;
+}
+
+[data-theme="dark"] .preview-card .v-card-text {
+  color: var(--text-primary) !important;
+}
+
+/* Preview details section */
+[data-theme="dark"] .preview-details {
+  color: var(--text-primary) !important;
+}
+
+[data-theme="dark"] .preview-details strong {
+  color: var(--text-primary) !important;
+}
+
+/* Formula preview (in FormulaBuilder) */
+[data-theme="dark"] .formula-preview {
+  background-color: var(--background-secondary) !important;
+  color: var(--text-primary) !important;
+}
+
+[data-theme="dark"] .formula-preview .v-input__control {
+  color: var(--text-primary) !important;
+}
+
+[data-theme="dark"] .formula-preview .v-textarea textarea {
+  color: var(--text-primary) !important;
+}
+
+/* Preview section text elements */
+[data-theme="dark"] .text--secondary {
+  color: var(--text-secondary) !important;
+}
+
+/* Preview content when no selection */
+[data-theme="dark"] .preview-card .text-center p {
+  color: var(--text-secondary) !important;
+}
+
+/* Example calculation section */
+[data-theme="dark"] .text-subtitle-2 {
+  color: var(--text-primary) !important;
+}
+
+/* Dividers in preview */
+[data-theme="dark"] .v-divider {
+  border-color: var(--border-color) !important;
+}
+
+/* Row content in preview details */
+[data-theme="dark"] .preview-details .v-col {
+  color: var(--text-primary) !important;
 } 

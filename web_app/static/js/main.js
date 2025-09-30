@@ -13,6 +13,7 @@ import * as jsonHandler from './modules/json-handler.js';
 import * as testExecution from './modules/test-execution.js';
 
 // Komponenten importieren
+import StartPage from './components/pages/StartPage.js';
 import HomePage from './components/pages/HomePage.js';
 import TestCasesPage from './components/pages/TestCasesPage.js';
 import MetadataPage from './components/pages/MetadataPage.js';
@@ -34,12 +35,33 @@ new Vue({
   // Vuetify-Konfiguration
   vuetify: new Vuetify({
     theme: {
-      dark: false // Standard: Light-Mode aktiviert
+      dark: false, // Standard: Light-Mode aktiviert
+      themes: {
+        light: {
+          primary: '#4f46e5',
+          secondary: '#7c3aed',
+          accent: '#ec4899',
+          error: '#dc2626',
+          warning: '#fbbf24',
+          info: '#06d6a0',
+          success: '#059669'
+        },
+        dark: {
+          primary: '#6366f1',
+          secondary: '#8b5cf6',
+          accent: '#f472b6',
+          error: '#dc2626',
+          warning: '#fbbf24',
+          info: '#06d6a0',
+          success: '#059669'
+        }
+      }
     }
   }),
   
   // Komponenten registrieren
   components: {
+    StartPage,
     HomePage,
     TestCasesPage,
     MetadataPage,
@@ -94,9 +116,26 @@ new Vue({
       return this.testCases_data && this.testCases_data.length > 0;
     },
     
+    // Computed property to check if ODM data exists
+    hasData() {
+      return this.odmInfo && this.odmInfo.fileOID && this.odmInfo.fileOID.trim() !== '';
+    },
+    
+    // Computed property to show/hide sidebar
+    showSidebar() {
+      // Only show sidebar functionality when data exists (not on StartPage)
+      return !(this.currentPageComponent === 'StartPage');
+    },
+    
     // Computed properties für dynamische Komponenten
     currentPageComponent() {
+      // If no data exists and user is on home page, show StartPage
+      if (!this.hasData && this.currentPage === 'home') {
+        return 'StartPage';
+      }
+      
       const pageMap = {
+        'start': 'StartPage',
         'home': 'HomePage',
         'test-cases': 'TestCasesPage',
         'metadata': 'MetadataPage',
@@ -116,6 +155,14 @@ new Vue({
       
       // Specific props depending on page
       switch(this.currentPage) {
+        case 'start':
+          return {
+            ...baseProps,
+            isUploading: this.isUploading,
+            uploadProgress: this.uploadProgress,
+            uploadError: this.uploadError,
+            uploadSuccess: this.uploadSuccess
+          };
         case 'home':
           return {
             ...baseProps,
@@ -479,6 +526,16 @@ new Vue({
       this.uploadSuccess = true;
       this.isUploading = false;
       
+      // If we were on the start page, navigate to home page and show sidebar
+      if (this.currentPage === 'home' && !this.hasData) {
+        this.$nextTick(() => {
+          // Show sidebar when data is loaded
+          this.sidebarVisible = true;
+          // Force component update to show HomePage instead of StartPage
+          this.$forceUpdate();
+        });
+      }
+      
       console.log('ODM data updated successfully');
     },
     
@@ -834,6 +891,12 @@ new Vue({
   
   // Wird ausgeführt, wenn die Vue-Instanz eingehängt wurde
   mounted() {
+    // Check if we should show the start page (no data and on home page)
+    if (!this.hasData && this.currentPage === 'home') {
+      // Stay on home page but show StartPage component
+      console.log('No ODM data found, showing StartPage');
+    }
+    
     // Simuliere Ladezustand für die Tabelle
     this.tableLoading = true;
     setTimeout(() => {

@@ -100,6 +100,17 @@
   color: #eee;
 }
 
+/* Enhanced dark mode support for expression preview */
+[data-theme="dark"] .expression-preview {
+  background-color: var(--background-tertiary) !important;
+  color: var(--text-primary) !important;
+  border: 1px solid var(--border-color);
+}
+
+[data-theme="dark"] .preview-content {
+  color: var(--text-primary) !important;
+}
+
 .preview-content {
   font-family: monospace;
   white-space: pre-wrap;
