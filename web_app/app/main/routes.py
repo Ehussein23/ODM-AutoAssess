@@ -1364,9 +1364,9 @@ def terminate_and_cleanup():
             # Session-Daten löschen
             session.clear()
 
-            # Give the user more time to see the goodbye page
+            # Give the user time for cleanup completion
             def exit_app_delayed():
-                time.sleep(6)  # Longer delay for the goodbye page
+                time.sleep(6)  # Delay for cleanup completion
                 logging.info("End application with os._exit(0)...")
                 os._exit(0)  # Hard termination of the application
 
@@ -1390,12 +1390,6 @@ def terminate_and_cleanup():
     except Exception as e:
         logging.error(f"Error when terminating the application: {e}", exc_info=True)
         return jsonify({"status": "error", "message": f"Server error: {str(e)}"}), 500
-
-
-@main.route("/goodbye")
-def goodbye():
-    """Displays a goodbye page."""
-    return render_template("goodbye.html")
 
 
 @main.route("/health")

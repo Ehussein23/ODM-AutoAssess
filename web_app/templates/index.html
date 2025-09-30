@@ -49,7 +49,7 @@
       style="display: none" 
       @change="onFileChange" 
     />
-    <v-app>
+    <v-app :class="{ 'start-screen': currentPageComponent === 'StartPage' }">
       <!-- Modern Sidebar - Only show when data exists or not on start page -->
       <v-navigation-drawer
         v-if="showSidebar"
@@ -207,21 +207,6 @@
           </div>
         </template>
       </v-navigation-drawer>
-
-      <!-- Floating Menu Button (shown when sidebar is hidden) -->
-      <v-btn
-        v-if="showSidebar && !sidebarVisible"
-        fab
-        fixed
-        top
-        left
-        color="primary"
-        class="floating-menu-btn"
-        @click="sidebarVisible = true"
-        elevation="6"
-      >
-        <v-icon>mdi-menu</v-icon>
-      </v-btn>
 
       <!-- Hauptinhalt -->
       <v-main v-bind:class="[darkMode ? 'dark-content' : 'light-content', !showSidebar ? 'full-width-content' : '']">

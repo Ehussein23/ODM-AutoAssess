@@ -1120,8 +1120,9 @@ new Vue({
       axios.post('/terminate_and_cleanup')
         .then(response => {
           if (response.data.status === 'success') {
-            // Erfolgreich - zur Abschiedsseite navigieren
-            window.location.href = '/goodbye';
+            // Erfolgreich - Anwendung beenden
+            window.close(); // Try to close the window
+            alert('Anwendung wurde erfolgreich beendet.');
           } else {
             // Fehler - zeige Fehlermeldung
             alert('Fehler beim Beenden der Anwendung: ' + (response.data.message || 'Unbekannter Fehler'));
