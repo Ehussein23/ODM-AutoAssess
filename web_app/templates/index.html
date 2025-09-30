@@ -20,6 +20,9 @@
   <!-- Eigene CSS-Datei -->
   <link href="{{ url_for('static', filename='css/styles.css') }}" rel="stylesheet">
   
+  <!-- Modern Sidebar CSS -->
+  <link href="{{ url_for('static', filename='css/modern-sidebar.css') }}" rel="stylesheet">
+  
 </head>
 <body>
   <script>
@@ -44,119 +47,158 @@
       @change="onFileChange" 
     />
     <v-app>
-      <!-- Seitenleiste -->
+      <!-- Modern Sidebar -->
       <v-navigation-drawer
-        v-bind:class="[darkMode ? 'dark-sidebar' : 'light-sidebar']"
-        permanent
+        v-model="sidebarVisible"
+        :mini-variant="sidebarMini"
+        :expand-on-hover="sidebarMini"
+        class="modern-sidebar"
         app
+        :width="280"
+        :mini-variant-width="70"
       >
-        <v-list-item>
-          <v-list-item-content>
-            <v-list-item-title class="text-h6" v-bind:class="[darkMode ? 'dark-text' : 'light-text']">
-              ODM-AutoAssess
-            </v-list-item-title>
-          </v-list-item-content>
-        </v-list-item>
-
-        <v-divider class="my-2"></v-divider>
-
-        <v-list nav dense>
-          <v-list-item 
-            @click="currentPage = 'home'" 
-            v-bind:class="[{ 'nav-active': currentPage === 'home' }, darkMode ? '' : 'light-text']"
-          >
-            <v-list-item-icon>
-              <v-icon v-bind:class="[darkMode ? '' : 'light-text']">mdi-home</v-icon>
-            </v-list-item-icon>
-            <v-list-item-content>
-              <v-list-item-title v-bind:class="[darkMode ? '' : 'light-text']">Home</v-list-item-title>
-            </v-list-item-content>
-          </v-list-item>
-
-          <!-- Metadata Tab -->
-          <v-list-item 
-            @click="currentPage = 'metadata'" 
-            v-bind:class="[{ 'nav-active': currentPage === 'metadata' }, darkMode ? '' : 'light-text']"
-          >
-            <v-list-item-icon>
-              <v-icon v-bind:class="[darkMode ? '' : 'light-text']">mdi-database</v-icon>
-            </v-list-item-icon>
-            <v-list-item-content>
-              <v-list-item-title v-bind:class="[darkMode ? '' : 'light-text']">Metadata</v-list-item-title>
-            </v-list-item-content>
-          </v-list-item>
-          
-          <!-- Test Cases Tab -->
-          <v-list-item 
-            @click="currentPage = 'test-cases'" 
-            v-bind:class="[{ 'nav-active': currentPage === 'test-cases' }, darkMode ? '' : 'light-text']"
-          >
-            <v-list-item-icon>
-              <v-icon v-bind:class="[darkMode ? '' : 'light-text']">mdi-format-list-checks</v-icon>
-            </v-list-item-icon>
-            <v-list-item-content>
-              <v-list-item-title v-bind:class="[darkMode ? '' : 'light-text']">Test cases</v-list-item-title>
-            </v-list-item-content>
-          </v-list-item>
-
-          <v-list-item 
-            @click="currentPage = 'documentation'" 
-            v-bind:class="[{ 'nav-active': currentPage === 'documentation' }, darkMode ? '' : 'light-text']"
-          >
-            <v-list-item-icon>
-              <v-icon v-bind:class="[darkMode ? '' : 'light-text']">mdi-book-open-variant</v-icon>
-            </v-list-item-icon>
-            <v-list-item-content>
-              <v-list-item-title v-bind:class="[darkMode ? '' : 'light-text']">Documentation</v-list-item-title>
-            </v-list-item-content>
-          </v-list-item>
-
-          <v-list-item 
-            @click="currentPage = 'about'" 
-            v-bind:class="[{ 'nav-active': currentPage === 'about' }, darkMode ? '' : 'light-text']"
-          >
-            <v-list-item-icon>
-              <v-icon v-bind:class="[darkMode ? '' : 'light-text']">mdi-information-outline</v-icon>
-            </v-list-item-icon>
-            <v-list-item-content>
-              <v-list-item-title v-bind:class="[darkMode ? '' : 'light-text']">About this App</v-list-item-title>
-            </v-list-item-content>
-          </v-list-item>
-        </v-list>
-        
-        <template v-slot:append>
-          <div class="pa-2">
-            <v-divider class="mb-3"></v-divider>
-            
-            <!-- Divider als visueller Trenner -->
-            <v-divider class="mb-10"></v-divider>
-
-            <!-- Theme Toggle Button -->
-            <div class="d-flex justify-center mb-2">
-              <div 
-                class="theme-toggle-btn"
-                v-bind:class="[darkMode ? 'dark' : 'light']"
-                @click="toggleTheme()"
-              >
-                <v-icon left v-if="darkMode">mdi-weather-night</v-icon>
-                <v-icon left v-else>mdi-white-balance-sunny</v-icon>
-                {{ darkMode ? 'Dark Mode' : 'Light Mode' }}
+        <!-- Iconic Sidebar Header -->
+        <div class="iconic-sidebar-header">
+          <div class="d-flex align-center justify-space-between pa-4">
+            <!-- Main Logo (Always Visible) -->
+            <div class="iconic-app-logo d-flex align-center">
+              <!-- Multi-layered Icon Design -->
+              <div class="iconic-logo-container mr-3">
+                <div class="logo-background-circle"></div>
+                <v-icon class="logo-primary-icon" size="24">mdi-database</v-icon>
+                <v-icon class="logo-accent-icon" size="16">mdi-chart-line</v-icon>
+              </div>
+              
+              <!-- Enhanced Typography -->
+              <div class="logo-text-container">
+                <div class="iconic-logo-title">
+                  <span class="logo-odm">ODM</span>
+                  <span class="logo-separator">•</span>
+                  <span class="logo-autoassess">AutoAssess</span>
+                </div>
+                <div class="iconic-logo-subtitle">
+                  <v-icon size="12" class="subtitle-icon mr-1">mdi-shield-check</v-icon>
+                  Clinical Metadata Validation
+                </div>
               </div>
             </div>
             
-            <!-- Divider als visueller Trenner -->
-            <v-divider class="my-4"></v-divider>
+            <v-btn 
+              icon 
+              small
+              @click="toggleSidebar"
+              class="sidebar-toggle-btn"
+            >
+              <v-icon>{{ sidebarMini ? 'mdi-chevron-right' : 'mdi-chevron-left' }}</v-icon>
+            </v-btn>
+          </div>
+        </div>
 
-            <!-- Start New Project Button -->
-            <div class="d-flex justify-center mb-4">
+        <!-- Main Navigation -->
+        <div class="sidebar-navigation">
+          <v-list nav dense class="pa-0">
+            <v-list-item 
+              @click="currentPage = 'home'" 
+              :class="{ 'nav-item-active': currentPage === 'home' }"
+              class="nav-item"
+            >
+              <v-list-item-icon>
+                <v-icon>mdi-home</v-icon>
+              </v-list-item-icon>
+              <v-list-item-content class="nav-content">
+                <v-list-item-title class="nav-title">Home</v-list-item-title>
+                <v-list-item-subtitle class="nav-subtitle text-caption">Dashboard & Upload</v-list-item-subtitle>
+              </v-list-item-content>
+            </v-list-item>
+
+            <v-list-item 
+              @click="currentPage = 'metadata'" 
+              :class="{ 'nav-item-active': currentPage === 'metadata' }"
+              class="nav-item"
+            >
+              <v-list-item-icon>
+                <v-icon>mdi-database</v-icon>
+              </v-list-item-icon>
+              <v-list-item-content class="nav-content">
+                <v-list-item-title class="nav-title">Metadata</v-list-item-title>
+                <v-list-item-subtitle class="nav-subtitle text-caption">Structure & Analysis</v-list-item-subtitle>
+              </v-list-item-content>
+            </v-list-item>
+            
+            <v-list-item 
+              @click="currentPage = 'test-cases'" 
+              :class="{ 'nav-item-active': currentPage === 'test-cases' }"
+              class="nav-item"
+            >
+              <v-list-item-icon>
+                <v-icon>mdi-format-list-checks</v-icon>
+              </v-list-item-icon>
+              <v-list-item-content class="nav-content">
+                <v-list-item-title class="nav-title">Test Cases</v-list-item-title>
+                <v-list-item-subtitle class="nav-subtitle text-caption">Generate & Execute</v-list-item-subtitle>
+              </v-list-item-content>
+            </v-list-item>
+
+            <v-list-item 
+              @click="currentPage = 'documentation'" 
+              :class="{ 'nav-item-active': currentPage === 'documentation' }"
+              class="nav-item"
+            >
+              <v-list-item-icon>
+                <v-icon>mdi-book-open-variant</v-icon>
+              </v-list-item-icon>
+              <v-list-item-content class="nav-content">
+                <v-list-item-title class="nav-title">Documentation</v-list-item-title>
+                <v-list-item-subtitle class="nav-subtitle text-caption">Export & Reports</v-list-item-subtitle>
+              </v-list-item-content>
+            </v-list-item>
+
+            <v-list-item 
+              @click="currentPage = 'about'" 
+              :class="{ 'nav-item-active': currentPage === 'about' }"
+              class="nav-item"
+            >
+              <v-list-item-icon>
+                <v-icon>mdi-information-outline</v-icon>
+              </v-list-item-icon>
+              <v-list-item-content class="nav-content">
+                <v-list-item-title class="nav-title">About</v-list-item-title>
+                <v-list-item-subtitle class="nav-subtitle text-caption">Info & Help</v-list-item-subtitle>
+              </v-list-item-content>
+            </v-list-item>
+          </v-list>
+        </div>
+        
+        <!-- Sidebar Footer -->
+        <template v-slot:append>
+          <div class="sidebar-footer">
+            <!-- Theme Toggle -->
+            <div class="footer-btn-container">
+              <v-btn
+                @click="toggleTheme"
+                :icon="sidebarMini"
+                :text="!sidebarMini"
+                :block="!sidebarMini"
+                :class="sidebarMini ? 'mini-footer-btn' : 'expanded-footer-btn'"
+                :color="darkMode ? 'orange' : 'grey'"
+              >
+                <v-icon class="footer-btn-icon">{{ darkMode ? 'mdi-weather-night' : 'mdi-white-balance-sunny' }}</v-icon>
+                <span class="footer-btn-text">{{ darkMode ? 'Dark Mode' : 'Light Mode' }}</span>
+              </v-btn>
+            </div>
+
+            <!-- New Project Button -->
+            <div class="footer-btn-container">
               <v-btn 
                 color="primary" 
-                class="new-project-btn"
                 @click="startNewProject"
-                block
+                :icon="sidebarMini"
+                :block="!sidebarMini"
+                :class="sidebarMini ? 'mini-footer-btn' : 'expanded-footer-btn'"
+                :elevation="sidebarMini ? 0 : 1"
               >
-                <v-icon left>mdi-file-plus</v-icon>
-                Start a New Project
+                <v-icon class="footer-btn-icon">mdi-plus-circle</v-icon>
+                <span class="footer-btn-text">New Project</span>
               </v-btn>
             </div>
           </div>

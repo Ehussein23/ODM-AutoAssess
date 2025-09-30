@@ -28,7 +28,10 @@ export default {
         </v-card-title>
         <v-card-text class="pt-0">
           <!-- Statistics Cards -->
-          <statistics-cards :stats="stats"></statistics-cards>
+          <statistics-cards 
+            :stats="stats"
+            @navigate-to-metadata="handleNavigateToMetadata"
+          ></statistics-cards>
         </v-card-text>
       </v-card>
       
@@ -91,6 +94,19 @@ export default {
     handleUploadData(data) {
       // Update the parent component with the uploaded data
       this.$emit('update-odm-data', data);
+    },
+    
+    handleNavigateToMetadata(navigationData) {
+      console.log('HomePage handling navigation to metadata:', navigationData);
+      
+      // Navigate to metadata page with specific panel
+      this.$emit('navigate-to-page', 'metadata');
+      
+      // Wait a tick for the page to load, then navigate to the panel
+      this.$nextTick(() => {
+        console.log('HomePage emitting navigate-to-panel:', navigationData.panel);
+        this.$emit('navigate-to-panel', navigationData.panel);
+      });
     }
   }
 }

@@ -225,3 +225,24 @@ export function resetApplication() {
     show: true
   };
 }
+
+/**
+ * Toggle sidebar between full and mini mode
+ */
+export function toggleSidebar() {
+  this.sidebarMini = !this.sidebarMini;
+}
+
+/**
+ * Hide sidebar completely
+ */
+export function hideSidebar() {
+  this.sidebarVisible = false;
+}
+
+/**
+ * Show sidebar
+ */
+export function showSidebar() {
+  this.sidebarVisible = true;
+}

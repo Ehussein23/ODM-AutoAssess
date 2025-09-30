@@ -7,6 +7,8 @@
 export default {
   // UI-Steuerung
   darkMode: false, // Light-Mode standardmäßig aktiviert
+  sidebarVisible: true, // Modern sidebar visibility
+  sidebarMini: false, // Mini sidebar mode (icons only)
   currentPage: 'home',
   showMetadataDialog: false,
   metadata_html: initialMetadataHtml || '',

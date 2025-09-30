@@ -1,0 +1,447 @@
+/* Modern Sidebar Styles */
+.modern-sidebar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 100vh;
+  background: linear-gradient(180deg, #fafafa 0%, #f5f5f5 100%);
+  border-right: 1px solid #e0e0e0;
+  z-index: 1000;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 2px 0 8px rgba(0, 0, 0, 0.1);
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+/* Dark theme support */
+[data-theme="dark"] .modern-sidebar {
+  background: linear-gradient(180deg, #1e1e1e 0%, #2d2d30 100%);
+  border-right: 1px solid #404040;
+  box-shadow: 2px 0 8px rgba(0, 0, 0, 0.3);
+}
+
+.modern-sidebar.full {
+  width: 280px;
+}
+
+.modern-sidebar.mini {
+  width: 70px;
+}
+
+.modern-sidebar.hidden {
+  transform: translateX(-100%);
+}
+
+/* Iconic Sidebar Header */
+.iconic-sidebar-header {
+  border-bottom: 1px solid #e0e0e0;
+  background: #ffffff;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+/* Dark theme header */
+[data-theme="dark"] .iconic-sidebar-header {
+  border-bottom: 1px solid #404040;
+  background: #252526;
+}
+
+/* Iconic Logo Container */
+.iconic-logo-container {
+  position: relative;
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.logo-background-circle {
+  position: absolute;
+  width: 36px;
+  height: 36px;
+  background: linear-gradient(135deg, #1976d2, #42a5f5);
+  border-radius: 50%;
+  box-shadow: 0 2px 8px rgba(25, 118, 210, 0.3);
+  animation: pulse-glow 3s ease-in-out infinite;
+}
+
+.logo-primary-icon {
+  position: absolute;
+  color: #ffffff !important;
+  z-index: 2;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.3));
+}
+
+.logo-accent-icon {
+  position: absolute;
+  bottom: -2px;
+  right: -2px;
+  color: #ffd700 !important;
+  background: rgba(0, 0, 0, 0.5);
+  border-radius: 50%;
+  padding: 2px;
+  z-index: 3;
+}
+
+/* Iconic Typography */
+.logo-text-container {
+  transition: all 0.3s ease;
+}
+
+.iconic-logo-title {
+  font-size: 20px;
+  font-weight: 800;
+  line-height: 1.1;
+  display: flex;
+  align-items: center;
+  letter-spacing: -0.5px;
+}
+
+.logo-odm {
+  color: #1976d2;
+  background: linear-gradient(135deg, #1976d2, #42a5f5);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  font-weight: 800;
+}
+
+.logo-separator {
+  color: #ff5722;
+  margin: 0 4px;
+  font-weight: 300;
+  animation: separator-pulse 2s ease-in-out infinite;
+}
+
+.logo-autoassess {
+  color: #424242;
+  font-weight: 700;
+}
+
+/* Dark theme logo text */
+[data-theme="dark"] .logo-autoassess {
+  color: #ffffff;
+}
+
+.iconic-logo-subtitle {
+  font-size: 10px;
+  color: #1976d2;
+  font-weight: 600;
+  line-height: 1;
+  margin-top: 2px;
+  display: flex;
+  align-items: center;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.subtitle-icon {
+  color: #4caf50 !important;
+}
+
+/* Logo positioning adjustments for mini mode */
+.iconic-app-logo {
+  justify-content: flex-start;
+  transition: all 0.3s ease;
+}
+
+/* When in mini mode, center the icon */
+.v-navigation-drawer--mini-variant .iconic-app-logo {
+  justify-content: center;
+}
+
+.v-navigation-drawer--mini-variant .iconic-logo-container {
+  margin-right: 0 !important;
+}
+
+/* Hide title text in mini mode */
+.v-navigation-drawer--mini-variant .logo-text-container {
+  display: none;
+}
+
+/* Show title text on hover over mini sidebar */
+.v-navigation-drawer--mini-variant.v-navigation-drawer--is-mouseover .logo-text-container {
+  display: block;
+}
+
+/* When hovering over mini sidebar, restore normal positioning */
+.v-navigation-drawer--mini-variant.v-navigation-drawer--is-mouseover .iconic-app-logo {
+  justify-content: flex-start;
+}
+
+.v-navigation-drawer--mini-variant.v-navigation-drawer--is-mouseover .iconic-logo-container {
+  margin-right: 12px !important;
+}
+
+/* Sidebar Toggle Button */
+.sidebar-toggle-btn {
+  background: rgba(255, 255, 255, 0.1) !important;
+  border: 1px solid rgba(255, 255, 255, 0.2) !important;
+  transition: all 0.3s ease !important;
+}
+
+.sidebar-toggle-btn:hover {
+  background: rgba(255, 255, 255, 0.2) !important;
+  transform: scale(1.1);
+}
+
+/* Hide toggle button in mini mode */
+.v-navigation-drawer--mini-variant .sidebar-toggle-btn {
+  display: none;
+}
+
+/* Show toggle button on hover over mini sidebar */
+.v-navigation-drawer--mini-variant.v-navigation-drawer--is-mouseover .sidebar-toggle-btn {
+  display: inline-flex;
+}
+
+/* Animations */
+@keyframes pulse-glow {
+  0%, 100% {
+    box-shadow: 0 2px 8px rgba(25, 118, 210, 0.3);
+    transform: scale(1);
+  }
+  50% {
+    box-shadow: 0 4px 16px rgba(25, 118, 210, 0.4);
+    transform: scale(1.02);
+  }
+}
+
+@keyframes separator-pulse {
+  0%, 100% {
+    opacity: 0.8;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.2);
+  }
+}
+
+/* Hover Effects */
+.iconic-app-logo:hover .logo-background-circle {
+  animation-duration: 1s;
+  box-shadow: 0 4px 20px rgba(25, 118, 210, 0.5);
+}
+
+.iconic-app-logo:hover .iconic-logo-title {
+  transform: translateX(2px);
+}
+
+.mini-logo-container:hover .mini-logo-background {
+  transform: scale(1.1);
+  box-shadow: 0 4px 16px rgba(25, 118, 210, 0.5);
+}
+
+/* Navigation Styles */
+.sidebar-navigation {
+  padding: 16px 0;
+}
+
+.nav-item {
+  margin: 4px 8px;
+  border-radius: 8px;
+  transition: all 0.2s ease;
+  position: relative;
+}
+
+.nav-item:hover {
+  background-color: rgba(25, 118, 210, 0.08);
+}
+
+/* Mini mode navigation adjustments */
+.v-navigation-drawer--mini-variant .nav-item {
+  margin: 4px;
+  justify-content: center;
+}
+
+.v-navigation-drawer--mini-variant .nav-item .v-list-item__icon {
+  margin-right: 0 !important;
+}
+
+/* Hide nav content in mini mode */
+.v-navigation-drawer--mini-variant .nav-content {
+  display: none;
+}
+
+/* Show nav content on hover over mini sidebar */
+.v-navigation-drawer--mini-variant.v-navigation-drawer--is-mouseover .nav-content {
+  display: block;
+}
+
+/* Navigation icon spacing */
+.nav-item .v-list-item__icon {
+  margin-right: 16px !important;
+  transition: margin 0.3s ease;
+}
+
+/* No margin in mini mode (icon only) */
+.v-navigation-drawer--mini-variant .nav-item .v-list-item__icon {
+  margin-right: 0 !important;
+}
+
+/* Restore normal layout on hover */
+.v-navigation-drawer--mini-variant.v-navigation-drawer--is-mouseover .nav-item {
+  justify-content: flex-start;
+  margin: 4px 8px;
+}
+
+.v-navigation-drawer--mini-variant.v-navigation-drawer--is-mouseover .nav-item .v-list-item__icon {
+  margin-right: 16px !important;
+}
+
+.nav-item-active {
+  background-color: rgba(25, 118, 210, 0.12);
+  color: #1976d2 !important;
+}
+
+.nav-item-active::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 3px;
+  height: 24px;
+  background-color: #1976d2;
+  border-radius: 0 2px 2px 0;
+}
+
+.nav-item-active .nav-title {
+  color: #1976d2 !important;
+  font-weight: 600;
+}
+
+.nav-item-active .v-icon {
+  color: #1976d2 !important;
+}
+
+/* Active tab label */
+.nav-item-active .nav-title::after {
+  content: ' (Active)';
+  font-size: 10px;
+  color: #1976d2;
+  font-weight: 500;
+  opacity: 0.8;
+}
+
+.nav-title {
+  color: #616161;
+  transition: color 0.2s ease;
+}
+
+/* Dark theme navigation */
+[data-theme="dark"] .nav-item:hover {
+  background-color: rgba(66, 165, 245, 0.08);
+}
+
+[data-theme="dark"] .nav-item-active {
+  background-color: rgba(66, 165, 245, 0.12);
+  color: #42a5f5 !important;
+}
+
+[data-theme="dark"] .nav-item-active::before {
+  background-color: #42a5f5;
+}
+
+[data-theme="dark"] .nav-item-active .nav-title {
+  color: #42a5f5 !important;
+}
+
+[data-theme="dark"] .nav-item-active .v-icon {
+  color: #42a5f5 !important;
+}
+
+[data-theme="dark"] .nav-item-active .nav-title::after {
+  color: #42a5f5;
+}
+
+[data-theme="dark"] .nav-title {
+  color: #cccccc;
+}
+
+/* Sidebar Footer */
+.sidebar-footer {
+  padding: 8px;
+  border-top: 1px solid #e0e0e0;
+  margin-top: auto;
+}
+
+[data-theme="dark"] .sidebar-footer {
+  border-top: 1px solid #404040;
+}
+
+/* Footer Button Containers */
+.footer-btn-container {
+  padding: 4px;
+  display: flex;
+  justify-content: center;
+}
+
+/* Mini Footer Buttons */
+.mini-footer-btn {
+  min-width: 40px !important;
+  width: 40px !important;
+  height: 40px !important;
+  margin: 2px auto !important;
+}
+
+/* Expanded Footer Buttons */
+.expanded-footer-btn {
+  text-align: left !important;
+  justify-content: flex-start !important;
+}
+
+/* Footer button text visibility */
+.footer-btn-text {
+  transition: all 0.3s ease;
+}
+
+/* Hide footer button text in mini mode */
+.v-navigation-drawer--mini-variant .footer-btn-text {
+  display: none;
+}
+
+/* Show footer button text on hover over mini sidebar */
+.v-navigation-drawer--mini-variant.v-navigation-drawer--is-mouseover .footer-btn-text {
+  display: inline;
+}
+
+/* Hover expansion - ensure it works properly */
+.v-navigation-drawer--mini-variant.v-navigation-drawer--is-mouseover .footer-btn-container {
+  justify-content: flex-start;
+}
+
+.v-navigation-drawer--mini-variant.v-navigation-drawer--is-mouseover .mini-footer-btn {
+  width: auto !important;
+  min-width: auto !important;
+  text-align: left !important;
+  justify-content: flex-start !important;
+}
+
+/* Footer button icon spacing */
+.footer-btn-icon {
+  transition: margin 0.3s ease;
+}
+
+/* No margin in mini mode (icon only) */
+.v-navigation-drawer--mini-variant .footer-btn-icon {
+  margin-right: 0 !important;
+}
+
+/* Add spacing when expanded or hovered */
+.expanded-footer-btn .footer-btn-icon,
+.v-navigation-drawer--mini-variant.v-navigation-drawer--is-mouseover .footer-btn-icon {
+  margin-right: 16px !important;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .modern-sidebar.full {
+    width: 100vw;
+  }
+  
+  .iconic-logo-title {
+    font-size: 18px;
+  }
+}

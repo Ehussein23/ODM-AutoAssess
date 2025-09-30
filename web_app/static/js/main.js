@@ -633,77 +633,104 @@ new Vue({
     // ===== NAVIGATION METHODS =====
     navigateToPanel(panelType, oid) {
       console.log('Navigating to panel:', panelType, oid);
-      // Zuerst zum Metadata-Tab wechseln und JSON View aktivieren
-      this.currentPage = 'metadata';
-      this.metadataMainTab = 1; // Index des JSON View Tabs
       
-      // Kurze Verzögerung, um sicherzustellen, dass der DOM aktualisiert wurde
+      // Navigate to metadata page and switch to Data View tab
+      this.currentPage = 'metadata';
+      this.metadataMainTab = 1; // Data View tab (index 1)
+      
+      // Wait for DOM updates
       this.$nextTick(() => {
         setTimeout(() => {
-          // Das richtige Expansion-Panel finden und öffnen
-          const expansionPanels = document.querySelectorAll('.v-expansion-panel');
-          let targetPanel = null;
-          
-          // Panel basierend auf dem Typ finden
-          switch(panelType) {
-            case 'studyEvents':
-              targetPanel = expansionPanels[1]; // Study Events Panel
-              break;
-            case 'forms':
-              targetPanel = expansionPanels[2]; // Forms Panel
-              break;
-            case 'itemGroups':
-              targetPanel = expansionPanels[3]; // Item Groups Panel
-              break;
-            case 'items':
-              targetPanel = expansionPanels[4]; // Items Panel
-              break;
-            case 'codeLists':
-              targetPanel = expansionPanels[5]; // Code Lists Panel
-              break;
-            case 'methods':
-              targetPanel = expansionPanels[6]; // Methods Panel
-              break;
-            case 'conditions':
-              targetPanel = expansionPanels[7]; // Conditions Panel
-              break;
-          }
-          
-          // Wenn Panel gefunden, zum Panel scrollen und öffnen
-          if (targetPanel) {
-            // Panel öffnen (falls geschlossen)
-            const header = targetPanel.querySelector('.v-expansion-panel-header');
-            if (header && !targetPanel.classList.contains('v-expansion-panel--active')) {
-              header.click();
-            }
+          // Force click Data View tab to ensure it's active
+          const tabs = document.querySelectorAll('.v-tabs .v-tab');
+          if (tabs.length >= 2) {
+            tabs[1].click(); // Click Data View tab
             
-            // Zum Panel scrollen
-            targetPanel.scrollIntoView({ behavior: 'smooth', block: 'start' });
-            
-            // Wenn OID vorhanden ist, entsprechenden Eintrag finden und hervorheben
-            if (oid) {
-              setTimeout(() => {
-                // In der Tabelle nach der OID suchen
-                const rows = targetPanel.querySelectorAll('.v-data-table tbody tr');
-                for (let row of rows) {
-                  const cells = row.querySelectorAll('td');
-                  if (cells.length > 0 && cells[0].textContent.trim() === oid) {
-                    // Zeile hervorheben
-                    row.classList.add('highlighted-row');
-                    row.scrollIntoView({ behavior: 'smooth', block: 'center' });
-                    
-                    // Highlight nach einigen Sekunden entfernen
-                    setTimeout(() => {
-                      row.classList.remove('highlighted-row');
-                    }, 3000);
-                    break;
-                  }
-                }
-              }, 500);
-            }
+            // Wait for tab content to load
+            setTimeout(() => {
+              const expansionPanels = document.querySelectorAll('.v-expansion-panel');
+              if (expansionPanels.length > 0) {
+                this.openSpecificPanel(expansionPanels, panelType, oid);
+              }
+            }, 500);
           }
         }, 300);
       });
+    },
+
+    // Helper method to open specific panel
+    openSpecificPanel(expansionPanels, panelType, oid) {
+      let targetPanel = null;
+      
+      // Panel basierend auf dem Typ finden (korrigierte Indizes)
+      switch(panelType) {
+        case 'odmInfo':
+          targetPanel = expansionPanels[0]; // ODM Info Panel
+          break;
+        case 'studyEvents':
+          targetPanel = expansionPanels[1]; // Study Events Panel
+          break;
+        case 'forms':
+          targetPanel = expansionPanels[2]; // Forms Panel
+          break;
+        case 'itemGroups':
+          targetPanel = expansionPanels[3]; // Item Groups Panel
+          break;
+        case 'items':
+          targetPanel = expansionPanels[4]; // Items Panel
+          break;
+        case 'codeLists':
+          targetPanel = expansionPanels[5]; // Code Lists Panel
+          break;
+        case 'methods':
+          targetPanel = expansionPanels[6]; // Methods Panel
+          break;
+        case 'conditions':
+          targetPanel = expansionPanels[7]; // Conditions Panel
+          break;
+        case 'measurementUnits':
+          targetPanel = expansionPanels[8]; // Measurement Units Panel
+          break;
+        case 'rawJson':
+          targetPanel = expansionPanels[9]; // Raw JSON Panel
+          break;
+      }
+      
+      // Wenn Panel gefunden, zum Panel scrollen und öffnen
+      if (targetPanel) {
+        // Panel öffnen (falls geschlossen)
+        const header = targetPanel.querySelector('.v-expansion-panel-header');
+        if (header && !targetPanel.classList.contains('v-expansion-panel--active')) {
+          header.click();
+        }
+        
+        // Zum Panel scrollen
+        targetPanel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        
+        // Wenn OID vorhanden ist, entsprechenden Eintrag finden und hervorheben
+        if (oid) {
+          setTimeout(() => {
+            // In der Tabelle nach der OID suchen
+            const rows = targetPanel.querySelectorAll('.v-data-table tbody tr');
+            for (let row of rows) {
+              const cells = row.querySelectorAll('td');
+              if (cells.length > 0 && cells[0].textContent.trim() === oid) {
+                // Zeile hervorheben
+                row.classList.add('highlighted-row');
+                row.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                
+                // Highlight nach einigen Sekunden entfernen
+                setTimeout(() => {
+                  row.classList.remove('highlighted-row');
+                }, 3000);
+                break;
+              }
+            }
+          }, 500);
+        }
+      } else {
+        console.warn('Target panel not found for panel type:', panelType);
+      }
     },
 
     // ===== JSON DOWNLOAD METHOD =====
