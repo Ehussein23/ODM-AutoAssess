@@ -1,7 +1,7 @@
 export default {
   name: 'StatisticsCards',
   template: `
-    <v-row class="mt-4">
+    <v-row>
       <v-col cols="12" sm="6" md="3" v-for="stat in statisticsData" :key="stat.key">
         <v-card class="stat-card" outlined>
           <v-card-text>

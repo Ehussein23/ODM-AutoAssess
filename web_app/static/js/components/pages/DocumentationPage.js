@@ -1,7 +1,7 @@
 export default {
   name: 'DocumentationPage',
   template: `
-    <div class="page-content  pl-2">
+    <div class="page-content px-2">
       <div class="page-title">
         <v-icon large color="primary">mdi-download-multiple</v-icon>
         Documentation & Export Center
@@ -18,12 +18,9 @@ export default {
               elevation="2"
               class="mb-4"
             >
-              <div class="d-flex align-center">
-                <v-icon left>mdi-information</v-icon>
-                <div>
-                  <strong>Export Center:</strong> Download your ODM analysis in various formats.
-                  Choose your preferred format and specific content options.
-                </div>
+              <div>
+                <strong>Export Center:</strong> Download your ODM analysis in various formats.
+                Choose your preferred format and specific content options.
               </div>
             </v-alert>
           </v-col>

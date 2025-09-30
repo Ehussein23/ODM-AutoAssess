@@ -1,7 +1,7 @@
 export default {
   name: 'TestCasesPage',
   template: `
-    <div class="page-content pl-2 ">
+    <div class="page-content px-2">
       <div class="page-title">
         <v-icon large>mdi-format-list-checks</v-icon>
         Test Cases
@@ -26,7 +26,7 @@ export default {
         
         <!-- Test Cases Tabs -->
         <test-cases-tabs
-          v-if="hasTestCases || (recalculatedTestCases)"
+          v-if="(hasTestCases || recalculatedTestCases) && odmInfo.fileOID"
           :test-cases-tab="testCasesTab"
           :test-cases-data="testCasesData"
           :recalculated-test-cases="recalculatedTestCases"
@@ -41,14 +41,24 @@ export default {
           @clear-logs="$emit('clear-logs')"
         ></test-cases-tabs>
         
-        <!-- Empty State -->
+        <!-- Empty State: No ODM File Uploaded -->
         <empty-state
-          v-if="!hasTestCases && !recalculatedTestCases"
-          icon="mdi-file-document-outline"
-          title="No Test Cases Available"
-          description="Please upload an ODM file to view test cases."
+          v-if="!odmInfo.fileOID"
+          icon="mdi-upload"
+          title="No ODM File Uploaded"
+          description="Please upload an ODM file first to start working with test cases."
           button-text="GO TO UPLOAD"
           @button-click="$emit('go-to-upload')"
+        ></empty-state>
+        
+        <!-- Empty State: ODM File Uploaded but No Test Cases Generated -->
+        <empty-state
+          v-if="odmInfo.fileOID && !hasTestCases && !recalculatedTestCases && !generatingTestCases"
+          icon="mdi-file-document-plus"
+          title="No Test Cases Generated"
+          description="Your ODM file has been uploaded successfully. Click 'Generate Test Cases' above to create test cases based on your metadata."
+          button-text="GENERATE TEST CASES"
+          @button-click="$emit('generate-test-cases', 50)"
         ></empty-state>
       </div>
     </div>

@@ -1,7 +1,7 @@
 export default {
   name: 'HomePage',
   template: `
-    <div class="page-content  pl-2">
+    <div class="page-content px-2">
       <div class="page-title d-flex justify-space-between align-center">
         <div>
           <v-icon large>mdi-home</v-icon>
@@ -12,51 +12,48 @@ export default {
       
 
       
-      <!-- ODM Import Section -->
-      <file-upload-component 
-        :is-uploading="isUploading"
-        :upload-progress="uploadProgress"
-        :upload-error="uploadError"
-        :upload-success="uploadSuccess"
-        @file-selected="$emit('file-selected', $event)"
-        @file-removed="$emit('file-removed')"
-        @upload-file="$emit('upload-file', $event)"
-        @cancel-upload="$emit('cancel-upload')"
-        @upload-error="$emit('upload-error', $event)"
-      ></file-upload-component>
+      <!-- Modern Upload Section - Show only when no ODM file -->
+      <modern-upload
+        v-if="!hasData"
+        @upload-success="handleUploadSuccess"
+        @upload-data="handleUploadData"
+        @navigate-to-about="$emit('navigate-to-page', 'about')"
+      ></modern-upload>
       
-      <!-- ODM Overview Section -->
-      <v-card flat :class="[darkMode ? 'dark-header' : 'light-header']" class="section-header">
-        <v-card-title>ODM Overview</v-card-title>
+      <!-- ODM Overview Section - Show only when ODM file is loaded -->
+      <v-card v-if="hasData" class="odm-overview-card mb-4" elevation="3">
+        <v-card-title class="pb-2">
+          <v-icon class="mr-2">mdi-chart-box-outline</v-icon>
+          ODM Overview
+        </v-card-title>
+        <v-card-text class="pt-0">
+          <!-- Statistics Cards -->
+          <statistics-cards :stats="stats"></statistics-cards>
+        </v-card-text>
       </v-card>
       
-      <v-container fluid class="px-4">
-        <!-- Statistik-Karten -->
-        <statistics-cards :stats="stats"></statistics-cards>
-
-        <!-- Metadata Structure und ODM Information -->
-        <v-row align="stretch">
-          <v-col cols="12" md="6" class="d-flex">
-            <metadata-structure-card 
-              :odm-info="odmInfo"
-              @show-metadata-dialog="$emit('show-metadata-dialog')"
-              class="flex-grow-1"
-            />
-          </v-col>
-          
-          <v-col cols="12" md="6" class="d-flex">
-            <odm-info-card 
-              :odm-info="odmInfo"
-              class="flex-grow-1"
-            />
-          </v-col>
-        </v-row>
-      </v-container>
+      <!-- Metadata Structure und ODM Information - Show only when ODM file is loaded -->
+      <v-row v-if="hasData" align="stretch" class="mt-4 mx-0">
+        <v-col cols="12" md="6" class="d-flex">
+          <metadata-structure-card 
+            :odm-info="odmInfo"
+            @show-metadata-dialog="$emit('show-metadata-dialog')"
+            class="flex-grow-1"
+          />
+        </v-col>
+        
+        <v-col cols="12" md="6" class="d-flex">
+          <odm-info-card 
+            :odm-info="odmInfo"
+            class="flex-grow-1"
+          />
+        </v-col>
+      </v-row>
 
     </div>
   `,
   components: {
-    'file-upload-component': () => import('../shared/FileUpload.js'),
+    'modern-upload': () => import('../shared/ModernUpload.js'),
     'statistics-cards': () => import('../shared/StatisticsCards.js'),
     'metadata-structure-card': () => import('../shared/MetadataStructureCard.js'),
     'odm-info-card': () => import('../shared/OdmInfoCard.js')
@@ -82,27 +79,18 @@ export default {
   },
   computed: {
     hasData() {
-      return this.odmInfo && Object.keys(this.odmInfo).length > 0;
+      return this.odmInfo && this.odmInfo.fileOID && this.odmInfo.fileOID.trim() !== '';
     }
   },
   methods: {
-    async handleFileUpload() {
-      if (!this.selectedFile) {
-        this.$emit('show-snackbar', 'Please select a file first.', 'warning');
-        return;
-      }
-      
-      const confirmed = await this.$parent.showConfirmDialog({
-        title: 'Upload File',
-        message: `Are you sure you want to upload "${this.selectedFile.name}"? This will process the ODM file and extract metadata.`,
-        icon: 'mdi-upload',
-        iconColor: 'primary',
-        confirmText: 'Upload'
-      });
-      
-      if (!confirmed) return;
-      
-      this.$emit('upload-file');
+    handleUploadSuccess() {
+      // Show success message
+      this.$emit('show-snackbar', 'ODM file uploaded and processed successfully!', 'success');
+    },
+    
+    handleUploadData(data) {
+      // Update the parent component with the uploaded data
+      this.$emit('update-odm-data', data);
     }
   }
 }

@@ -10,6 +10,7 @@
 @import url('./components/buttons.css');
 @import url('./components/cards.css');
 @import url('./components/upload.css');
+@import url('./components/modern-upload.css');
 @import url('./components/tables.css');
 @import url('./components/forms.css');
 
@@ -21,6 +22,7 @@
 @import url('./features/expressions.css');
 
 /* Pages - Seitenspezifische Styles */
+@import url('./pages/home.css');
 @import url('./pages/documentation.css');
 @import url('./pages/about.css');
 

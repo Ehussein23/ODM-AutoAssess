@@ -156,17 +156,43 @@ export async function startNewProject() {
     const response = await axios.post('/reset_session');
     
     if (response.data.status === 'success') {
-      // Show success message
-      this.showSnackbar('New project started! You can now upload a new ODM file.', 'success');
+      // Clear all application state
+      this.odmInfo = {};
+      this.stats = {};
+      this.metadata_html = '';
+      this.testCases_data = [];
+      this.recalculatedTestCases = [];
+      this.logContent = '';
+      this.testCasesTab = 0;
+      this.selectedFile = null;
+      this.fileName = '';
+      this.uploadSuccess = false;
+      this.uploadError = '';
+      this.uploadProgress = 0;
+      this.isUploading = false;
       
-      // Clear local storage and session storage
+      // Reset test case generation state
+      this.generatingTestCases = false;
+      this.testRunning = false;
+      this.generatingReport = false;
+      this.numTestCases = 50;
+      
+      // Reset metadata state
+      this.jsonMetadata = {};
+      this.htmlContent1 = '';
+      this.htmlContent2 = '';
+      this.tableConditionDefsHtml = '';
+      this.tableMethodDefsHtml = '';
+      
+      // Clear local and session storage
       localStorage.clear();
       sessionStorage.clear();
       
-      // Refresh the page to start fresh
-      setTimeout(() => {
-        window.location.reload();
-      }, 1500);
+      // Switch to home page
+      this.currentPage = 'home';
+      
+      // Show success message
+      this.showSnackbar('New project started! You can now upload a new ODM file.', 'success');
     } else {
       // Error - show error message
       this.showSnackbar('Error starting new project: ' + (response.data.message || 'Unknown error'), 'error');

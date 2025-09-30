@@ -128,22 +128,31 @@ export async function uploadFile() {
       this.uploadError = null;
       this.isUploading = false;
       
-      // Aktualisiere die ODM-Informationen
+      // Update ODM information
       this.odmInfo = response.data.odm_info || {};
       this.stats = response.data.stats || {};
       this.metadata_html = response.data.metadata_html || '';
       
-      // Automatische Aktualisierung der Methods und Conditions
+      // Clear previous test cases and logs
+      this.testCases_data = [];
+      this.recalculatedTestCases = [];
+      this.logContent = '';
+      this.testCasesTab = 0;
+      
+      // Reset test case generation state
+      this.generatingTestCases = false;
+      this.testRunning = false;
+      this.generatingReport = false;
+      
+      // Switch to home page to show the updated information
+      this.currentPage = 'home';
+      
+      // Update metadata definitions
       await this.refreshMetadataDefinitions('methods');
       await this.refreshMetadataDefinitions('conditions');
       
-      // Zeige Erfolgsmeldung
+      // Show success message
       this.showSnackbar('File successfully uploaded and metadata updated', 'success');
-      
-      // Refresh the entire page after successful upload
-      setTimeout(() => {
-        window.location.reload();
-      }, 1000); // Wait 1 second to allow user to see success message
     }
   } catch (error) {
     console.error('Upload error:', error);

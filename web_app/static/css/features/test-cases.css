@@ -44,3 +44,20 @@
   max-width: 400px;
   margin-bottom: 16px;
 } 
+
+/* =============== EMPTY STATE CENTERING =============== */
+/* Empty state for test cases - simple centered approach */
+.empty-state {
+  text-align: center;
+  padding: 60px 40px;
+  background-color: var(--background-secondary);
+  border-radius: 12px;
+  margin: 100px auto !important;
+  max-width: 600px;
+  min-height: 300px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}

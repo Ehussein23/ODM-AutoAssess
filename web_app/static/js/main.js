@@ -449,6 +449,39 @@ new Vue({
       this.uploadSuccess = false;
     },
     
+    handleOdmDataUpdate(data) {
+      console.log('Updating ODM data after upload:', data);
+      
+      // Update ODM information
+      this.odmInfo = data.odm_info || {};
+      this.stats = data.stats || {};
+      this.metadata_html = data.metadata_html || '';
+      
+      // Clear previous test cases and logs
+      this.testCases_data = [];
+      this.recalculatedTestCases = [];
+      this.logContent = '';
+      this.testCasesTab = 0;
+      
+      // Reset test case generation state
+      this.generatingTestCases = false;
+      this.testRunning = false;
+      this.generatingReport = false;
+      
+      // Update metadata definitions
+      this.refreshMetadataDefinitions('methods');
+      this.refreshMetadataDefinitions('conditions');
+      
+      // Clear upload state
+      this.selectedFile = null;
+      this.fileName = '';
+      this.uploadError = '';
+      this.uploadSuccess = true;
+      this.isUploading = false;
+      
+      console.log('ODM data updated successfully');
+    },
+    
     // ===== DIALOG HANDLERS =====
     
     showMetadataStructureDialog() {

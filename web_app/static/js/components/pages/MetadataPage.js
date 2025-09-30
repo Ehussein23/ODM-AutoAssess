@@ -1,18 +1,19 @@
 export default {
   name: 'MetadataPage',
   template: `
-    <div class="page-content  pl-2">
+    <div class="page-content px-2">
       <div class="page-title">
         <v-icon large>mdi-database</v-icon>
         Metadata
       </div>
       
       <div class="page-section">
-        <v-tabs :value="metadataMainTab" @change="$emit('update:metadata-main-tab', $event)" background-color="primary" dark>
-          <v-tab>Tree View</v-tab>
-          <v-tab>Data View</v-tab>
-          <v-tab>Metadata Redefinition</v-tab>
-        </v-tabs>
+        <v-card elevation="3">
+          <v-tabs :value="metadataMainTab" @change="$emit('update:metadata-main-tab', $event)" background-color="primary" dark>
+            <v-tab>Tree View</v-tab>
+            <v-tab>Data View</v-tab>
+            <v-tab>Metadata Redefinition</v-tab>
+          </v-tabs>
         
         <v-tabs-items :value="metadataMainTab" @change="$emit('update:metadata-main-tab', $event)">
           <!-- Tab 1: Tree View -->

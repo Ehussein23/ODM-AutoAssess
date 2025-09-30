@@ -1,0 +1,74 @@
+/* =============== HOME PAGE STYLES =============== */
+
+/* ODM Overview Card */
+.odm-overview-card {
+  border-radius: 12px;
+  background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%);
+  transition: box-shadow 0.3s ease;
+}
+
+.odm-overview-card:hover {
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15) !important;
+}
+
+/* Dark theme support for overview card */
+[data-theme="dark"] .odm-overview-card {
+  background: linear-gradient(135deg, #2c2c2c 0%, #3a3a3a 100%);
+}
+
+/* Statistics cards inside overview */
+.odm-overview-card .stat-card {
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  border-radius: 8px;
+}
+
+.odm-overview-card .stat-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+/* Overview card title styling */
+.odm-overview-card .v-card__title {
+    color: var(--text-primary);
+    padding: 16px 24px 24px 24px;
+}
+
+/* Ensure proper spacing */
+.odm-overview-card .v-card__text {
+  padding-top: 16px;
+  padding-bottom: 24px;
+}
+
+/* Modern Quick Start Card */
+.quick-start-card {
+  border-radius: 16px;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  overflow: hidden;
+  position: relative;
+}
+
+.quick-start-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(135deg, rgba(102, 126, 234, 0.9) 0%, rgba(118, 75, 162, 0.9) 100%);
+  z-index: 1;
+}
+
+.quick-start-card .v-card__text {
+  position: relative;
+  z-index: 2;
+}
+
+.quick-start-card .v-btn {
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.quick-start-card .v-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+}
