@@ -37,7 +37,7 @@
   fill-opacity: 1 !important;
 }
 
-/* Dark Mode Anpassungen für SVG */
+/* Dark Mode adjustments for SVG */
 [data-theme="dark"] .svg-container,
 [data-theme="dark"] #svg-container,
 [data-theme="dark"] #er-model-svg-container {

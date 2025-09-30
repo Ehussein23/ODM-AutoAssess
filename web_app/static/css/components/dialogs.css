@@ -96,7 +96,7 @@
   border-bottom: 2px solid rgba(0, 0, 0, 0.5);
 }
 
-/* Dark mode für Resize-Handle */
+/* Dark mode for Resize-Handle */
 [data-theme="dark"] .resize-handle-se::after {
   border-right: 2px solid rgba(255, 255, 255, 0.5);
   border-bottom: 2px solid rgba(255, 255, 255, 0.5);

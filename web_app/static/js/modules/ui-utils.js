@@ -136,29 +136,45 @@ export function showSnackbar(message, type = 'info') {
 }
 
 /**
- * Anwendung beenden und Daten löschen
+ * Start a new project - clears current project data and allows user to begin fresh
  */
-export function terminateAndCleanup() {
-  // Bestätigungsdialog anzeigen
-  if (!confirm('Do you really want to terminate the application and delete all data? This action cannot be undone.')) {
-    return; // Abbrechen, wenn der Benutzer nicht bestätigt
-  }
+export async function startNewProject() {
+  // Show beautiful confirmation dialog
+  const confirmed = await this.showConfirmDialog({
+    title: 'Start a New Project',
+    message: 'Are you sure you want to start a new project? This will clear all current data including uploaded files, metadata, and test cases. You will be able to upload a new ODM file and start fresh.',
+    icon: 'mdi-file-plus-outline',
+    iconColor: 'primary',
+    confirmText: 'Start a New Project',
+    confirmColor: 'primary'
+  });
   
-  // API-Aufruf zum Beenden und Löschen
-  axios.post('/terminate_and_cleanup')
-    .then(response => {
-      if (response.data.status === 'success') {
-        // Erfolgreich - zur Abschiedsseite navigieren
-        window.location.href = '/goodbye';
-      } else {
-        // Fehler - zeige Fehlermeldung
-        alert('Error when terminating the application: ' + (response.data.message || 'Unknown error'));
-      }
-    })
-    .catch(error => {
-      console.error('Error when terminating the application:', error);
-      alert('Error when terminating the application: ' + (error.response?.data?.message || error.message || 'Unknown error'));
-    });
+  if (!confirmed) return; // Cancel if user doesn't confirm
+  
+  try {
+    // API call to reset session (same as existing reset functionality)
+    const response = await axios.post('/reset_session');
+    
+    if (response.data.status === 'success') {
+      // Show success message
+      this.showSnackbar('New project started! You can now upload a new ODM file.', 'success');
+      
+      // Clear local storage and session storage
+      localStorage.clear();
+      sessionStorage.clear();
+      
+      // Refresh the page to start fresh
+      setTimeout(() => {
+        window.location.reload();
+      }, 1500);
+    } else {
+      // Error - show error message
+      this.showSnackbar('Error starting new project: ' + (response.data.message || 'Unknown error'), 'error');
+    }
+  } catch (error) {
+    console.error('Error starting new project:', error);
+    this.showSnackbar('Error starting new project: ' + (error.response?.data?.message || error.message || 'Unknown error'), 'error');
+  }
 }
 
 /**

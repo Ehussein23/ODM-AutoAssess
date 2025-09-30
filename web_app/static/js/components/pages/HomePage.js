@@ -7,46 +7,10 @@ export default {
           <v-icon large>mdi-home</v-icon>
           Home
         </div>
-        <!-- Reset Button -->
-        <v-btn
-          v-if="hasData"
-          color="warning"
-          outlined
-          small
-          @click="showResetDialog = true"
-        >
-          <v-icon left small>mdi-refresh</v-icon>
-          Reset Session
-        </v-btn>
+
       </div>
       
-      <!-- Reset Confirmation Dialog -->
-      <v-dialog v-model="showResetDialog" max-width="400">
-        <v-card>
-          <v-card-title class="headline">
-            <v-icon left color="warning">mdi-alert</v-icon>
-            Reset Session
-          </v-card-title>
-          <v-card-text>
-            Are you sure you want to reset the session? This will:
-            <ul class="mt-2">
-              <li>Delete all uploaded files</li>
-              <li>Clear all metadata</li>
-              <li>Remove all test cases</li>
-              <li>Reset the application to its initial state</li>
-            </ul>
-            <div class="mt-3 font-weight-bold">This action cannot be undone!</div>
-          </v-card-text>
-          <v-card-actions>
-            <v-spacer></v-spacer>
-            <v-btn text @click="showResetDialog = false">Cancel</v-btn>
-            <v-btn color="warning" text @click="resetSession">
-              <v-icon left small>mdi-refresh</v-icon>
-              Reset
-            </v-btn>
-          </v-card-actions>
-        </v-card>
-      </v-dialog>
+
       
       <!-- ODM Import Section -->
       <file-upload-component 
@@ -114,7 +78,6 @@ export default {
   },
   data() {
     return {
-      showResetDialog: false
     }
   },
   computed: {
@@ -123,29 +86,6 @@ export default {
     }
   },
   methods: {
-    async resetSession() {
-      this.showResetDialog = false;
-      
-      try {
-        const response = await axios.post('/reset_session');
-        
-        if (response.data.status === 'success') {
-          // Emit event to parent to reset all data
-          this.$emit('reset-session');
-          
-          // Show success message
-          this.$emit('show-snackbar', 'Session reset successfully', 'success');
-          
-          // Reload the page to ensure clean state
-          setTimeout(() => {
-            window.location.reload();
-          }, 1000);
-        }
-      } catch (error) {
-        console.error('Error resetting session:', error);
-        this.$emit('show-snackbar', 'Error resetting session', 'error');
-      }
-    },
     async handleFileUpload() {
       if (!this.selectedFile) {
         this.$emit('show-snackbar', 'Please select a file first.', 'warning');

@@ -117,7 +117,7 @@ def save_test_cases_to_html(file_name, test_cases, user_folder):
         # logging.info(f"HTML-Datei erfolgreich erstellt: {testCasesFilePath}")
 
     except Exception as e:
-        logging.error(f"Fehler beim Speichern der Testfalltabellen: {e}", exc_info=True)
+        logging.error(f"Error saving test case tables: {e}", exc_info=True)
 
 
 def _extract_items_from_test_case(test_case, i):

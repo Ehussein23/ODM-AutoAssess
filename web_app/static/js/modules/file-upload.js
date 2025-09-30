@@ -139,6 +139,11 @@ export async function uploadFile() {
       
       // Zeige Erfolgsmeldung
       this.showSnackbar('File successfully uploaded and metadata updated', 'success');
+      
+      // Refresh the entire page after successful upload
+      setTimeout(() => {
+        window.location.reload();
+      }, 1000); // Wait 1 second to allow user to see success message
     }
   } catch (error) {
     console.error('Upload error:', error);

@@ -72,7 +72,7 @@ logging.basicConfig(
     level=logging.DEBUG, format="%(asctime)s - %(levelname)s - %(message)s"
 )
 
-# HTTP-Request-Logs komplett deaktivieren
+# Completely disable HTTP request logs
 # logging.getLogger('werkzeug').setLevel(logging.ERROR)
 # logging.getLogger('werkzeug').disabled = True
 
@@ -167,10 +167,10 @@ def upload_file():
         if xml_file.filename == "":
             return jsonify({"status": "error", "message": "No selected file"}), 400
 
-        # Schließe alle Log-Handler, bevor Dateien gelöscht werden
+        # Close all log handlers before deleting files
         for handler in logging.getLogger().handlers[:]:
             if isinstance(handler, logging.FileHandler):
-                # Überprüfe, ob der Handler eine Datei im zu löschenden Ordner verwendet
+                # Check if the handler uses a file in the folder to be deleted
                 log_path = os.path.abspath(handler.baseFilename)
                 if os.path.dirname(log_path) == os.path.abspath(
                     log_folder
@@ -186,7 +186,7 @@ def upload_file():
             delete_all_files_in_folder(log_folder)
             delete_all_files_in_folder(new_methods_coditions_folder)
 
-            # Explizit die Testfälle-Datei löschen, falls sie existiert
+            # Explicitly delete the test cases file if it exists
             test_cases_path = session.get("testcases_path")
             if test_cases_path and os.path.exists(test_cases_path):
                 try:
@@ -974,7 +974,7 @@ def get_svg():
 
 @main.route("/download_svg", methods=["GET"])
 def download_svg():
-    """Liefert die SVG-Datei als Download."""
+    """Delivers the SVG file as download."""
     try:
         ODMFileName = session.get("ODMFileName")
         svg_path = session.get("svg_path")
@@ -998,7 +998,7 @@ def download_svg():
 
 
 def strip_namespace(tag):
-    """Entfernt den Namensraum aus einem Tag, falls vorhanden."""
+    """Removes the namespace from a tag, if present."""
     if "}" in tag:
         return tag.split("}", 1)[1]
     else:
@@ -1217,22 +1217,22 @@ def generate_test_cases_route():
 
 
 def debug_condition(condition_def, items):
-    """Debug-Funktion, um zu verstehen, wie eine Bedingung ausgewertet wird."""
+    """Debug function to understand how a condition is evaluated."""
     try:
         from metadata_processing.expression_utils import calculate_method_value
 
-        # Original-Berechnung
+        # Original calculation
         result = calculate_method_value(condition_def, items)
 
-        # Debug-Ausgaben
-        logging.info(f"Debug Bedingung: {condition_def.get('OID')}")
+        # Debug outputs
+        logging.info(f"Debug condition: {condition_def.get('OID')}")
         logging.info(f"FormalExpression: {condition_def.get('FormalExpression')}")
         logging.info(
-            f"Items für Berechnung: {[(i.get('ItemOID'), i.get('CodedValue')) for i in items]}"
+            f"Items for calculation: {[(i.get('ItemOID'), i.get('CodedValue')) for i in items]}"
         )
-        logging.info(f"Ergebnis: {result}")
+        logging.info(f"Result: {result}")
         logging.info(
-            f"Bedingung erfüllt? {not result if result is not None else 'Nicht berechenbar'}"
+            f"Condition fulfilled? {not result if result is not None else 'Not calculable'}"
         )
 
         return result
@@ -1243,7 +1243,7 @@ def debug_condition(condition_def, items):
 
 @main.route("/debug_conditions/<test_case_id>", methods=["GET"])
 def debug_conditions_route(test_case_id):
-    """Endpunkt zum Debuggen der Bedingungen eines bestimmten Testfalls."""
+    """Endpoint for debugging the conditions of a specific test case."""
     try:
         user_folder = session.get("user_folder")
         if not user_folder:
@@ -1253,11 +1253,11 @@ def debug_conditions_route(test_case_id):
         if not os.path.exists(json_file_path):
             return jsonify({"error": "Test case file not found"}), 404
 
-        # JSON-Datei einlesen
+        # Read JSON file
         with open(json_file_path, "r", encoding="utf-8") as f:
             test_cases = json.load(f)
 
-        # Testfall finden
+        # Find test case
         test_case = next(
             (tc for tc in test_cases if str(tc.get("test_case_id")) == test_case_id),
             None,
@@ -1324,7 +1324,7 @@ def debug_conditions_route(test_case_id):
 
 @main.route("/terminate_and_cleanup", methods=["POST"])
 def terminate_and_cleanup():
-    """Beendet die Anwendung und löscht die Benutzerdaten."""
+    """Terminates the application and deletes user data."""
     try:
         # Benutzerordner aus der Session holen
         user_folder = session.get("user_folder")
@@ -1347,13 +1347,13 @@ def terminate_and_cleanup():
 
         # Ordner löschen
         try:
-            # Schließe alle Log-Handler, bevor Dateien gelöscht werden
+            # Close all log handlers before deleting files
             for handler in logging.getLogger().handlers[:]:
                 if isinstance(handler, logging.FileHandler):
-                    # Überprüfe, ob der Handler eine Datei im zu löschenden Ordner verwendet
+                    # Check if the handler uses a file in the folder to be deleted
                     log_path = os.path.abspath(handler.baseFilename)
                     if log_path.startswith(user_folder_abs):
-                        logging.info(f"Schließe Log-Handler für: {log_path}")
+                        logging.info(f"Closing log handler for: {log_path}")
                         handler.close()
                         logging.getLogger().removeHandler(handler)
 
@@ -1364,11 +1364,11 @@ def terminate_and_cleanup():
             # Session-Daten löschen
             session.clear()
 
-            # Geben Sie dem Benutzer mehr Zeit, die Abschiedsseite zu sehen
+            # Give the user more time to see the goodbye page
             def exit_app_delayed():
-                time.sleep(6)  # Längere Verzögerung für die Abschiedsseite
+                time.sleep(6)  # Longer delay for the goodbye page
                 logging.info("End application with os._exit(0)...")
-                os._exit(0)  # Hartes Beenden der Anwendung
+                os._exit(0)  # Hard termination of the application
 
             exit_thread = Thread(target=exit_app_delayed)
             exit_thread.daemon = True
@@ -1394,8 +1394,49 @@ def terminate_and_cleanup():
 
 @main.route("/goodbye")
 def goodbye():
-    """Zeigt eine Abschiedsseite an."""
+    """Displays a goodbye page."""
     return render_template("goodbye.html")
+
+
+@main.route("/health")
+def health():
+    """Health check endpoint for Docker container monitoring."""
+    try:
+        # Check if the application is running
+        import redis
+        from app.celery_config import celery
+
+        # Basic health status
+        health_status = {
+            "status": "healthy",
+            "timestamp": time.time(),
+            "service": "ODM-AutoAssess",
+        }
+
+        # Check Redis connection (optional - don't fail if Redis is not available)
+        try:
+            redis_host = os.getenv(
+                "REDIS_HOST", "redis"
+            )  # Use 'redis' for docker-compose, 'localhost' for local dev
+            r = redis.Redis(host=redis_host, port=6379, db=0, socket_timeout=1)
+            r.ping()
+            health_status["redis"] = "connected"
+        except Exception:
+            health_status["redis"] = "disconnected"
+
+        # Check Celery status (optional)
+        try:
+            celery.control.active()
+            health_status["celery"] = "available"
+        except Exception:
+            health_status["celery"] = "unavailable"
+
+        return jsonify(health_status), 200
+
+    except Exception as e:
+        return jsonify(
+            {"status": "unhealthy", "error": str(e), "timestamp": time.time()}
+        ), 500
 
 
 @main.route("/get_metadata_definitions", methods=["GET"])
@@ -1510,7 +1551,7 @@ def update_metadata_definition():
 
 @main.route("/get_json_metadata", methods=["GET"])
 def get_json_metadata():
-    """Liefert die JSON-Metadaten zurück."""
+    """Returns the JSON metadata."""
     try:
         file_type = request.args.get("type")
         user_folder = session.get("user_folder")
@@ -1543,7 +1584,7 @@ def get_json_metadata():
 
 @main.route("/download_json_metadata", methods=["GET"])
 def download_json_metadata():
-    """Liefert eine JSON-Datei zum Download."""
+    """Provides a JSON file for download."""
     try:
         file_type = request.args.get("type")
         user_folder = session.get("user_folder")
@@ -1724,7 +1765,7 @@ def update_test_cases_language(
     existing_test_cases, updated_item_defs, updated_code_lists
 ):
     """
-    Aktualisiert die Testfälle mit neuen Sprachdaten, ohne die Antworten zu ändern.
+    Updates test cases with new language data without changing the answers.
     """
     # Erstelle ein Dictionary mit ItemOID als Schlüssel für schnellen Zugriff
     item_defs_by_oid = {item_def.get("OID"): item_def for item_def in updated_item_defs}
@@ -1775,7 +1816,7 @@ def update_test_cases_language(
 
 @main.route("/debug_download", methods=["GET"])
 def debug_download():
-    """Debug-Route um verfügbare Dateien zu überprüfen."""
+    """Debug route to check available files."""
     try:
         user_folder = session.get("user_folder")
         if not user_folder:

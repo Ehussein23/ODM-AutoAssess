@@ -951,7 +951,7 @@ new Vue({
           }
         })
         .catch(error => {
-          console.error('Fehler beim Laden der Test Cases:', error);
+          console.error('Error loading test cases:', error);
         });
     },
     
@@ -971,7 +971,7 @@ new Vue({
           }
         })
         .catch(error => {
-          console.error('Fehler beim Laden der Logs:', error);
+          console.error('Error loading logs:', error);
           if (error.response && error.response.data && error.response.data.error) {
             this.logsError = error.response.data.error;
           } else {
@@ -989,7 +989,7 @@ new Vue({
     downloadLogs() {
       if (!this.logContent) return;
       
-      // HTML-Tags entfernen, um reinen Text zu erhalten
+      // Remove HTML tags to get plain text
       const plainText = this.logContent
         .replace(/<pre>/g, '')
         .replace(/<\/pre>/g, '')
@@ -997,7 +997,7 @@ new Vue({
         .replace(/<\/span>/g, '')
         .replace(/<br>/g, '\n');
       
-      // Blob erstellen und Download initiieren
+      // Create blob and initiate download
       const blob = new Blob([plainText], { type: 'text/plain' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');

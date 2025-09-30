@@ -22,7 +22,7 @@
   color: var(--text-primary);
 }
 
-/* Dark Mode für Logs */
+/* Dark Mode for Logs */
 [data-theme="dark"] .logs-container {
   background-color: var(--background-secondary);
 }
@@ -31,7 +31,7 @@
   background-color: var(--background-secondary);
 }
 
-/* Farbige Log-Einträge für verschiedene Levels */
+/* Colored log entries for different levels */
 .logs-container .log-info {
   color: var(--info-color);
 }

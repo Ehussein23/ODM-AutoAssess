@@ -18,7 +18,7 @@ module.exports.createChromeWebDriver = function() {
     const options = new chrome.Options()
     .setChromeBinaryPath(customChromePath)
     .windowSize({ width: 1920, height: 1080 })
-    //.addArguments("--headless"); // Set the window size
+    .addArguments("--headless"); // Set the window size
 
 if (!isWindows) {
     options.addArguments("--no-sandbox")

@@ -1,10 +1,10 @@
 /**
- * ODM-AutoAssess - Log-Verwaltung
- * Funktionen für die Verwaltung und Anzeige von Ausführungs-Logs
+ * ODM-AutoAssess - Log Management
+ * Functions for managing and displaying execution logs
  */
 
 /**
- * Logs vom Server laden
+ * Load logs from server
  */
 export function refreshLogs() {
   this.logsLoading = true;
@@ -32,12 +32,12 @@ export function refreshLogs() {
 }
 
 /**
- * Logs als Textdatei herunterladen
+ * Download logs as text file
  */
 export function downloadLogs() {
   if (!this.logContent) return;
   
-  // HTML-Tags entfernen, um reinen Text zu erhalten
+  // Remove HTML tags to get plain text
   const plainText = this.logContent
     .replace(/<pre>/g, '')
     .replace(/<\/pre>/g, '')
@@ -45,7 +45,7 @@ export function downloadLogs() {
     .replace(/<\/span>/g, '')
     .replace(/<br>/g, '\n');
   
-  // Blob erstellen und Download initiieren
+  // Create blob and initiate download
   const blob = new Blob([plainText], { type: 'text/plain' });
   const url = URL.createObjectURL(blob);
   const a = document.createElement('a');

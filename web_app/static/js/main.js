@@ -114,7 +114,7 @@ new Vue({
         stats: this.stats
       };
       
-      // Spezifische Props je nach Seite
+      // Specific props depending on page
       switch(this.currentPage) {
         case 'home':
           return {
@@ -951,7 +951,7 @@ window.debugMetadata = function() {
   app.refreshMetadataDefinitions('methods');
 };
 
-// Ihre bestehenden Hilfsfunktionen bleiben unverändert
+// Your existing helper functions remain unchanged
 window.testUpdate = function(testCaseIndex, itemIndex = 0) {
   const app = document.getElementById('app').__vue__;
   const testCase = app.testCases_data[testCaseIndex];

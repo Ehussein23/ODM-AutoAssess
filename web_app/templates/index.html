@@ -145,17 +145,18 @@
             </div>
             
             <!-- Divider als visueller Trenner -->
-            <v-divider class="mb-10"></v-divider>
+            <v-divider class="my-4"></v-divider>
 
-            <!-- Beenden-Button -->
-            <div class="d-flex justify-center mt-4">
+            <!-- Start New Project Button -->
+            <div class="d-flex justify-center mb-4">
               <v-btn 
-                color="error" 
-                class="terminate-btn"
-                @click="terminateAndCleanup"
+                color="primary" 
+                class="new-project-btn"
+                @click="startNewProject"
+                block
               >
-                <v-icon left>mdi-close-circle</v-icon>
-                Exit application
+                <v-icon left>mdi-file-plus</v-icon>
+                Start a New Project
               </v-btn>
             </div>
           </div>
