@@ -71,6 +71,30 @@
   color: var(--text-secondary);
 }
 
+/* Combined Stats Layout */
+.combined-stats {
+  width: 100%;
+}
+
+.stat-label-small {
+  font-size: 16px;
+  color: var(--text-secondary);
+  line-height: 1.2;
+}
+
+.stat-label-main {
+  font-size: 16px;
+  color: var(--text-secondary);
+  font-weight: 500;
+}
+
+.combined-stats .stat-value {
+  font-size: 54px;
+  font-weight: 700;
+  line-height: 1;
+  margin-bottom: 4px;
+}
+
 /* Farb-Leisten für die Statistik-Karten */
 .blue-progress-bar {
   height: 4px;

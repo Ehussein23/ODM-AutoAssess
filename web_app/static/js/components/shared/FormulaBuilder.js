@@ -1,13 +1,7 @@
 export default {
   name: 'FormulaBuilder',
   template: `
-    <v-card flat class="formula-builder">
-      <v-card-title>
-        <v-icon left>mdi-calculator-variant</v-icon>
-        Formula Builder
-      </v-card-title>
-      
-      <v-card-text>
+    <div class="pa-4">
         <!-- Info Alert -->
         <v-alert
           type="info"
@@ -15,7 +9,6 @@ export default {
           outlined
           class="mb-3"
         >
-          <v-icon left small>mdi-information</v-icon>
           This builder generates python-compatible formulas.
         </v-alert>
         
@@ -23,7 +16,7 @@ export default {
         <v-expansion-panels v-model="expandedPanels" multiple>
           <v-expansion-panel>
             <v-expansion-panel-header>
-              <v-icon left>mdi-numeric-1-circle</v-icon>
+              <v-icon left color="primary">mdi-numeric-1-circle</v-icon>
               Step 1: Select Items
               <v-chip v-if="selectedItems.length > 0" small class="ml-2">
                 {{ selectedItems.length }} selected
@@ -63,15 +56,15 @@ export default {
               </v-virtual-scroll>
               
               <v-divider class="my-2"></v-divider>
-              <v-btn text small @click="selectAllItems">Select All</v-btn>
-              <v-btn text small @click="clearAllItems">Clear All</v-btn>
+              <v-btn text small @click="selectAllItems" class="modern-btn">Select All</v-btn>
+              <v-btn text small @click="clearAllItems" class="modern-btn">Clear All</v-btn>
             </v-expansion-panel-content>
           </v-expansion-panel>
           
           <!-- Step 2: Choose Operation -->
           <v-expansion-panel>
             <v-expansion-panel-header>
-              <v-icon left>mdi-numeric-2-circle</v-icon>
+              <v-icon left color="primary">mdi-numeric-2-circle</v-icon>
               Step 2: Choose Operation
             </v-expansion-panel-header>
             <v-expansion-panel-content>
@@ -107,7 +100,7 @@ export default {
           <!-- Step 3: Additional Operations -->
           <v-expansion-panel>
             <v-expansion-panel-header>
-              <v-icon left>mdi-numeric-3-circle</v-icon>
+              <v-icon left color="primary">mdi-numeric-3-circle</v-icon>
               Step 3: Additional Operations (Optional)
             </v-expansion-panel-header>
             <v-expansion-panel-content>
@@ -163,7 +156,7 @@ export default {
           <!-- Step 4: Conditions -->
           <v-expansion-panel>
             <v-expansion-panel-header>
-              <v-icon left>mdi-numeric-4-circle</v-icon>
+              <v-icon left color="primary">mdi-numeric-4-circle</v-icon>
               Step 4: Conditions (Optional)
             </v-expansion-panel-header>
             <v-expansion-panel-content>
@@ -229,6 +222,7 @@ export default {
               block
               @click="applyFormula"
               :disabled="!canGenerateFormula"
+              class="modern-btn"
             >
               <v-icon left>mdi-check</v-icon>
               Apply Formula
@@ -239,14 +233,14 @@ export default {
               text
               block
               @click="resetBuilder"
+              class="modern-btn"
             >
               <v-icon left>mdi-refresh</v-icon>
               Reset
             </v-btn>
           </v-col>
         </v-row>
-      </v-card-text>
-    </v-card>
+    </div>
   `,
   props: {
     availableItems: {

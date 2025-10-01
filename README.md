@@ -205,3 +205,40 @@ Um die automatisierten Tests auszuführen, führen Sie die folgenden Schritte au
 
 - Bei Fragen oder Problemen wenden Sie sich bitte an den Projektleiter oder das Entwicklungsteam.
 
+---
+
+## 📄 License
+
+This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
+
+### What this means:
+- ✅ **Free to use** - Use this software for any purpose, including commercial projects
+- ✅ **Modify and distribute** - Change the code and share your improvements
+- ✅ **No restrictions** - Very permissive license with minimal requirements
+- ⚠️ **Include license** - Just include the original license and copyright notice
+
+### Quick Summary:
+```
+Copyright (c) 2025 Heidelberg University Medical Informatics - ODM-AutoAssess Team
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction...
+```
+
+For the full license text, see the [LICENSE](LICENSE) file in the root directory.
+
+---
+
+## 🤝 Contributing
+
+We welcome contributions! This is an open-source academic project from Heidelberg University Medical Informatics. Feel free to:
+
+- Fork the repository
+- Create feature branches
+- Submit pull requests
+- Report issues
+- Suggest improvements
+
+When contributing, please ensure your code follows the existing style and includes appropriate tests.
+

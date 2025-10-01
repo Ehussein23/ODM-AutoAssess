@@ -25,6 +25,7 @@ export default {
 
           <v-btn 
             color="primary" 
+            class="modern-btn"
             :loading="changingLanguage" 
             :disabled="changingLanguage" 
             @click="$emit('change-language')"
@@ -44,7 +45,7 @@ export default {
               </div>
             </v-expansion-panel-header>
             <v-expansion-panel-content>
-              <v-btn text small color="primary" @click="$emit('download-json', 'odm_info')" class="mb-2">
+              <v-btn text small color="primary" @click="$emit('download-json', 'odm_info')" class="mb-2 modern-btn">
                 <v-icon left small>mdi-download</v-icon>
                 DOWNLOAD JSON
               </v-btn>
@@ -81,7 +82,7 @@ export default {
               </div>
             </v-expansion-panel-header>
             <v-expansion-panel-content>
-              <v-btn text small color="primary" @click="$emit('download-json', 'study_events')" class="mb-2">
+              <v-btn text small color="primary" @click="$emit('download-json', 'study_events')" class="mb-2 modern-btn">
                 <v-icon left small>mdi-download</v-icon>
                 DOWNLOAD JSON
               </v-btn>
@@ -141,7 +142,7 @@ export default {
               </div>
             </v-expansion-panel-header>
             <v-expansion-panel-content>
-              <v-btn text small color="primary" @click="$emit('download-json', 'forms')" class="mb-2">
+              <v-btn text small color="primary" @click="$emit('download-json', 'forms')" class="mb-2 modern-btn">
                 <v-icon left small>mdi-download</v-icon>
                 DOWNLOAD JSON
               </v-btn>
@@ -200,7 +201,7 @@ export default {
               </div>
             </v-expansion-panel-header>
             <v-expansion-panel-content>
-              <v-btn text small color="primary" @click="$emit('download-json', 'item_group_defs')" class="mb-2">
+              <v-btn text small color="primary" @click="$emit('download-json', 'item_group_defs')" class="mb-2 modern-btn">
                 <v-icon left small>mdi-download</v-icon>
                 DOWNLOAD JSON
               </v-btn>
@@ -293,7 +294,7 @@ export default {
               </div>
             </v-expansion-panel-header>
             <v-expansion-panel-content>
-              <v-btn text small color="primary" @click="$emit('download-json', 'item_defs')" class="mb-2">
+              <v-btn text small color="primary" @click="$emit('download-json', 'item_defs')" class="mb-2 modern-btn">
                 <v-icon left small>mdi-download</v-icon>
                 DOWNLOAD JSON
               </v-btn>
@@ -352,7 +353,7 @@ export default {
               </div>
             </v-expansion-panel-header>
             <v-expansion-panel-content>
-              <v-btn text small color="primary" @click="$emit('download-json', 'code_lists')" class="mb-2">
+              <v-btn text small color="primary" @click="$emit('download-json', 'code_lists')" class="mb-2 modern-btn">
                 <v-icon left small>mdi-download</v-icon>
                 DOWNLOAD JSON
               </v-btn>
@@ -404,7 +405,7 @@ export default {
               </div>
             </v-expansion-panel-header>
             <v-expansion-panel-content>
-              <v-btn text small color="primary" @click="$emit('download-json', 'method_defs')" class="mb-2">
+              <v-btn text small color="primary" @click="$emit('download-json', 'method_defs')" class="mb-2 modern-btn">
                 <v-icon left small>mdi-download</v-icon>
                 DOWNLOAD JSON
               </v-btn>
@@ -434,7 +435,7 @@ export default {
               </div>
             </v-expansion-panel-header>
             <v-expansion-panel-content>
-              <v-btn text small color="primary" @click="$emit('download-json', 'condition_defs')" class="mb-2">
+              <v-btn text small color="primary" @click="$emit('download-json', 'condition_defs')" class="mb-2 modern-btn">
                 <v-icon left small>mdi-download</v-icon>
                 DOWNLOAD JSON
               </v-btn>
@@ -463,7 +464,7 @@ export default {
               </div>
             </v-expansion-panel-header>
             <v-expansion-panel-content>
-              <v-btn text small color="primary" @click="$emit('download-json', 'measurement_units')" class="mb-2">
+              <v-btn text small color="primary" @click="$emit('download-json', 'measurement_units')" class="mb-2 modern-btn">
                 <v-icon left small>mdi-download</v-icon>
                 DOWNLOAD JSON
               </v-btn>
@@ -513,7 +514,7 @@ export default {
               </div>
             </v-expansion-panel-header>
             <v-expansion-panel-content>
-              <v-btn text small color="primary" @click="$emit('download-json', 'metadata_complete')" class="mb-2">
+              <v-btn text small color="primary" @click="$emit('download-json', 'metadata_complete')" class="mb-2 modern-btn">
                 <v-icon left small>mdi-download</v-icon>
                 DOWNLOAD JSON
               </v-btn>

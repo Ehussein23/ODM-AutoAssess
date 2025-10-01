@@ -1,30 +1,45 @@
 export default {
   name: 'DocumentationPage',
   template: `
-    <div class="page-content px-2">
-      <div class="page-title">
-        <v-icon large color="primary">mdi-download-multiple</v-icon>
-        Documentation & Export Center
+    <div class="modern-home-page">
+      <!-- Modern Header Section -->
+      <div class="modern-header-section">
+        <div class="header-content">
+          <div class="d-flex align-center mb-3">
+            <div class="header-icon-container mr-4">
+              <v-icon class="header-icon" size="28">mdi-file-document-multiple</v-icon>
+            </div>
+            <div>
+              <h1 class="header-title">Documentation & Export</h1>
+              <p class="header-subtitle">Download your ODM analysis in various professional formats</p>
+            </div>
+          </div>
+        </div>
       </div>
       
-      <div class="page-section">
-        <!-- Header Info -->
-        <v-row class="mb-6">
-          <v-col cols="12">
-            <v-alert
-              type="info"
-              border="left"
-              colored-border
-              elevation="2"
-              class="mb-4"
-            >
-              <div>
-                <strong>Export Center:</strong> Download your ODM analysis in various formats.
-                Choose your preferred format and specific content options.
-              </div>
-            </v-alert>
-          </v-col>
-        </v-row>
+      <!-- Documentation Content Section -->
+      <div class="documentation-content-section">
+        <v-card class="modern-stats-card" elevation="0">
+          <v-card-text class="pa-6">
+            <!-- Empty State: No ODM File Uploaded -->
+            <empty-state
+              v-if="!odmInfo || !odmInfo.fileOID"
+              icon="mdi-upload"
+              title="No ODM File Uploaded"
+              description="Please upload an ODM file first to start working with test cases."
+              button-text="GO TO UPLOAD"
+              @button-click="$emit('go-to-upload')"
+            ></empty-state>
+
+            <!-- Documentation Content: Show only when ODM file is loaded -->
+            <div v-if="odmInfo && odmInfo.fileOID">
+          <!-- Export Format Section -->
+          <div class="section-header mb-4">
+            <h2 class="section-title">
+              <v-icon class="section-icon mr-2" color="primary">mdi-format-list-bulleted</v-icon>
+              Choose Export Format
+            </h2>
+          </div>
 
         <!-- Export Cards -->
         <v-row>
@@ -194,6 +209,39 @@ export default {
                         </div>
                       </v-card-text>
                     </v-card>
+
+                    <!-- Compact Download Section -->
+                    <v-card v-if="selectedFormat && selectedOption" outlined class="download-compact mt-4" elevation="1">
+                      <v-card-text class="pa-3">
+                        <div class="d-flex align-center justify-space-between">
+                          <div class="download-info-compact">
+                            <div class="text-subtitle-2 font-weight-medium primary--text mb-1">
+                              <v-icon small color="primary" class="mr-1">mdi-download</v-icon>
+                              Ready to Download
+                            </div>
+                            <div class="text-caption grey--text text--darken-1">
+                              {{ getSelectedOptionData().title }} - {{ selectedFormat.toUpperCase() }}
+                            </div>
+                          </div>
+                          <v-btn
+                            color="primary"
+                            :loading="downloading"
+                            :disabled="!odmInfo.fileOID"
+                            @click="downloadFile"
+                            class="download-btn-compact"
+                          >
+                            <v-icon left small>mdi-download</v-icon>
+                            Download
+                          </v-btn>
+                        </div>
+                        <div v-if="!odmInfo.fileOID" class="mt-2">
+                          <v-chip color="warning" text-color="white" x-small>
+                            <v-icon left x-small>mdi-alert</v-icon>
+                            Please upload an ODM file first
+                          </v-chip>
+                        </div>
+                      </v-card-text>
+                    </v-card>
                   </v-col>
                 </v-row>
               </v-card-text>
@@ -201,54 +249,7 @@ export default {
           </v-col>
         </v-row>
 
-        <!-- Download Section -->
-        <v-row class="mt-6" v-if="selectedFormat && selectedOption">
-          <v-col cols="12">
-            <v-card elevation="3" class="download-section">
-              <v-card-title class="success white--text">
-                <v-icon left color="white">mdi-download</v-icon>
-                Ready to Download
-              </v-card-title>
-              
-              <v-card-text class="pa-6">
-                <v-row align="center">
-                  <v-col cols="12" md="8">
-                    <div class="download-info">
-                      <h3 class="text-h6 mb-2">
-                        {{ getSelectedOptionData().title }} - {{ selectedFormat.toUpperCase() }}
-                      </h3>
-                      <p class="text-body-2 mb-0">
-                        Your documentation will be generated as a {{ selectedFormat.toLowerCase() }} file 
-                        containing "{{ getSelectedOptionData().title }}".
-                      </p>
-                    </div>
-                  </v-col>
-                  
-                  <v-col cols="12" md="4" class="text-center">
-                    <v-btn
-                      color="success"
-                      large
-                      :loading="downloading"
-                      :disabled="!odmInfo.fileOID"
-                      @click="downloadFile"
-                      class="download-btn"
-                    >
-                      <v-icon left>mdi-download</v-icon>
-                      Download {{ selectedFormat.toUpperCase() }}
-                    </v-btn>
-                    
-                    <div v-if="!odmInfo.fileOID" class="mt-2">
-                      <v-chip color="warning" text-color="white" small>
-                        <v-icon left small>mdi-alert</v-icon>
-                        Please upload an ODM file first
-                      </v-chip>
-                    </div>
-                  </v-col>
-                </v-row>
-              </v-card-text>
-            </v-card>
-          </v-col>
-        </v-row>
+
 
         <!-- Recent Downloads -->
         <v-row class="mt-6" v-if="recentDownloads.length > 0">
@@ -285,9 +286,15 @@ export default {
             </v-card>
           </v-col>
         </v-row>
+            </div>
+          </v-card-text>
+        </v-card>
       </div>
     </div>
   `,
+  components: {
+    'empty-state': () => import('../shared/EmptyState.js')
+  },
   props: {
     odmInfo: Object,
     selectedLanguage: String

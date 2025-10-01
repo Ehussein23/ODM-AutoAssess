@@ -1,5 +1,63 @@
 /* =============== ABOUT PAGE STYLES =============== */
 
+/* Modern Tab Header Styling */
+.modern-tab-header {
+  background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+  padding: 8px 0;
+  border-radius: 12px 12px 0 0;
+}
+
+.modern-tab-content-wrapper {
+  background: #ffffff;
+  border-radius: 0 0 12px 12px;
+}
+
+.tab-content-inner {
+  padding: 32px 24px;
+  min-height: 400px;
+}
+
+/* Enhance tab spacing */
+.modern-tab-header .v-tabs {
+  margin: 0 !important;
+}
+
+.modern-tab-header .v-tabs .v-tab {
+  margin: 0 4px;
+  border-radius: 8px;
+  transition: all 0.3s ease;
+}
+
+.modern-tab-header .v-tabs .v-tab:hover {
+  background-color: rgba(79, 70, 229, 0.08) !important;
+}
+
+.modern-tab-header .v-tabs .v-tab--active {
+  background-color: rgba(79, 70, 229, 0.12) !important;
+  color: #4f46e5 !important;
+  font-weight: 600 !important;
+}
+
+/* Dark theme support */
+[data-theme="dark"] .modern-tab-header {
+  background: linear-gradient(135deg, #374151 0%, #4b5563 100%);
+  border-bottom-color: rgba(255, 255, 255, 0.1);
+}
+
+[data-theme="dark"] .modern-tab-content-wrapper {
+  background: #1e293b;
+}
+
+[data-theme="dark"] .modern-tab-header .v-tabs .v-tab:hover {
+  background-color: rgba(167, 139, 250, 0.12) !important;
+}
+
+[data-theme="dark"] .modern-tab-header .v-tabs .v-tab--active {
+  background-color: rgba(167, 139, 250, 0.2) !important;
+  color: #a78bfa !important;
+}
+
 .about-timeline .v-timeline-[data-theme="dark"] .v-tabs-items {
   background-color: var(--background-secondary) !important;
 }

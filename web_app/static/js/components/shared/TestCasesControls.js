@@ -7,12 +7,13 @@ export default {
           <v-text-field
             :value="numTestCases"
             @input="$emit('update:num-test-cases', $event)"
-            label="Number of Test-Cases"
+            label="Number of Test Cases"
             type="number"
             min="1"
             max="30"
             outlined
             dense
+            color="primary"
             :rules="[
               v => !!v || 'Please enter a number',
               v => Number.isInteger(+v) || 'Only whole numbers are allowed',
@@ -27,32 +28,10 @@ export default {
             :loading="generatingTestCases"
             :disabled="generatingTestCases"
             @click="$emit('generate-test-cases', numTestCases)"
+            class="modern-btn"
           >
-            Generate test-cases
-          </v-btn>
-        </v-col>
-        <v-col cols="auto">
-          <v-btn
-            color="success"
-            :loading="testRunning"
-            :disabled="testButtonDisabled"
-            @click="$emit('run-selenium-tests')"
-            class="ml-2"
-          >
-            <v-icon left>mdi-play-circle</v-icon>
-            Execution in IMI-EDC
-          </v-btn>
-        </v-col>
-        <v-col cols="auto">
-          <v-btn
-            color="info"
-            :loading="generatingReport"
-            :disabled="allureButtonDisabled"
-            @click="$emit('run-allure-server')"
-            class="ml-2"
-          >
-            <v-icon left>mdi-file-document-outline</v-icon>
-            Generate Test Reports
+            <v-icon left small>mdi-arrow-right-circle</v-icon>
+            Generate Test Cases
           </v-btn>
         </v-col>
       </v-row>

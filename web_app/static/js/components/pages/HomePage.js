@@ -1,57 +1,146 @@
+/*
+ * ODM-AutoAssess - Automated ODM Validation Platform
+ * Copyright (c) 2025 Heidelberg University Medical Informatics - ODM-AutoAssess Team
+ * 
+ * MIT License - see LICENSE file for details
+ */
+
 export default {
   name: 'HomePage',
   template: `
-    <div class="page-content px-2">
-      <div class="page-title d-flex justify-space-between align-center">
-        <div>
-          <v-icon large>mdi-home</v-icon>
-          Home
+    <div class="modern-home-page">
+      <!-- Enhanced Header Section -->
+      <div class="modern-header-section mb-6">
+        <div class="d-flex align-center justify-space-between">
+          <div class="header-content">
+            <div class="d-flex align-center mb-2">
+              <div class="header-icon-container mr-3">
+                <v-icon class="header-icon" size="32">mdi-view-dashboard</v-icon>
+              </div>
+              <div>
+                <h1 class="header-title">Dashboard</h1>
+                <p class="header-subtitle">ODM Clinical Data Management</p>
+              </div>
+            </div>
+          </div>
+          
+          <!-- Quick Actions -->
+          <div class="quick-actions" v-if="hasData">
+            <v-btn 
+              color="primary" 
+              outlined 
+              class="mr-2 modern-btn"
+              @click="$emit('navigate-to-page', 'metadata')"
+            >
+              <v-icon left small>mdi-form-select</v-icon>
+              View Metadata
+            </v-btn>
+            <v-btn 
+              color="success" 
+              class="modern-btn"
+              @click="$emit('navigate-to-page', 'test-cases')"
+            >
+              <v-icon left small>mdi-test-tube</v-icon>
+              Generate Tests
+            </v-btn>
+          </div>
         </div>
-
       </div>
       
-
-      
       <!-- Modern Upload Section - Show only when no ODM file -->
-      <modern-upload
-        v-if="!hasData"
-        @upload-success="handleUploadSuccess"
-        @upload-data="handleUploadData"
-        @navigate-to-about="$emit('navigate-to-page', 'about')"
-      ></modern-upload>
+      <div v-if="!hasData" class="upload-section">
+        <modern-upload
+          @upload-success="handleUploadSuccess"
+          @upload-data="handleUploadData"
+          @navigate-to-about="$emit('navigate-to-page', 'about')"
+        ></modern-upload>
+      </div>
       
-      <!-- ODM Overview Section - Show only when ODM file is loaded -->
-      <v-card v-if="hasData" class="odm-overview-card mb-4" elevation="3">
-        <v-card-title class="pb-2">
-          <v-icon class="mr-2">mdi-chart-box-outline</v-icon>
-          ODM Overview
-        </v-card-title>
-        <v-card-text class="pt-0">
-          <!-- Statistics Cards -->
-          <statistics-cards 
-            :stats="stats"
-            @navigate-to-metadata="handleNavigateToMetadata"
-          ></statistics-cards>
-        </v-card-text>
-      </v-card>
-      
-      <!-- Metadata Structure und ODM Information - Show only when ODM file is loaded -->
-      <v-row v-if="hasData" align="stretch" class="mt-4 mx-0">
-        <v-col cols="12" md="6" class="d-flex">
-          <metadata-structure-card 
-            :odm-info="odmInfo"
-            @show-metadata-dialog="$emit('show-metadata-dialog')"
-            class="flex-grow-1"
-          />
-        </v-col>
+      <!-- Data Dashboard Section - Show only when ODM file is loaded -->
+      <div v-if="hasData" class="data-dashboard">
+        <!-- Enhanced Statistics Overview -->
+        <div class="statistics-section mb-6">
+          <div class="section-header mb-4">
+            <h2 class="section-title">
+              <v-icon class="section-icon mr-2" color="primary">mdi-chart-line</v-icon>
+              Data Overview
+            </h2>
+          </div>
+          
+          <v-card class="modern-stats-card" elevation="0">
+            <v-card-text class="pa-6">
+              <statistics-cards 
+                :stats="stats"
+                @navigate-to-metadata="handleNavigateToMetadata"
+              ></statistics-cards>
+            </v-card-text>
+          </v-card>
+        </div>
         
-        <v-col cols="12" md="6" class="d-flex">
-          <odm-info-card 
-            :odm-info="odmInfo"
-            class="flex-grow-1"
-          />
-        </v-col>
-      </v-row>
+        <!-- Enhanced Metadata & Information Cards -->
+        <div class="details-section">
+          <div class="section-header mb-4">
+            <h2 class="section-title">
+              <v-icon class="section-icon mr-2" color="secondary">mdi-information</v-icon>
+              File Details
+            </h2>
+          </div>
+          
+          <v-row class="modern-details-grid">
+            <v-col cols="12" lg="6" class="d-flex">
+              <div class="modern-card-wrapper">
+                <metadata-structure-card 
+                  :odm-info="odmInfo"
+                  @show-metadata-dialog="$emit('show-metadata-dialog')"
+                  class="flex-grow-1 modern-detail-card"
+                />
+              </div>
+            </v-col>
+            
+            <v-col cols="12" lg="6" class="d-flex">
+              <div class="modern-card-wrapper">
+                <odm-info-card 
+                  :odm-info="odmInfo"
+                  class="flex-grow-1 modern-detail-card"
+                />
+              </div>
+            </v-col>
+          </v-row>
+        </div>
+        
+        <!-- Quick Actions Footer -->
+        <div class="actions-section mt-6">
+          <v-card class="modern-actions-card" elevation="0">
+            <v-card-text class="pa-6">
+              <div class="d-flex align-center justify-space-between">
+                <div>
+                  <h3 class="actions-title mb-1">Ready to analyze your data?</h3>
+                  <p class="actions-subtitle mb-0">Explore metadata structure or generate automated test cases</p>
+                </div>
+                <div class="actions-buttons">
+                  <v-btn 
+                    color="primary" 
+                    class="mr-3 modern-action-btn"
+                    @click="$emit('navigate-to-page', 'metadata')"
+                  >
+                    <v-icon left>mdi-form-textbox</v-icon>
+                    Explore Metadata
+                  </v-btn>
+                  <v-btn 
+                    color="success" 
+                    outlined
+                    class="modern-action-btn"
+                    @click="$emit('navigate-to-page', 'test-cases')"
+                  >
+                    <v-icon left>mdi-auto-fix</v-icon>
+                    Generate Tests
+                  </v-btn>
+                </div>
+              </div>
+            </v-card-text>
+          </v-card>
+        </div>
+      </div>
 
     </div>
   `,

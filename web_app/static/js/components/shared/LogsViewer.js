@@ -1,22 +1,25 @@
 export default {
   name: 'LogsViewer',
   template: `
-    <v-card>
-      <v-card-title>
-        <span class="headline">Log Details</span>
+    <v-card class="modern-detail-card" elevation="0">
+      <v-card-title class="section-title d-flex align-center">
+        <v-icon left class="section-icon" color="primary" size="20">mdi-file-document-outline</v-icon>
+        <span>Log Details</span>
         <v-spacer></v-spacer>
-        <v-btn text color="warning" @click="$emit('clear-logs')" class="mr-2" v-if="logContent">
-          <v-icon left>mdi-delete</v-icon>
-          Clear
-        </v-btn>
-        <v-btn text color="primary" @click="$emit('refresh-logs')" class="mr-2">
-          <v-icon left>mdi-refresh</v-icon>
-          Refresh
-        </v-btn>
-        <v-btn text color="primary" @click="$emit('download-logs')" v-if="logContent">
-          <v-icon left>mdi-download</v-icon>
-          Download
-        </v-btn>
+        <div class="d-flex align-center">
+          <v-btn text color="warning" @click="$emit('clear-logs')" class="mr-2 modern-btn" v-if="logContent">
+            <v-icon left small>mdi-delete</v-icon>
+            Clear
+          </v-btn>
+          <v-btn text color="primary" @click="$emit('refresh-logs')" class="mr-2 modern-btn">
+            <v-icon left small>mdi-refresh</v-icon>
+            Refresh
+          </v-btn>
+          <v-btn text color="primary" @click="$emit('download-logs')" class="modern-btn" v-if="logContent">
+            <v-icon left small>mdi-download</v-icon>
+            Download
+          </v-btn>
+        </div>
       </v-card-title>
       
       <v-divider></v-divider>

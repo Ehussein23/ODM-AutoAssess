@@ -26,6 +26,8 @@ def generate_test_cases(
 
         # Generate AI test data if requested and available
         ai_test_data = []
+        generation_method = "rule-based"  # Default to rule-based
+
         if use_ai:
             logging.info("Attempting to generate test data using AI...")
             ai_test_data = generate_ai_test_data(item_defs, code_lists, num_test_cases)
@@ -33,8 +35,10 @@ def generate_test_cases(
                 logging.info(
                     f"Successfully generated {len(ai_test_data)} AI test cases"
                 )
+                generation_method = "llm"  # AI was successfully used
             else:
                 logging.info("AI generation failed, falling back to random generation")
+                generation_method = "rule-based"  # Fallback to rule-based
 
         for i in range(1, num_test_cases + 1):
             test_case = []
@@ -526,7 +530,11 @@ def generate_test_cases(
         save_test_cases_to_json(json_file_name, test_cases, user_folder, code_lists)
 
         # Neuer Rückgabewert: Statt der vollständigen Testfälle nur die Dateipfade zurückgeben
-        return {"html_path": file_path, "json_path": json_file_path}
+        return {
+            "html_path": file_path,
+            "json_path": json_file_path,
+            "generation_method": generation_method,
+        }
 
     except Exception as e:
         # Error handling and logging of errors

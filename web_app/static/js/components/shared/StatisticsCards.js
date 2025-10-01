@@ -13,8 +13,28 @@ export default {
             <div class="stat-icon" :class="stat.colorClass">
               <v-icon :color="stat.color" x-large>{{ stat.icon }}</v-icon>
             </div>
-            <div class="stat-value" :class="stat.colorClass">{{ stat.value }}</div>
-            <div class="stat-label">{{ stat.label }}</div>
+            
+            <!-- Combined Card Layout for Code Lists -->
+            <div v-if="stat.combined" class="combined-stats">
+              <div class="d-flex justify-space-between align-center mb-2">
+                <div class="text-center flex-grow-1">
+                  <div class="stat-value" :class="stat.colorClass">{{ stat.value }}</div>
+                  <div class="stat-label-small">{{ stat.label }}</div>
+                </div>
+                <v-divider vertical class="mx-2"></v-divider>
+                <div class="text-center flex-grow-1">
+                  <div class="stat-value" :class="stat.colorClass">{{ stat.value2 }}</div>
+                  <div class="stat-label-small">{{ stat.label2 }}</div>
+                </div>
+              </div>
+            </div>
+            
+            <!-- Regular Card Layout -->
+            <div v-else>
+              <div class="stat-value" :class="stat.colorClass">{{ stat.value }}</div>
+              <div class="stat-label">{{ stat.label }}</div>
+            </div>
+            
             <div v-if="stat.navigable" class="stat-navigate-hint">
               <v-icon small color="grey">mdi-cursor-pointer</v-icon>
               <span class="caption grey--text">Click to view details</span>
@@ -35,6 +55,16 @@ export default {
       if (!this.stats) return [];
       
       return [
+        {
+          key: 'studyEvents',
+          icon: 'mdi-calendar-clock',
+          value: this.stats.studyEvents || 0,
+          label: 'Study Events',
+          color: 'purple',
+          colorClass: 'purple--text',
+          navigable: true,
+          metadataPanel: 'studyEvents'
+        },
         {
           key: 'forms',
           icon: 'mdi-form-select',
@@ -66,33 +96,27 @@ export default {
           metadataPanel: 'items'
         },
         {
-          key: 'languages',
-          icon: 'mdi-translate',
-          value: this.stats.languages || 0,
-          label: 'Languages',
-          color: 'teal',
-          colorClass: 'teal--text',
-          navigable: false // No specific panel for languages
-        },
-        {
           key: 'codeLists',
           icon: 'mdi-menu',
           value: this.stats.codeLists || 0,
+          value2: this.stats.codeListItems || 0,
           label: 'Code Lists',
+          label2: 'Code List Items',
           color: 'orange',
           colorClass: 'orange--text',
           navigable: true,
-          metadataPanel: 'codeLists'
+          metadataPanel: 'codeLists',
+          combined: true
         },
         {
-          key: 'codeListItems',
-          icon: 'mdi-message-question-outline',
-          value: this.stats.codeListItems || 0,
-          label: 'Code List Items',
-          color: 'brown',
-          colorClass: 'brown--text',
+          key: 'methods',
+          icon: 'mdi-calculator',
+          value: this.stats.methods || 0,
+          label: 'Methods/Calculations',
+          color: 'green',
+          colorClass: 'green--text',
           navigable: true,
-          metadataPanel: 'codeLists' // Same panel as code lists
+          metadataPanel: 'methods'
         },
         {
           key: 'conditions',
@@ -105,14 +129,13 @@ export default {
           metadataPanel: 'conditions'
         },
         {
-          key: 'methods',
-          icon: 'mdi-calculator',
-          value: this.stats.methods || 0,
-          label: 'Methods/Calculations',
-          color: 'green',
-          colorClass: 'green--text',
-          navigable: true,
-          metadataPanel: 'methods'
+          key: 'languages',
+          icon: 'mdi-translate',
+          value: this.stats.languages || 0,
+          label: 'Languages',
+          color: 'teal',
+          colorClass: 'teal--text',
+          navigable: false // No specific panel for languages
         }
       ];
     }

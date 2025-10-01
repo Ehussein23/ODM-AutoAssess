@@ -1167,6 +1167,13 @@ def generate_test_cases_route():
             use_ai,
         )
 
+        # Extract generation method from result
+        generation_method = (
+            result.get("generation_method", "rule-based")
+            if isinstance(result, dict)
+            else "rule-based"
+        )
+
         # JSON-Datei für Testfälle
         json_test_cases_path = os.path.join(user_folder, "test_cases.json")
 
@@ -1204,6 +1211,7 @@ def generate_test_cases_route():
                 "status": "success",
                 "message": success_message,
                 "testCases_data": test_cases_data,
+                "generation_method": generation_method,
             }
         )
     except Exception as e:

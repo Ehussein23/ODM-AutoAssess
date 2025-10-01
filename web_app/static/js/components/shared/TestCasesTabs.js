@@ -2,59 +2,88 @@ export default {
   name: 'TestCasesTabs',
   template: `
     <div>
-      <v-tabs :value="testCasesTab" @change="$emit('update:test-cases-tab', $event)">
-        <v-tab>Original Test Cases</v-tab>
-        <v-tab v-if="recalculatedTestCases">Recalculated Test Cases</v-tab>
-        <v-tab>Calculation Report</v-tab>
-      </v-tabs>
+      <!-- Tab Header with Background -->
+      <div class="modern-tab-header">
+        <v-tabs 
+          :value="testCasesTab" 
+          @change="$emit('update:test-cases-tab', $event)" 
+          background-color="transparent" 
+          color="primary" 
+          slider-color="primary"
+          class="px-4"
+        >
+          <v-tab class="modern-tab">
+            <v-icon left size="20">mdi-table-large</v-icon>
+            Original Test Cases
+            <v-tooltip bottom v-if="generationMethod">
+              <template v-slot:activator="{ on, attrs }">
+                <v-icon 
+                  small 
+                  class="ml-2"
+                  :style="{ color: generationMethod === 'llm' ? '#1b5e20' : '#bf360c' }"
+                  v-bind="attrs" 
+                  v-on="on"
+                >
+                  {{ generationMethod === 'llm' ? 'mdi-brain' : 'mdi-cog-outline' }}
+                </v-icon>
+              </template>
+              <span>
+                {{ generationMethod === 'llm' 
+                    ? 'Smart Generation: AI-powered test data' 
+                    : 'Standard Generation: Rule-based test data (AI not configured yet)' 
+                }}
+              </span>
+            </v-tooltip>
+          </v-tab>
+          <v-tab v-if="recalculatedTestCases" class="modern-tab">
+            <v-icon left size="20">mdi-calculator</v-icon>
+            Recalculated Test Cases
+          </v-tab>
+          <v-tab class="modern-tab">
+            <v-icon left size="20">mdi-file-chart</v-icon>
+            Calculation Report
+          </v-tab>
+        </v-tabs>
+      </div>
       
-      <v-tabs-items :value="testCasesTab" @change="$emit('update:test-cases-tab', $event)">
-        <!-- Original Test Cases Tab -->
-        <v-tab-item>
-          <v-card flat class="section-header">
-            <v-card-title>Original Test Cases Overview</v-card-title>
-          </v-card>
+      <!-- Tab Content with Padding -->
+      <div class="modern-tab-content-wrapper">
+        <v-tabs-items :value="testCasesTab" @change="$emit('update:test-cases-tab', $event)" class="modern-tab-content">
+          <!-- Original Test Cases Tab -->
+          <v-tab-item>
+            <div v-if="hasTestCases" class="test-cases-content pa-4">
+              <test-case-table 
+                :test-cases="testCasesData"
+                @show-item-details="$emit('show-item-details', $event)"
+              ></test-case-table>
+            </div>
+          </v-tab-item>
           
-          <div v-if="hasTestCases" class="test-cases-content pa-4">
-            <test-case-table 
-              :test-cases="testCasesData"
-              @show-item-details="$emit('show-item-details', $event)"
-            ></test-case-table>
-          </div>
-        </v-tab-item>
-        
-        <!-- Recalculated Test Cases Tab -->
-        <v-tab-item v-if="recalculatedTestCases">
-          <v-card flat class="section-header">
-            <v-card-title>Recalculated Test Cases Overview</v-card-title>
-          </v-card>
+          <!-- Recalculated Test Cases Tab -->
+          <v-tab-item v-if="recalculatedTestCases">
+            <div class="test-cases-content pa-4">
+              <test-case-table 
+                :test-cases="recalculatedTestCases"
+                :is-recalculated="true"
+              ></test-case-table>
+            </div>
+          </v-tab-item>
           
-          <div class="test-cases-content pa-4">
-            <test-case-table 
-              :test-cases="recalculatedTestCases"
-              :is-recalculated="true"
-            ></test-case-table>
-          </div>
-        </v-tab-item>
-        
-        <!-- Execution Logs Tab -->
-        <v-tab-item>
-          <v-card flat class="section-header">
-            <v-card-title>Test calculation report</v-card-title>
-          </v-card>
-          
-          <div class="pa-4">
-            <logs-viewer
-              :log-content="logContent"
-              :logs-loading="logsLoading"
-              :logs-error="logsError"
-              @refresh-logs="$emit('refresh-logs')"
-              @download-logs="$emit('download-logs')"
-              @clear-logs="$emit('clear-logs')"
-            ></logs-viewer>
-          </div>
-        </v-tab-item>
-      </v-tabs-items>
+          <!-- Execution Logs Tab -->
+          <v-tab-item>
+            <div class="pa-4">
+              <logs-viewer
+                :log-content="logContent"
+                :logs-loading="logsLoading"
+                :logs-error="logsError"
+                @refresh-logs="$emit('refresh-logs')"
+                @download-logs="$emit('download-logs')"
+                @clear-logs="$emit('clear-logs')"
+              ></logs-viewer>
+            </div>
+          </v-tab-item>
+        </v-tabs-items>
+      </div>
     </div>
   `,
   components: {
@@ -68,6 +97,7 @@ export default {
     hasTestCases: Boolean,
     logContent: String,
     logsLoading: Boolean,
-    logsError: String
+    logsError: String,
+    generationMethod: String
   }
 }

@@ -116,6 +116,7 @@ export default {
 
   // Test Cases Tabs
   testCasesTab: 0,
+  generationMethod: 'rule-based', // 'llm' or 'rule-based'
 
   // Tabs für die Metadata-Seite
   metadataMainTab: 0, // Standardmäßig Tree View Tab (war vorher 0, ist korrekt)

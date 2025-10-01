@@ -12,7 +12,7 @@ export default {
       <div v-else-if="svgError" class="text-center py-4">
         <v-icon color="error" large>mdi-alert-circle</v-icon>
         <div class="mt-2 error--text">{{ svgError }}</div>
-        <v-btn color="primary" class="mt-3" @click="$emit('load-svg')">
+        <v-btn color="primary" class="mt-3 modern-btn" @click="$emit('load-svg')">
           <v-icon left>mdi-refresh</v-icon> 
           Try again
         </v-btn>
@@ -22,13 +22,13 @@ export default {
       <div v-else-if="svgContent" class="svg-container-wrapper">
         <!-- Zoom-Kontrollen über dem SVG -->
         <div class="svg-zoom-controls mb-2">
-          <v-btn icon color="primary" @click="$emit('zoom-in')" class="mr-2">
+          <v-btn icon color="primary" @click="$emit('zoom-in')" class="mr-2 modern-btn">
             <v-icon>mdi-plus</v-icon>
           </v-btn>
-          <v-btn icon color="primary" @click="$emit('zoom-out')" class="mr-2">
+          <v-btn icon color="primary" @click="$emit('zoom-out')" class="mr-2 modern-btn">
             <v-icon>mdi-minus</v-icon>
           </v-btn>
-          <v-btn icon color="primary" @click="$emit('reset-zoom')">
+          <v-btn icon color="primary" @click="$emit('reset-zoom')" class="modern-btn">
             <v-icon>mdi-refresh</v-icon>
           </v-btn>
         </div>
@@ -40,7 +40,7 @@ export default {
         <div v-if="svgLoaded" class="svg-action-buttons d-flex justify-end mt-4">
           <a 
             href="/download_svg" 
-            class="v-btn v-btn--text theme--light v-size--default primary--text action-button mr-2"
+            class="v-btn v-btn--text theme--light v-size--default primary--text modern-btn mr-2"
             target="_blank"
           >
             <v-icon left>mdi-download</v-icon> SVG download
@@ -49,7 +49,7 @@ export default {
           <v-btn 
             text 
             color="primary" 
-            class="action-button"
+            class="modern-btn"
             @click="$emit('download-png')"
           >
             <v-icon left>mdi-file-image</v-icon> PNG Export

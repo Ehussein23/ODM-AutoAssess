@@ -1,51 +1,400 @@
-/* =============== HOME PAGE STYLES =============== */
+/* =============== MODERN HOME PAGE STYLES =============== */
 
-/* ODM Overview Card */
-.odm-overview-card {
-  border-radius: 12px;
-  background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%);
-  transition: box-shadow 0.3s ease;
+/* Modern Home Page Container */
+.modern-home-page {
+  padding: 24px;
+  background: transparent;
 }
 
-.odm-overview-card:hover {
-  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15) !important;
+/* Enhanced Header Section */
+.modern-header-section {
+  margin-bottom: 32px;
 }
 
-/* Dark theme support for overview card */
-[data-theme="dark"] .odm-overview-card {
-  background: linear-gradient(135deg, #2c2c2c 0%, #3a3a3a 100%);
+.header-content {
+  flex: 1;
 }
 
-/* Statistics cards inside overview */
-.odm-overview-card .stat-card {
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
-  border-radius: 8px;
+.header-content .d-flex.align-center {
+  align-items: center !important;
+  min-height: 56px;
+  margin-bottom: 8px !important;
 }
 
-.odm-overview-card .stat-card:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+.header-content .d-flex > div:last-child {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 56px;
+  line-height: 1;
 }
 
-/* Overview card title styling */
-.odm-overview-card .v-card__title {
-    color: var(--text-primary);
-    padding: 16px 24px 24px 24px;
-}
-
-/* Ensure proper spacing */
-.odm-overview-card .v-card__text {
-  padding-top: 16px;
-  padding-bottom: 24px;
-}
-
-/* Modern Quick Start Card */
-.quick-start-card {
+.header-icon-container {
+  width: 56px;
+  height: 56px;
   border-radius: 16px;
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-  color: white;
-  overflow: hidden;
+  background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 20px rgba(79, 70, 229, 0.25);
+  flex-shrink: 0;
+}
+
+.header-icon {
+  color: white !important;
+}
+
+.header-title {
+  font-size: 32px !important;
+  font-weight: 700 !important;
+  line-height: 1.1 !important;
+  margin: 0 0 2px 0 !important;
+  color: var(--text-primary);
+}
+
+.header-subtitle {
+  font-size: 16px;
+  color: var(--text-secondary);
+  margin: 0 !important;
+  font-weight: 400;
+  line-height: 1.3;
+}
+
+/* Override Vuetify margin classes for better alignment */
+.modern-header-section .d-flex.align-center.mb-2 {
+  align-items: center !important;
+  margin-bottom: 8px !important;
+}
+
+/* Ensure text container aligns perfectly with icon */
+.modern-header-section .header-icon-container + div {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-self: center;
+}
+
+/* Quick Actions */
+.quick-actions {
+  display: flex;
+  align-items: center;
+}
+
+.modern-btn {
+  border-radius: 12px !important;
+  text-transform: none !important;
+  font-weight: 600 !important;
+  padding: 0 24px !important;
+  height: 44px !important;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1) !important;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+}
+
+.modern-btn:hover {
+  transform: translateY(-1px) !important;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15) !important;
+}
+
+/* Section Headers */
+.section-header {
+  margin-bottom: 32px;
   position: relative;
+}
+
+.section-title {
+  font-size: 20px !important;
+  font-weight: 600 !important;
+  margin: 0 0 8px 0 !important;
+  color: var(--text-primary);
+  display: flex;
+  align-items: center;
+}
+
+.section-icon {
+  margin-right: 12px !important;
+  font-size: 20px !important;
+}
+
+.section-subtitle {
+  font-size: 16px;
+  color: var(--text-secondary);
+  margin: 0;
+  font-weight: 500;
+  line-height: 1.5;
+  opacity: 0.8;
+  font-style: italic;
+}
+
+/* Add decorative line under section headers */
+.section-header::after {
+  content: '';
+  position: absolute;
+  bottom: -12px;
+  left: 0;
+  width: 60px;
+  height: 3px;
+  background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+  border-radius: 2px;
+}
+
+/* Dark theme adjustments */
+[data-theme="dark"] .section-title {
+  background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 50%, #f472b6 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+[data-theme="dark"] .section-icon {
+  background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+  box-shadow: 0 4px 12px rgba(99, 102, 241, 0.3);
+}
+
+/* Modern Statistics Card */
+.modern-stats-card {
+  border-radius: 20px !important;
+  background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%) !important;
+  border: 1px solid rgba(0, 0, 0, 0.05) !important;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+}
+
+/* Reduce padding between section header and statistics cards */
+.modern-stats-card .v-card__text {
+  padding: 24px 24px 24px 24px !important;
+}
+
+/* Adjust spacing for statistics section */
+.statistics-section .section-header {
+  margin-bottom: 16px !important;
+}
+
+/* Increase spacing for Data Overview section */
+.section-header.mb-4 {
+  margin-bottom: 32px !important;
+}
+
+/* Normalize spacing for File Details section to match other sections */
+.details-section .section-header.mb-4 {
+  margin-bottom: 24px !important;
+}
+
+/* Adjust top margin of the details grid to create consistent spacing */
+.details-section .modern-details-grid {
+  margin-top: 8px !important;
+}
+
+/* Modern Tabs Styling for Pages */
+.modern-tab {
+  font-weight: 500 !important;
+  text-transform: none !important;
+  font-size: 16px !important;
+  padding: 16px 24px !important;
+  transition: all 0.3s ease !important;
+  color: #64748b !important;
+}
+
+.modern-tab:hover {
+  background-color: rgba(79, 70, 229, 0.04) !important;
+  color: #4f46e5 !important;
+}
+
+.modern-tab.v-tab--active {
+  color: #4f46e5 !important;
+  font-weight: 600 !important;
+}
+
+/* Modern Subtabs Styling */
+.modern-subtab {
+  font-weight: 500 !important;
+  text-transform: none !important;
+  font-size: 14px !important;
+  padding: 12px 20px !important;
+  transition: all 0.3s ease !important;
+}
+
+.modern-subtab:hover {
+  background-color: rgba(0, 0, 0, 0.04) !important;
+}
+
+.modern-subtab.success--text {
+  color: #059669 !important;
+}
+
+.modern-subtab.error--text {
+  color: #dc2626 !important;
+}
+
+/* Tab content styling */
+.v-tabs-items {
+  background: transparent !important;
+}
+
+.v-tab-item {
+  padding: 24px !important;
+}
+
+/* Dark theme support for tabs */
+[data-theme="dark"] .modern-tab {
+  color: #94a3b8 !important;
+}
+
+[data-theme="dark"] .modern-tab:hover {
+  background-color: rgba(124, 58, 237, 0.1) !important;
+  color: #a78bfa !important;
+}
+
+[data-theme="dark"] .modern-tab.v-tab--active {
+  color: #a78bfa !important;
+}
+
+[data-theme="dark"] .modern-subtab:hover {
+  background-color: rgba(255, 255, 255, 0.05) !important;
+}
+
+[data-theme="dark"] .modern-subtab.success--text {
+  color: #10b981 !important;
+}
+
+[data-theme="dark"] .modern-subtab.error--text {
+  color: #f87171 !important;
+}
+
+.modern-stats-card:hover {
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.12) !important;
+  transform: translateY(-2px) !important;
+}
+
+/* Dark theme support */
+[data-theme="dark"] .modern-stats-card {
+  background: linear-gradient(135deg, #2a2a2a 0%, #333333 100%) !important;
+  border: 1px solid rgba(255, 255, 255, 0.1) !important;
+}
+
+/* Modern Details Grid */
+.modern-details-grid {
+  margin: 0 -12px;
+}
+
+.modern-card-wrapper {
+  padding: 0 12px;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Ensure card content fills the card properly */
+.modern-detail-card .v-card__text {
+  flex-grow: 1 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: center !important;
+}
+
+/* Center content only in metadata structure card (the one with v-avatar/icon) */
+.modern-detail-card .v-card__text:has(.v-avatar) {
+  align-items: center !important;
+  text-align: center !important;
+}
+
+.modern-detail-card .v-card__text .v-avatar {
+  align-self: center !important;
+}
+
+.modern-detail-card {
+  border-radius: 16px !important;
+  border: 1px solid rgba(0, 0, 0, 0.08) !important;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+  background: linear-gradient(135deg, #ffffff 0%, #fafbfc 100%) !important;
+  height: 100% !important;
+  min-height: 280px !important;
+  display: flex !important;
+  flex-direction: column !important;
+}
+
+.modern-detail-card:hover {
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.15) !important;
+  transform: translateY(-4px) !important;
+  border-color: rgba(79, 70, 229, 0.2) !important;
+}
+
+/* Dark theme support for detail cards */
+[data-theme="dark"] .modern-detail-card {
+  background: linear-gradient(135deg, #2a2a2a 0%, #343434 100%) !important;
+  border: 1px solid rgba(255, 255, 255, 0.1) !important;
+}
+
+[data-theme="dark"] .modern-detail-card:hover {
+  border-color: rgba(124, 58, 237, 0.3) !important;
+}
+
+/* Modern Actions Card */
+.modern-actions-card {
+  border-radius: 20px !important;
+  background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%) !important;
+  border: 1px solid rgba(0, 0, 0, 0.05) !important;
+}
+
+.actions-title {
+  font-size: 18px !important;
+  font-weight: 600 !important;
+  color: var(--text-primary);
+}
+
+.actions-subtitle {
+  font-size: 14px;
+  color: var(--text-secondary);
+}
+
+.modern-action-btn {
+  border-radius: 12px !important;
+  text-transform: none !important;
+  font-weight: 600 !important;
+  padding: 0 24px !important;
+  height: 48px !important;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+}
+
+.modern-action-btn:hover {
+  transform: translateY(-2px) !important;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15) !important;
+}
+
+/* Dark theme support for actions */
+[data-theme="dark"] .modern-actions-card {
+  background: linear-gradient(135deg, #2a2a2a 0%, #333333 100%) !important;
+  border: 1px solid rgba(255, 255, 255, 0.1) !important;
+}
+
+/* Upload Section */
+.upload-section {
+  margin-top: 24px;
+}
+
+/* Responsive Design */
+@media (max-width: 960px) {
+  .modern-home-page {
+    padding: 16px;
+  }
+  
+  .header-title {
+    font-size: 28px !important;
+  }
+  
+  .actions-buttons {
+    flex-direction: column;
+    gap: 12px;
+  }
+  
+  .modern-action-btn {
+    width: 100%;
+  }
+  
+  .quick-actions {
+    flex-direction: column;
+    gap: 8px;
+    align-items: flex-end;
+  }
 }
 
 .quick-start-card::before {

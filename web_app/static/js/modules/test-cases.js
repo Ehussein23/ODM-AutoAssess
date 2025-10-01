@@ -286,6 +286,9 @@ export async function generateTestCases() {
       // Verarbeite JSON-Daten anstatt HTML
       this.testCases_data = this.preprocessTestCaseData(response.data.testCases_data);
       
+      // Update generation method in state
+      this.generationMethod = response.data.generation_method || 'rule-based';
+      
       // Erfolgsmeldung anzeigen
       this.showSnackbar(`Successfully generated ${this.numTestCases} test case(s)`, 'success');
     } else {

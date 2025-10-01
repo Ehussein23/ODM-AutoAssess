@@ -1,15 +1,54 @@
 export default {
   name: 'TestCasesPage',
   template: `
-    <div class="page-content px-2">
-      <div class="page-title">
-        <v-icon large>mdi-format-list-checks</v-icon>
-        Test Cases
+    <div class="modern-home-page">
+      <!-- Enhanced Header Section -->
+      <div class="modern-header-section mb-6">
+        <div class="d-flex align-center justify-space-between">
+          <div class="header-content">
+            <div class="d-flex align-center mb-2">
+              <div class="header-icon-container mr-3">
+                <v-icon class="header-icon" size="32">mdi-format-list-checks</v-icon>
+              </div>
+              <div>
+                <h1 class="header-title">Test Cases Management</h1>
+                <p class="header-subtitle">Generate, execute, and manage automated test cases</p>
+              </div>
+            </div>
+          </div>
+          
+          <!-- Quick Actions for Test Cases -->
+          <div class="quick-actions" v-if="odmInfo.fileOID && (hasTestCases || recalculatedTestCases)">
+            <v-btn 
+              color="success" 
+              outlined 
+              class="mr-2 modern-btn"
+              :loading="testRunning"
+              :disabled="testButtonDisabled"
+              @click="$emit('run-selenium-tests')"
+            >
+              <v-icon left small>mdi-play</v-icon>
+              Run Tests (in IMI-EDC)
+            </v-btn>
+            <v-btn 
+              color="info" 
+              class="modern-btn"
+              :disabled="allureButtonDisabled"
+              @click="$emit('run-allure-server')"
+            >
+              <v-icon left small>mdi-chart-line</v-icon>
+              View Report
+            </v-btn>
+          </div>
+        </div>
       </div>
       
-      <div class="page-section">
-        <!-- Test Cases Controls -->
-        <test-cases-controls
+      <!-- Test Cases Content Section -->
+      <div class="testcases-content-section">
+        <v-card class="modern-stats-card" elevation="0">
+          <v-card-text class="pa-6">
+            <!-- Test Cases Controls -->
+            <test-cases-controls
           v-if="odmInfo.fileOID"
           :num-test-cases="numTestCases"
           :generating-test-cases="generatingTestCases"
@@ -34,6 +73,7 @@ export default {
           :log-content="logContent"
           :logs-loading="logsLoading"
           :logs-error="logsError"
+          :generation-method="generationMethod"
           @update:test-cases-tab="$emit('update:test-cases-tab', $event)"
           @show-item-details="$emit('show-item-details', $event)"
           @refresh-logs="$emit('refresh-logs')"
@@ -60,6 +100,8 @@ export default {
           button-text="GENERATE TEST CASES"
           @button-click="$emit('generate-test-cases', 50)"
         ></empty-state>
+          </v-card-text>
+        </v-card>
       </div>
     </div>
   `,
@@ -83,6 +125,7 @@ export default {
     testCasesData: Array,
     logContent: String,
     logsLoading: Boolean,
-    logsError: String
+    logsError: String,
+    generationMethod: String // 'llm', 'rule-based', or null
   }
 }

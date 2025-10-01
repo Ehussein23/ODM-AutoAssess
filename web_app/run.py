@@ -1,17 +1,24 @@
+#!/usr/bin/env python3
+"""
+ODM-AutoAssess - Automated ODM Validation Platform
+Copyright (c) 2025 Heidelberg University Medical Informatics - ODM-AutoAssess Team
+
+MIT License - see LICENSE file for details
+"""
+
 import sys
 import os
 
-from sympy import false
-sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), '..')))
+sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), "..")))
 
 from app import create_app
 import logging
 from flask.logging import default_handler
 
 
-app , celery = create_app()
+app, celery = create_app()
 app.logger.setLevel(logging.INFO)
 app.logger.removeHandler(default_handler)
 
-if __name__ == '__main__':
-    app.run(host='0.0.0.0', port=5000, debug=True)
+if __name__ == "__main__":
+    app.run(host="0.0.0.0", port=5000, debug=True)

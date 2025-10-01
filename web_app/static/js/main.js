@@ -187,7 +187,8 @@ new Vue({
             testCasesData: this.testCases_data,
             logContent: this.logContent,
             logsLoading: this.logsLoading,
-            logsError: this.logsError
+            logsError: this.logsError,
+            generationMethod: this.generationMethod
           };
         case 'metadata':
           return {
@@ -230,6 +231,71 @@ new Vue({
     ...logsHandler,
     ...jsonHandler,
     ...testExecution,
+    
+    // Application refresh functionality after successful upload
+    refreshApplication() {
+      console.log('🔄 Refreshing application after successful upload...');
+      
+      // Use Vue's nextTick to ensure DOM updates
+      this.$nextTick(() => {
+        // Clear cached UI data that should be refreshed
+        this.svgContent = '';
+        this.svgLoaded = false;
+        this.loadingSvg = false;
+        this.svgError = '';
+        
+        // Reset JSON metadata cache
+        this.jsonMetadata = {};
+        this.loadingJsonMetadata = false;
+        
+        // Reset UI tabs to default state
+        this.metadataMainTab = 0;
+        this.metadataRedefTab = 0;
+        
+        // Clear previous test cases and reset test case states
+        this.testCases_data = [];
+        this.recalculatedTestCases = null;
+        this.logContent = '';
+        this.testCasesTab = 0;
+        this.testCasesError = '';
+        
+        // Reset test case generation states
+        this.numTestCases = 1;
+        this.generatingTestCases = false;
+        this.testRunning = false;
+        this.generatingReport = false;
+        this.testButtonDisabled = false;
+        this.allureButtonDisabled = true;
+        this.generationMethod = 'rule-based';
+        
+        // Close any open dialogs
+        this.showMetadataDialog = false;
+        this.showDetailDialog = false;
+        this.showMetadataEditDialog = false;
+        this.selectedDetailItem = null;
+        this.selectedMetadataItem = null;
+        
+        // Force re-render of reactive components
+        this.$forceUpdate();
+        
+        // Navigate to home page if not already there
+        if (this.currentPage !== 'home') {
+          this.currentPage = 'home';
+        }
+        
+        // Show success message
+        this.showSnackbar('File uploaded successfully! Application refreshed.', 'success');
+        
+        console.log('✅ Application refresh completed');
+      });
+    },
+    
+    // Full page refresh option (for complete reset)
+    refreshPage() {
+      console.log('🔄 Performing full page refresh...');
+      // This will completely reload the page and reset all state
+      window.location.reload();
+    },
     
     // EINZIGE DIALOG-IMPLEMENTIERUNG
     showItemDetails(item) {
@@ -535,6 +601,9 @@ new Vue({
           this.$forceUpdate();
         });
       }
+      
+      // Refresh the application to ensure all components are updated
+      this.refreshApplication();
       
       console.log('ODM data updated successfully');
     },

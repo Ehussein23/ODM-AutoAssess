@@ -9,8 +9,8 @@ export default {
         </v-btn>
       </v-card-title>
       <v-card-text class="text-center pa-10">
-        <v-avatar size="80" color="blue lighten-5" class="mb-4">
-          <v-icon size="40" color="blue">mdi-database</v-icon>
+        <v-avatar size="80" color="primary lighten-5" class="mb-4">
+          <v-icon size="40" color="primary">mdi-form-select</v-icon>
         </v-avatar>
         <h3 class="text-h5 mb-2">{{ odmInfo.fileOID || 'ODM' }} Metadata Structure</h3>
         <p class="text-body-2 mb-6 grey--text">Interactive visualization available in full view</p>

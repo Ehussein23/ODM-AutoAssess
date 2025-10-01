@@ -13,37 +13,67 @@ export default {
       persistent
       scrollable
     >
-      <v-card v-if="selectedItem" style="height: 90vh;">
-        <v-card-title class="d-flex justify-space-between align-center">
-          <span class="headline">
-            {{ editingType === 'methods' ? 'Edit Method' : 'Edit Condition' }} - {{ selectedItem.OID }}
-          </span>
-          <v-btn icon @click="$emit('cancel-edit')">
-            <v-icon>mdi-close</v-icon>
-          </v-btn>
-        </v-card-title>
+      <v-card v-if="selectedItem" style="height: 90vh;" class="modern-stats-card" elevation="0">
+        <div class="modern-header-section">
+          <div class="d-flex align-center justify-space-between pa-4">
+            <div class="header-content">
+              <div class="d-flex align-center">
+                <div class="header-icon-container mr-3">
+                  <v-icon class="header-icon" size="28">
+                    {{ editingType === 'methods' ? 'mdi-calculator' : 'mdi-help-circle-outline' }}
+                  </v-icon>
+                </div>
+                <div>
+                  <h2 class="header-title">
+                    {{ selectedItem.OID }}
+                  </h2>
+                  <p class="header-subtitle">
+                    {{ editingType === 'methods' 
+                        ? 'Create python-compatible calculation formulas with guided editor and tools' 
+                        : 'Define conditional logic for metadata validation and processing' 
+                    }}
+                  </p>
+                </div>
+              </div>
+            </div>
+            <v-btn icon @click="$emit('cancel-edit')" class="modern-btn">
+              <v-icon>mdi-close</v-icon>
+            </v-btn>
+          </div>
+        </div>
         
-        <v-card-text class="pa-0" style="height: calc(90vh - 120px);">
-          <v-tabs v-model="editorTab" class="mb-2">
-            <v-tab>
-              <v-icon left>mdi-code-braces</v-icon>
-              Code Editor
-            </v-tab>
-            <v-tab>
-              <v-icon left>mdi-calculator-variant</v-icon>
-              Formula Builder
-            </v-tab>
-          </v-tabs>
+        <v-card-text class="pa-0" style="height: calc(90vh - 140px);">
+          <!-- Tab Header with Background -->
+          <div class="modern-tab-header">
+            <v-tabs 
+              v-model="editorTab" 
+              background-color="transparent" 
+              color="primary" 
+              slider-color="primary"
+              class="px-4"
+            >
+              <v-tab class="modern-tab">
+                <v-icon left size="20">mdi-code-braces</v-icon>
+                Code Editor
+              </v-tab>
+              <v-tab class="modern-tab">
+                <v-icon left size="20">mdi-calculator-variant</v-icon>
+                Formula Builder
+              </v-tab>
+            </v-tabs>
+          </div>
           
-          <v-tabs-items v-model="editorTab">
-            <v-tab-item>
+          <!-- Tab Content with Padding -->
+          <div class="modern-tab-content-wrapper">
+            <v-tabs-items v-model="editorTab" class="modern-tab-content">
+              <v-tab-item>
           <v-row no-gutters style="height: 100%;">
             <!-- Left Side: Editor and Tools -->
             <v-col cols="8" class="d-flex flex-column">
               <!-- Expression Editor -->
-              <v-card flat class="flex-grow-1 ma-2">
+              <v-card flat class="flex-grow-1 ma-2 modern-stats-card" elevation="0">
                 <v-card-title class="py-2">
-                  <v-icon left>mdi-code-braces</v-icon>
+                  <v-icon left color="primary">mdi-code-braces</v-icon>
                   Formal Expression Editor
                 </v-card-title>
         <v-card-text>
@@ -89,9 +119,9 @@ export default {
               </v-card>
               
               <!-- Operator Buttons -->
-              <v-card flat class="ma-2">
+              <v-card flat class="ma-2 modern-stats-card" elevation="0">
                 <v-card-title class="py-2">
-                  <v-icon left>mdi-function</v-icon>
+                  <v-icon left color="primary">mdi-function</v-icon>
                   Operators & Functions
                 </v-card-title>
                 <v-card-text>
@@ -147,9 +177,9 @@ export default {
             
             <!-- Right Side: Items Overview -->
             <v-col cols="4" class="d-flex flex-column">
-              <v-card flat class="flex-grow-1 ma-2">
+              <v-card flat class="flex-grow-1 ma-2 modern-stats-card" elevation="0">
                 <v-card-title class="py-2">
-                  <v-icon left>mdi-format-list-bulleted</v-icon>
+                  <v-icon left color="primary">mdi-format-list-bulleted</v-icon>
                   Available Items
                   <v-spacer></v-spacer>
                   <v-text-field
@@ -163,7 +193,7 @@ export default {
                     style="max-width: 200px;"
                   ></v-text-field>
                 </v-card-title>
-                <v-card-text class="pa-0" style="height: calc(100% - 64px); overflow-y: auto;">
+                <v-card-text class="pa-0" style="height: 420px; overflow-y: auto;">
                   <v-list dense>
                     <v-list-item
                       v-for="item in filteredItems"
@@ -202,9 +232,9 @@ export default {
               </v-card>
               
               <!-- Examples -->
-              <v-card flat class="ma-2">
+              <v-card flat class="ma-2 modern-stats-card" elevation="0">
                 <v-card-title class="py-2">
-                  <v-icon left>mdi-lightbulb-outline</v-icon>
+                  <v-icon left color="primary">mdi-lightbulb-outline</v-icon>
                   Guidelines & Examples
                 </v-card-title>
                 <v-card-text style="max-height: 300px; overflow-y: auto;">
@@ -262,16 +292,17 @@ export default {
                 @show-warning="handleFormulaWarning"
               ></formula-builder>
             </v-tab-item>
-          </v-tabs-items>
+            </v-tabs-items>
+          </div>
         </v-card-text>
         
         <v-card-actions class="px-4 py-3">
-          <v-btn color="info" text @click="validateCurrentExpression">
+          <v-btn color="info" text @click="validateCurrentExpression" class="modern-btn">
             <v-icon left>mdi-check-circle</v-icon>
             Validate
           </v-btn>
           <v-spacer></v-spacer>
-          <v-btn color="error" text @click="$emit('cancel-edit')">
+          <v-btn color="error" text @click="$emit('cancel-edit')" class="modern-btn">
             Cancel
           </v-btn>
           <v-btn 
@@ -279,6 +310,7 @@ export default {
             :loading="savingMetadata"
             :disabled="savingMetadata || validationErrors.length > 0"
             @click="$emit('save-edit')"
+            class="modern-btn"
           >
             Save
           </v-btn>

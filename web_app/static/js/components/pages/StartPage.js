@@ -79,29 +79,31 @@ export default {
               class="mb-6"
             >
               <v-card 
-                class="feature-card h-100" 
+                class="feature-card h-100 d-flex flex-column" 
                 elevation="4"
                 hover
                 @click="feature.action && feature.action()"
               >
-                <v-card-text class="text-center pa-6">
+                <v-card-text class="text-center pa-6 d-flex flex-column flex-grow-1">
                   <div class="feature-icon-container mb-4">
                     <v-avatar size="80" :color="feature.color" class="white--text">
                       <v-icon size="40">{{ feature.icon }}</v-icon>
                     </v-avatar>
                   </div>
                   <h3 class="feature-title mb-3">{{ feature.title }}</h3>
-                  <p class="feature-description text-body-1">{{ feature.description }}</p>
-                  <v-chip 
-                    v-for="tag in feature.tags" 
-                    :key="tag"
-                    small 
-                    :color="feature.color"
-                    text-color="white"
-                    class="ma-1"
-                  >
-                    {{ tag }}
-                  </v-chip>
+                  <p class="feature-description text-body-1 flex-grow-1">{{ feature.description }}</p>
+                  <div class="feature-tags mt-auto">
+                    <v-chip 
+                      v-for="tag in feature.tags" 
+                      :key="tag"
+                      small 
+                      :color="feature.color"
+                      text-color="white"
+                      class="ma-1"
+                    >
+                      {{ tag }}
+                    </v-chip>
+                  </div>
                 </v-card-text>
               </v-card>
             </v-col>
@@ -290,7 +292,7 @@ export default {
         },
         {
           title: 'Automated Testing Suite',
-          description: 'Selenium-based automated testing with real-time monitoring, detailed logging, and comprehensive Allure reporting.',
+          description: 'Selenium-based automated testing with real-time monitoring, detailed logging, and comprehensive Allure reporting for complete test coverage and validation.',
           icon: 'mdi-robot-outline',
           color: 'warning',
           tags: ['Selenium', 'Real-time', 'Detailed Reports'],
@@ -405,6 +407,38 @@ export default {
       this.$emit('update-odm-data', data);
       // Navigate to home page after data processing
       this.$emit('navigate-to-page', 'home');
+    }
+  },
+  mounted() {
+    // Add custom styles to ensure equal card heights
+    if (!document.getElementById('feature-cards-equal-height-styles')) {
+      const style = document.createElement('style');
+      style.id = 'feature-cards-equal-height-styles';
+      style.textContent = `
+        .feature-card {
+          min-height: 350px !important;
+          height: 100% !important;
+        }
+        
+        .feature-card .v-card__text {
+          height: 100% !important;
+          min-height: 300px !important;
+        }
+        
+        .feature-description {
+          min-height: 60px !important;
+        }
+        
+        @media (max-width: 960px) {
+          .feature-card {
+            min-height: auto !important;
+          }
+          .feature-card .v-card__text {
+            min-height: auto !important;
+          }
+        }
+      `;
+      document.head.appendChild(style);
     }
   }
 }

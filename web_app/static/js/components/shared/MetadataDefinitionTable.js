@@ -4,7 +4,7 @@ export default {
     <v-card flat>
       <v-card-title class="d-flex justify-space-between">
         <span>{{ title }}</span>
-        <v-btn color="primary" @click="$emit('refresh')" class="mr-2">
+        <v-btn color="primary" @click="$emit('refresh')" class="mr-2 modern-btn">
           <v-icon left>mdi-refresh</v-icon>
           Refresh
         </v-btn>
@@ -19,7 +19,7 @@ export default {
         <div v-else-if="error" class="text-center py-4">
           <v-icon color="error" large>mdi-alert-circle</v-icon>
           <div class="mt-2 error--text">{{ error }}</div>
-          <v-btn color="primary" class="mt-3" @click="$emit('refresh')">
+          <v-btn color="primary" class="mt-3 modern-btn" @click="$emit('refresh')">
             <v-icon left>mdi-refresh</v-icon>
             Try again
           </v-btn>
@@ -70,6 +70,7 @@ export default {
               small
               color="primary"
               text
+              class="modern-btn"
               @click="handleEditClick(item)"
             >
               <v-icon small left>mdi-pencil</v-icon>
