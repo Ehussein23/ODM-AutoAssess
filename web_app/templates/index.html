@@ -26,6 +26,11 @@
   <!-- Start Page CSS -->
   <link href="{{ url_for('static', filename='css/start-page.css') }}" rel="stylesheet">
   
+  <!-- Component CSS -->
+  <link href="{{ url_for('static', filename='css/components/modern-upload.css') }}" rel="stylesheet">
+  <link href="{{ url_for('static', filename='css/components/add-project-page.css') }}" rel="stylesheet">
+  <link href="{{ url_for('static', filename='css/components/simplified-upload.css') }}" rel="stylesheet">
+  
 </head>
 <body>
   <script>
@@ -35,11 +40,144 @@
     var initialTestCasesHtml = {{ html_content_2|tojson|safe }};
     var initialTableConditionDefsHtml = {{ table_condition_defs_html|tojson|safe }};
     var initialTableMethodDefsHtml = {{ table_method_defs_html|tojson|safe }};
+    
+    // Authentication data - will be set from backend
+    var initialIsAuthenticated = {{ is_authenticated|tojson|safe }};
+    var initialCurrentUser = {{ current_user|tojson|safe }};
+    var initialUserProjects = {{ user_projects|tojson|safe }};
   </script>
   
 
   {% raw %}
   <div id="app" v-cloak>
+    <!-- Navigation Bar - Different for Authenticated vs Guest Users -->
+    {% endraw %}
+    <!-- User navigation is now handled in the sidebar -->
+
+    <!-- Guest User Information Banner -->
+    {% if not is_authenticated %}
+    <!-- Full notification (auto-hides after 5 seconds) -->
+    <div id="guestNotification" class="guest-notification guest-notification-base">
+      <div class="notification-content">
+        <i class="mdi mdi-information notification-icon"></i>
+        <div class="notification-text">
+          <h4 class="notification-title">Guest Mode</h4>
+          <p class="notification-message">
+            You can use all tools without signing up! However, <strong>your data won't be saved</strong> between sessions.
+          </p>
+          <p class="notification-cta">
+            <strong>Create an account</strong> to save multiple projects and access them from any device.
+          </p>
+        </div>
+        <button onclick="hideGuestNotification()" class="notification-close" title="Close">
+          <i class="mdi mdi-close"></i>
+        </button>
+      </div>
+    </div>
+    
+    <!-- Minimal hover indicator (shows after notification hides) -->
+    <div id="guestIndicator" class="guest-indicator">
+      <div class="indicator-icon">
+        <i class="mdi mdi-exclamation"></i>
+      </div>
+    </div>
+    
+    <!-- Hover tooltip - same notification but positioned differently -->
+    <div id="guestTooltip" class="guest-tooltip">
+      <div class="notification-content">
+        <i class="mdi mdi-information notification-icon"></i>
+        <div class="notification-text">
+          <h4 class="notification-title">Guest Mode</h4>
+          <p class="notification-message">
+            You can use all tools without signing up! However, <strong>your data won't be saved</strong> between sessions.
+          </p>
+          <p class="notification-cta">
+            <strong>Create an account</strong> to save multiple projects and access them from any device.
+          </p>
+        </div>
+        <button onclick="hideGuestIndicator()" class="notification-close" title="Close">
+          <i class="mdi mdi-close"></i>
+        </button>
+      </div>
+    </div>
+        
+    <script>
+      // Auto-hide notification after 5 seconds
+      setTimeout(function() {
+        hideGuestNotification();
+      }, 5000);
+      
+      function hideGuestNotification() {
+        const notification = document.getElementById('guestNotification');
+        const indicator = document.getElementById('guestIndicator');
+        
+        if (notification) {
+          notification.style.opacity = '0';
+          notification.style.transform = 'translateY(10px) scale(0.95)';
+          setTimeout(function() {
+            notification.style.display = 'none';
+            if (indicator) {
+              indicator.style.display = 'block';
+              setTimeout(function() {
+                indicator.style.opacity = '1';
+              }, 100);
+            }
+          }, 300);
+        }
+      }
+      
+      function hideGuestIndicator() {
+        const indicator = document.getElementById('guestIndicator');
+        if (indicator) {
+          indicator.style.opacity = '0';
+          indicator.style.transform = 'scale(0.8)';
+          setTimeout(function() {
+            indicator.style.display = 'none';
+          }, 200);
+        }
+      }
+      
+      // Enhanced hover effects for the minimal indicator
+      document.addEventListener('DOMContentLoaded', function() {
+        const indicator = document.getElementById('guestIndicator');
+        const tooltip = document.getElementById('guestTooltip');
+        
+        if (indicator && tooltip) {
+          // Show tooltip on indicator hover
+          indicator.addEventListener('mouseenter', function() {
+            tooltip.style.opacity = '1';
+            tooltip.style.visibility = 'visible';
+            tooltip.style.transform = 'translateY(0) scale(1)';
+            indicator.style.transform = 'scale(1.1)';
+            indicator.style.boxShadow = '0 4px 16px rgba(0,0,0,0.2)';
+          });
+          
+          indicator.addEventListener('mouseleave', function() {
+            tooltip.style.opacity = '0';
+            tooltip.style.visibility = 'hidden';
+            tooltip.style.transform = 'translateY(10px) scale(0.95)';
+            indicator.style.transform = 'scale(1)';
+            indicator.style.boxShadow = '0 2px 8px rgba(0,0,0,0.1)';
+          });
+          
+          // Keep tooltip visible when hovering over it
+          tooltip.addEventListener('mouseenter', function() {
+            tooltip.style.opacity = '1';
+            tooltip.style.visibility = 'visible';
+            tooltip.style.transform = 'translateY(0) scale(1)';
+          });
+          
+          tooltip.addEventListener('mouseleave', function() {
+            tooltip.style.opacity = '0';
+            tooltip.style.visibility = 'hidden';
+            tooltip.style.transform = 'translateY(10px) scale(0.95)';
+          });
+        }
+      });
+    </script>
+    {% endif %}
+    {% raw %}
+    
     <!-- Verstecktes Datei-Input-Feld -->
     <input 
       type="file" 
@@ -98,7 +236,7 @@
 
         <!-- Main Navigation -->
         <div class="sidebar-navigation">
-            <v-list nav dense class="pa-1"></v-list>
+          <v-list nav dense class="pa-1">
             <v-list-item 
               @click="currentPage = 'home'" 
               :class="{ 'nav-item-active': currentPage === 'home' }"
@@ -171,37 +309,263 @@
           </v-list>
         </div>
         
+        <!-- Start New Project for Guest Users -->
+        <div v-if="!isAuthenticated" class="guest-start-project">
+          <v-list dense class="pa-1">
+            <v-list-item 
+              @click="currentPage = 'start'" 
+              :class="{ 'nav-item-active': currentPage === 'start' }"
+              class="nav-item start-project-item"
+            >
+              <v-list-item-icon>
+                <v-icon color="success">mdi-rocket-launch</v-icon>
+              </v-list-item-icon>
+              <v-list-item-content class="nav-content">
+                <v-list-item-title class="nav-title">Start New Project</v-list-item-title>
+                <v-list-item-subtitle class="nav-subtitle text-caption">Begin your ODM analysis</v-list-item-subtitle>
+              </v-list-item-content>
+            </v-list-item>
+          </v-list>
+        </div>
+        
+        <!-- Project Management Section (Only for authenticated users) -->
+        <div v-if="isAuthenticated && userProjects && userProjects.length > 0" class="projects-section">
+          <div class="projects-header px-3 py-2">
+            <div class="d-flex align-items-center">
+              <v-icon color="primary" class="mr-2">mdi-folder-multiple</v-icon>
+              <span class="projects-title">My Projects</span>
+              <v-spacer></v-spacer>
+              
+              <!-- Header actions - Always present but hidden in mini mode via CSS -->
+              <div class="header-actions d-flex align-center">
+                <!-- Search button (only if more than 3 projects) -->
+                <v-tooltip v-if="userProjects && userProjects.length > 3" bottom>
+                  <template v-slot:activator="{ on, attrs }">
+                    <v-btn
+                      icon
+                      x-small
+                      color="accent"
+                      class="projects-search-btn mr-1"
+                      @click="projectSearchExpanded = true"
+                      v-bind="attrs"
+                      v-on="on"
+                    >
+                      <v-icon size="16">mdi-magnify</v-icon>
+                    </v-btn>
+                  </template>
+                  <span>Search Projects</span>
+                </v-tooltip>
+                
+                <!-- Add button -->
+                <v-tooltip bottom>
+                  <template v-slot:activator="{ on, attrs }">
+                    <v-btn
+                      icon
+                      x-small
+                      color="primary"
+                      class="projects-add-btn"
+                      @click="startNewProject"
+                      v-bind="attrs"
+                      v-on="on"
+                    >
+                      <v-icon size="16">mdi-plus</v-icon>
+                    </v-btn>
+                  </template>
+                  <span>Add New Project</span>
+                </v-tooltip>
+              </div>
+            </div>
+          </div>
+          
+          <!-- Project Search - Expanded Search Field -->
+          <div v-if="userProjects && userProjects.length > 3 && projectSearchExpanded" class="project-search px-3 py-2">
+            <div class="search-field-container">
+              <v-text-field
+                v-model="projectSearchQuery"
+                placeholder="Search projects..."
+                dense
+                outlined
+                hide-details
+                prepend-inner-icon="mdi-magnify"
+                append-icon="mdi-close"
+                @click:append="projectSearchExpanded = false; projectSearchQuery = ''"
+                ref="projectSearchField"
+                class="project-search-field"
+                autofocus
+              ></v-text-field>
+            </div>
+          </div>
+          
+          <div class="projects-list-container">
+            <v-list dense class="projects-list pa-0" ref="projectsList">
+              <v-list-item
+                v-for="project in displayedProjects"
+                :key="project.id"
+                class="project-item px-3 py-1"
+                @click="loadProject(project.id)"
+              >
+                <v-list-item-avatar size="24">
+                  <v-avatar size="24" color="success">
+                    <v-icon color="white" size="12">mdi-file-document</v-icon>
+                  </v-avatar>
+                </v-list-item-avatar>
+                
+                <v-list-item-content>
+                  <v-list-item-title class="project-name">{{ project.project_name }}</v-list-item-title>
+                  <v-list-item-subtitle class="project-info">{{ formatProjectDate(project.created_at) }}</v-list-item-subtitle>
+                </v-list-item-content>
+                
+                <v-tooltip bottom>
+                  <template v-slot:activator="{ on, attrs }">
+                    <v-btn
+                      icon
+                      x-small
+                      color="error"
+                      class="project-delete-btn"
+                      @click.stop="confirmDeleteProject(project)"
+                      v-bind="attrs"
+                      v-on="on"
+                    >
+                      <v-icon size="14">mdi-delete</v-icon>
+                    </v-btn>
+                  </template>
+                  <span>Delete Project</span>
+                </v-tooltip>
+              </v-list-item>
+            </v-list>
+            
+            <!-- Show more projects indicator -->
+            <div v-if="filteredProjects.length > maxVisibleProjects" class="projects-more-indicator px-3 py-1">
+              <span class="text-caption text--secondary">{{ filteredProjects.length - maxVisibleProjects }} more projects...</span>
+            </div>
+            
+            <!-- No projects found message -->
+            <div v-if="projectSearchQuery && filteredProjects.length === 0" class="no-projects-found px-3 py-2">
+              <div class="text-center">
+                <v-icon color="grey lighten-1" size="32" class="mb-2">mdi-folder-search-outline</v-icon>
+                <p class="text-caption text--secondary mb-0">No projects found for "{{ projectSearchQuery }}"</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        
         <!-- Sidebar Footer -->
         <template v-slot:append>
           <div class="sidebar-footer">
-            <!-- Theme Toggle -->
-            <div class="footer-btn-container">
-              <v-btn
-                @click="toggleTheme"
-                :icon="sidebarMini"
-                :text="!sidebarMini"
-                :block="!sidebarMini"
-                :class="sidebarMini ? 'mini-footer-btn' : 'expanded-footer-btn'"
-                :color="darkMode ? 'orange' : 'grey'"
-              >
-                <v-icon class="footer-btn-icon">{{ darkMode ? 'mdi-weather-night' : 'mdi-white-balance-sunny' }}</v-icon>
-                <span class="footer-btn-text">{{ darkMode ? 'Dark Mode' : 'Light Mode' }}</span>
-              </v-btn>
+            <!-- App Actions Section -->
+            <div class="app-actions-section">
+              <!-- Theme Toggle Action -->
+              <v-list-item class="app-action-item px-3 py-2">
+                <v-list-item-avatar>
+                  <v-avatar size="32" :color="darkMode ? 'orange' : 'amber'">
+                    <v-icon color="white">{{ darkMode ? 'mdi-weather-night' : 'mdi-white-balance-sunny' }}</v-icon>
+                  </v-avatar>
+                </v-list-item-avatar>
+                <v-list-item-content class="app-action-content">
+                  <v-list-item-title class="app-action-name">{{ darkMode ? 'Dark Mode' : 'Light Mode' }}</v-list-item-title>
+                </v-list-item-content>
+                
+                <!-- Theme Toggle Icon Button with Tooltip -->
+                <v-tooltip bottom>
+                  <template v-slot:activator="{ on, attrs }">
+                    <v-btn
+                      icon
+                      small
+                      @click="toggleTheme"
+                      class="theme-toggle-btn"
+                      :color="darkMode ? 'orange' : 'amber'"
+                      v-bind="attrs"
+                      v-on="on"
+                    >
+                      <v-icon size="18">{{ darkMode ? 'mdi-brightness-7' : 'mdi-brightness-4' }}</v-icon>
+                    </v-btn>
+                  </template>
+                  <span>{{ darkMode ? 'Switch to Light Mode' : 'Switch to Dark Mode' }}</span>
+                </v-tooltip>
+              </v-list-item>
             </div>
-
-            <!-- New Project Button -->
-            <div class="footer-btn-container">
-              <v-btn 
-                color="primary" 
-                @click="startNewProject"
-                :icon="sidebarMini"
-                :block="!sidebarMini"
-                :class="sidebarMini ? 'mini-footer-btn' : 'expanded-footer-btn'"
-                :elevation="sidebarMini ? 0 : 1"
-              >
-                <v-icon class="footer-btn-icon">mdi-plus-circle</v-icon>
-                <span class="footer-btn-text">New Project</span>
-              </v-btn>
+            
+            <v-divider class="user-divider my-2"></v-divider>
+            
+            <!-- User Section - Moved to Bottom -->
+            <div v-if="isAuthenticated" class="user-section">
+              <v-list-item class="user-item px-3 py-2">
+                <v-list-item-avatar>
+                  <v-avatar size="32" color="primary">
+                    <v-icon color="white">mdi-account</v-icon>
+                  </v-avatar>
+                </v-list-item-avatar>
+                <v-list-item-content class="user-content">
+                  <v-list-item-title class="user-name">{{ currentUser ? currentUser.username : 'User' }}</v-list-item-title>
+                </v-list-item-content>
+                
+                <!-- Profile Icon Button with Tooltip -->
+                <v-tooltip bottom>
+                  <template v-slot:activator="{ on, attrs }">
+                    <v-btn
+                      icon
+                      small
+                      @click="goToProfile"
+                      class="user-profile-btn mr-1"
+                      color="success"
+                      v-bind="attrs"
+                      v-on="on"
+                    >
+                      <v-icon size="18">mdi-cog</v-icon>
+                    </v-btn>
+                  </template>
+                  <span>Profile Settings</span>
+                </v-tooltip>
+                
+                <!-- Logout Icon Button with Tooltip -->
+                <v-tooltip bottom>
+                  <template v-slot:activator="{ on, attrs }">
+                    <v-btn
+                      icon
+                      small
+                      @click="logout"
+                      class="user-logout-btn"
+                      color="error"
+                      v-bind="attrs"
+                      v-on="on"
+                    >
+                      <v-icon size="18">mdi-logout</v-icon>
+                    </v-btn>
+                  </template>
+                  <span>Logout</span>
+                </v-tooltip>
+              </v-list-item>
+            </div>
+            
+            <div v-else class="guest-section">
+              <v-list-item class="guest-item px-3 py-2">
+                <v-list-item-avatar>
+                  <v-avatar size="32" color="grey lighten-1">
+                    <v-icon color="white">mdi-account-outline</v-icon>
+                  </v-avatar>
+                </v-list-item-avatar>
+                <v-list-item-content class="guest-content">
+                  <v-list-item-title class="guest-name">Guest User</v-list-item-title>
+                </v-list-item-content>
+                
+                <!-- Login Icon Button with Tooltip -->
+                <v-tooltip bottom>
+                  <template v-slot:activator="{ on, attrs }">
+                    <v-btn
+                      icon
+                      small
+                      @click="goToLogin"
+                      class="guest-login-btn"
+                      color="primary"
+                      v-bind="attrs"
+                      v-on="on"
+                    >
+                      <v-icon size="18">mdi-login</v-icon>
+                    </v-btn>
+                  </template>
+                  <span>Sign In</span>
+                </v-tooltip>
+              </v-list-item>
             </div>
           </div>
         </template>
@@ -248,6 +612,11 @@
             @edit-metadata-item="editMetadataItem"
             @reset-session="handleResetSession"
             @show-snackbar="showSnackbar"
+            @project-created="handleProjectCreated"
+            @navigate="handleAuthPageNavigation"
+            @login-success="handleLoginSuccess"
+            @go-dashboard="handleGoToDashboard"
+            @logout="logout"
           ></component>
           
           
@@ -350,6 +719,8 @@
   
   <!-- Eigenes JavaScript -->
   <script type="module" src="{{ url_for('static', filename='js/main.js') }}"></script>
+  
+  <!-- Authentication JavaScript removed - now handled by Vue.js components -->
 
   <!-- SVG-Pan-Zoom Bibliothek -->
   <script src="https://cdn.jsdelivr.net/npm/svg-pan-zoom@3.6.1/dist/svg-pan-zoom.min.js"></script>

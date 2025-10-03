@@ -1,3 +1,321 @@
+/* Start Page User Management Section */
+.start-page-user-section {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  z-index: 1000;
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(10px);
+  border-radius: 25px;
+  padding: 12px 20px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.start-page-user-section:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.2);
+}
+
+.authenticated-user-nav,
+.guest-user-nav {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.user-info {
+  display: flex;
+  align-items: center;
+  color: #374151;
+  font-weight: 500;
+  font-size: 14px;
+}
+
+.user-name {
+  margin-left: 8px;
+  color: #374151;
+}
+
+.user-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.user-actions .v-btn {
+  font-size: 12px !important;
+  height: 32px !important;
+  min-width: auto !important;
+  padding: 0 12px !important;
+  border-radius: 16px !important;
+  font-weight: 600 !important;
+  transition: all 0.2s ease !important;
+}
+
+.user-actions .v-btn:hover {
+  transform: translateY(-1px) !important;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15) !important;
+}
+
+/* Dark theme support for user section */
+[data-theme="dark"] .start-page-user-section {
+  background: rgba(30, 30, 30, 0.95);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+[data-theme="dark"] .user-info,
+[data-theme="dark"] .user-name {
+  color: #e5e7eb;
+}
+
+/* =============== GUEST NOTIFICATION SYSTEM =============== */
+/* Shared styling for both notification and hover tooltip */
+.guest-notification-base {
+  background: linear-gradient(135deg, #FFF3CD, #FCF8E3);
+  border: 1px solid #FFEAA7;
+  border-radius: 16px;
+  padding: 16px;
+  max-width: 320px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+  backdrop-filter: blur(10px);
+}
+
+.guest-notification {
+  position: fixed;
+  z-index: 9997; /* Lower than user section (z-index: 1000) */
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Position at bottom-right corner for all pages */
+.guest-notification {
+  bottom: 20px;
+  right: 20px;
+  top: auto;
+}
+
+/* Notification content styling (used by both notification and tooltip) */
+.notification-content {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.notification-icon {
+  color: #856404;
+  font-size: 20px;
+  margin-top: 2px;
+  flex-shrink: 0;
+}
+
+.notification-text {
+  flex: 1;
+}
+
+.notification-title {
+  margin: 0 0 8px 0;
+  color: #856404;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.notification-message {
+  margin: 0 0 8px 0;
+  font-size: 12px;
+  color: #856404;
+  line-height: 1.4;
+}
+
+.notification-cta {
+  margin: 0;
+  font-size: 12px;
+  color: #856404;
+  line-height: 1.4;
+}
+
+.notification-close {
+  background: none;
+  border: none;
+  color: #856404;
+  cursor: pointer;
+  padding: 4px;
+  border-radius: 8px;
+  transition: all 0.2s ease;
+  flex-shrink: 0;
+}
+
+.notification-close:hover {
+  background: rgba(133, 100, 4, 0.1);
+  transform: scale(1.1);
+}
+
+/* Guest indicator (mini version) */
+.guest-indicator {
+  position: fixed;
+  z-index: 9997;
+  background: linear-gradient(135deg, #FFF3CD, #FCF8E3);
+  border: 1px solid #FFEAA7;
+  border-radius: 50%;
+  width: 28px;
+  height: 28px;
+  display: none;
+  cursor: pointer;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.1);
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  backdrop-filter: blur(5px);
+}
+
+/* Position at bottom-right corner for all pages */
+.guest-indicator {
+  bottom: 25px;
+  right: 25px;
+  top: auto;
+}
+
+.guest-indicator:hover {
+  transform: scale(1.15);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+}
+
+.indicator-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+}
+
+.indicator-icon i {
+  color: #856404;
+  font-size: 14px;
+  font-weight: bold;
+}
+
+/* Tooltip styling - extends base notification styles */
+.guest-tooltip {
+  position: fixed;
+  z-index: 9998;
+  bottom: 60px; /* Position above the indicator */
+  right: 20px;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(10px) scale(0.95);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  pointer-events: none; /* Allow hover to pass through when hidden */
+}
+
+/* Inherit all the base notification styling */
+.guest-tooltip {
+  background: linear-gradient(135deg, #FFF3CD, #FCF8E3);
+  border: 1px solid #FFEAA7;
+  border-radius: 16px;
+  padding: 16px;
+  max-width: 320px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+  backdrop-filter: blur(10px);
+}
+
+/* Show tooltip on indicator hover */
+.guest-indicator:hover + .guest-tooltip,
+.guest-tooltip:hover {
+  opacity: 1 !important;
+  visibility: visible !important;
+  transform: translateY(0) scale(1) !important;
+  pointer-events: auto; /* Re-enable interactions when visible */
+}
+
+/* Dark theme support for notifications */
+[data-theme="dark"] .guest-notification-base,
+[data-theme="dark"] .guest-indicator,
+[data-theme="dark"] .guest-tooltip {
+  background: linear-gradient(135deg, #2D2A1F, #3A3628);
+  border-color: #4A4634;
+}
+
+[data-theme="dark"] .notification-icon,
+[data-theme="dark"] .notification-title,
+[data-theme="dark"] .notification-message,
+[data-theme="dark"] .notification-cta,
+[data-theme="dark"] .notification-close,
+[data-theme="dark"] .indicator-icon i {
+  color: #D4C47A;
+}
+
+[data-theme="dark"] .notification-close:hover {
+  background: rgba(212, 196, 122, 0.1);
+}
+
+[data-theme="dark"] .tooltip-arrow {
+  border-top-color: #4A4634;
+}
+
+/* Ensure start page title colors remain consistent in dark theme */
+[data-theme="dark"] .hero-title {
+  color: inherit;
+}
+
+[data-theme="dark"] .brand-odm {
+  color: #fbbf24 !important;
+  font-weight: 800;
+  text-shadow: 2px 2px 4px rgba(0,0,0,0.6);
+}
+
+[data-theme="dark"] .brand-separator {
+  color: #f472b6 !important;
+  margin: 0 0.5rem;
+  font-weight: 300;
+  text-shadow: 1px 1px 2px rgba(0,0,0,0.5);
+}
+
+[data-theme="dark"] .brand-autoassess {
+  color: #06d6a0 !important;
+  font-weight: 800;
+  text-shadow: 2px 2px 4px rgba(0,0,0,0.6);
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .guest-notification {
+    max-width: 280px;
+    right: 10px;
+    padding: 12px;
+  }
+  
+  .guest-indicator {
+    width: 24px;
+    height: 24px;
+    right: 15px;
+  }
+  
+  .indicator-icon i {
+    font-size: 12px;
+  }
+  
+
+  
+  .notification-title {
+    font-size: 13px;
+  }
+  
+  .notification-message,
+  .notification-cta {
+    font-size: 11px;
+  }
+}
+
+@media (max-width: 480px) {
+  .guest-notification {
+    max-width: 260px;
+    right: 8px;
+  }
+  
+  .guest-indicator {
+    right: 12px;
+  }
+  
+
+}
+
 /* Full Width Content when sidebar is hidden */
 .full-width-content {
   margin-left: 0 !important;

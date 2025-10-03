@@ -173,7 +173,17 @@ export default {
     message: '',
     color: 'info',
     timeout: 3000
-  }
+  },
+
+  // Authentication state
+  isAuthenticated: typeof initialIsAuthenticated !== 'undefined' ? initialIsAuthenticated : false,
+  currentUser: typeof initialCurrentUser !== 'undefined' && initialCurrentUser ? initialCurrentUser : null,
+  userProjects: typeof initialUserProjects !== 'undefined' ? initialUserProjects : [],
+  
+  // Project management
+  projectSearchQuery: '',
+  projectSearchExpanded: false,
+  maxVisibleProjects: 5
 };
 
 

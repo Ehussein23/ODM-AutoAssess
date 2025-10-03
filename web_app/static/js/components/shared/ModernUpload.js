@@ -2,30 +2,30 @@ export default {
   name: 'ModernUpload',
   template: `
     <v-card class="modern-upload-card" elevation="0">
-      <v-card-text class="text-center py-10">
+      <v-card-text class="text-center">
         <!-- Upload Icon and Title -->
-        <div class="mb-6">
-          <v-icon size="80" color="white" class="mb-4" style="opacity: 0.9;">mdi-cloud-upload-outline</v-icon>
-          <h1 class="text-h3 font-weight-light mb-3" style="color: white; text-shadow: 0 2px 4px rgba(0,0,0,0.3);">Upload ODM File</h1>
-          <p class="text-h6 font-weight-light mx-auto" style="max-width: 500px; color: rgba(255,255,255,0.9); line-height: 1.6;">
-            Select your ODM XML file to start analyzing metadata, generating test cases, and validating your clinical research data.
+        <div class="mb-5">
+          <v-icon size="64" color="white" class="mb-3" style="opacity: 0.9;">mdi-cloud-upload-outline</v-icon>
+          <h2 class="text-h4 font-weight-light mb-2" style="color: white; text-shadow: 0 2px 4px rgba(0,0,0,0.3);">Upload ODM File</h2>
+          <p class="text-subtitle-1 font-weight-light mx-auto" style="max-width: 450px; color: rgba(255,255,255,0.9); line-height: 1.5;">
+            Select your ODM XML file to start analyzing metadata and generating test cases.
           </p>
         </div>
 
         <!-- File Selection Area -->
         <div 
           v-if="!selectedFile && !isUploading"
-          class="upload-dropzone mb-6"
+          class="upload-dropzone mb-4"
           :class="{ 'dragover': dragOver }"
           @drop="handleDrop"
           @dragover.prevent="dragOver = true"
           @dragleave="dragOver = false"
           @click="triggerFileInput"
         >
-          <div class="mb-4">
-            <v-icon size="64" color="white" class="mb-3" style="opacity: 0.8;">mdi-file-upload-outline</v-icon>
-            <h3 class="text-h5 font-weight-light mb-2" style="color: white;">Drop your ODM file here</h3>
-            <p class="text-body-1" style="color: rgba(255,255,255,0.8);">or click to browse your computer</p>
+          <div class="mb-3">
+            <v-icon size="48" color="white" class="mb-2" style="opacity: 0.8;">mdi-file-upload-outline</v-icon>
+            <h3 class="text-h6 font-weight-light mb-1" style="color: white;">Drop your ODM file here</h3>
+            <p class="text-body-2" style="color: rgba(255,255,255,0.8);">or click to browse your computer</p>
           </div>
           <v-chip 
             color="transparent" 

@@ -2,6 +2,67 @@ export default {
   name: 'StartPage',
   template: `
     <div class="start-page-container">
+      <!-- User Management Section - Top Right Corner -->
+      <div class="start-page-user-section">
+        <div v-if="isAuthenticated" class="authenticated-user-nav">
+          <div class="user-info">
+            <v-avatar size="32" color="primary" class="mr-2">
+              <v-icon color="white" size="18">mdi-account</v-icon>
+            </v-avatar>
+            <span class="user-name">{{ currentUser ? currentUser.username : 'User' }}</span>
+          </div>
+          <div class="user-actions">
+            <v-btn
+              outlined
+              color="primary"
+              small
+              class="mr-2"
+              @click="goToProfile"
+            >
+              <v-icon left size="16">mdi-account-circle</v-icon>
+              Profile
+            </v-btn>
+            <v-btn
+              outlined
+              color="error"
+              small
+              @click="logout"
+            >
+              <v-icon left size="16">mdi-logout</v-icon>
+              Logout
+            </v-btn>
+          </div>
+        </div>
+        
+        <div v-else class="guest-user-nav">
+          <div class="user-info">
+            <v-avatar size="32" color="grey lighten-1" class="mr-2">
+              <v-icon color="white" size="18">mdi-account-outline</v-icon>
+            </v-avatar>
+            <span class="user-name">Guest User</span>
+          </div>
+          <div class="user-actions">
+            <v-btn
+              color="primary"
+              small
+              class="mr-2"
+              @click="goToLogin"
+            >
+              <v-icon left size="16">mdi-login</v-icon>
+              Login
+            </v-btn>
+            <v-btn
+              color="success"
+              small
+              @click="goToRegister"
+            >
+              <v-icon left size="16">mdi-account-plus</v-icon>
+              Sign Up
+            </v-btn>
+          </div>
+        </div>
+      </div>
+      
       <!-- Hero Section -->
       <section class="hero-section">
         <div class="hero-content">
@@ -271,6 +332,32 @@ export default {
   components: {
     'modern-upload': () => import('../shared/ModernUpload.js')
   },
+  props: {
+    isAuthenticated: {
+      type: Boolean,
+      default: false
+    },
+    currentUser: {
+      type: Object,
+      default: null
+    },
+    userProjects: {
+      type: Array,
+      default: () => []
+    },
+    darkMode: {
+      type: Boolean,
+      default: false
+    },
+    odmInfo: {
+      type: Object,
+      default: null
+    },
+    stats: {
+      type: Object,
+      default: null
+    }
+  },
   data() {
     return {
       keyFeatures: [
@@ -395,6 +482,23 @@ export default {
     
     navigateToAbout() {
       this.$emit('navigate-to-page', 'about');
+    },
+    
+    goToLogin() {
+      this.$emit('navigate-to-page', 'auth-login');
+    },
+    
+    goToRegister() {
+      this.$emit('navigate-to-page', 'auth-register');
+    },
+    
+    goToProfile() {
+      this.$emit('navigate-to-page', 'auth-profile');
+    },
+    
+    logout() {
+      // Emit logout event to parent
+      this.$emit('logout');
     },
     
     handleUploadSuccess() {

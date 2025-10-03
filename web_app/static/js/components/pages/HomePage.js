@@ -48,12 +48,33 @@ export default {
       </div>
       
       <!-- Modern Upload Section - Show only when no ODM file -->
+      <!-- COMMENTED OUT: Upload functionality moved to AddProjectPage
       <div v-if="!hasData" class="upload-section">
         <modern-upload
           @upload-success="handleUploadSuccess"
           @upload-data="handleUploadData"
           @navigate-to-about="$emit('navigate-to-page', 'about')"
         ></modern-upload>
+      </div>
+      -->
+      
+      <!-- No Data Message - Show when no projects or ODM data -->
+      <div v-if="!hasData" class="no-data-section">
+        <v-card class="text-center pa-8" elevation="0">
+          <v-icon size="64" color="grey lighten-1" class="mb-4">mdi-folder-open-outline</v-icon>
+          <h2 class="text-h5 mb-2">No Project Data</h2>
+          <p class="text-body-1 text--secondary mb-4">
+            You don't have any project data loaded yet. Create a new project to get started.
+          </p>
+          <v-btn 
+            color="primary" 
+            large
+            @click="$emit('navigate-to-page', 'add-project')"
+          >
+            <v-icon left>mdi-plus</v-icon>
+            Create New Project
+          </v-btn>
+        </v-card>
       </div>
       
       <!-- Data Dashboard Section - Show only when ODM file is loaded -->
@@ -145,7 +166,8 @@ export default {
     </div>
   `,
   components: {
-    'modern-upload': () => import('../shared/ModernUpload.js'),
+    // COMMENTED OUT: Upload functionality moved to AddProjectPage
+    // 'modern-upload': () => import('../shared/ModernUpload.js'),
     'statistics-cards': () => import('../shared/StatisticsCards.js'),
     'metadata-structure-card': () => import('../shared/MetadataStructureCard.js'),
     'odm-info-card': () => import('../shared/OdmInfoCard.js')
@@ -159,11 +181,12 @@ export default {
       type: Object,
       default: () => ({})
     },
-    darkMode: Boolean,
-    isUploading: Boolean,
-    uploadProgress: Number,
-    uploadError: String,
-    uploadSuccess: Boolean
+    darkMode: Boolean
+    // COMMENTED OUT: Upload-related props moved to AddProjectPage
+    // isUploading: Boolean,
+    // uploadProgress: Number,
+    // uploadError: String,
+    // uploadSuccess: Boolean
   },
   data() {
     return {
@@ -175,15 +198,16 @@ export default {
     }
   },
   methods: {
-    handleUploadSuccess() {
-      // Show success message
-      this.$emit('show-snackbar', 'ODM file uploaded and processed successfully!', 'success');
-    },
-    
-    handleUploadData(data) {
-      // Update the parent component with the uploaded data
-      this.$emit('update-odm-data', data);
-    },
+    // COMMENTED OUT: Upload methods moved to AddProjectPage
+    // handleUploadSuccess() {
+    //   // Show success message
+    //   this.$emit('show-snackbar', 'ODM file uploaded and processed successfully!', 'success');
+    // },
+    // 
+    // handleUploadData(data) {
+    //   // Update the parent component with the uploaded data
+    //   this.$emit('update-odm-data', data);
+    // },
     
     handleNavigateToMetadata(navigationData) {
       console.log('HomePage handling navigation to metadata:', navigationData);

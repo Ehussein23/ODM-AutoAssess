@@ -2,10 +2,11 @@ import os
 import platform
 import json
 
-BASE_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
-UPLOAD_FOLDER = os.path.join(BASE_DIR, 'data')
-ALLURE_RESULTS_FOLDER = os.path.join(BASE_DIR, 'allure-results')
-ALLOWED_EXTENSIONS = {'xml'}
+BASE_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
+UPLOAD_FOLDER = os.path.join(BASE_DIR, "data")
+ALLURE_RESULTS_FOLDER = os.path.join(BASE_DIR, "allure-results")
+ALLOWED_EXTENSIONS = {"xml"}
+
 
 class Config:
     """
@@ -24,13 +25,13 @@ class Config:
     """
 
     UPLOAD_FOLDER = UPLOAD_FOLDER
-    SECRET_KEY = 'IMI_ODM_AUTO_ASSESS'
-    SESSION_COOKIE_NAME = 'your_unique_session_cookie_name'
+    SECRET_KEY = "IMI_ODM_AUTO_ASSESS_SHORTER_KEY"  # Shorter key
+    SESSION_COOKIE_NAME = "odm_sess"  # Shorter name
     SESSION_COOKIE_HTTPONLY = True
-    SESSION_COOKIE_SAMESITE = 'Strict'
-    SESSION_COOKIE_SECURE = True  # Für HTTPS-Umgebungen empfohlen
-    
-   # ✅ Ensure these Celery settings exist
+    SESSION_COOKIE_SAMESITE = "Strict"
+    SESSION_COOKIE_SECURE = False  # Set to True for HTTPS in production
+
+    # ✅ Ensure these Celery settings exist
     if platform.system() == "Windows":
         # On Windows, use localhost to connect to Redis
         CELERY_BROKER_URL = os.getenv("CELERY_BROKER_URL", "redis://localhost:6379/0")

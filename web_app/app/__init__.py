@@ -4,6 +4,8 @@ import os
 sys.path.append(os.path.abspath(os.path.dirname(__file__)))
 
 from flask import Flask
+from datetime import timedelta
+import os
 # from app.main import main  # Import the 'main' Blueprint
 
 
@@ -32,14 +34,34 @@ def create_app():
 
     app.config.from_object(Config)
 
+    # Configure session for permanent sessions
+    app.permanent_session_lifetime = timedelta(days=30)
+
+    # Initialize database
+    from app.models import db_manager
+
+    db_manager.init_database()
+
     # ✅ Create Celery Here (Not in wsgi.py)
     from app.celery_config import make_celery
 
     celery = make_celery(app)
 
-    # ✅ Import Blueprint after Celery
+    # ✅ Import Blueprints after Celery
     from app.main import main
+    from app.auth_routes import auth_bp
 
     app.register_blueprint(main)
+    app.register_blueprint(auth_bp)
+
+    # Add session handling for guest users
+    @app.before_request
+    def before_request():
+        from flask import session
+        import uuid
+
+        if "session_id" not in session:
+            session["session_id"] = str(uuid.uuid4())
+            session.permanent = True
 
     return app, celery

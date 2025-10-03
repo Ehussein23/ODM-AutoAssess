@@ -20,6 +20,10 @@ import MetadataPage from './components/pages/MetadataPage.js';
 import DocumentationPage from './components/pages/DocumentationPage.js';
 import AboutPage from './components/pages/AboutPage.js';
 
+// Auth Komponenten
+import AuthPage from './components/auth/AuthPage.js';
+import AddProjectPage from './components/pages/AddProjectPage.js';
+
 // Shared Komponenten für globale Dialoge
 import MetadataDialog from './components/shared/MetadataDialog.js';
 import ItemDetailsDialog from './components/shared/ItemDetailsDialog.js';
@@ -67,6 +71,8 @@ new Vue({
     MetadataPage,
     DocumentationPage,
     AboutPage,
+    AuthPage,
+    AddProjectPage,
     MetadataDialog,
     ItemDetailsDialog,
     MetadataEditDialog,
@@ -123,14 +129,23 @@ new Vue({
     
     // Computed property to show/hide sidebar
     showSidebar() {
-      // Only show sidebar functionality when data exists (not on StartPage)
-      return !(this.currentPageComponent === 'StartPage');
+      // Always show sidebar for authenticated users (except on auth pages)
+      if (this.isAuthenticated && !this.currentPage.startsWith('auth-')) {
+        return true;
+      }
+      // Hide sidebar on start page, show on all other pages
+      return this.currentPageComponent !== 'StartPage';
     },
     
     // Computed properties für dynamische Komponenten
     currentPageComponent() {
-      // If no data exists and user is on home page, show StartPage
-      if (!this.hasData && this.currentPage === 'home') {
+      // Handle auth pages first
+      if (this.currentPage.startsWith('auth-')) {
+        return 'AuthPage';
+      }
+      
+      // If no data exists and user is on home page AND user is not authenticated, show StartPage
+      if (!this.hasData && this.currentPage === 'home' && !this.isAuthenticated) {
         return 'StartPage';
       }
       
@@ -140,7 +155,8 @@ new Vue({
         'test-cases': 'TestCasesPage',
         'metadata': 'MetadataPage',
         'documentation': 'DocumentationPage',
-        'about': 'AboutPage'
+        'about': 'AboutPage',
+        'add-project': 'AddProjectPage'
       };
       return pageMap[this.currentPage] || 'HomePage';
     },
@@ -150,7 +166,10 @@ new Vue({
       const baseProps = {
         darkMode: this.darkMode,
         odmInfo: this.odmInfo,
-        stats: this.stats
+        stats: this.stats,
+        isAuthenticated: this.isAuthenticated,
+        currentUser: this.currentUser,
+        userProjects: this.userProjects
       };
       
       // Specific props depending on page
@@ -216,9 +235,44 @@ new Vue({
             odmInfo: this.odmInfo,
             selectedLanguage: this.selectedLanguage
           };
+        case 'add-project':
+          return {
+            ...baseProps
+          };
         default:
+          // Handle auth pages
+          if (this.currentPage.startsWith('auth-')) {
+            const authPage = this.currentPage.replace('auth-', '');
+            return {
+              ...baseProps,
+              initialPage: authPage,
+              user: this.currentUser,
+              projects: this.userProjects
+            };
+          }
           return baseProps;
       }
+    },
+    
+    // Filtered projects for search functionality
+    filteredProjects() {
+      if (!this.userProjects) return [];
+      
+      if (!this.projectSearchQuery || this.projectSearchQuery.trim() === '') {
+        return this.userProjects;
+      }
+      
+      const searchTerm = this.projectSearchQuery.toLowerCase().trim();
+      return this.userProjects.filter(project => {
+        const projectName = (project.project_name || '').toLowerCase();
+        const odmFilename = (project.odm_filename || '').toLowerCase();
+        return projectName.includes(searchTerm) || odmFilename.includes(searchTerm);
+      });
+    },
+    
+    // Projects to display based on available space
+    displayedProjects() {
+      return this.filteredProjects.slice(0, this.maxVisibleProjects);
     }
   },
   
@@ -634,6 +688,448 @@ new Vue({
         timeout: 3000 // Automatisch nach 3 Sekunden schließen
       };
     },
+
+    // ===== AUTH METHODS =====
+    
+    // Navigation methods for auth pages
+    goToLogin() {
+      this.currentPage = 'auth-login';
+    },
+    
+    goToRegister() {
+      this.currentPage = 'auth-register';
+    },
+    
+    goToProfile() {
+      this.currentPage = 'auth-profile';
+    },
+    
+    goToForgotPassword() {
+      this.currentPage = 'auth-forgot-password';
+    },
+    
+    // Handle auth page navigation from AuthPage component
+    handleAuthPageNavigation(page) {
+      this.currentPage = `auth-${page}`;
+    },
+    
+    // Clear previous user session data
+    clearPreviousSessionData() {
+      console.log('🧹 Clearing previous user session data...');
+      
+      // Clear ODM data
+      this.odmInfo = {
+        description: '',
+        fileOID: '',
+        creationDateTime: '',
+        odmVersion: '',
+        metaDataVersionOID: '',
+        studyName: '',
+        protocolName: ''
+      };
+      
+      // Clear statistics
+      this.stats = {
+        forms: null,
+        itemGroups: null,
+        items: null,
+        languages: null,
+        codeLists: null,
+        codeListItems: null,
+        conditions: null,
+        methods: null
+      };
+      
+      // Clear HTML content
+      this.metadata_html = '';
+      this.testCases_html = '';
+      this.table_condition_defs_html = '';
+      this.table_method_defs_html = '';
+      
+      // Clear test cases data
+      this.testCases_data = null;
+      
+      // Clear file upload states
+      this.selectedFile = null;
+      this.fileName = '';
+      this.isUploading = false;
+      this.uploadProgress = 0;
+      this.uploadSuccess = false;
+      this.uploadError = '';
+      
+      // Clear search query
+      this.projectSearchQuery = '';
+      
+      console.log('✅ Previous session data cleared');
+    },
+    
+    // Handle successful login
+    async handleLoginSuccess(userData) {
+      console.log('🔐 Handling login success for user:', userData.username);
+      
+      // Clear previous user's data first
+      this.clearPreviousSessionData();
+      
+      // Set new user authentication
+      this.isAuthenticated = true;
+      this.currentUser = userData;
+      
+      // Fetch user's projects from the backend
+      await this.fetchUserProjects();
+      
+      console.log('After login - User projects:', this.userProjects.length);
+      
+      // Load the latest project if user has projects
+      if (this.userProjects.length > 0) {
+        console.log('User has projects, loading latest project and navigating to home page');
+        
+        // Sort projects by updated_at to get the latest one
+        const sortedProjects = [...this.userProjects].sort((a, b) => {
+          return new Date(b.updated_at || b.created_at) - new Date(a.updated_at || a.created_at);
+        });
+        
+        const latestProject = sortedProjects[0];
+        console.log('Loading latest project:', latestProject.project_name);
+        
+        // Load the latest project data
+        await this.loadProject(latestProject.id);
+        
+        this.currentPage = 'home';
+      } else {
+        console.log('User has no projects, navigating to add-project page');
+        this.currentPage = 'add-project';
+      }
+      
+      // Force Vue reactivity update
+      this.$forceUpdate();
+      
+      this.showSnackbar(`Welcome back, ${userData.username}!`, 'success');
+    },
+    
+    // Handle going back to dashboard from auth pages
+    handleGoToDashboard() {
+      this.currentPage = 'home';
+    },
+    
+    // Logout method
+    async logout() {
+      const confirmed = await this.showConfirmDialog({
+        title: 'Confirm Logout',
+        message: 'Are you sure you want to logout?',
+        confirmText: 'Logout',
+        confirmColor: 'error',
+        icon: 'mdi-logout',
+        iconColor: 'error'
+      });
+      
+      if (!confirmed) {
+        return;
+      }
+      
+      try {
+        // Call backend logout route to clear server session
+        const response = await fetch('/auth/logout', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+          }
+        });
+        
+        if (response.ok) {
+          const data = await response.json();
+          // Clear all session data
+          this.clearPreviousSessionData();
+          this.isAuthenticated = false;
+          this.currentUser = null;
+          this.userProjects = [];
+          this.currentPage = 'start';
+          this.showSnackbar(data.message || 'Logged out successfully', 'info');
+        } else {
+          const error = await response.json();
+          this.showSnackbar(error.message || 'Error logging out', 'error');
+        }
+      } catch (error) {
+        console.error('Logout error:', error);
+        // Still clear frontend state even if backend call fails
+        this.clearPreviousSessionData();
+        this.isAuthenticated = false;
+        this.currentUser = null;
+        this.userProjects = [];
+        this.currentPage = 'start';
+        this.showSnackbar('Logged out (with errors)', 'warning');
+      }
+    },
+
+    // Toggle sidebar mini mode
+    toggleSidebar() {
+      this.sidebarMini = !this.sidebarMini;
+    },
+
+    // ===== PROJECT MANAGEMENT METHODS =====
+    
+    // Start a new project - navigate to add project page
+    startNewProject() {
+      this.currentPage = 'add-project';
+    },
+
+    // Load an existing project
+    async loadProject(projectId) {
+      try {
+        this.showSnackbar('Loading project...', 'info');
+        
+        // Load project data into current session
+        const loadResponse = await fetch(`/api/projects/${projectId}/load`, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+          }
+        });
+        
+        if (loadResponse.ok) {
+          const result = await loadResponse.json();
+          const projectData = result.project;
+          
+          console.log('📊 Loading project data:', projectData.project_name);
+          
+          // Update application state with loaded project data
+          this.odmInfo = projectData.odm_info || {};
+          this.stats = projectData.stats || {};
+          this.testCases_data = projectData.test_cases || [];
+          
+          // Update HTML content
+          this.metadata_html = projectData.metadata_html || '';
+          this.testCases_html = projectData.test_cases_html || '';
+          this.table_condition_defs_html = projectData.table_condition_defs_html || '';
+          this.table_method_defs_html = projectData.table_method_defs_html || '';
+          
+          // Update UI state
+          this.hasODMData = !!(projectData.metadata_html);
+          this.hasTestCases = !!(projectData.test_cases && projectData.test_cases.length > 0);
+          
+          // Clear upload states since we're loading existing data
+          this.selectedFile = null;
+          this.fileName = '';
+          this.isUploading = false;
+          this.uploadProgress = 0;
+          this.uploadSuccess = false;
+          this.uploadError = '';
+          
+          console.log('✅ Project data loaded successfully');
+          this.showSnackbar(`Project "${projectData.project_name}" loaded successfully!`, 'success');
+        } else {
+          const error = await loadResponse.json();
+          this.showSnackbar(error.message || 'Failed to load project', 'error');
+        }
+      } catch (error) {
+        console.error('Error loading project:', error);
+        this.showSnackbar('Error loading project', 'error');
+      }
+    },
+
+    // Confirm project deletion
+    confirmDeleteProject(project) {
+      this.showConfirmDialog(
+        'Delete Project',
+        `Are you sure you want to delete "${project.project_name}"? This action cannot be undone.`,
+        () => this.deleteProject(project.id)
+      );
+    },
+
+    // Delete a project
+    async deleteProject(projectId) {
+      try {
+        this.showSnackbar('Deleting project...', 'info');
+        
+        const response = await fetch(`/api/projects/${projectId}`, {
+          method: 'DELETE',
+          headers: {
+            'Content-Type': 'application/json',
+          }
+        });
+        
+        if (response.ok) {
+          // Remove project from local list
+          this.userProjects = this.userProjects.filter(p => p.id !== projectId);
+          this.showSnackbar('Project deleted successfully', 'success');
+        } else {
+          const error = await response.json();
+          this.showSnackbar(error.message || 'Failed to delete project', 'error');
+        }
+      } catch (error) {
+        console.error('Error deleting project:', error);
+        this.showSnackbar('Error deleting project', 'error');
+      }
+    },
+
+    // Handle project creation from AddProjectPage
+    async handleProjectCreated(projectData) {
+      try {
+        this.showSnackbar('Creating project...', 'info');
+        
+        // Create project via API
+        const response = await fetch('/api/projects', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify(projectData)
+        });
+        
+        if (response.ok) {
+          const result = await response.json();
+          
+          // Refresh the projects list
+          await this.fetchUserProjects();
+          
+          // Navigate to home page to show the statistics
+          this.currentPage = 'home';
+          this.showSnackbar('Project created successfully!', 'success');
+        } else {
+          const error = await response.json();
+          this.showSnackbar(error.message || 'Failed to create project', 'error');
+        }
+      } catch (error) {
+        console.error('Error creating project:', error);
+        this.showSnackbar('Error creating project', 'error');
+      }
+    },
+
+    // Fetch user projects from the backend
+    async fetchUserProjects() {
+      if (!this.isAuthenticated) {
+        this.userProjects = [];
+        return;
+      }
+      
+      try {
+        console.log('Fetching user projects...');
+        const response = await fetch('/api/projects', {
+          method: 'GET',
+          headers: {
+            'Content-Type': 'application/json',
+          }
+        });
+        
+        console.log('Projects API response status:', response.status);
+        
+        if (response.ok) {
+          const result = await response.json();
+          console.log('Projects API result:', result);
+          this.userProjects = result.projects || [];
+          console.log('Set userProjects to:', this.userProjects);
+        } else if (response.status === 401) {
+          // User not authenticated, clear projects
+          console.log('User not authenticated, clearing projects');
+          this.userProjects = [];
+          this.isAuthenticated = false;
+          this.currentUser = null;
+        } else {
+          console.error('Failed to fetch projects:', response.statusText);
+          this.userProjects = [];
+        }
+      } catch (error) {
+        console.error('Error fetching projects:', error);
+        this.userProjects = [];
+      }
+    },
+
+    // Calculate maximum visible projects based on available space
+    calculateMaxVisibleProjects() {
+      this.$nextTick(() => {
+        // Get sidebar height and other element heights
+        const sidebar = document.querySelector('.modern-sidebar');
+        const projectsSection = document.querySelector('.projects-section');
+        const projectsHeader = document.querySelector('.projects-header');
+        const projectSearch = document.querySelector('.project-search');
+        const sidebarFooter = document.querySelector('.sidebar-footer');
+        const navigation = document.querySelector('.sidebar-navigation');
+        
+        if (!sidebar) return;
+        
+        // Calculate available height for project list
+        const sidebarHeight = sidebar.clientHeight;
+        const headerHeight = (projectsHeader?.clientHeight || 0);
+        // Only count search height if not in mini mode and search exists
+        const searchHeight = (!this.sidebarMini && projectSearch?.clientHeight) || 0;
+        const footerHeight = (sidebarFooter?.clientHeight || 0);
+        const navigationHeight = (navigation?.clientHeight || 0);
+        const padding = 30; // Further reduced padding for maximum space
+        
+        const availableHeight = sidebarHeight - headerHeight - searchHeight - footerHeight - navigationHeight - padding;
+        
+        // Each project item is approximately 44px (slightly more compact)
+        const itemHeight = 44;
+        const maxItems = Math.floor(availableHeight / itemHeight);
+        
+        // Much more generous limits: Minimum 8, maximum 35 projects
+        this.maxVisibleProjects = Math.max(8, Math.min(maxItems, 35));
+        
+        console.log(`📏 Calculated max visible projects: ${this.maxVisibleProjects} (available height: ${availableHeight}px, mini mode: ${this.sidebarMini})`);
+      });
+    },
+
+    // Handle search expansion and focus
+    handleSearchExpansion() {
+      this.$nextTick(() => {
+        if (this.projectSearchExpanded && this.$refs.projectSearchField) {
+          this.$refs.projectSearchField.focus();
+        }
+      });
+    },
+
+    // Initialize user session on app startup
+    async initializeUserSession() {
+      try {
+        // Check if user is authenticated by trying to fetch projects
+        const response = await fetch('/api/projects', {
+          method: 'GET',
+          headers: {
+            'Content-Type': 'application/json',
+          }
+        });
+        
+        if (response.ok) {
+          // User is authenticated, fetch their data
+          const result = await response.json();
+          this.isAuthenticated = true;
+          this.userProjects = result.projects || [];
+          
+          // TODO: Fetch current user info if needed
+          // For now, we just set authenticated status
+        } else if (response.status === 401) {
+          // User not authenticated
+          this.isAuthenticated = false;
+          this.currentUser = null;
+          this.userProjects = [];
+        }
+      } catch (error) {
+        console.error('Error initializing user session:', error);
+        // On error, assume not authenticated
+        this.isAuthenticated = false;
+        this.currentUser = null;
+        this.userProjects = [];
+      }
+    },
+
+    // Format project creation date
+    formatProjectDate(dateString) {
+      if (!dateString) return 'Unknown date';
+      
+      try {
+        const date = new Date(dateString);
+        const now = new Date();
+        const diffTime = Math.abs(now - date);
+        const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+        
+        if (diffDays === 1) return 'Yesterday';
+        if (diffDays < 7) return `${diffDays} days ago`;
+        if (diffDays < 30) return `${Math.ceil(diffDays / 7)} weeks ago`;
+        if (diffDays < 365) return `${Math.ceil(diffDays / 30)} months ago`;
+        return date.toLocaleDateString();
+      } catch (error) {
+        return 'Invalid date';
+      }
+    },
     
     // ===== BESTEHENDE CHANGE LANGUAGE METHODE =====
     
@@ -959,7 +1455,13 @@ new Vue({
   },
   
   // Wird ausgeführt, wenn die Vue-Instanz eingehängt wurde
-  mounted() {
+  async mounted() {
+    // Initialize user authentication and projects
+    await this.initializeUserSession();
+    
+    // Calculate dynamic project list size
+    this.calculateMaxVisibleProjects();
+    
     // Check if we should show the start page (no data and on home page)
     if (!this.hasData && this.currentPage === 'home') {
       // Stay on home page but show StartPage component
@@ -974,6 +1476,9 @@ new Vue({
     
     // Event-Listener für Drag-and-Drop
     this.initDragAndDrop();
+    
+    // Add window resize listener for dynamic project list
+    window.addEventListener('resize', this.calculateMaxVisibleProjects);
     
     // Prüfen auf gespeicherte Theme-Einstellung im localStorage
     const savedTheme = localStorage.getItem('darkMode');
@@ -1121,6 +1626,34 @@ new Vue({
       if (newVal === 0 && !this.svgContent) {
         this.loadSvgContent();
       }
+    },
+    
+    // Watch for search expansion to focus input
+    projectSearchExpanded(newValue) {
+      if (newValue) {
+        this.handleSearchExpansion();
+      }
+    },
+    
+    // Watch for user projects changes to recalculate max visible projects
+    userProjects() {
+      this.$nextTick(() => {
+        this.calculateMaxVisibleProjects();
+      });
+    },
+    
+    // Watch for sidebar mini mode changes to recalculate projects and close search
+    sidebarMini(newValue) {
+      // Close search when going to mini mode
+      if (newValue) {
+        this.projectSearchExpanded = false;
+        this.projectSearchQuery = '';
+      }
+      
+      // Recalculate available projects
+      this.$nextTick(() => {
+        this.calculateMaxVisibleProjects();
+      });
     }
   }
 });

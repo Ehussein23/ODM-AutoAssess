@@ -1,0 +1,133 @@
+"""
+Session Management Utility
+Handles efficient session data storage to avoid cookie size limits
+"""
+
+import os
+import json
+import tempfile
+from flask import session
+from typing import Any, Optional
+
+
+class SessionManager:
+    """Manages session data efficiently by storing minimal data in cookies and rest in files"""
+
+    @staticmethod
+    def get_session_file_path(session_id: str, key: str) -> str:
+        """Generate file path for session data"""
+        temp_dir = tempfile.gettempdir()
+        session_dir = os.path.join(temp_dir, "odm_sessions", session_id)
+        os.makedirs(session_dir, exist_ok=True)
+        return os.path.join(session_dir, f"{key}.json")
+
+    @staticmethod
+    def set_session_data(key: str, value: Any):
+        """Store data in session - use files for large data, session for small data"""
+        session_id = session.get("session_id")
+        if not session_id:
+            import uuid
+
+            session_id = str(uuid.uuid4())
+            session["session_id"] = session_id
+            session.permanent = True
+
+        # Store small essential data directly in session
+        if key in ["user_id", "username", "session_id", "is_authenticated"]:
+            session[key] = value
+        else:
+            # Store larger data in files
+            file_path = SessionManager.get_session_file_path(session_id, key)
+            try:
+                with open(file_path, "w", encoding="utf-8") as f:
+                    json.dump(value, f, ensure_ascii=False, indent=2)
+                # Store only a reference in session
+                session[f"{key}_ref"] = file_path
+            except Exception as e:
+                print(f"Warning: Could not store session data for {key}: {e}")
+                # Fallback to session storage for small data
+                if isinstance(value, str) and len(str(value)) < 1000:
+                    session[key] = value
+
+    @staticmethod
+    def get_session_data(key: str, default: Any = None) -> Any:
+        """Retrieve data from session or file storage"""
+        # Check if it's stored directly in session
+        if key in session:
+            return session[key]
+
+        # Check if there's a file reference
+        ref_key = f"{key}_ref"
+        if ref_key in session:
+            file_path = session[ref_key]
+            if os.path.exists(file_path):
+                try:
+                    with open(file_path, "r", encoding="utf-8") as f:
+                        return json.load(f)
+                except Exception as e:
+                    print(f"Warning: Could not load session data for {key}: {e}")
+
+        return default
+
+    @staticmethod
+    def remove_session_data(key: str):
+        """Remove data from session and file storage"""
+        # Remove from session
+        session.pop(key, None)
+
+        # Remove file reference and file
+        ref_key = f"{key}_ref"
+        if ref_key in session:
+            file_path = session.pop(ref_key)
+            if os.path.exists(file_path):
+                try:
+                    os.remove(file_path)
+                except Exception as e:
+                    print(f"Warning: Could not remove session file for {key}: {e}")
+
+    @staticmethod
+    def clear_session_data():
+        """Clear all session data including files"""
+        session_id = session.get("session_id")
+        if session_id:
+            # Remove session files
+            temp_dir = tempfile.gettempdir()
+            session_dir = os.path.join(temp_dir, "odm_sessions", session_id)
+            if os.path.exists(session_dir):
+                try:
+                    import shutil
+
+                    shutil.rmtree(session_dir)
+                except Exception as e:
+                    print(f"Warning: Could not clear session directory: {e}")
+
+        # Clear session
+        session.clear()
+
+    @staticmethod
+    def cleanup_old_sessions(max_age_hours: int = 24):
+        """Clean up old session files"""
+        import time
+
+        temp_dir = tempfile.gettempdir()
+        sessions_dir = os.path.join(temp_dir, "odm_sessions")
+
+        if not os.path.exists(sessions_dir):
+            return
+
+        current_time = time.time()
+        max_age_seconds = max_age_hours * 3600
+
+        try:
+            for session_id in os.listdir(sessions_dir):
+                session_path = os.path.join(sessions_dir, session_id)
+                if os.path.isdir(session_path):
+                    # Check if directory is old
+                    dir_age = current_time - os.path.getctime(session_path)
+                    if dir_age > max_age_seconds:
+                        import shutil
+
+                        shutil.rmtree(session_path)
+                        print(f"Cleaned up old session: {session_id}")
+        except Exception as e:
+            print(f"Warning: Error during session cleanup: {e}")

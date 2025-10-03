@@ -2,12 +2,14 @@
 
 .modern-upload-card {
   border-radius: 24px;
-  background: linear-gradient(135deg, #1e83d6 0%, #1976D2 100%);
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
   border: none;
-  box-shadow: 0 20px 40px rgba(33, 150, 243, 0.3);
+  box-shadow: 0 20px 40px rgba(102, 126, 234, 0.4);
   transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
   position: relative;
   overflow: hidden;
+  max-width: 750px;
+  margin: 0 auto;
 }
 
 .modern-upload-card::before {
@@ -27,26 +29,29 @@
 
 .modern-upload-card:hover {
   transform: translateY(-8px);
-  box-shadow: 0 30px 60px rgba(33, 150, 243, 0.4);
+  box-shadow: 0 30px 60px rgba(102, 126, 234, 0.5);
 }
 
 .modern-upload-card .v-card__text {
   color: white;
   position: relative;
   z-index: 2;
+  padding: 48px 32px !important;
 }
 
 /* Upload Dropzone */
 .upload-dropzone {
   border: 3px dashed rgba(255, 255, 255, 0.4);
   border-radius: 20px;
-  padding: 50px 30px;
+  padding: 40px 24px;
   cursor: pointer;
   transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
   background: rgba(255, 255, 255, 0.05);
   backdrop-filter: blur(10px);
   position: relative;
   overflow: hidden;
+  max-width: 500px;
+  margin: 0 auto;
 }
 
 .upload-dropzone::before {
@@ -77,6 +82,129 @@
   background: rgba(255, 255, 255, 0.15);
   box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
   transform: scale(1.05);
+}
+
+/* AddProject Page Specific Styling - Match Start Page */
+.add-project-upload .modern-upload-card {
+  max-width: 700px;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+.add-project-upload .modern-upload-card .v-card__text {
+  padding: 40px 24px !important;
+}
+
+/* Override icon colors for AddProject page with better contrast */
+.add-project-upload .v-icon {
+  color: #1e40af !important;
+  opacity: 1 !important;
+}
+
+/* More specific icon color overrides */
+.add-project-upload .v-icon.mdi-cloud-upload-outline,
+.add-project-upload .v-icon.mdi-file-upload-outline,
+.add-project-upload .v-icon.mdi-file-check,
+.add-project-upload .v-icon.mdi-information {
+  color: #1e40af !important;
+}
+
+.add-project-upload .v-icon.mdi-check-circle {
+  color: #047857 !important;
+}
+
+.add-project-upload .v-icon.mdi-alert-circle,
+.add-project-upload .v-icon.mdi-close-circle {
+  color: #b91c1c !important;
+}
+
+.add-project-upload .v-icon.mdi-close {
+  color: #b91c1c !important;
+}
+
+/* Override any Vuetify color classes on icons */
+.add-project-upload .v-icon.white--text {
+  color: #1e40af !important;
+}
+
+.add-project-upload .v-icon.error--text {
+  color: #b91c1c !important;
+}
+
+.add-project-upload .v-icon.success--text {
+  color: #047857 !important;
+}
+
+/* Ultra-specific icon overrides with maximum specificity */
+.add-project-upload .v-card .v-icon,
+.add-project-upload .upload-dropzone .v-icon,
+.add-project-upload .selected-file-card .v-icon,
+.add-project-upload .upload-progress .v-icon,
+.add-project-upload .upload-success .v-icon,
+.add-project-upload .upload-error .v-icon {
+  color: #1e40af !important;
+}
+
+.add-project-upload .upload-success .v-icon {
+  color: #047857 !important;
+}
+
+.add-project-upload .upload-error .v-icon {
+  color: #b91c1c !important;
+}
+
+.add-project-upload .v-btn .v-icon {
+  color: inherit !important;
+}
+
+/* Force override color attribute */
+.add-project-upload i.v-icon[color="white"] {
+  color: #1e40af !important;
+}
+
+.add-project-upload i.v-icon[color="error"] {
+  color: #b91c1c !important;
+}
+
+.add-project-upload i.v-icon[color="success"] {
+  color: #047857 !important;
+}
+
+/* Override text colors for better contrast */
+.add-project-upload h1,
+.add-project-upload h2,
+.add-project-upload h3 {
+  color: #0f172a !important;
+  font-weight: 700 !important;
+}
+
+.add-project-upload p {
+  color: #1e293b !important;
+  font-weight: 600 !important;
+}
+
+.add-project-upload .text--secondary {
+  color: #334155 !important;
+  font-weight: 600 !important;
+}
+
+/* Override specific subtitle and body text elements */
+.add-project-upload .text-subtitle-1,
+.add-project-upload .text-body-1,
+.add-project-upload .text-body-2 {
+  color: #000000 !important;
+  font-weight: 600 !important;
+}
+
+/* Override any remaining gray text */
+.add-project-upload [style*="color: rgba(255,255,255"],
+.add-project-upload [style*="color: rgba(255, 255, 255"] {
+  color: #000000 !important;
+}
+
+/* Force all text in upload section to be black */
+.add-project-upload * {
+  color: #000000 !important;
 }
 
 /* Selected File Card */
