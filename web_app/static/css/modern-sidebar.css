@@ -691,15 +691,118 @@
   border-color: rgba(33, 150, 243, 0.5) !important;
 }
 
+/* User Section Alignment Fix */
+.user-section,
+.guest-section {
+  padding: 4px 0;
+}
+
+.user-item,
+.guest-item {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  padding: 8px 8px 8px 12px !important;
+  margin: 6px 6px 0 6px !important;
+  border-radius: 12px !important;
+  background: rgba(var(--primary-rgb), 0.05) !important;
+  border: 1px solid rgba(var(--primary-rgb), 0.1) !important;
+  transition: all 0.2s ease !important;
+  width: auto !important;
+  overflow: visible !important;
+}
+
+.user-item:hover,
+.guest-item:hover {
+  background: rgba(var(--primary-rgb), 0.08) !important;
+  border-color: rgba(var(--primary-rgb), 0.2) !important;
+  transform: translateY(-1px) !important;
+}
+
+/* User content area */
+.user-content,
+.guest-content {
+  flex: 1 !important;
+  margin-left: 2px !important;
+  margin-right: 8px !important;
+  overflow: visible !important;
+  width: auto !important;
+  max-width: none !important;
+}
+
+/* Override Vuetify list item title restrictions */
+.user-content .v-list-item__title,
+.guest-content .v-list-item__title {
+  white-space: nowrap !important;
+  overflow: visible !important;
+  text-overflow: clip !important;
+  width: auto !important;
+  max-width: none !important;
+  flex: 1 !important;
+}
+
+.user-name,
+.guest-name {
+  font-weight: 600 !important;
+  font-size: 14px !important;
+  color: var(--text-primary) !important;
+  line-height: 1.2 !important;
+  white-space: nowrap !important;
+  overflow: visible !important;
+  text-overflow: clip !important;
+  width: auto !important;
+  flex: 1 !important;
+}
+
+/* Profile and logout buttons container */
+.user-item .v-btn,
+.guest-item .v-btn {
+  margin-left: 4px !important;
+  margin-right: 0 !important;
+  min-width: 32px !important;
+  width: 32px !important;
+  height: 32px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  padding: 0 !important;
+}
+
+/* Ensure icons are perfectly centered */
+.user-profile-btn .v-icon,
+.user-logout-btn .v-icon,
+.guest-login-btn .v-icon {
+  margin: 0 !important;
+  position: relative !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+
+/* Dark theme user/guest sections */
+[data-theme="dark"] .user-item,
+[data-theme="dark"] .guest-item {
+  background: rgba(var(--primary-rgb), 0.08) !important;
+  border-color: rgba(var(--primary-rgb), 0.15) !important;
+}
+
+[data-theme="dark"] .user-item:hover,
+[data-theme="dark"] .guest-item:hover {
+  background: rgba(var(--primary-rgb), 0.12) !important;
+  border-color: rgba(var(--primary-rgb), 0.25) !important;
+}
+
 /* App Actions Section Styling */
 .app-actions-section {
-  margin-bottom: 8px;
+  margin-bottom: 16px;
+  padding: 8px 0;
 }
 
 .app-action-item {
   border-radius: 12px !important;
-  margin: 4px 8px !important;
-  transition: all 0.2s ease !important;
+  margin: 6px 12px !important;
+  padding: 8px 12px !important;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
 }
 
 .app-action-item:hover {
@@ -711,19 +814,26 @@
 }
 
 .app-action-content {
-  margin-right: 8px !important;
+  margin-right: 12px !important;
+  display: flex;
+  align-items: center;
+  gap: 12px;
 }
 
 .app-action-name {
   font-size: 14px !important;
   font-weight: 500 !important;
+  line-height: 1.4;
 }
 
 /* App Action Button Styling */
 .app-action-btn {
   background: rgba(33, 150, 243, 0.1) !important;
   border: 1px solid rgba(33, 150, 243, 0.2) !important;
-  transition: all 0.2s ease !important;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+  min-width: 44px !important;
+  height: 44px !important;
+  border-radius: 8px !important;
 }
 
 .app-action-btn:hover {
@@ -783,11 +893,11 @@
 
 /* Project Management Section Styling */
 .projects-section {
-  margin: 8px 8px 16px 8px;
+  margin: 12px 12px 20px 12px;
   background: linear-gradient(135deg, rgba(var(--primary-rgb), 0.03) 0%, rgba(var(--accent-rgb), 0.03) 100%);
-  border-radius: 12px;
+  border-radius: 16px;
   border: 1px solid rgba(var(--border-color), 0.2);
-  max-height: 280px;
+  max-height: 450px;
   display: flex;
   flex-direction: column;
 }
@@ -800,8 +910,9 @@
 .projects-header {
   border-bottom: 1px solid rgba(var(--border-color), 0.2);
   background: rgba(var(--primary-rgb), 0.05);
-  border-radius: 12px 12px 0 0;
+  border-radius: 16px 16px 0 0;
   flex-shrink: 0;
+  padding: 12px 16px;
 }
 
 [data-theme="dark"] .projects-header {
@@ -847,8 +958,8 @@
   flex-grow: 1;
   overflow-y: auto;
   min-height: 0;
-  max-height: 400px;
-  padding: 4px 0;
+  max-height: 600px;
+  padding: 8px 0;
 }
 
 .projects-list {
@@ -860,8 +971,8 @@
   border-top: 1px solid rgba(var(--border-color), 0.1);
   background: rgba(var(--primary-rgb), 0.02);
   margin-top: auto;
-  border-radius: 0 0 12px 12px;
-  padding: 8px 12px;
+  border-radius: 0 0 16px 16px;
+  padding: 12px 16px;
   font-size: 12px;
   color: rgba(var(--text-color), 0.7);
 }
@@ -873,11 +984,11 @@
 
 /* Project List Item Styling */
 .projects-list .v-list-item {
-  padding: 10px 12px !important;
-  margin: 3px 6px !important;
-  border-radius: 10px !important;
-  transition: all 0.2s ease !important;
-  min-height: 52px !important;
+  padding: 12px 16px !important;
+  margin: 4px 8px !important;
+  border-radius: 12px !important;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+  min-height: 56px !important;
   height: auto !important;
   background: rgba(255, 255, 255, 0.5) !important;
   border: 1px solid rgba(var(--border-color), 0.1);
@@ -922,6 +1033,28 @@
   margin-right: 8px !important;
   align-self: flex-start !important;
   margin-top: 2px !important;
+}
+
+/* Project list item avatar centering */
+.projects-list .v-list-item__avatar {
+  margin-right: 8px !important;
+  align-self: center !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+
+.projects-list .v-list-item__avatar .v-avatar {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+
+.projects-list .v-list-item__avatar .v-avatar .v-icon {
+  margin: 0 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
 }
 
 .projects-list .v-list-item__action {
@@ -1145,7 +1278,7 @@
 
 /* Show projects content on hover over mini sidebar */
 .v-navigation-drawer--mini-variant.v-navigation-drawer--is-mouseover .projects-section {
-  max-height: 500px;
+  max-height: 650px;
   margin: 8px;
 }
 
@@ -1230,6 +1363,8 @@
   display: flex !important;
   align-items: center !important;
   width: auto !important;
+  background: rgba(var(--primary-rgb), 0.05) !important;
+  border: 1px solid rgba(var(--primary-rgb), 0.1) !important;
 }
 
 .v-navigation-drawer--mini-variant .user-item .v-list-item__avatar,
@@ -1271,13 +1406,15 @@
 .v-navigation-drawer--mini-variant.v-navigation-drawer--is-mouseover .user-item,
 .v-navigation-drawer--mini-variant.v-navigation-drawer--is-mouseover .guest-item {
   margin: 4px 8px !important;
-  justify-content: flex-start !important;
+  justify-content: space-between !important;
   padding: 8px 12px !important;
+  background: rgba(var(--primary-rgb), 0.05) !important;
+  border: 1px solid rgba(var(--primary-rgb), 0.1) !important;
 }
 
 .v-navigation-drawer--mini-variant.v-navigation-drawer--is-mouseover .user-item .v-list-item__avatar,
 .v-navigation-drawer--mini-variant.v-navigation-drawer--is-mouseover .guest-item .v-list-item__avatar {
-  margin-right: 12px !important;
+  margin-right: 2px !important;
 }
 
 .v-navigation-drawer--mini-variant.v-navigation-drawer--is-mouseover .user-item .v-list-item__content,
@@ -1523,7 +1660,7 @@
   display: flex;
   flex-direction: column;
   min-height: 200px; /* Minimum height to ensure visibility */
-  max-height: calc(100vh - 200px); /* More generous height calculation - reduced from 300px to 200px */
+  max-height: calc(100vh - 150px); /* More generous height calculation - reduced from 200px to 150px */
   overflow: hidden;
 }
 

@@ -86,6 +86,19 @@ export default {
                 </div>
               </v-card-text>
             </v-card>
+            
+            <!-- Back to Home Button -->
+            <div class="text-center mt-4">
+              <v-btn
+                outlined
+                color="white"
+                @click="$emit('navigate-to-page', 'start')"
+                class="home-back-btn"
+              >
+                <v-icon left>mdi-home</v-icon>
+                Back to Home
+              </v-btn>
+            </div>
           </v-col>
         </v-row>
       </v-container>

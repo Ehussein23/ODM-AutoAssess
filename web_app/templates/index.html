@@ -23,13 +23,15 @@
   <!-- Modern Sidebar CSS -->
   <link href="{{ url_for('static', filename='css/modern-sidebar.css') }}" rel="stylesheet">
   
-  <!-- Start Page CSS -->
+  <!-- Page CSS -->
   <link href="{{ url_for('static', filename='css/start-page.css') }}" rel="stylesheet">
+  <link href="{{ url_for('static', filename='css/pages/home.css') }}" rel="stylesheet">
   
   <!-- Component CSS -->
   <link href="{{ url_for('static', filename='css/components/modern-upload.css') }}" rel="stylesheet">
   <link href="{{ url_for('static', filename='css/components/add-project-page.css') }}" rel="stylesheet">
   <link href="{{ url_for('static', filename='css/components/simplified-upload.css') }}" rel="stylesheet">
+  <link href="{{ url_for('static', filename='css/components/profile-page.css') }}" rel="stylesheet">
   
 </head>
 <body>
@@ -412,7 +414,24 @@
                 
                 <v-list-item-content>
                   <v-list-item-title class="project-name">{{ project.project_name }}</v-list-item-title>
-                  <v-list-item-subtitle class="project-info">{{ formatProjectDate(project.created_at) }}</v-list-item-subtitle>
+                  <v-tooltip bottom>
+                    <template v-slot:activator="{ on, attrs }">
+                      <v-list-item-subtitle 
+                        class="project-info" 
+                        v-bind="attrs" 
+                        v-on="on"
+                      >
+                        {{ formatProjectDate(project.created_at) }}
+                      </v-list-item-subtitle>
+                    </template>
+                    <span>
+                      Created: {{ formatDetailedDate(project.created_at) }}
+                      <br v-if="project.updated_at && project.updated_at !== project.created_at">
+                      <span v-if="project.updated_at && project.updated_at !== project.created_at">
+                        Updated: {{ formatDetailedDate(project.updated_at) }}
+                      </span>
+                    </span>
+                  </v-tooltip>
                 </v-list-item-content>
                 
                 <v-tooltip bottom>

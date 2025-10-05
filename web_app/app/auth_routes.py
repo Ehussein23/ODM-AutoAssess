@@ -383,3 +383,33 @@ def check_auth():
         )
     else:
         return jsonify({"authenticated": False, "redirect": "/auth/login"}), 401
+
+
+@auth_bp.route("/clear-all-data", methods=["POST"])
+def clear_all_data():
+    """Clear all user data (projects and associated files)."""
+    user_data = get_current_user()
+    if not user_data:
+        return jsonify({"status": "error", "message": "Not authenticated"}), 401
+
+    try:
+        # Delete all user projects and associated data
+        success = db_manager.clear_all_user_data(user_data["id"])
+
+        if success:
+            # Also clear session data
+            clear_user_session()
+
+            return jsonify(
+                {"status": "success", "message": "All user data cleared successfully"}
+            )
+        else:
+            return jsonify(
+                {"status": "error", "message": "Failed to clear user data"}
+            ), 500
+
+    except Exception as e:
+        logging.error(f"Error clearing user data: {str(e)}")
+        return jsonify(
+            {"status": "error", "message": "An error occurred while clearing data"}
+        ), 500

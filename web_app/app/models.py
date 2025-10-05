@@ -535,6 +535,16 @@ class DatabaseManager:
                     (project_id, data_key, data_value, data_type),
                 )
 
+                # Also update the parent project's updated_at timestamp
+                cursor.execute(
+                    """
+                    UPDATE user_projects 
+                    SET updated_at = CURRENT_TIMESTAMP 
+                    WHERE id = ?
+                """,
+                    (project_id,),
+                )
+
                 conn.commit()
 
         except Exception as e:
@@ -584,6 +594,36 @@ class DatabaseManager:
         except Exception as e:
             logging.error(f"Error getting project data: {e}")
             return None
+
+    def clear_all_user_data(self, user_id: int) -> bool:
+        """Clear all data for a user (projects and associated files)."""
+        try:
+            with sqlite3.connect(self.db_path) as conn:
+                cursor = conn.cursor()
+
+                # Delete all project data first
+                cursor.execute(
+                    "DELETE FROM project_data WHERE project_id IN (SELECT id FROM user_projects WHERE user_id = ?)",
+                    (user_id,),
+                )
+
+                # Delete all user projects
+                cursor.execute(
+                    "DELETE FROM user_projects WHERE user_id = ?", (user_id,)
+                )
+
+                # Clear any user sessions
+                cursor.execute(
+                    "DELETE FROM user_sessions WHERE user_id = ?", (user_id,)
+                )
+
+                conn.commit()
+                logging.info(f"Successfully cleared all data for user {user_id}")
+                return True
+
+        except Exception as e:
+            logging.error(f"Error clearing user data: {e}")
+            return False
 
 
 # Global database manager instance

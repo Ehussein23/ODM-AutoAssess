@@ -18,7 +18,9 @@ export default {
                 <v-icon class="header-icon" size="32">mdi-view-dashboard</v-icon>
               </div>
               <div>
-                <h1 class="header-title">Dashboard</h1>
+                <h1 class="header-title">
+                  Dashboard<span v-if="currentProjectName" class="project-name-inline"> ({{ currentProjectName }})</span>
+                </h1>
                 <p class="header-subtitle">ODM Clinical Data Management</p>
               </div>
             </div>
@@ -58,24 +60,23 @@ export default {
       </div>
       -->
       
-      <!-- No Data Message - Show when no projects or ODM data -->
-      <div v-if="!hasData" class="no-data-section">
+      <!-- Loading Message - Show while auto-loading first project -->
+      <div v-if="!hasData" class="loading-section">
         <v-card class="text-center pa-8" elevation="0">
-          <v-icon size="64" color="grey lighten-1" class="mb-4">mdi-folder-open-outline</v-icon>
-          <h2 class="text-h5 mb-2">No Project Data</h2>
+          <v-progress-circular
+            indeterminate
+            color="primary"
+            size="64"
+            class="mb-4"
+          ></v-progress-circular>
+          <h2 class="text-h5 mb-2">Loading Project</h2>
           <p class="text-body-1 text--secondary mb-4">
-            You don't have any project data loaded yet. Create a new project to get started.
+            Loading your project data...
           </p>
-          <v-btn 
-            color="primary" 
-            large
-            @click="$emit('navigate-to-page', 'add-project')"
-          >
-            <v-icon left>mdi-plus</v-icon>
-            Create New Project
-          </v-btn>
         </v-card>
       </div>
+
+
       
       <!-- Data Dashboard Section - Show only when ODM file is loaded -->
       <div v-if="hasData" class="data-dashboard">
@@ -181,7 +182,14 @@ export default {
       type: Object,
       default: () => ({})
     },
-    darkMode: Boolean
+    darkMode: Boolean,
+    isAuthenticated: Boolean,
+    currentUser: Object,
+    currentProject: Object,
+    userProjects: {
+      type: Array,
+      default: () => []
+    }
     // COMMENTED OUT: Upload-related props moved to AddProjectPage
     // isUploading: Boolean,
     // uploadProgress: Number,
@@ -195,6 +203,38 @@ export default {
   computed: {
     hasData() {
       return this.odmInfo && this.odmInfo.fileOID && this.odmInfo.fileOID.trim() !== '';
+    },
+    
+    currentProjectName() {
+      // First priority: currentProject (from loaded project data)
+      if (this.currentProject && this.currentProject.project_name) {
+        return this.currentProject.project_name;
+      }
+      
+      // Second priority: Find the active project from userProjects
+      // Look for a project that matches current loaded data
+      if (this.userProjects && this.userProjects.length > 0) {
+        // If we have ODM info, try to find matching project by ODM filename
+        if (this.odmInfo && this.odmInfo.fileOID) {
+          const matchingProject = this.userProjects.find(project => 
+            project.odm_filename === this.odmInfo.fileOID || 
+            project.project_name === this.odmInfo.studyName
+          );
+          if (matchingProject) {
+            return matchingProject.project_name;
+          }
+        }
+        
+        // Fallback: return the most recent project (first in sorted list)
+        return this.userProjects[0].project_name;
+      }
+      
+      // Last resort: use study name from ODM info (but this might be filename)
+      if (this.odmInfo && this.odmInfo.studyName) {
+        return this.odmInfo.studyName;
+      }
+      
+      return null;
     }
   },
   methods: {

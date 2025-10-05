@@ -181,6 +181,7 @@ export default {
   userProjects: typeof initialUserProjects !== 'undefined' ? initialUserProjects : [],
   
   // Project management
+  currentProject: null, // Currently loaded project information
   projectSearchQuery: '',
   projectSearchExpanded: false,
   maxVisibleProjects: 5

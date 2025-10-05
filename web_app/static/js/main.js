@@ -100,7 +100,10 @@ new Vue({
       icon: 'mdi-alert-circle',
       iconColor: 'warning',
       action: null
-    }
+    },
+
+    // Timestamp update interval
+    timestampUpdateInterval: null
   },
   
   // Computed Properties
@@ -185,6 +188,7 @@ new Vue({
         case 'home':
           return {
             ...baseProps,
+            currentProject: this.currentProject,
             isUploading: this.isUploading,
             uploadProgress: this.uploadProgress,
             uploadError: this.uploadError,
@@ -760,6 +764,9 @@ new Vue({
       // Clear search query
       this.projectSearchQuery = '';
       
+      // Clear current project
+      this.currentProject = null;
+      
       console.log('✅ Previous session data cleared');
     },
     
@@ -896,6 +903,15 @@ new Vue({
           this.stats = projectData.stats || {};
           this.testCases_data = projectData.test_cases || [];
           
+          // Store current project information
+          this.currentProject = {
+            id: projectData.id,
+            project_name: projectData.project_name,
+            odm_filename: projectData.odm_filename,
+            created_at: projectData.created_at,
+            updated_at: projectData.updated_at
+          };
+          
           // Update HTML content
           this.metadata_html = projectData.metadata_html || '';
           this.testCases_html = projectData.test_cases_html || '';
@@ -927,12 +943,19 @@ new Vue({
     },
 
     // Confirm project deletion
-    confirmDeleteProject(project) {
-      this.showConfirmDialog(
-        'Delete Project',
-        `Are you sure you want to delete "${project.project_name}"? This action cannot be undone.`,
-        () => this.deleteProject(project.id)
-      );
+    async confirmDeleteProject(project) {
+      const confirmed = await this.showConfirmDialog({
+        title: 'Delete Project',
+        message: `Are you sure you want to delete "${project.project_name}"? This action cannot be undone.`,
+        confirmText: 'Delete',
+        confirmColor: 'error',
+        icon: 'mdi-delete',
+        iconColor: 'error'
+      });
+      
+      if (confirmed) {
+        this.deleteProject(project.id);
+      }
     },
 
     // Delete a project
@@ -961,6 +984,102 @@ new Vue({
       }
     },
 
+    // Confirm clear all user data
+    async confirmClearAllData() {
+      const confirmed = await this.showConfirmDialog({
+        title: 'Delete All Projects & Account Data',
+        message: 'This will permanently delete ALL your projects and account data in two steps:\n\n1. Delete all projects from database\n2. Log out to clear remaining user data\n\nThis action cannot be undone. Are you sure?',
+        confirmText: 'Delete All & Logout',
+        confirmColor: 'error',
+        icon: 'mdi-delete-sweep',
+        iconColor: 'error'
+      });
+      
+      if (confirmed) {
+        this.clearAllUserData();
+      }
+    },
+
+    // Clear all user data - two-step process
+    async clearAllUserData() {
+      try {
+        // Step 1: Delete all projects first
+        this.showSnackbar('Deleting all projects...', 'info');
+        
+        // Delete all projects one by one
+        const projectsToDelete = [...this.userProjects]; // Create a copy
+        let deletedCount = 0;
+        let failedCount = 0;
+        
+        for (const project of projectsToDelete) {
+          try {
+            const response = await fetch(`/api/projects/${project.id}`, {
+              method: 'DELETE',
+              headers: {
+                'Content-Type': 'application/json',
+              }
+            });
+            
+            if (response.ok) {
+              deletedCount++;
+              // Remove from local list
+              this.userProjects = this.userProjects.filter(p => p.id !== project.id);
+            } else {
+              failedCount++;
+              console.error(`Failed to delete project ${project.project_name}`);
+            }
+          } catch (error) {
+            failedCount++;
+            console.error(`Error deleting project ${project.project_name}:`, error);
+          }
+        }
+        
+        if (failedCount > 0) {
+          this.showSnackbar(`Deleted ${deletedCount} projects, ${failedCount} failed`, 'warning');
+        } else {
+          this.showSnackbar(`All ${deletedCount} projects deleted successfully`, 'success');
+        }
+        
+        // Step 2: Log out to clear remaining user data
+        this.showSnackbar('Logging out to complete data cleanup...', 'info');
+        
+        setTimeout(async () => {
+          try {
+            const logoutResponse = await fetch('/auth/logout', {
+              method: 'POST',
+              headers: {
+                'Content-Type': 'application/json',
+              }
+            });
+            
+            if (logoutResponse.ok) {
+              // Clear all local data
+              this.userProjects = [];
+              this.currentUser = null;
+              this.isAuthenticated = false;
+              
+              this.showSnackbar('All data cleared and logged out successfully', 'success');
+              
+              // Redirect to start page
+              setTimeout(() => {
+                this.currentPage = 'start';
+                window.location.reload();
+              }, 1500);
+            } else {
+              this.showSnackbar('Projects deleted but logout failed', 'warning');
+            }
+          } catch (error) {
+            console.error('Logout error:', error);
+            this.showSnackbar('Projects deleted but logout failed', 'warning');
+          }
+        }, 2000);
+        
+      } catch (error) {
+        console.error('Error clearing all data:', error);
+        this.showSnackbar('Error clearing all data', 'error');
+      }
+    },
+
     // Handle project creation from AddProjectPage
     async handleProjectCreated(projectData) {
       try {
@@ -981,9 +1100,17 @@ new Vue({
           // Refresh the projects list
           await this.fetchUserProjects();
           
-          // Navigate to home page to show the statistics
-          this.currentPage = 'home';
           this.showSnackbar('Project created successfully!', 'success');
+          
+          // Automatically load the newly created project
+          if (result.project_id) {
+            await this.loadProject(result.project_id);
+            // Navigate to home page to show the loaded data
+            this.currentPage = 'home';
+          } else {
+            // Fallback: navigate to home page
+            this.currentPage = 'home';
+          }
         } else {
           const error = await response.json();
           this.showSnackbar(error.message || 'Failed to create project', 'error');
@@ -1111,23 +1238,76 @@ new Vue({
       }
     },
 
-    // Format project creation date
+    // Format project creation date - showing exact timestamp
     formatProjectDate(dateString) {
       if (!dateString) return 'Unknown date';
       
       try {
         const date = new Date(dateString);
-        const now = new Date();
-        const diffTime = Math.abs(now - date);
-        const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+        if (isNaN(date.getTime())) {
+          console.warn('Invalid date string:', dateString);
+          return 'Invalid date';
+        }
         
-        if (diffDays === 1) return 'Yesterday';
-        if (diffDays < 7) return `${diffDays} days ago`;
-        if (diffDays < 30) return `${Math.ceil(diffDays / 7)} weeks ago`;
-        if (diffDays < 365) return `${Math.ceil(diffDays / 30)} months ago`;
-        return date.toLocaleDateString();
+        // Show exact date and time
+        return date.toLocaleString('en-US', {
+          year: 'numeric',
+          month: 'short',
+          day: 'numeric',
+          hour: '2-digit',
+          minute: '2-digit',
+          second: '2-digit',
+          hour12: true
+        });
       } catch (error) {
+        console.warn('Error formatting project date:', dateString, error);
         return 'Invalid date';
+      }
+    },
+
+    // Format detailed date with time for tooltips
+    formatDetailedDate(dateString) {
+      if (!dateString) return 'Unknown date';
+      
+      try {
+        const date = new Date(dateString);
+        if (isNaN(date.getTime())) {
+          return 'Invalid date';
+        }
+        
+        return date.toLocaleString('en-US', {
+          year: 'numeric',
+          month: 'short',
+          day: 'numeric',
+          hour: '2-digit',
+          minute: '2-digit',
+          second: '2-digit',
+          hour12: true
+        });
+      } catch (error) {
+        console.warn('Error formatting detailed date:', dateString, error);
+        return 'Invalid date';
+      }
+    },
+
+    // Start periodic timestamp updates for real-time relative time display
+    startTimestampUpdates() {
+      if (this.timestampUpdateInterval) {
+        clearInterval(this.timestampUpdateInterval);
+      }
+      
+      // Update timestamps every minute
+      this.timestampUpdateInterval = setInterval(() => {
+        // Force Vue to re-render time-dependent elements
+        this.$forceUpdate();
+      }, 60000); // 60 seconds
+    },
+
+    // Stop timestamp updates
+    stopTimestampUpdates() {
+      if (this.timestampUpdateInterval) {
+        clearInterval(this.timestampUpdateInterval);
+        this.timestampUpdateInterval = null;
       }
     },
     
@@ -1247,9 +1427,54 @@ new Vue({
     },
 
     // ===== NAVIGATION METHODS =====
-    navigateToPage(pageName) {
+    async navigateToPage(pageName) {
       console.log('Navigating to page:', pageName);
       this.currentPage = pageName;
+      
+      // Auto-load first project when navigating to home page
+      if (pageName === 'home' && this.isAuthenticated) {
+        await this.autoLoadFirstProjectIfNeeded();
+      }
+    },
+
+    // Auto-load first project if no data is loaded but projects exist
+    async autoLoadFirstProjectIfNeeded() {
+      try {
+        // Check if we already have ODM data loaded
+        const hasOdmData = this.odmInfo && this.odmInfo.fileOID && this.odmInfo.fileOID.trim() !== '';
+        const hasCurrentProject = this.currentProject && this.currentProject.id;
+        
+        console.log('🔍 Auto-load check:');
+        console.log('  - hasOdmData:', hasOdmData);
+        console.log('  - hasCurrentProject:', hasCurrentProject);
+        console.log('  - userProjects count:', this.userProjects?.length);
+        console.log('  - odmInfo:', this.odmInfo);
+        console.log('  - currentProject:', this.currentProject);
+        
+        // If we already have data loaded, don't auto-load
+        if (hasOdmData || hasCurrentProject) {
+          console.log('✅ Data already loaded, skipping auto-load');
+          return;
+        }
+        
+        if (this.userProjects && this.userProjects.length > 0) {
+          console.log('🔄 Auto-loading first project...', this.userProjects[0]);
+          const firstProject = this.userProjects[0];
+          this.showSnackbar(`Auto-loading ${firstProject.project_name}...`, 'info');
+          
+          await this.loadProject(firstProject.id);
+          
+          console.log('✅ Auto-load completed');
+          console.log('  - New hasOdmData:', !!(this.odmInfo && this.odmInfo.fileOID));
+          console.log('  - New currentProject:', this.currentProject);
+        } else {
+          console.log('🔄 No projects available - redirecting to add project');
+          this.currentPage = 'add-project';
+        }
+      } catch (error) {
+        console.error('❌ Error auto-loading first project:', error);
+        this.showSnackbar('Error loading project', 'error');
+      }
     },
 
     // ===== NAVIGATION METHODS =====
@@ -1459,8 +1684,19 @@ new Vue({
     // Initialize user authentication and projects
     await this.initializeUserSession();
     
+    // Auto-load first project if on home page and no data loaded
+    if (this.currentPage === 'home' && this.isAuthenticated) {
+      // Small delay to ensure DOM is ready and state is updated
+      setTimeout(async () => {
+        await this.autoLoadFirstProjectIfNeeded();
+      }, 100);
+    }
+    
     // Calculate dynamic project list size
     this.calculateMaxVisibleProjects();
+    
+    // Start timestamp updates for real-time relative time display
+    this.startTimestampUpdates();
     
     // Check if we should show the start page (no data and on home page)
     if (!this.hasData && this.currentPage === 'home') {
@@ -1655,6 +1891,14 @@ new Vue({
         this.calculateMaxVisibleProjects();
       });
     }
+  },
+
+  // Cleanup when Vue instance is destroyed
+  beforeDestroy() {
+    this.stopTimestampUpdates();
+    
+    // Clean up window event listeners
+    window.removeEventListener('resize', this.calculateMaxVisibleProjects);
   }
 });
 

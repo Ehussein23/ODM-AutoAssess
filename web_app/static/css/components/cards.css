@@ -59,16 +59,17 @@
 }
 
 .stat-value {
-  font-size: 54px;
-  font-weight: 700;
-  line-height: 1;
-  margin-bottom: 8px;
-  color: var(--text-primary);
+  font-size: 54px !important;
+  font-weight: 700 !important;
+  line-height: 1 !important;
+  margin-bottom: 8px !important;
 }
 
 .stat-label {
-  font-size: 16px;
-  color: var(--text-secondary);
+  font-size: 16px !important;
+  color: var(--text-secondary) !important;
+  line-height: 1.2 !important;
+  font-weight: 400 !important;
 }
 
 /* Combined Stats Layout */
@@ -77,22 +78,24 @@
 }
 
 .stat-label-small {
-  font-size: 16px;
-  color: var(--text-secondary);
-  line-height: 1.2;
+  font-size: 16px !important;
+  color: var(--text-secondary) !important;
+  line-height: 1.2 !important;
+  font-weight: 400 !important;
 }
 
 .stat-label-main {
-  font-size: 16px;
-  color: var(--text-secondary);
-  font-weight: 500;
+  font-size: 16px !important;
+  color: var(--text-secondary) !important;
+  font-weight: 400 !important;
+  line-height: 1.2 !important;
 }
 
 .combined-stats .stat-value {
-  font-size: 54px;
-  font-weight: 700;
-  line-height: 1;
-  margin-bottom: 4px;
+  font-size: 54px !important;
+  font-weight: 700 !important;
+  line-height: 1 !important;
+  margin-bottom: 8px !important;
 }
 
 /* Farb-Leisten für die Statistik-Karten */

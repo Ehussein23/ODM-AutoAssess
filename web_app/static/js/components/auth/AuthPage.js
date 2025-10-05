@@ -38,6 +38,7 @@ export default {
       <login-page
         v-if="currentAuthPage === 'login'"
         @navigate="handleNavigation"
+        @navigate-to-page="handleNavigateToPage"
         @login-success="handleLoginSuccess"
         @show-snackbar="handleShowSnackbar"
       />
@@ -46,6 +47,7 @@ export default {
       <register-page
         v-else-if="currentAuthPage === 'register'"
         @navigate="handleNavigation"
+        @navigate-to-page="handleNavigateToPage"
         @show-snackbar="handleShowSnackbar"
       />
       
@@ -53,6 +55,7 @@ export default {
       <forgot-password-page
         v-else-if="currentAuthPage === 'forgot-password'"
         @navigate="handleNavigation"
+        @navigate-to-page="handleNavigateToPage"
         @show-snackbar="handleShowSnackbar"
       />
       
@@ -62,6 +65,7 @@ export default {
         :username="resetPasswordData.username"
         :security-question="resetPasswordData.securityQuestion"
         @navigate="handleNavigation"
+        @navigate-to-page="handleNavigateToPage"
         @show-snackbar="handleShowSnackbar"
       />
       
@@ -108,6 +112,11 @@ export default {
     handleShowSnackbar(message, type) {
       // Pass snackbar event through to main app
       this.$emit('show-snackbar', message, type);
+    },
+    
+    handleNavigateToPage(page) {
+      // Emit event to parent to navigate to a specific page (like 'start' for home)
+      this.$emit('navigate-to-page', page);
     }
   },
   
@@ -188,6 +197,25 @@ export default {
           margin-bottom: 24px;
           border-radius: 8px;
           border: 1px solid rgba(102, 126, 234, 0.2);
+        }
+        .home-back-btn {
+          background: rgba(255, 255, 255, 0.1) !important;
+          backdrop-filter: blur(10px);
+          border: 1px solid rgba(255, 255, 255, 0.3) !important;
+          color: white !important;
+          transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+          border-radius: 12px !important;
+          text-transform: none !important;
+          font-weight: 500 !important;
+        }
+        .home-back-btn:hover {
+          background: rgba(255, 255, 255, 0.2) !important;
+          border-color: rgba(255, 255, 255, 0.5) !important;
+          transform: translateY(-2px);
+          box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+        }
+        .home-back-btn .v-icon {
+          color: white !important;
         }
       `;
       document.head.appendChild(style);

@@ -61,6 +61,26 @@
   line-height: 1.3;
 }
 
+.project-name-subtitle {
+  font-size: 14px;
+  color: var(--primary-color) !important;
+  margin: 4px 0 0 0 !important;
+  font-weight: 500;
+  line-height: 1.2;
+  display: flex;
+  align-items: center;
+  opacity: 0.9;
+}
+
+.project-name-inline {
+  color: var(--primary-color) !important;
+  font-weight: 500;
+  font-size: 0.6em;
+  opacity: 0.9;
+  margin-left: 6px;
+  vertical-align: middle;
+}
+
 /* Override Vuetify margin classes for better alignment */
 .modern-header-section .d-flex.align-center.mb-2 {
   align-items: center !important;

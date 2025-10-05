@@ -16,146 +16,218 @@ export default {
     }
   },
   template: `
-    <div class="auth-background d-flex align-center">
-      <v-container>
-        <v-row justify="center">
-          <v-col cols="12" md="10" lg="8">
-            <v-card class="profile-card elevation-12">
-              <!-- Profile Header -->
-              <v-card-title class="profile-header pa-6 text-center">
-                <div class="w-100">
-                  <v-avatar size="80" class="user-avatar mb-4">
-                    <v-icon size="40">mdi-account</v-icon>
+    <div class="profile-page">
+      <v-container class="py-8">
+        <!-- Back Button -->
+        <v-row class="mb-4">
+          <v-col>
+            <v-btn
+              outlined
+              color="primary"
+              @click="$emit('go-dashboard')"
+              class="mb-4"
+            >
+              <v-icon left>mdi-arrow-left</v-icon>
+              Back to Dashboard
+            </v-btn>
+          </v-col>
+        </v-row>
+
+        <!-- Profile Header Section -->
+        <v-row class="mb-6">
+          <v-col cols="12">
+            <v-card class="profile-header-card" elevation="4">
+              <div class="profile-header-content">
+                <div class="profile-avatar-section">
+                  <v-avatar size="100" class="profile-avatar">
+                    <v-icon size="50" color="white">mdi-account</v-icon>
                   </v-avatar>
-                  <h2 class="white--text mb-2">{{ user.username }}</h2>
-                  <p v-if="user.email" class="white--text mb-0">
-                    <v-icon color="white" class="mr-2">mdi-email</v-icon>
+                </div>
+                <div class="profile-info-section">
+                  <h1 class="profile-username">{{ user.username }}</h1>
+                  <p v-if="user.email" class="profile-email">
+                    <v-icon color="primary" class="mr-2">mdi-email</v-icon>
                     {{ user.email }}
                   </p>
-                </div>
-              </v-card-title>
-              
-              <v-card-text class="pa-6">
-
-                
-                <!-- Statistics Row -->
-                <v-row class="mb-6">
-                  <v-col cols="12" md="4">
-                    <v-card class="stat-card pa-4 text-center">
-                      <div class="stat-number">{{ projects.length }}</div>
-                      <div class="text--secondary">Projects</div>
-                    </v-card>
-                  </v-col>
-                  <v-col cols="12" md="4">
-                    <v-card class="stat-card pa-4 text-center">
-                      <div class="stat-number">{{ activeProjectsCount }}</div>
-                      <div class="text--secondary">Active Projects</div>
-                    </v-card>
-                  </v-col>
-                  <v-col cols="12" md="4">
-                    <v-card class="stat-card pa-4 text-center">
-                      <div class="stat-number">{{ lastActivity }}</div>
-                      <div class="text--secondary">Last Activity</div>
-                    </v-card>
-                  </v-col>
-                </v-row>
-                
-                <!-- Projects Section -->
-                <v-card class="mb-6">
-                  <v-card-title class="primary--text">
-                    <v-icon color="primary" class="mr-2">mdi-folder-multiple</v-icon>
-                    Your Projects
-                  </v-card-title>
-                  <v-divider></v-divider>
-                  <div v-if="projects.length > 0">
-                    <div 
-                      v-for="(project, index) in projects" 
-                      :key="project.id"
-                      class="project-item pa-4"
-                    >
-                      <v-row align="center">
-                        <v-col cols="12" md="8">
-                          <div class="project-name mb-1">{{ project.project_name }}</div>
-                          <div v-if="project.odm_filename" class="text--secondary mb-1">
-                            <v-icon size="16" class="mr-1">mdi-file-document</v-icon>
-                            {{ project.odm_filename }}
-                          </div>
-                          <div class="text--secondary caption">
-                            <v-icon size="16" class="mr-1">mdi-calendar</v-icon>
-                            Created: {{ formatDate(project.created_at) }}
-                            <span v-if="project.updated_at && project.updated_at !== project.created_at">
-                              | Updated: {{ formatDate(project.updated_at) }}
-                            </span>
-                          </div>
-                        </v-col>
-                        <v-col cols="12" md="4" class="text-right">
-                          <v-btn 
-                            small 
-                            color="primary" 
-                            class="mr-2" 
-                            @click="loadProject(project.id)"
-                            :loading="loadingProject === project.id"
-                          >
-                            <v-icon left size="16">mdi-folder-open</v-icon>
-                            Load
-                          </v-btn>
-                          <v-btn 
-                            small 
-                            color="error" 
-                            @click="confirmDeleteProject(project)"
-                          >
-                            <v-icon size="16">mdi-delete</v-icon>
-                          </v-btn>
-                        </v-col>
-                      </v-row>
-                      <v-divider v-if="index < projects.length - 1"></v-divider>
+                  <div class="profile-stats">
+                    <div class="stat-item">
+                      <span class="stat-number">{{ projects.length }}</span>
+                      <span class="stat-label">Total Projects</span>
+                    </div>
+                    <div class="stat-item">
+                      <span class="stat-number">{{ activeProjectsCount }}</span>
+                      <span class="stat-label">Active</span>
+                    </div>
+                    <div class="stat-item">
+                      <span class="stat-number">{{ lastActivity }}</span>
+                      <span class="stat-label">Last Activity</span>
                     </div>
                   </div>
-                  <v-card-text v-else class="text-center text--secondary py-8">
-                    <v-icon size="64" color="grey lighten-2" class="mb-4">mdi-folder-plus</v-icon>
-                    <p class="headline font-weight-light">No projects yet</p>
-                    <p>Upload an ODM file to get started!</p>
-                  </v-card-text>
-                </v-card>
+                </div>
+              </div>
+            </v-card>
+          </v-col>
+        </v-row>
+
+        <!-- Projects Section -->
+        <v-row>
+          <v-col cols="12">
+            <v-card class="projects-section-card" elevation="4">
+              <v-card-title class="projects-section-header">
+                <v-icon color="primary" class="mr-3" size="28">mdi-folder-multiple</v-icon>
+                <span class="section-title">Your Projects</span>
+                <v-spacer></v-spacer>
+                <v-chip color="primary" outlined small>
+                  {{ projects.length }} {{ projects.length === 1 ? 'Project' : 'Projects' }}
+                </v-chip>
+              </v-card-title>
+              
+              <v-card-text class="projects-content">
+                <div v-if="projects.length > 0" class="projects-grid">
+                  <v-card
+                    v-for="(project, index) in projects"
+                    :key="project.id"
+                    class="project-card"
+                    elevation="2"
+                    hover
+                  >
+                    <v-card-text class="project-card-content">
+                      <div class="project-header">
+                        <div class="project-icon">
+                          <v-avatar color="primary" size="40">
+                            <v-icon color="white" size="20">mdi-file-document</v-icon>
+                          </v-avatar>
+                        </div>
+                        <div class="project-info">
+                          <h3 class="project-title">{{ project.project_name }}</h3>
+                          <p v-if="project.odm_filename" class="project-filename">
+                            {{ project.odm_filename }}
+                          </p>
+                        </div>
+                      </div>
+                      
+                      <div class="project-metadata">
+                        <div class="metadata-item">
+                          <v-tooltip bottom>
+                            <template v-slot:activator="{ on, attrs }">
+                              <div v-bind="attrs" v-on="on" class="metadata-row">
+                                <v-icon size="14" color="grey darken-1">mdi-calendar-plus</v-icon>
+                                <span class="metadata-text">{{ formatRelativeDate(project.created_at) }}</span>
+                              </div>
+                            </template>
+                            <span>Created: {{ formatDetailedDate(project.created_at) }}</span>
+                          </v-tooltip>
+                        </div>
+                        
+                        <div v-if="project.updated_at && project.updated_at !== project.created_at" class="metadata-item">
+                          <v-tooltip bottom>
+                            <template v-slot:activator="{ on, attrs }">
+                              <div v-bind="attrs" v-on="on" class="metadata-row">
+                                <v-icon size="14" color="grey darken-1">mdi-calendar-edit</v-icon>
+                                <span class="metadata-text">{{ formatRelativeDate(project.updated_at) }}</span>
+                              </div>
+                            </template>
+                            <span>Updated: {{ formatDetailedDate(project.updated_at) }}</span>
+                          </v-tooltip>
+                        </div>
+                      </div>
+                      
+                      <div class="project-actions">
+                        <v-btn
+                          color="primary"
+                          small
+                          outlined
+                          @click="loadProject(project.id)"
+                          :loading="loadingProject === project.id"
+                          class="mr-2"
+                        >
+                          <v-icon left size="16">mdi-folder-open</v-icon>
+                          Load
+                        </v-btn>
+                        <v-btn
+                          color="error"
+                          small
+                          outlined
+                          @click="confirmDeleteProject(project)"
+                        >
+                          <v-icon size="16">mdi-delete</v-icon>
+                        </v-btn>
+                      </div>
+                    </v-card-text>
+                </div>
                 
-                <!-- Account Actions Section -->
-                <v-card>
-                  <v-card-title class="primary--text">
-                    <v-icon color="primary" class="mr-2">mdi-cog</v-icon>
-                    Account Actions
-                  </v-card-title>
-                  <v-divider></v-divider>
-                  <v-card-text class="pa-6">
-                    <v-row>
-                      <v-col cols="12" md="6">
-                        <v-btn color="primary" block large class="mb-3" @click="goToDashboard">
-                          <v-icon left>mdi-home</v-icon>
-                          Go to Dashboard
-                        </v-btn>
-                      </v-col>
-                      <v-col cols="12" md="6">
-                        <v-btn color="secondary" block large class="mb-3" @click="changePassword">
-                          <v-icon left>mdi-key</v-icon>
-                          Change Password
-                        </v-btn>
-                      </v-col>
-                    </v-row>
-                    <v-row>
-                      <v-col cols="12" md="6">
-                        <v-btn color="error" block large @click="confirmLogout">
-                          <v-icon left>mdi-logout</v-icon>
-                          Logout
-                        </v-btn>
-                      </v-col>
-                      <v-col cols="12" md="6">
-                        <v-btn color="error" outlined block large @click="confirmClearAllData">
-                          <v-icon left>mdi-delete-sweep</v-icon>
-                          Clear All Data
-                        </v-btn>
-                      </v-col>
-                    </v-row>
-                  </v-card-text>
-                </v-card>
+                <!-- Empty State -->
+                <div v-else class="empty-state">
+                  <v-icon size="80" color="grey lighten-2" class="mb-4">mdi-folder-plus</v-icon>
+                  <h3 class="empty-state-title">No projects yet</h3>
+                  <p class="empty-state-text">Create your first project to start analyzing ODM files!</p>
+                  <v-btn
+                    color="primary"
+                    large
+                    @click="$emit('navigate-to-page', 'add-project')"
+                    class="mt-4"
+                  >
+                    <v-icon left>mdi-plus</v-icon>
+                    Create New Project
+                  </v-btn>
+                </div>
+              </v-card-text>
+            </v-card>
+          </v-col>
+        </v-row>
+
+        <!-- Account Actions Section -->
+        <v-row class="mt-6">
+          <v-col cols="12">
+            <v-card class="actions-card" elevation="4">
+              <v-card-title class="actions-header">
+                <v-icon color="primary" class="mr-3" size="28">mdi-cog</v-icon>
+                <span class="section-title">Account Actions</span>
+              </v-card-title>
+              
+              <v-card-text class="actions-content">
+                <div class="actions-grid">
+                  <v-btn
+                    color="primary"
+                    large
+                    class="action-btn"
+                    @click="$emit('go-dashboard')"
+                  >
+                    <v-icon left>mdi-view-dashboard</v-icon>
+                    Go to Dashboard
+                  </v-btn>
+                  
+                  <v-btn
+                    color="secondary"
+                    large
+                    class="action-btn"
+                    @click="changePassword"
+                  >
+                    <v-icon left>mdi-key</v-icon>
+                    Change Password
+                  </v-btn>
+                  
+                  <v-btn
+                    color="error"
+                    large
+                    class="action-btn"
+                    @click="confirmLogout"
+                  >
+                    <v-icon left>mdi-logout</v-icon>
+                    Logout
+                  </v-btn>
+                  
+                  <v-btn
+                    color="error"
+                    outlined
+                    large
+                    class="action-btn"
+                    @click="confirmClearAllData"
+                  >
+                    <v-icon left>mdi-delete-sweep</v-icon>
+                    Clear All Data
+                  </v-btn>
+                </div>
               </v-card-text>
             </v-card>
           </v-col>
@@ -163,13 +235,24 @@ export default {
       </v-container>
       
       <!-- Confirmation Dialogs -->
-      <v-dialog v-model="confirmDialog.show" max-width="400">
+      <v-dialog v-model="confirmDialog.show" max-width="500">
         <v-card>
-          <v-card-title class="headline">{{ confirmDialog.title }}</v-card-title>
-          <v-card-text>{{ confirmDialog.message }}</v-card-text>
-          <v-card-actions>
+          <v-card-title class="headline d-flex align-center">
+            <v-icon :color="confirmDialog.color" class="mr-3">{{ confirmDialog.icon || 'mdi-alert-circle' }}</v-icon>
+            {{ confirmDialog.title }}
+          </v-card-title>
+          <v-card-text class="py-4">
+            {{ confirmDialog.message }}
+          </v-card-text>
+          <v-card-actions class="px-6 pb-4">
             <v-spacer></v-spacer>
-            <v-btn text @click="confirmDialog.show = false">Cancel</v-btn>
+            <v-btn 
+              text 
+              @click="confirmDialog.show = false"
+              :disabled="confirmDialog.loading"
+            >
+              Cancel
+            </v-btn>
             <v-btn 
               :color="confirmDialog.color" 
               @click="confirmDialog.action"
@@ -211,15 +294,107 @@ export default {
   methods: {
     formatDate(dateString) {
       if (!dateString) return 'Unknown';
-      return dateString.split('T')[0];
+      try {
+        // Handle SQLite timestamp format (YYYY-MM-DD HH:MM:SS)
+        const date = new Date(dateString);
+        if (isNaN(date.getTime())) {
+          // If still invalid, try to parse manually
+          const parts = dateString.split(' ');
+          if (parts.length >= 1) {
+            return parts[0]; // Return just the date part
+          }
+          return 'Invalid date';
+        }
+        return date.toLocaleDateString();
+      } catch (error) {
+        console.warn('Error formatting date:', dateString, error);
+        return 'Invalid date';
+      }
+    },
+
+    // Format relative date (similar to main.js formatProjectDate)
+    formatRelativeDate(dateString) {
+      if (!dateString) return 'Unknown';
+      
+      try {
+        const date = new Date(dateString);
+        if (isNaN(date.getTime())) {
+          return 'Invalid date';
+        }
+        
+        const now = new Date();
+        const diffTime = now - date;
+        const diffMinutes = Math.floor(diffTime / (1000 * 60));
+        const diffHours = Math.floor(diffTime / (1000 * 60 * 60));
+        const diffDays = Math.floor(diffTime / (1000 * 60 * 60 * 24));
+        const diffWeeks = Math.floor(diffDays / 7);
+        const diffMonths = Math.floor(diffDays / 30);
+        
+        if (diffMinutes < 1) return 'Just now';
+        if (diffMinutes < 60) return `${diffMinutes} min${diffMinutes !== 1 ? 's' : ''} ago`;
+        if (diffHours < 24) return `${diffHours} hour${diffHours !== 1 ? 's' : ''} ago`;
+        if (diffDays === 1) return 'Yesterday';
+        if (diffDays < 7) return `${diffDays} day${diffDays !== 1 ? 's' : ''} ago`;
+        if (diffWeeks < 4) return `${diffWeeks} week${diffWeeks !== 1 ? 's' : ''} ago`;
+        if (diffMonths < 12) return `${diffMonths} month${diffMonths !== 1 ? 's' : ''} ago`;
+        
+        return date.toLocaleDateString('en-US', {
+          year: 'numeric',
+          month: 'short',
+          day: 'numeric'
+        });
+      } catch (error) {
+        console.warn('Error formatting relative date:', dateString, error);
+        return 'Invalid date';
+      }
+    },
+
+    // Format detailed date for tooltips
+    formatDetailedDate(dateString) {
+      if (!dateString) return 'Unknown date';
+      
+      try {
+        const date = new Date(dateString);
+        if (isNaN(date.getTime())) {
+          return 'Invalid date';
+        }
+        
+        return date.toLocaleString('en-US', {
+          year: 'numeric',
+          month: 'short',
+          day: 'numeric',
+          hour: '2-digit',
+          minute: '2-digit',
+          second: '2-digit',
+          hour12: true
+        });
+      } catch (error) {
+        console.warn('Error formatting detailed date:', dateString, error);
+        return 'Invalid date';
+      }
     },
     
     async loadProject(projectId) {
       this.loadingProject = projectId;
       try {
-        // Implementation for loading a specific project
-        this.$emit('show-snackbar', `Loading project ${projectId} - This feature will be implemented`, 'info');
+        const response = await fetch(`/api/projects/${projectId}/load`, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+          }
+        });
+        
+        const data = await response.json();
+        
+        if (data.status === 'success') {
+          this.$emit('show-snackbar', 'Project loaded successfully!', 'success');
+          // Navigate to dashboard after successful load
+          this.$emit('go-dashboard');
+        } else {
+          this.$emit('show-snackbar', data.message || 'Failed to load project', 'error');
+        }
       } catch (error) {
+        console.error('Load project error:', error);
         this.$emit('show-snackbar', 'Error loading project', 'error');
       } finally {
         this.loadingProject = null;
@@ -241,10 +416,26 @@ export default {
     async deleteProject(projectId) {
       this.confirmDialog.loading = true;
       try {
-        // Implementation for deleting a project
-        this.$emit('show-snackbar', `Deleting project ${projectId} - This feature will be implemented`, 'info');
+        const response = await fetch(`/api/projects/${projectId}`, {
+          method: 'DELETE',
+          headers: {
+            'Content-Type': 'application/json',
+          }
+        });
+        
+        const data = await response.json();
+        
+        if (data.status === 'success') {
+          this.$emit('show-snackbar', 'Project deleted successfully!', 'success');
+          // Reload the page to refresh the projects list
+          window.location.reload();
+        } else {
+          this.$emit('show-snackbar', data.message || 'Failed to delete project', 'error');
+        }
+        
         this.confirmDialog.show = false;
       } catch (error) {
+        console.error('Delete project error:', error);
         this.$emit('show-snackbar', 'Error deleting project', 'error');
       } finally {
         this.confirmDialog.loading = false;
@@ -253,10 +444,6 @@ export default {
     
     changePassword() {
       this.$emit('navigate', 'forgot-password');
-    },
-    
-    goToDashboard() {
-      this.$emit('go-dashboard');
     },
     
     confirmLogout() {
@@ -299,9 +486,9 @@ export default {
     confirmClearAllData() {
       this.confirmDialog = {
         show: true,
-        title: 'Clear All Data',
-        message: 'Are you sure you want to clear all your data? This will delete all projects and cannot be undone.',
-        confirmText: 'Clear All',
+        title: 'Delete All Projects & Account Data',
+        message: 'This will permanently delete ALL your projects data',
+        confirmText: 'Delete All & Logout',
         color: 'error',
         action: () => this.clearAllData(),
         loading: false
@@ -311,10 +498,43 @@ export default {
     async clearAllData() {
       this.confirmDialog.loading = true;
       try {
-        // Implementation for clearing all user data
-        this.$emit('show-snackbar', 'Clear all data - This feature will be implemented', 'info');
+        // Step 1: Delete all projects first
+        this.$emit('show-snackbar', 'Deleting all projects...', 'info');
+        
+        const projectsToDelete = [...this.projects]; // Create a copy
+        let deletedCount = 0;
+        let failedCount = 0;
+        
+        for (const project of projectsToDelete) {
+          try {
+            const response = await fetch(`/api/projects/${project.id}`, {
+              method: 'DELETE',
+              headers: {
+                'Content-Type': 'application/json',
+              }
+            });
+            
+            if (response.ok) {
+              deletedCount++;
+            } else {
+              failedCount++;
+              console.error(`Failed to delete project ${project.project_name}`);
+            }
+          } catch (error) {
+            failedCount++;
+            console.error(`Error deleting project ${project.project_name}:`, error);
+          }
+        }
+        
+        if (failedCount > 0) {
+          this.$emit('show-snackbar', `Deleted ${deletedCount} projects, ${failedCount} failed`, 'warning');
+        } else {
+          this.$emit('show-snackbar', `All ${deletedCount} projects deleted successfully`, 'success');
+        }
+        
         this.confirmDialog.show = false;
       } catch (error) {
+        console.error('Clear data error:', error);
         this.$emit('show-snackbar', 'Error clearing data', 'error');
       } finally {
         this.confirmDialog.loading = false;
