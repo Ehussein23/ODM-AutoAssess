@@ -51,9 +51,19 @@ RUN curl -L -o /tmp/wkhtmltopdf.deb \
     dpkg -i /tmp/wkhtmltopdf.deb && \
     rm /tmp/wkhtmltopdf.deb
 
-# Copy and run ChromeDriver installation script
-COPY install_chromedriver.sh /install_chromedriver.sh
-RUN chmod +x /install_chromedriver.sh && /install_chromedriver.sh
+# Download and install Chrome and ChromeDriver
+RUN set -e && \
+    CHROME_VERSION="133.0.6943.98" && \
+    wget -q -O chrome-linux64.zip "https://storage.googleapis.com/chrome-for-testing-public/$CHROME_VERSION/linux64/chrome-linux64.zip" && \
+    unzip -q chrome-linux64.zip -d /opt/chrome && \
+    rm chrome-linux64.zip && \
+    ln -s /opt/chrome/chrome-linux64/chrome /usr/bin/google-chrome && \
+    wget -q -O chromedriver-linux64.zip "https://storage.googleapis.com/chrome-for-testing-public/$CHROME_VERSION/linux64/chromedriver-linux64.zip" && \
+    unzip -q chromedriver-linux64.zip -d /opt/chromedriver && \
+    rm chromedriver-linux64.zip && \
+    ln -s /opt/chromedriver/chromedriver-linux64/chromedriver /usr/bin/chromedriver && \
+    google-chrome --version && \
+    chromedriver --version
 
 # Copy package.json and package-lock.json to install dependencies
 COPY package.json package-lock.json ./
