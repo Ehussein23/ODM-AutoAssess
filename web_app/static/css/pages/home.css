@@ -109,11 +109,40 @@
   height: 44px !important;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1) !important;
   transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+  background-color: rgba(var(--primary-rgb), 0.1) !important;
+  border: 1px solid rgba(var(--primary-rgb), 0.2) !important;
 }
 
 .modern-btn:hover {
   transform: translateY(-1px) !important;
   box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15) !important;
+  background-color: rgba(var(--primary-rgb), 0.15) !important;
+}
+
+/* Dark theme modern buttons */
+[data-theme="dark"] .modern-btn {
+  box-shadow: 0 2px 8px rgba(255, 255, 255, 0.1) !important;
+  background-color: rgba(var(--primary-rgb), 0.2) !important;
+  border: 1px solid rgba(var(--primary-rgb), 0.3) !important;
+}
+
+[data-theme="dark"] .modern-btn:hover {
+  box-shadow: 0 4px 16px rgba(255, 255, 255, 0.15) !important;
+  background-color: rgba(var(--primary-rgb), 0.3) !important;
+}
+
+/* Ensure button text is visible in dark mode */
+[data-theme="dark"] .modern-btn.v-btn--text {
+  color: #f8fafc !important;
+}
+
+[data-theme="dark"] .modern-btn.v-btn--text:hover {
+  background-color: rgba(var(--primary-rgb), 0.3) !important;
+}
+
+/* Ensure icons in buttons are visible in dark mode */
+[data-theme="dark"] .modern-btn .v-icon {
+  color: #f8fafc !important;
 }
 
 /* Section Headers */

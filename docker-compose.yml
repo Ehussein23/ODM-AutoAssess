@@ -56,6 +56,7 @@ services:
     command: sh -c "python3 web_app/wsgi.py"
     volumes:
       - ./data:/app/data
+      - ./web_app/app_database.db:/app/web_app/app_database.db
 
   celery-worker:
     container_name: celery-worker
@@ -71,6 +72,7 @@ services:
     command: sh -c "python3 web_app/worker.py"
     volumes:
       - ./data:/app/data
+      - ./web_app/app_database.db:/app/web_app/app_database.db
 
   redis:
     container_name: redis

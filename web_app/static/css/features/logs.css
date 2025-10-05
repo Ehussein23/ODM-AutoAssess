@@ -57,8 +57,8 @@
   justify-content: space-between;
 }
 
-.modern-detail-card .section-icon {
-  margin-right: 8px;
+[data-theme="dark"] .modern-detail-card .section-icon {
+  color: #f8fafc !important;
 }
 
 /* Button container alignment */
@@ -70,6 +70,11 @@
 [data-theme="dark"] .modern-detail-card .section-title {
   background: linear-gradient(135deg, #374151 0%, #4b5563 100%);
   border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  color: #f8fafc !important;
+}
+
+[data-theme="dark"] .modern-detail-card .section-title span {
+  color: #f8fafc !important;
 }
 
 /* Spezifische Überschreibung für Error-Span-Tags */

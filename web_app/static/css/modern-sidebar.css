@@ -722,9 +722,9 @@
 /* User content area */
 .user-content,
 .guest-content {
-  flex: 1 !important;
+  flex: none !important;
   margin-left: 2px !important;
-  margin-right: 8px !important;
+  margin-right: 4px !important;
   overflow: visible !important;
   width: auto !important;
   max-width: none !important;
@@ -751,7 +751,7 @@
   overflow: visible !important;
   text-overflow: clip !important;
   width: auto !important;
-  flex: 1 !important;
+  flex: none !important;
 }
 
 /* Profile and logout buttons container */

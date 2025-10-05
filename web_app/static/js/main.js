@@ -197,6 +197,7 @@ new Vue({
         case 'test-cases':
           return {
             ...baseProps,
+            currentProject: this.currentProject,
             numTestCases: this.numTestCases,
             generatingTestCases: this.generatingTestCases,
             testRunning: this.testRunning,
@@ -216,6 +217,7 @@ new Vue({
         case 'metadata':
           return {
             ...baseProps,
+            currentProject: this.currentProject,
             metadataMainTab: this.metadataMainTab,
             metadataRedefTab: this.metadataRedefTab,
             svgContent: this.svgContent,
@@ -236,6 +238,7 @@ new Vue({
         case 'documentation':
           return {
             ...baseProps,
+            currentProject: this.currentProject,
             odmInfo: this.odmInfo,
             selectedLanguage: this.selectedLanguage
           };

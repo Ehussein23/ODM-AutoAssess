@@ -471,41 +471,7 @@
         <!-- Sidebar Footer -->
         <template v-slot:append>
           <div class="sidebar-footer">
-            <!-- App Actions Section -->
-            <div class="app-actions-section">
-              <!-- Theme Toggle Action -->
-              <v-list-item class="app-action-item px-3 py-2">
-                <v-list-item-avatar>
-                  <v-avatar size="32" :color="darkMode ? 'orange' : 'amber'">
-                    <v-icon color="white">{{ darkMode ? 'mdi-weather-night' : 'mdi-white-balance-sunny' }}</v-icon>
-                  </v-avatar>
-                </v-list-item-avatar>
-                <v-list-item-content class="app-action-content">
-                  <v-list-item-title class="app-action-name">{{ darkMode ? 'Dark Mode' : 'Light Mode' }}</v-list-item-title>
-                </v-list-item-content>
-                
-                <!-- Theme Toggle Icon Button with Tooltip -->
-                <v-tooltip bottom>
-                  <template v-slot:activator="{ on, attrs }">
-                    <v-btn
-                      icon
-                      small
-                      @click="toggleTheme"
-                      class="theme-toggle-btn"
-                      :color="darkMode ? 'orange' : 'amber'"
-                      v-bind="attrs"
-                      v-on="on"
-                    >
-                      <v-icon size="18">{{ darkMode ? 'mdi-brightness-7' : 'mdi-brightness-4' }}</v-icon>
-                    </v-btn>
-                  </template>
-                  <span>{{ darkMode ? 'Switch to Light Mode' : 'Switch to Dark Mode' }}</span>
-                </v-tooltip>
-              </v-list-item>
-            </div>
-            
-            <v-divider class="user-divider my-2"></v-divider>
-            
+                       
             <!-- User Section - Moved to Bottom -->
             <div v-if="isAuthenticated" class="user-section">
               <v-list-item class="user-item px-3 py-2">
@@ -513,46 +479,71 @@
                   <v-avatar size="32" color="primary">
                     <v-icon color="white">mdi-account</v-icon>
                   </v-avatar>
+
+                  <v-list-item-content class="user-content">
+                    <v-list-item-title class="user-name">{{ currentUser ? currentUser.username : 'User' }}</v-list-item-title>
+                  </v-list-item-content>
+
                 </v-list-item-avatar>
-                <v-list-item-content class="user-content">
-                  <v-list-item-title class="user-name">{{ currentUser ? currentUser.username : 'User' }}</v-list-item-title>
-                </v-list-item-content>
-                
-                <!-- Profile Icon Button with Tooltip -->
-                <v-tooltip bottom>
-                  <template v-slot:activator="{ on, attrs }">
-                    <v-btn
-                      icon
-                      small
-                      @click="goToProfile"
-                      class="user-profile-btn mr-1"
-                      color="success"
-                      v-bind="attrs"
-                      v-on="on"
-                    >
-                      <v-icon size="18">mdi-cog</v-icon>
-                    </v-btn>
-                  </template>
-                  <span>Profile Settings</span>
-                </v-tooltip>
-                
-                <!-- Logout Icon Button with Tooltip -->
-                <v-tooltip bottom>
-                  <template v-slot:activator="{ on, attrs }">
-                    <v-btn
-                      icon
-                      small
-                      @click="logout"
-                      class="user-logout-btn"
-                      color="error"
-                      v-bind="attrs"
-                      v-on="on"
-                    >
-                      <v-icon size="18">mdi-logout</v-icon>
-                    </v-btn>
-                  </template>
-                  <span>Logout</span>
-                </v-tooltip>
+               
+                <!-- User Actions -->
+                <v-list-item-action>
+                  <div class="d-flex">
+                    <!-- Theme Toggle -->
+                    <v-tooltip bottom>
+                      <template v-slot:activator="{ on, attrs }">
+                        <v-btn
+                          icon
+                          small
+                          @click="toggleTheme"
+                          class="theme-toggle-btn mr-1"
+                          :color="darkMode ? 'orange' : 'amber'"
+                          v-bind="attrs"
+                          v-on="on"
+                        >
+                          <v-icon size="18">{{ darkMode ? 'mdi-brightness-7' : 'mdi-brightness-4' }}</v-icon>
+                        </v-btn>
+                      </template>
+                      <span>{{ darkMode ? 'Switch to Light Mode' : 'Switch to Dark Mode' }}</span>
+                    </v-tooltip>
+                    
+                    <!-- Profile -->
+                    <v-tooltip bottom>
+                      <template v-slot:activator="{ on, attrs }">
+                        <v-btn
+                          icon
+                          small
+                          @click="goToProfile"
+                          class="user-profile-btn mr-1"
+                          color="success"
+                          v-bind="attrs"
+                          v-on="on"
+                        >
+                          <v-icon size="18">mdi-cog</v-icon>
+                        </v-btn>
+                      </template>
+                      <span>Profile Settings</span>
+                    </v-tooltip>
+                    
+                    <!-- Logout -->
+                    <v-tooltip bottom>
+                      <template v-slot:activator="{ on, attrs }">
+                        <v-btn
+                          icon
+                          small
+                          @click="logout"
+                          class="user-logout-btn"
+                          color="error"
+                          v-bind="attrs"
+                          v-on="on"
+                        >
+                          <v-icon size="18">mdi-logout</v-icon>
+                        </v-btn>
+                      </template>
+                      <span>Logout</span>
+                    </v-tooltip>
+                  </div>
+                </v-list-item-action>
               </v-list-item>
             </div>
             

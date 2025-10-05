@@ -11,7 +11,9 @@ export default {
                 <v-icon class="header-icon" size="32">mdi-form-select</v-icon>
               </div>
               <div>
-                <h1 class="header-title">Metadata Management</h1>
+                <h1 class="header-title">
+                  Metadata Management<span v-if="isAuthenticated && currentProjectName" class="project-name-inline"> ({{ currentProjectName }})</span>
+                </h1>
                 <p class="header-subtitle">Explore and manage your ODM metadata structure</p>
               </div>
             </div>
@@ -166,6 +168,42 @@ export default {
     methodsError: String,
     conditionsData: Array,
     loadingConditionsData: Boolean,
-    conditionsError: String
+    conditionsError: String,
+    currentProject: Object,
+    userProjects: Array,
+    isAuthenticated: Boolean
+  },
+  computed: {
+    currentProjectName() {
+      // First priority: currentProject (from loaded project data)
+      if (this.currentProject && this.currentProject.project_name) {
+        return this.currentProject.project_name;
+      }
+      
+      // Second priority: Find the active project from userProjects
+      // Look for a project that matches current loaded data
+      if (this.userProjects && this.userProjects.length > 0) {
+        // If we have ODM info, try to find matching project by ODM filename
+        if (this.odmInfo && this.odmInfo.fileOID) {
+          const matchingProject = this.userProjects.find(project => 
+            project.odm_filename === this.odmInfo.fileOID || 
+            (project.odm_filename && this.odmInfo.fileOID.includes(project.odm_filename))
+          );
+          if (matchingProject) {
+            return matchingProject.project_name;
+          }
+        }
+        
+        // Fallback: Return the first project if no match found
+        return this.userProjects[0].project_name;
+      }
+      
+      // Third priority: Use ODM filename as fallback
+      if (this.odmInfo && this.odmInfo.fileOID) {
+        return this.odmInfo.fileOID;
+      }
+      
+      return null;
+    }
   }
 }
