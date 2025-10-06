@@ -28,13 +28,14 @@ export default {
       <div class="about-content-section">
         <v-card class="modern-stats-card" elevation="0">
           <!-- Tab Header with Background -->
-          <div class="modern-tab-header">
-            <v-tabs 
+          <div class="modern-tab-header" mb-4>
+            <v-tabs mb-4
               v-model="activeTab" 
               background-color="transparent" 
               color="primary" 
               slider-color="primary"
-              class="px-4"
+              grow
+              class="px-4 py-2 rounded-lg"
             >
               <v-tab class="modern-tab">
                 <v-icon left size="20">mdi-information-outline</v-icon>
@@ -123,10 +124,10 @@ export default {
                         </h4>
                         <v-row>
                           <v-col cols="6" md="3" v-for="feature in coreFeatures" :key="feature.title">
-                            <v-card outlined hover class="text-center pa-3" height="120">
+                            <v-card outlined hover class="text-center pa-3" height="150">
                               <v-icon :color="feature.color" size="32" class="mb-2">{{ feature.icon }}</v-icon>
                               <div class="text-subtitle-2 font-weight-bold">{{ feature.title }}</div>
-                              <div class="text-caption text--secondary">{{ feature.desc }}</div>
+                              <div class="text-caption text--secondary" v-html="feature.desc"></div>
                             </v-card>
                           </v-col>
                         </v-row>
@@ -1054,14 +1055,15 @@ export default {
                             <div class="text-center pa-3 rounded elevation-1" :style="darkMode ? 'background: linear-gradient(135deg, #1e1e1e 0%, #2a2a2a 100%);' : 'background: linear-gradient(135deg, #f7fbf7 0%, #e8f5e8 100%);'">
                               <v-icon size="40" color="success" class="mb-2">mdi-arrow-decision-auto</v-icon>
                               <h4 class="text-h6 success--text">Processing Engine</h4>
-                              <p class="text-caption mb-0">Core validation algorithms, metadata parsing, and test generation logic</p>
+                              <p class="text-caption mb-0">Core validation algorithms, metadata parsing, syntactic analysis, and test generation logic</p>
                             </div>
                           </v-col>
+
                           <v-col cols="12" md="3">
-                            <div class="text-center pa-3 rounded elevation-1" :style="darkMode ? 'background: linear-gradient(135deg, #1e1e1e 0%, #2a2a2a 100%);' : 'background: linear-gradient(135deg, #fffbf5 0%, #fff3e0 100%);'">
-                              <v-icon size="40" color="warning" class="mb-2">mdi-folder-multiple</v-icon>
-                              <h4 class="text-h6 warning--text">Data Storage</h4>
-                              <p class="text-caption mb-0">Session management, file storage, and metadata persistence</p>
+                            <div class="text-center pa-3 rounded elevation-1" :style="darkMode ? 'background: linear-gradient(135deg, #1e1e1e 0%, #2a2a2a 100%);' : 'background: linear-gradient(135deg, #f3e8ff 0%, #e9d5ff 100%);'">
+                              <v-icon size="40" color="purple" class="mb-2">mdi-account-multiple</v-icon>
+                              <h4 class="text-h6 purple--text">User Management</h4>
+                              <p class="text-caption mb-0">User authentication, session management, and cross-device data synchronization</p>
                             </div>
                           </v-col>
                         </v-row>
@@ -1122,6 +1124,14 @@ export default {
                                   <v-icon left small>mdi-flask</v-icon>
                                   Flask Framework
                                 </v-chip>
+                                <v-chip color="warning" text-color="white">
+                                  <v-icon left small>mdi-database</v-icon>
+                                  SQLite Database
+                                </v-chip>
+                                <v-chip color="purple" text-color="white">
+                                  <v-icon left small>mdi-account-key</v-icon>
+                                  User Authentication
+                                </v-chip>
                                 <v-chip color="info" text-color="white">
                                   <v-icon left small>mdi-xml</v-icon>
                                   lxml & ElementTree
@@ -1163,6 +1173,56 @@ export default {
                             </v-expansion-panel-content>
                           </v-expansion-panel>
                         </v-expansion-panels>
+                      </v-card-text>
+                    </v-card>
+                    
+                    <!-- User Management & Authentication -->
+                    <v-card outlined class="mb-6">
+                      <v-card-title class="purple--text">
+                        <v-icon left>mdi-account-multiple</v-icon>
+                        User Management & Authentication
+                      </v-card-title>
+                      <v-card-text>
+                        <v-row>
+                          <v-col cols="12" md="6">
+                            <v-card flat class="pa-3" :style="darkMode ? 'background: linear-gradient(135deg, #1a1a1a 0%, #2a2a2a 100%);' : 'background: linear-gradient(135deg, #f8f9ff 0%, #f0f2ff 100%);'">
+                              <div class="d-flex align-center mb-3">
+                                <v-icon color="purple" class="mr-3">mdi-account-plus</v-icon>
+                                <h4 class="text-h6 purple--text mb-0">User Registration</h4>
+                              </div>
+                              <p class="text-body-2 mb-0">Secure account creation with username/password and security questions for password recovery</p>
+                            </v-card>
+                          </v-col>
+                          <v-col cols="12" md="6">
+                            <v-card flat class="pa-3" :style="darkMode ? 'background: linear-gradient(135deg, #1a1a1a 0%, #2a2a2a 100%);' : 'background: linear-gradient(135deg, #fff8f9 0%, #fff0f2 100%);'">
+                              <div class="d-flex align-center mb-3">
+                                <v-icon color="success" class="mr-3">mdi-login</v-icon>
+                                <h4 class="text-h6 success--text mb-0">Session Management</h4>
+                              </div>
+                              <p class="text-body-2 mb-0">Persistent sessions across devices with configurable expiration and automatic cleanup</p>
+                            </v-card>
+                          </v-col>
+                        </v-row>
+                        <v-row class="mt-3">
+                          <v-col cols="12" md="6">
+                            <v-card flat class="pa-3" :style="darkMode ? 'background: linear-gradient(135deg, #1a1a1a 0%, #2a2a2a 100%);' : 'background: linear-gradient(135deg, #f9fffa 0%, #f0fff4 100%);'">
+                              <div class="d-flex align-center mb-3">
+                                <v-icon color="primary" class="mr-3">mdi-database</v-icon>
+                                <h4 class="text-h6 primary--text mb-0">Data Persistence</h4>
+                              </div>
+                              <p class="text-body-2 mb-0">SQLite database storage ensuring data availability across sessions and devices</p>
+                            </v-card>
+                          </v-col>
+                          <v-col cols="12" md="6">
+                            <v-card flat class="pa-3" :style="darkMode ? 'background: linear-gradient(135deg, #1a1a1a 0%, #2a2a2a 100%);' : 'background: linear-gradient(135deg, #fffef8 0%, #fffef0 100%);'">
+                              <div class="d-flex align-center mb-3">
+                                <v-icon color="warning" class="mr-3">mdi-shield-check</v-icon>
+                                <h4 class="text-h6 warning--text mb-0">Security Features</h4>
+                              </div>
+                              <p class="text-body-2 mb-0">Password hashing, session tokens, and secure authentication mechanisms</p>
+                            </v-card>
+                          </v-col>
+                        </v-row>
                       </v-card-text>
                     </v-card>
                     
@@ -1491,7 +1551,7 @@ export default {
                     </v-card>
                     
                     <!-- Development Methodology -->
-                    <v-card outlined>
+                    <v-card outlined class="mb-6">
                       <v-card-title class="purple--text">
                         <v-icon left>mdi-source-branch</v-icon>
                         Development Methodology & Best Practices
@@ -1820,250 +1880,250 @@ SOFTWARE.</pre>
     return {
       activeTab: 0,
       coreFeatures: [
-        { title: 'Smart Upload', desc: 'Intelligent file validation', icon: 'mdi-upload', color: 'primary' },
-        { title: 'AI Analysis', desc: 'Machine learning insights', icon: 'mdi-brain', color: 'secondary' },
-        { title: 'Auto Testing', desc: 'Selenium automation', icon: 'mdi-test-tube', color: 'success' },
-        { title: 'Rich Reports', desc: 'Comprehensive outputs', icon: 'mdi-chart-line', color: 'warning' }
+      { title: 'Smart Upload & Visual Analytics', desc: 'Intelligent file validation and visual insights', icon: 'mdi-upload', color: 'primary' },
+      { title: 'Test Case Generation', desc: 'Hybrid AI test generation<br>(rule-based + LLM)', icon: 'mdi-brain', color: 'secondary' },
+      { title: 'Auto Testing', desc: 'Selenium automation<br>(currently only for IMI-EDC)', icon: 'mdi-test-tube', color: 'success' },
+      { title: 'Rich Reports & User Management', desc: 'Comprehensive outputs and cross-device sync', icon: 'mdi-chart-line', color: 'warning' }
       ],
       projectHighlights: [
-        { title: 'University Research', subtitle: 'Heidelberg Medical Informatics', icon: 'mdi-school', color: 'success' },
-        { title: 'Academic Year 2025', subtitle: 'Latest healthcare technology', icon: 'mdi-calendar', color: 'info' },
-        { title: 'CDISC Compliant', subtitle: 'Industry standard validation', icon: 'mdi-certificate', color: 'warning' },
-        { title: '90% Time Reduction', subtitle: 'Automated validation efficiency', icon: 'mdi-speedometer', color: 'error' }
+      { title: 'University Research', subtitle: 'Institute for Medical Informatics, Heidelberg University', icon: 'mdi-school', color: 'success' },
+      { title: 'Academic Year 2025', subtitle: 'Latest healthcare technology', icon: 'mdi-calendar', color: 'info' },
+      { title: 'CDISC Compliant', subtitle: 'Industry standard validation', icon: 'mdi-certificate', color: 'warning' },
+      { title: '90% Time Reduction', subtitle: 'Automated validation efficiency', icon: 'mdi-speedometer', color: 'error' }
       ],
       userGuideNavigation: [
-        { id: 'system-overview', title: 'System Design', icon: 'mdi-layers', color: 'primary' },
-        { id: 'metadata-workflow', title: 'Metadata Processing', icon: 'mdi-workflow', color: 'secondary' },
-        { id: 'test-algorithms', title: 'Test Algorithms', icon: 'mdi-brain', color: 'success' },
-        { id: 'logic-editor', title: 'Logic Editor', icon: 'mdi-code-braces', color: 'warning' },
-        { id: 'core-features', title: 'Core Features', icon: 'mdi-star-four-points', color: 'indigo' }
+      { id: 'system-overview', title: 'System Design', icon: 'mdi-layers', color: 'primary' },
+      { id: 'metadata-workflow', title: 'Metadata Processing', icon: 'mdi-workflow', color: 'secondary' },
+      { id: 'test-algorithms', title: 'Test Algorithms', icon: 'mdi-brain', color: 'success' },
+      { id: 'logic-editor', title: 'Logic Editor', icon: 'mdi-code-braces', color: 'warning' },
+      { id: 'core-features', title: 'Core Features', icon: 'mdi-star-four-points', color: 'indigo' }
       ],
       coreObjectives: [
-        { title: 'Automation', description: 'Automated validation workflows reducing manual effort by 90%', icon: 'mdi-robot', color: 'primary' },
-        { title: 'Traceability', description: 'Complete audit trails for all validation activities and decisions', icon: 'mdi-timeline-text', color: 'secondary' },
-        { title: 'Accuracy', description: 'Precise validation through hybrid LLM and rule-based algorithms', icon: 'mdi-target', color: 'success' },
-        { title: 'Reproducibility', description: 'Consistent results across different environments and sessions', icon: 'mdi-repeat', color: 'warning' },
-        { title: 'Norm Compliance', description: 'Full adherence to CDISC ODM 1.3.2 standards and best practices', icon: 'mdi-certificate', color: 'info' },
-        { title: 'Scalability', description: 'Containerized architecture supporting large-scale clinical studies', icon: 'mdi-expand-all', color: 'error' }
+      { title: 'Automation', description: 'Automated validation workflows reducing manual effort by 90%', icon: 'mdi-robot', color: 'primary' },
+      { title: 'Traceability', description: 'Complete audit trails for all validation activities and decisions', icon: 'mdi-timeline-text', color: 'secondary' },
+      { title: 'Accuracy', description: 'Precise validation through hybrid LLM and rule-based algorithms', icon: 'mdi-target', color: 'success' },
+      { title: 'Reproducibility', description: 'Consistent results across different environments and sessions', icon: 'mdi-repeat', color: 'warning' },
+      { title: 'Norm Compliance', description: 'Full adherence to CDISC ODM 1.3.2 standards and best practices', icon: 'mdi-certificate', color: 'info' },
+      { title: 'Scalability', description: 'Containerized architecture supporting large-scale clinical studies', icon: 'mdi-expand-all', color: 'error' }
       ],
       keyBenefits: [
+      {
+        title: 'Automated Validation',
+        description: 'Intelligent ODM structure validation with detailed error reporting',
+        icon: 'mdi-check-circle',
+        color: 'success'
+      },
+      {
+        title: 'Visual Analytics',
+        description: 'Interactive diagrams and visual metadata representations',
+        icon: 'mdi-chart-timeline-variant',
+        color: 'primary'
+      },
+      {
+        title: 'AI-Powered Testing',
+        description: 'Machine learning algorithms generate realistic test scenarios',
+        icon: 'mdi-robot',
+        color: 'secondary'
+      },
+      {
+        title: 'Multi-Language Support',
+        description: 'Full internationalization with dynamic language switching',
+        icon: 'mdi-translate',
+        color: 'info'
+      },
+      {
+        title: 'Comprehensive Reporting',
+        description: 'Export results in HTML, PDF, Word, and JSON formats',
+        icon: 'mdi-file-document-multiple',
+        color: 'warning'
+      },
+      {
+        title: 'Cross-Device Sync',
+        description: 'Access your work from any device with persistent user sessions',
+        icon: 'mdi-sync',
+        color: 'purple'
+      },
+      ],
+      gettingStartedSteps: [
+      {
+        title: 'Upload Your ODM File',
+        description: 'Navigate to the Home section and upload your ODM XML file. The system validates structure and extracts metadata.',
+        color: 'primary',
+        icon: 'mdi-upload',
+        tips: ['XML validation', 'Instant feedback', 'Error detection']
+      },
+      {
+        title: 'Explore Metadata',
+        description: 'Review extracted metadata through interactive tables and visual diagrams showing relationships between forms, item groups, and items.',
+        color: 'success',
+        icon: 'mdi-database-search',
+        tips: ['ER diagrams', 'Searchable tables', 'Multi-language']
+      },
+      {
+        title: 'Generate Test Cases',
+        description: 'Create comprehensive test cases using AI algorithms or random data generation methods.',
+        color: 'warning',
+        icon: 'mdi-auto-fix',
+        tips: ['AI generation', 'Custom count', 'Realistic data']
+      },
+      {
+        title: 'Execute Tests',
+        description: 'Run automated Selenium tests to validate ODM structure and data integrity with real-time monitoring.',
+        color: 'error',
+        icon: 'mdi-play-circle',
+        tips: ['Selenium tests', 'Live monitoring', 'Detailed logs']
+      },
+      {
+        title: 'Review & Export',
+        description: 'Analyze test results through Allure reports and export data in multiple formats.',
+        color: 'info',
+        icon: 'mdi-download',
+        tips: ['Allure reports', 'Multi-format', 'Comprehensive docs']
+      }
+      ],
+      appSections: [
+      {
+        title: 'Home - File Management',
+        description: 'The Home section is your starting point for uploading and managing ODM files. Here you can see an overview of your uploaded file and system statistics.',
+        color: 'primary',
+        icon: 'mdi-home',
+        navigationTarget: 'home',
+        features: [
         {
-          title: 'Automated Validation',
-          description: 'Intelligent ODM structure validation with detailed error reporting',
+          name: 'File Upload',
+          description: 'Upload ODM XML files with drag-and-drop support',
+          icon: 'mdi-upload',
+          color: 'primary'
+        },
+        {
+          name: 'File Validation',
+          description: 'Automatic syntax validation and error reporting',
           icon: 'mdi-check-circle',
           color: 'success'
         },
         {
-          title: 'Visual Analytics',
-          description: 'Interactive diagrams and visual metadata representations',
-          icon: 'mdi-chart-timeline-variant',
-          color: 'primary'
-        },
-        {
-          title: 'AI-Powered Testing',
-          description: 'Machine learning algorithms generate realistic test scenarios',
-          icon: 'mdi-robot',
-          color: 'secondary'
-        },
-        {
-          title: 'Multi-Language Support',
-          description: 'Full internationalization with dynamic language switching',
-          icon: 'mdi-translate',
+          name: 'ODM Statistics',
+          description: 'Overview of forms, items, and metadata counts',
+          icon: 'mdi-chart-bar',
           color: 'info'
         },
         {
-          title: 'Comprehensive Reporting',
-          description: 'Export results in HTML, PDF, Word, and JSON formats',
-          icon: 'mdi-file-document-multiple',
+          name: 'Language Selection',
+          description: 'Choose display language for multi-language ODM files',
+          icon: 'mdi-translate',
+          color: 'secondary'
+        }
+        ]
+      },
+      {
+        title: 'Metadata - Structure Analysis',
+        description: 'Explore and analyze the structure of your ODM file through interactive tables and visual diagrams. View relationships between forms, item groups, and individual items.',
+        color: 'success',
+        icon: 'mdi-database',
+        navigationTarget: 'metadata',
+        features: [
+        {
+          name: 'Interactive Tables',
+          description: 'Browse forms, item groups, items, and code lists',
+          icon: 'mdi-table',
+          color: 'primary'
+        },
+        {
+          name: 'ER Diagrams',
+          description: 'Visual representation of metadata relationships',
+          icon: 'mdi-graph',
+          color: 'success'
+        },
+        {
+          name: 'Method & Condition Definitions',
+          description: 'View and edit calculation methods and conditions',
+          icon: 'mdi-function',
           color: 'warning'
         },
         {
-          title: 'Real-Time Monitoring',
-          description: 'Live test execution tracking with detailed progress logs',
-          icon: 'mdi-monitor-dashboard',
+          name: 'Metadata Export',
+          description: 'Export metadata in JSON format for external use',
+          icon: 'mdi-export',
+          color: 'info'
+        }
+        ]
+      },
+      {
+        title: 'Test Cases - Generation & Management',
+        description: 'Generate, view, and manage test cases for your ODM structure. Create realistic test data and validate calculation rules.',
+        color: 'warning',
+        icon: 'mdi-format-list-checks',
+        navigationTarget: 'test-cases',
+        features: [
+        {
+          name: 'AI-Powered Generation',
+          description: 'Generate realistic test data using AI algorithms',
+          icon: 'mdi-brain',
+          color: 'primary'
+        },
+        {
+          name: 'Interactive Editing',
+          description: 'Modify test case answers and see real-time recalculation',
+          icon: 'mdi-pencil',
+          color: 'success'
+        },
+        {
+          name: 'Condition Validation',
+          description: 'Automatic validation of conditional logic',
+          icon: 'mdi-check-network',
+          color: 'warning'
+        },
+        {
+          name: 'Test Execution',
+          description: 'Run automated Selenium tests on generated data',
+          icon: 'mdi-play',
           color: 'error'
         }
-      ],
-      gettingStartedSteps: [
+        ]
+      },
+      {
+        title: 'Documentation - Export Center',
+        description: 'Export and download your ODM analysis in various formats. Choose from HTML, PDF, or Word formats with different content options including metadata, test cases, and calculation reports.',
+        color: 'info',
+        icon: 'mdi-download-multiple',
+        navigationTarget: 'documentation',
+        features: [
         {
-          title: 'Upload Your ODM File',
-          description: 'Navigate to the Home section and upload your ODM XML file. The system validates structure and extracts metadata.',
-          color: 'primary',
-          icon: 'mdi-upload',
-          tips: ['XML validation', 'Instant feedback', 'Error detection']
+          name: 'Multiple Export Formats',
+          description: 'Export in HTML, PDF, or Word format',
+          icon: 'mdi-file-export',
+          color: 'primary'
         },
         {
-          title: 'Explore Metadata',
-          description: 'Review extracted metadata through interactive tables and visual diagrams showing relationships between forms, item groups, and items.',
-          color: 'success',
-          icon: 'mdi-database-search',
-          tips: ['ER diagrams', 'Searchable tables', 'Multi-language']
-        },
-        {
-          title: 'Generate Test Cases',
-          description: 'Create comprehensive test cases using AI algorithms or random data generation methods.',
-          color: 'warning',
-          icon: 'mdi-auto-fix',
-          tips: ['AI generation', 'Custom count', 'Realistic data']
-        },
-        {
-          title: 'Execute Tests',
-          description: 'Run automated Selenium tests to validate ODM structure and data integrity with real-time monitoring.',
-          color: 'error',
-          icon: 'mdi-play-circle',
-          tips: ['Selenium tests', 'Live monitoring', 'Detailed logs']
-        },
-        {
-          title: 'Review & Export',
-          description: 'Analyze test results through Allure reports and export data in multiple formats.',
-          color: 'info',
-          icon: 'mdi-download',
-          tips: ['Allure reports', 'Multi-format', 'Comprehensive docs']
-        }
-      ],
-      appSections: [
-        {
-          title: 'Home - File Management',
-          description: 'The Home section is your starting point for uploading and managing ODM files. Here you can see an overview of your uploaded file and system statistics.',
-          color: 'primary',
-          icon: 'mdi-home',
-          navigationTarget: 'home',
-          features: [
-            {
-              name: 'File Upload',
-              description: 'Upload ODM XML files with drag-and-drop support',
-              icon: 'mdi-upload',
-              color: 'primary'
-            },
-            {
-              name: 'File Validation',
-              description: 'Automatic syntax validation and error reporting',
-              icon: 'mdi-check-circle',
-              color: 'success'
-            },
-            {
-              name: 'ODM Statistics',
-              description: 'Overview of forms, items, and metadata counts',
-              icon: 'mdi-chart-bar',
-              color: 'info'
-            },
-            {
-              name: 'Language Selection',
-              description: 'Choose display language for multi-language ODM files',
-              icon: 'mdi-translate',
-              color: 'secondary'
-            }
-          ]
-        },
-        {
-          title: 'Metadata - Structure Analysis',
-          description: 'Explore and analyze the structure of your ODM file through interactive tables and visual diagrams. View relationships between forms, item groups, and individual items.',
-          color: 'success',
-          icon: 'mdi-database',
-          navigationTarget: 'metadata',
-          features: [
-            {
-              name: 'Interactive Tables',
-              description: 'Browse forms, item groups, items, and code lists',
-              icon: 'mdi-table',
-              color: 'primary'
-            },
-            {
-              name: 'ER Diagrams',
-              description: 'Visual representation of metadata relationships',
-              icon: 'mdi-graph',
-              color: 'success'
-            },
-            {
-              name: 'Method & Condition Definitions',
-              description: 'View and edit calculation methods and conditions',
-              icon: 'mdi-function',
-              color: 'warning'
-            },
-            {
-              name: 'Metadata Export',
-              description: 'Export metadata in JSON format for external use',
-              icon: 'mdi-export',
-              color: 'info'
-            }
-          ]
-        },
-        {
-          title: 'Test Cases - Generation & Management',
-          description: 'Generate, view, and manage test cases for your ODM structure. Create realistic test data and validate calculation rules.',
-          color: 'warning',
+          name: 'Flexible Content Selection',
+          description: 'Choose between metadata only, test cases, or complete documentation',
           icon: 'mdi-format-list-checks',
-          navigationTarget: 'test-cases',
-          features: [
-            {
-              name: 'AI-Powered Generation',
-              description: 'Generate realistic test data using AI algorithms',
-              icon: 'mdi-brain',
-              color: 'primary'
-            },
-            {
-              name: 'Interactive Editing',
-              description: 'Modify test case answers and see real-time recalculation',
-              icon: 'mdi-pencil',
-              color: 'success'
-            },
-            {
-              name: 'Condition Validation',
-              description: 'Automatic validation of conditional logic',
-              icon: 'mdi-check-network',
-              color: 'warning'
-            },
-            {
-              name: 'Test Execution',
-              description: 'Run automated Selenium tests on generated data',
-              icon: 'mdi-play',
-              color: 'error'
-            }
-          ]
+          color: 'success'
         },
         {
-          title: 'Documentation - Export Center',
-          description: 'Export and download your ODM analysis in various formats. Choose from HTML, PDF, or Word formats with different content options including metadata, test cases, and calculation reports.',
-          color: 'info',
-          icon: 'mdi-download-multiple',
-          navigationTarget: 'documentation',
-          features: [
-            {
-              name: 'Multiple Export Formats',
-              description: 'Export in HTML, PDF, or Word format',
-              icon: 'mdi-file-export',
-              color: 'primary'
-            },
-            {
-              name: 'Flexible Content Selection',
-              description: 'Choose between metadata only, test cases, or complete documentation',
-              icon: 'mdi-format-list-checks',
-              color: 'success'
-            },
-            {
-              name: 'Calculation Reports',
-              description: 'Detailed logs and calculation step documentation',
-              icon: 'mdi-calculator',
-              color: 'warning'
-            },
-            {
-              name: 'Visual Diagrams',
-              description: 'Export metadata tree view and ER diagrams as SVG',
-              icon: 'mdi-file-tree',
-              color: 'info'
-            }
-          ]
+          name: 'Calculation Reports',
+          description: 'Detailed logs and calculation step documentation',
+          icon: 'mdi-calculator',
+          color: 'warning'
+        },
+        {
+          name: 'Visual Diagrams',
+          description: 'Export metadata tree view and ER diagrams as SVG',
+          icon: 'mdi-file-tree',
+          color: 'info'
         }
+        ]
+      }
       ],
       technologies: [
-        { name: 'Python', color: 'blue', icon: 'mdi-language-python' },
-        { name: 'Flask', color: 'green', icon: 'mdi-flask' },
-        { name: 'Vue.js', color: 'success', icon: 'mdi-vuejs' },
-        { name: 'Vuetify', color: 'indigo', icon: 'mdi-material-design' },
-        { name: 'Selenium', color: 'orange', icon: 'mdi-robot' },
-        { name: 'XML/ODM', color: 'purple', icon: 'mdi-xml' },
-        { name: 'Allure', color: 'red', icon: 'mdi-chart-line' },
-        { name: 'Celery', color: 'teal', icon: 'mdi-cogs' }
+      { name: 'Python', color: 'blue', icon: 'mdi-language-python' },
+      { name: 'Flask', color: 'green', icon: 'mdi-flask' },
+      { name: 'Vue.js', color: 'success', icon: 'mdi-vuejs' },
+      { name: 'Vuetify', color: 'indigo', icon: 'mdi-material-design' },
+      { name: 'Selenium', color: 'orange', icon: 'mdi-robot' },
+      { name: 'XML/ODM', color: 'purple', icon: 'mdi-xml' },
+      { name: 'Allure', color: 'red', icon: 'mdi-chart-line' },
+      { name: 'Celery', color: 'teal', icon: 'mdi-cogs' }
       ]
     }
   },

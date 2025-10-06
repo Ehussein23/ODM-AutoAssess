@@ -58,6 +58,8 @@ export default {
                   placeholder="e.g., Clinical Study PROTO-001"
                   outlined
                   :rules="[rules.required, rules.minLength, rules.unique]"
+                  hint="Must be unique and at least 3 characters long"
+                  persistent-hint
                   class="mb-4"
                   autofocus
                 >
@@ -212,7 +214,7 @@ export default {
       rules: {
         required: value => !!value || 'Project name is required',
         minLength: value => (value && value.length >= 3) || 'Project name must be at least 3 characters',
-        unique: value => !this.userProjects.some(project => project.name.toLowerCase() === value.toLowerCase()) || 'Project name must be unique',
+        unique: value => !this.userProjects.some(project => project.project_name.toLowerCase() === value.toLowerCase()) || 'Project name must be unique',
         maxLength: value => !value || value.length <= 250 || 'Description must be less than 250 characters'
       }
     }
@@ -238,6 +240,13 @@ export default {
   },
   methods: {
     nextStep() {
+      if (this.currentStep === 1) {
+        // Validate the form before proceeding
+        if (!this.$refs.projectForm.validate()) {
+          return;
+        }
+      }
+      
       if (this.currentStep < 3 && this.canProceedToNextStep) {
         this.currentStep++;
       }

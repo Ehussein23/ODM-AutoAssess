@@ -59,7 +59,7 @@ export default {
               </v-card-title>
               <v-card-text class="text-center">
                 <p class="text-body-1 mb-3">
-                  Interactive web documentation with navigation and search functionality
+                  Interactive web documentation with search functionality
                 </p>
                 <v-chip color="orange" text-color="white" small>
                   <v-icon left small>mdi-web</v-icon>

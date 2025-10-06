@@ -542,4 +542,25 @@
   .tech-chips {
     text-align: center;
   }
+}
+
+/* Application Layers Equal Height */
+.application-layers-row .v-col > div {
+  height: 220px;
+  display: flex;
+  flex-direction: column;
+}
+
+.application-layers-row .v-col > div .v-icon {
+  flex-shrink: 0;
+}
+
+.application-layers-row .v-col > div h4 {
+  flex-shrink: 0;
+  margin-bottom: 8px;
+}
+
+.application-layers-row .v-col > div p {
+  flex: 1;
+  margin-bottom: 0;
 } 
