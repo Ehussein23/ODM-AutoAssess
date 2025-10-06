@@ -40,6 +40,29 @@
   transform: scale(1.02);
 }
 
+/* Dark theme support */
+[data-theme="dark"] .dropzone {
+  border-color: #4a5568;
+  background: #2a2a2a;
+}
+
+[data-theme="dark"] .dropzone:hover {
+  border-color: #667eea;
+  background: #374151;
+  box-shadow: 0 10px 25px rgba(102, 126, 234, 0.3);
+}
+
+[data-theme="dark"] .dropzone.dragover {
+  border-color: #667eea;
+  background: #1f2937;
+  box-shadow: 0 15px 35px rgba(102, 126, 234, 0.4);
+}
+
+[data-theme="dark"] .selected-file .file-card {
+  background: #2a2a2a;
+  border-color: #4a5568;
+}
+
 .dropzone-content {
   text-align: center;
   position: relative;
@@ -59,7 +82,7 @@
   border-radius: 20px !important;
   border: none !important;
   box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1) !important;
-  background: white !important;
+  background: var(--background-primary) !important;
   transition: all 0.3s ease;
   overflow: hidden;
   max-width: 500px;

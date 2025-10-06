@@ -32,9 +32,8 @@
   <link href="{{ url_for('static', filename='css/components/add-project-page.css') }}" rel="stylesheet">
   <link href="{{ url_for('static', filename='css/components/simplified-upload.css') }}" rel="stylesheet">
   <link href="{{ url_for('static', filename='css/components/profile-page.css') }}" rel="stylesheet">
-  
+  <link href="{{ url_for('static', filename='css/features/logs.css') }}" rel="stylesheet">
 </head>
-<body>
   <script>
     var initialODMInfo = {{ odm_info|tojson|safe }};
     var initialStats = {{ stats|tojson|safe }};
@@ -558,23 +557,44 @@
                   <v-list-item-title class="guest-name">Guest User</v-list-item-title>
                 </v-list-item-content>
                 
-                <!-- Login Icon Button with Tooltip -->
-                <v-tooltip bottom>
-                  <template v-slot:activator="{ on, attrs }">
-                    <v-btn
-                      icon
-                      small
-                      @click="goToLogin"
-                      class="guest-login-btn"
-                      color="primary"
-                      v-bind="attrs"
-                      v-on="on"
-                    >
-                      <v-icon size="18">mdi-login</v-icon>
-                    </v-btn>
-                  </template>
-                  <span>Sign In</span>
-                </v-tooltip>
+                <!-- Guest Actions -->
+                <div class="d-flex">
+                  <!-- Theme Toggle for Guest -->
+                  <v-tooltip bottom>
+                    <template v-slot:activator="{ on, attrs }">
+                      <v-btn
+                        icon
+                        small
+                        @click="toggleTheme"
+                        class="theme-toggle-btn mr-1"
+                        :color="darkMode ? 'orange' : 'amber'"
+                        v-bind="attrs"
+                        v-on="on"
+                      >
+                        <v-icon size="18">{{ darkMode ? 'mdi-brightness-7' : 'mdi-brightness-4' }}</v-icon>
+                      </v-btn>
+                    </template>
+                    <span>{{ darkMode ? 'Switch to Light Mode' : 'Switch to Dark Mode' }}</span>
+                  </v-tooltip>
+                  
+                  <!-- Login Icon Button with Tooltip -->
+                  <v-tooltip bottom>
+                    <template v-slot:activator="{ on, attrs }">
+                      <v-btn
+                        icon
+                        small
+                        @click="goToLogin"
+                        class="guest-login-btn"
+                        color="primary"
+                        v-bind="attrs"
+                        v-on="on"
+                      >
+                        <v-icon size="18">mdi-login</v-icon>
+                      </v-btn>
+                    </template>
+                    <span>Sign In</span>
+                  </v-tooltip>
+                </div>
               </v-list-item>
             </div>
           </div>

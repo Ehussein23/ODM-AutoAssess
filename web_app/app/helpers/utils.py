@@ -24,13 +24,13 @@ def get_user_folder(base_folder):
     os.makedirs(user_folder, exist_ok=True)
     log_folder = os.path.join(user_folder, 'logs')
     allure_results_folder = os.path.join(user_folder, 'allure-results')
-    new_methods_coditions_folder = os.path.join(user_folder, 'NewMethods&Coditions')
+    new_methods_conditions_folder = os.path.join(user_folder, 'NewMethods&Conditions')
     os.makedirs(log_folder, exist_ok=True)
     os.makedirs(allure_results_folder, exist_ok=True)
-    os.makedirs(new_methods_coditions_folder, exist_ok=True)
+    os.makedirs(new_methods_conditions_folder, exist_ok=True)
 
     
-    return user_folder, log_folder, allure_results_folder, new_methods_coditions_folder, user_id
+    return user_folder, log_folder, allure_results_folder, new_methods_conditions_folder, user_id
 
 def read_content_from_file(file_path):
     with open(file_path, 'r', encoding='utf-8') as file:
@@ -345,7 +345,7 @@ def handle_file_with_option(file_base_path, ODMFileName, option_suffix, file_typ
 
 def create_html_content(file_base_path):
     try:
-        new_methods_conditions_path = os.path.join(file_base_path, 'NewMethods&Coditions')
+        new_methods_conditions_path = os.path.join(file_base_path, 'NewMethods&Conditions')
         new_test_case_path = os.path.join(file_base_path, 'new_test_cases.html')
 
         # Konvertiere alle JSON-Dateien in HTML und kombiniere sie

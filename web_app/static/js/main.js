@@ -1246,13 +1246,15 @@ new Vue({
       if (!dateString) return 'Unknown date';
       
       try {
-        const date = new Date(dateString);
+        // Assume dateString is in UTC format, append 'Z' if not present
+        const utcDateString = dateString.includes('Z') ? dateString : dateString + 'Z';
+        const date = new Date(utcDateString);
         if (isNaN(date.getTime())) {
           console.warn('Invalid date string:', dateString);
           return 'Invalid date';
         }
         
-        // Show exact date and time
+        // Show exact date and time in local timezone
         return date.toLocaleString('en-US', {
           year: 'numeric',
           month: 'short',
@@ -1273,7 +1275,9 @@ new Vue({
       if (!dateString) return 'Unknown date';
       
       try {
-        const date = new Date(dateString);
+        // Assume dateString is in UTC format, append 'Z' if not present
+        const utcDateString = dateString.includes('Z') ? dateString : dateString + 'Z';
+        const date = new Date(utcDateString);
         if (isNaN(date.getTime())) {
           return 'Invalid date';
         }

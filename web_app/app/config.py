@@ -28,7 +28,7 @@ class Config:
     SECRET_KEY = "IMI_ODM_AUTO_ASSESS_SHORTER_KEY"  # Shorter key
     SESSION_COOKIE_NAME = "odm_sess"  # Shorter name
     SESSION_COOKIE_HTTPONLY = True
-    SESSION_COOKIE_SAMESITE = "Strict"
+    SESSION_COOKIE_SAMESITE = "Lax"  # Changed from "Strict" for better compatibility
     SESSION_COOKIE_SECURE = False  # Set to True for HTTPS in production
 
     # ✅ Ensure these Celery settings exist

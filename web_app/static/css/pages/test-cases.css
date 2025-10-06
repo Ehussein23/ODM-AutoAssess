@@ -165,4 +165,27 @@
   background-color: #ffeb3b;
   padding: 2px;
   border-radius: 2px;
+}
+
+/* Tab Descriptions - More specific selector to override Vuetify tab inheritance */
+.modern-tab .tab-description,
+.v-tab .tab-description {
+  font-size: 10px !important;
+  color: #777 !important;
+  font-weight: 400 !important;
+  margin-top: 3px !important;
+  text-align: center !important;
+  line-height: 1.2 !important;
+  opacity: 0.75 !important;
+  text-transform: lowercase !important;
+  letter-spacing: 0.3px !important;
+  display: block !important; /* Ensure it's displayed as block */
+  pointer-events: none !important; /* Prevent interaction issues */
+}
+
+/* Dark theme support for tab descriptions */
+[data-theme="dark"] .modern-tab .tab-description,
+[data-theme="dark"] .v-tab .tab-description {
+  color: #888 !important;
+  opacity: 0.7 !important;
 } 

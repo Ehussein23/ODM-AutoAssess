@@ -317,7 +317,9 @@ export default {
       if (!dateString) return 'Unknown';
       
       try {
-        const date = new Date(dateString);
+        // Assume dateString is in UTC format, append 'Z' if not present
+        const utcDateString = dateString.includes('Z') ? dateString : dateString + 'Z';
+        const date = new Date(utcDateString);
         if (isNaN(date.getTime())) {
           return 'Invalid date';
         }
@@ -354,7 +356,9 @@ export default {
       if (!dateString) return 'Unknown date';
       
       try {
-        const date = new Date(dateString);
+        // Assume dateString is in UTC format, append 'Z' if not present
+        const utcDateString = dateString.includes('Z') ? dateString : dateString + 'Z';
+        const date = new Date(utcDateString);
         if (isNaN(date.getTime())) {
           return 'Invalid date';
         }

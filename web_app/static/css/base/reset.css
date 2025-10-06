@@ -12,6 +12,7 @@
 .v-application {
   background-color: var(--background-primary) !important;
   color: var(--text-primary) !important;
+  transition: background-color 0.3s ease, color 0.3s ease !important;
 }
 
 .v-btn {
@@ -37,5 +38,34 @@
 }
 
 .v-divider {
+  border-color: var(--border-color) !important;
+}
+
+/* Global dark theme overrides for common elements */
+[data-theme="dark"] .v-card {
+  background-color: var(--background-secondary) !important;
+  color: var(--text-primary) !important;
+  border-color: var(--border-color) !important;
+}
+
+[data-theme="dark"] .v-btn {
+  background-color: var(--background-secondary) !important;
+  color: var(--text-primary) !important;
+  border-color: var(--border-color) !important;
+}
+
+[data-theme="dark"] .v-text-field .v-input__slot {
+  background-color: var(--background-secondary) !important;
+  color: var(--text-primary) !important;
+  border-color: var(--border-color) !important;
+}
+
+[data-theme="dark"] .v-text-field .v-label {
+  color: var(--text-secondary) !important;
+}
+
+[data-theme="dark"] .v-select .v-input__slot {
+  background-color: var(--background-secondary) !important;
+  color: var(--text-primary) !important;
   border-color: var(--border-color) !important;
 } 

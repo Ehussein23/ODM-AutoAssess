@@ -466,6 +466,18 @@ class DatabaseManager:
             with sqlite3.connect(self.db_path) as conn:
                 cursor = conn.cursor()
 
+                # Check if project name already exists for this user
+                cursor.execute(
+                    """
+                    SELECT id FROM user_projects 
+                    WHERE user_id = ? AND project_name = ? AND is_active = 1
+                """,
+                    (user_id, project_name),
+                )
+                
+                if cursor.fetchone():
+                    raise ValueError(f"Project name '{project_name}' already exists")
+
                 cursor.execute(
                     """
                     INSERT INTO user_projects (user_id, project_name, odm_filename)

@@ -5,9 +5,9 @@ export default {
       <v-card-text class="text-center">
         <!-- Upload Icon and Title -->
         <div class="mb-5">
-          <v-icon size="64" color="white" class="mb-3" style="opacity: 0.9;">mdi-cloud-upload-outline</v-icon>
-          <h2 class="text-h4 font-weight-light mb-2" style="color: white; text-shadow: 0 2px 4px rgba(0,0,0,0.3);">Upload ODM File</h2>
-          <p class="text-subtitle-1 font-weight-light mx-auto" style="max-width: 450px; color: rgba(255,255,255,0.9); line-height: 1.5;">
+          <v-icon size="64" color="white" class="mb-3 upload-icon" style="opacity: 0.9;">mdi-cloud-upload-outline</v-icon>
+          <h2 class="text-h4 font-weight-light mb-2 upload-title" style="text-shadow: 0 2px 4px rgba(0,0,0,0.3);">Upload ODM File</h2>
+          <p class="text-subtitle-1 font-weight-light mx-auto upload-subtitle" style="max-width: 450px; line-height: 1.5;">
             Select your ODM XML file to start analyzing metadata and generating test cases.
           </p>
         </div>
@@ -23,9 +23,9 @@ export default {
           @click="triggerFileInput"
         >
           <div class="mb-3">
-            <v-icon size="48" color="white" class="mb-2" style="opacity: 0.8;">mdi-file-upload-outline</v-icon>
-            <h3 class="text-h6 font-weight-light mb-1" style="color: white;">Drop your ODM file here</h3>
-            <p class="text-body-2" style="color: rgba(255,255,255,0.8);">or click to browse your computer</p>
+            <v-icon size="48" color="white" class="mb-2 dropzone-icon" style="opacity: 0.8;">mdi-file-upload-outline</v-icon>
+            <h3 class="text-h6 font-weight-light mb-1 dropzone-title">Drop your ODM file here</h3>
+            <p class="text-body-2 dropzone-subtitle">or click to browse your computer</p>
           </div>
           <v-chip 
             color="transparent" 

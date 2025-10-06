@@ -1,27 +1,40 @@
 export default {
   name: 'LogsViewer',
   template: `
-    <v-card class="modern-detail-card" elevation="0">
-      <v-card-title class="section-title d-flex align-center">
-        <v-icon left class="section-icon" color="primary" size="20">mdi-file-document-outline</v-icon>
-        <span>Log Details</span>
-        <v-spacer></v-spacer>
-        <div class="d-flex align-center">
-          <v-btn text color="warning" @click="$emit('clear-logs')" class="mr-2 modern-btn" v-if="logContent">
-            <v-icon left small>mdi-delete</v-icon>
-            Clear
-          </v-btn>
-          <v-btn text color="primary" @click="$emit('refresh-logs')" class="mr-2 modern-btn">
-            <v-icon left small>mdi-refresh</v-icon>
-            Refresh
-          </v-btn>
-          <v-btn text color="primary" @click="$emit('download-logs')" class="modern-btn" v-if="logContent">
-            <v-icon left small>mdi-download</v-icon>
-            Download
-          </v-btn>
+    <div class="modern-detail-card">
+      <!-- Enhanced Header Section -->
+      <div class="modern-header-section mb-2">
+        <div class="d-flex align-center justify-space-between">
+          <div class="header-content">
+            <div class="d-flex align-center mb-2">
+              <div class="header-icon-container mr-3">
+                <v-icon class="header-icon" size="20" color="primary">mdi-file-document-outline</v-icon>
+              </div>
+              <div>
+                <h1 class="header-title">Log Details</h1>
+                <p class="header-subtitle">View and manage execution logs</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Quick Actions for Logs -->
+          <div class="quick-actions">
+            <v-btn text color="warning" @click="$emit('clear-logs')" v-if="logContent">
+              <v-icon left small>mdi-delete</v-icon>
+              Clear
+            </v-btn>
+            <v-btn text color="primary" @click="$emit('refresh-logs')">
+              <v-icon left small>mdi-refresh</v-icon>
+              Refresh
+            </v-btn>
+            <v-btn text color="primary" @click="$emit('download-logs')" v-if="logContent">
+              <v-icon left small>mdi-download</v-icon>
+              Download
+            </v-btn>
+          </div>
         </div>
-      </v-card-title>
-      
+      </div>
+
       <v-divider></v-divider>
       
       <v-card-text>
@@ -49,8 +62,8 @@ export default {
           <h3 class="mt-3 grey--text text--darken-1">No Logs Available</h3>
           <p class="grey--text">Execute tests to generate logs or upload an ODM file.</p>
         </div>
-      </v-card-text>
-    </v-card>
+      </div>
+    </div>
   `,
   props: {
     logContent: String,

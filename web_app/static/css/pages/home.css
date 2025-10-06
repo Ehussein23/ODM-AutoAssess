@@ -3,7 +3,13 @@
 /* Modern Home Page Container */
 .modern-home-page {
   padding: 24px;
-  background: transparent;
+  background: var(--background-primary);
+  min-height: 100vh;
+}
+
+/* Dark theme for home page */
+[data-theme="dark"] .modern-home-page {
+  background: var(--background-primary);
 }
 
 /* Enhanced Header Section */
@@ -371,6 +377,12 @@
 [data-theme="dark"] .modern-detail-card {
   background: linear-gradient(135deg, #2a2a2a 0%, #343434 100%) !important;
   border: 1px solid rgba(255, 255, 255, 0.1) !important;
+  color: #f8fafc !important; /* Ensure text is visible */
+}
+
+[data-theme="dark"] .modern-detail-card .header-title,
+[data-theme="dark"] .modern-detail-card .section-title {
+  color: #f8fafc !important; /* High contrast for titles */
 }
 
 [data-theme="dark"] .modern-detail-card:hover {

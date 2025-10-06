@@ -1,88 +1,248 @@
-/* =============== EXECUTION LOGS =============== */
-/* Log Container */
-.logs-container {
-  background-color: var(--background-primary);
-  color: var(--text-primary);
-  border-radius: 4px;
-  overflow: auto;
-  max-height: 70vh;
-  padding: 8px;
-  font-family: "Consolas", "Monaco", "Lucida Console", monospace;
-  font-size: 13px;
-  line-height: 1.5;
+﻿/* =============== LOGS VIEWER - COMPLETELY INDEPENDENT STYLES =============== */
+/* All styles for LogsViewer component - no dependencies on other CSS files */
+
+/* Enhanced Header Section - Smaller version for LogsViewer */
+.modern-header-section {
+  margin: 16px; /* Reduced from 32px */
 }
 
-/* Log Styling */
-.logs-container pre {
-  margin: 0;
-  padding: 0;
-  white-space: pre-wrap;
-  word-wrap: break-word;
-  background-color: var(--background-primary);
-  color: var(--text-primary);
+.header-content {
+  flex: 1;
 }
 
-/* Dark Mode for Logs */
-[data-theme="dark"] .logs-container {
-  background-color: var(--background-secondary);
+.header-content .d-flex.align-center {
+  align-items: center !important;
+  min-height: 40px; /* Reduced from 56px */
+  margin-bottom: 4px !important; /* Reduced from 8px */
 }
 
-[data-theme="dark"] .logs-container pre {
-  background-color: var(--background-secondary);
+.header-content .d-flex > div:last-child {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 40px; /* Reduced from 56px */
+  line-height: 1;
 }
 
-/* Colored log entries for different levels */
-.logs-container .log-info {
-  color: var(--info-color);
-}
-
-.logs-container .log-warning {
-  color: var(--warning-color);
-}
-
-.logs-container .log-error {
-  color: var(--error-color) !important;
-  font-weight: bold;
-}
-
-/* LogsViewer Modern Styling */
-.modern-detail-card .section-title {
-  font-size: 1.1rem;
-  font-weight: 600;
-  padding: 16px 20px 12px 20px;
-  border-bottom: 1px solid rgba(0, 0, 0, 0.06);
-  background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
-  border-radius: 12px 12px 0 0 !important;
-  width: 100%;
-  justify-content: space-between;
-}
-
-[data-theme="dark"] .modern-detail-card .section-icon {
-  color: #f8fafc !important;
-}
-
-/* Button container alignment */
-.modern-detail-card .section-title .d-flex:last-child {
+.header-icon-container {
+  width: 40px; /* Reduced from 56px */
+  height: 40px; /* Reduced from 56px */
+  border-radius: 12px; /* Reduced from 16px */
+  background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 12px rgba(79, 70, 229, 0.2); /* Reduced shadow */
   flex-shrink: 0;
-  gap: 4px;
 }
 
-[data-theme="dark"] .modern-detail-card .section-title {
-  background: linear-gradient(135deg, #374151 0%, #4b5563 100%);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+.header-icon {
+  color: white !important;
+  font-size: 20px !important; /* Smaller icon */
+}
+
+.header-title {
+  font-size: 24px !important; /* Reduced from 32px */
+  font-weight: 600 !important; /* Reduced from 700 */
+  line-height: 1.2 !important;
+  margin: 0 0 2px 0 !important;
+  color: var(--text-primary);
+}
+
+.header-subtitle {
+  font-size: 14px; /* Reduced from 16px */
+  color: var(--text-secondary);
+  margin: 0 !important;
+  font-weight: 400;
+  line-height: 1.3;
+}
+
+/* Override Vuetify margin classes for better alignment */
+.modern-header-section .d-flex.align-center.mb-2 {
+  align-items: center !important;
+  margin-bottom: 4px !important; /* Reduced from 8px */
+}
+
+/* Ensure text container aligns perfectly with icon */
+.modern-header-section .header-icon-container + div {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-self: center;
+}
+
+/* Quick Actions */
+.quick-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px; /* Add consistent spacing between buttons */
+}
+
+/* Button styling for LogsViewer */
+.quick-actions .v-btn {
+  border-radius: 8px !important;
+  text-transform: none !important;
+  font-weight: 500 !important;
+  padding: 0 16px !important;
+  height: 36px !important;
+  min-width: auto !important;
+  transition: all 0.2s ease !important;
+}
+
+.quick-actions .v-btn .v-icon {
+  margin-right: 6px !important; /* Better spacing between icon and text */
+  font-size: 16px !important;
+}
+
+.quick-actions .v-btn .v-btn__content {
+  font-size: 14px !important;
+  line-height: 1.2 !important;
+}
+
+/* Hover effects for buttons */
+.quick-actions .v-btn:hover {
+  transform: translateY(-1px) !important;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15) !important;
+}
+
+/* Specific styling for warning button */
+.quick-actions .v-btn[color="warning"] {
+  background-color: rgba(255, 152, 0, 0.1) !important;
+  border: 1px solid rgba(255, 152, 0, 0.2) !important;
+}
+
+.quick-actions .v-btn[color="warning"]:hover {
+  background-color: rgba(255, 152, 0, 0.15) !important;
+}
+
+/* Dark theme support for buttons */
+[data-theme="dark"] .quick-actions .v-btn {
+  background-color: rgba(255, 255, 255, 0.05) !important;
+  border: 1px solid rgba(255, 255, 255, 0.1) !important;
   color: #f8fafc !important;
 }
 
-[data-theme="dark"] .modern-detail-card .section-title span {
+[data-theme="dark"] .quick-actions .v-btn:hover {
+  background-color: rgba(255, 255, 255, 0.1) !important;
+  border-color: rgba(255, 255, 255, 0.2) !important;
+}
+
+[data-theme="dark"] .quick-actions .v-btn .v-icon {
   color: #f8fafc !important;
 }
 
-/* Spezifische Überschreibung für Error-Span-Tags */
-.logs-container span[style*="color: red"] {
-  color: var(--error-color) !important;
+[data-theme="dark"] .quick-actions .v-btn[color="warning"] {
+  background-color: rgba(255, 152, 0, 0.15) !important;
+  border-color: rgba(255, 152, 0, 0.3) !important;
 }
 
-/* Hover-Effekt für Log-Zeilen */
-.logs-container pre > div:hover {
-  background-color: var(--highlight-bg);
-} 
+[data-theme="dark"] .quick-actions .v-btn[color="warning"]:hover {
+  background-color: rgba(255, 152, 0, 0.2) !important;
+}
+
+/* Section Title Styles */
+.section-title {
+  font-size: 20px !important;
+  font-weight: 600 !important;
+  margin: 0 0 8px 0 !important;
+  color: var(--text-primary);
+  display: flex;
+  align-items: center;
+}
+
+.section-icon {
+  margin-right: 12px !important;
+  font-size: 20px !important;
+}
+
+/* Modern Detail Card Styles */
+.modern-detail-card {
+  border-radius: 16px !important;
+  border: 1px solid rgba(0, 0, 0, 0.08) !important;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+  background: linear-gradient(135deg, #ffffff 0%, #fafbfc 100%) !important;
+  height: 100% !important;
+  min-height: 280px !important;
+  display: flex !important;
+  flex-direction: column !important;
+}
+
+.modern-detail-card:hover {
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.15) !important;
+  transform: translateY(-4px) !important;
+  border-color: rgba(79, 70, 229, 0.2) !important;
+}
+
+/* Logs Container Styles */
+.logs-container {
+  max-height: 60vh;
+  font-size: 12px;
+}
+
+/* Dark mode specific button styles for LogsViewer - Higher specificity to override global styles */
+[data-theme="dark"] .logs-dark-btn.v-btn {
+  border-radius: 12px !important;
+  text-transform: none !important;
+  font-weight: 600 !important;
+  padding: 0 24px !important;
+  height: 48px !important;
+  box-shadow: 0 2px 8px rgba(255, 255, 255, 0.1) !important;
+  background-color: rgba(63, 81, 181, 0.2) !important; /* More visible blue background */
+  border: 1px solid rgba(63, 81, 181, 0.3) !important;
+  color: #ffffff !important; /* Pure white text */
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+}
+
+[data-theme="dark"] .logs-dark-btn.v-btn:hover {
+  transform: translateY(-2px) !important;
+  box-shadow: 0 8px 24px rgba(255, 255, 255, 0.15) !important;
+  background-color: rgba(63, 81, 181, 0.3) !important;
+}
+
+/* AGGRESSIVE text visibility fixes for Vuetify button structure */
+[data-theme="dark"] .logs-dark-btn.v-btn,
+[data-theme="dark"] .logs-dark-btn.v-btn * {
+  color: #ffffff !important;
+}
+
+[data-theme="dark"] .logs-dark-btn.v-btn .v-btn__content,
+[data-theme="dark"] .logs-dark-btn.v-btn .v-btn__content * {
+  color: #ffffff !important;
+}
+
+[data-theme="dark"] .logs-dark-btn.v-btn .v-icon,
+[data-theme="dark"] .logs-dark-btn.v-btn i {
+  color: #ffffff !important;
+}
+
+/* Specific targeting for different button variants */
+[data-theme="dark"] .logs-dark-btn.v-btn--text .v-btn__content,
+[data-theme="dark"] .logs-dark-btn.v-btn--text .v-btn__content span {
+  color: #ffffff !important;
+}
+
+/* Dark theme support for header elements */
+[data-theme="dark"] .header-title {
+  color: #f8fafc !important;
+}
+
+[data-theme="dark"] .header-subtitle {
+  color: #b0b7c3 !important;
+}
+
+/* Dark theme support for section elements */
+[data-theme="dark"] .section-title {
+  color: #f8fafc !important;
+}
+
+[data-theme="dark"] .section-icon {
+  color: #f8fafc !important;
+}
+
+/* Responsive adjustments for logs container */
+@media (max-width: 600px) {
+  .logs-container {
+    max-height: 50vh;
+    font-size: 11px;
+  }
+}

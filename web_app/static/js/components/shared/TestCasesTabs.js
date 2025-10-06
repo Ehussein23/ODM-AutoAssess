@@ -13,31 +13,41 @@ export default {
           class="px-4"
         >
           <v-tab class="modern-tab">
-            <v-icon left size="20">mdi-table-large</v-icon>
-            Original Test Cases
-            <v-tooltip bottom v-if="generationMethod">
-              <template v-slot:activator="{ on, attrs }">
-                <v-icon 
-                  small 
-                  class="ml-2"
-                  :style="{ color: generationMethod === 'llm' ? '#1b5e20' : '#bf360c' }"
-                  v-bind="attrs" 
-                  v-on="on"
-                >
-                  {{ generationMethod === 'llm' ? 'mdi-brain' : 'mdi-cog-outline' }}
-                </v-icon>
-              </template>
-              <span>
-                {{ generationMethod === 'llm' 
-                    ? 'Smart Generation: AI-powered test data' 
-                    : 'Standard Generation: Rule-based test data (AI not configured yet)' 
-                }}
-              </span>
-            </v-tooltip>
+            <div class="d-flex flex-column align-center">
+              <div class="d-flex align-center">
+                <v-icon left size="20">mdi-table-large</v-icon>
+                <span>Original Test Cases</span>
+                <v-tooltip bottom v-if="generationMethod">
+                  <template v-slot:activator="{ on, attrs }">
+                    <v-icon 
+                      small 
+                      class="ml-2"
+                      :style="{ color: generationMethod === 'llm' ? '#1b5e20 !important' : '#e65100 !important' }"
+                      v-bind="attrs" 
+                      v-on="on"
+                    >
+                      {{ generationMethod === 'llm' ? 'mdi-brain' : 'mdi-alert-circle-outline' }}
+                    </v-icon>
+                  </template>
+                  <span>
+                    {{ generationMethod === 'llm' 
+                        ? 'Smart Generation: AI-powered test data' 
+                        : 'Standard Generation: Rule-based test data (AI not configured yet)' 
+                    }}
+                  </span>
+                </v-tooltip>
+              </div>
+              <span class="tab-description" style="font-size: 10px !important; color: #777 !important; font-weight: 400 !important; margin-top: 3px !important; text-align: center !important; opacity: 0.75 !important; text-transform: lowercase !important;">Based on the uploaded Metadata</span>
+            </div>
           </v-tab>
           <v-tab v-if="recalculatedTestCases" class="modern-tab">
-            <v-icon left size="20">mdi-calculator</v-icon>
-            Recalculated Test Cases
+            <div class="d-flex flex-column align-center">
+              <div class="d-flex align-center">
+                <v-icon left size="20">mdi-calculator</v-icon>
+                <span>Recalculated Test Cases</span>
+              </div>
+              <span class="tab-description" style="font-size: 10px !important; color: #777 !important; font-weight: 400 !important; margin-top: 3px !important; text-align: center !important; opacity: 0.75 !important; text-transform: lowercase !important;">Based on the redefined methods and conditions</span>
+            </div>
           </v-tab>
           <v-tab class="modern-tab">
             <v-icon left size="20">mdi-file-chart</v-icon>

@@ -57,7 +57,7 @@ export default {
                   label="Project Name"
                   placeholder="e.g., Clinical Study PROTO-001"
                   outlined
-                  :rules="[rules.required, rules.minLength]"
+                  :rules="[rules.required, rules.minLength, rules.unique]"
                   class="mb-4"
                   autofocus
                 >
@@ -212,6 +212,7 @@ export default {
       rules: {
         required: value => !!value || 'Project name is required',
         minLength: value => (value && value.length >= 3) || 'Project name must be at least 3 characters',
+        unique: value => !this.userProjects.some(project => project.name.toLowerCase() === value.toLowerCase()) || 'Project name must be unique',
         maxLength: value => !value || value.length <= 250 || 'Description must be less than 250 characters'
       }
     }
@@ -231,7 +232,8 @@ export default {
     canCreateProject() {
       return this.projectName.trim().length >= 3 && 
              this.uploadedData && 
-             !this.isCreating;
+             !this.isCreating &&
+             this.projectFormValid;
     }
   },
   methods: {

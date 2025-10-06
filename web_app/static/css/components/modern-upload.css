@@ -319,3 +319,31 @@
 [data-theme="dark"] .selected-file-card .v-card {
   background: linear-gradient(135deg, #2e7d32 0%, #388e3c 100%);
 }
+
+/* Upload text styling */
+.upload-title {
+  color: white !important;
+}
+
+.upload-subtitle {
+  color: rgba(255, 255, 255, 0.9) !important;
+}
+
+.dropzone-title {
+  color: white !important;
+}
+
+.dropzone-subtitle {
+  color: rgba(255, 255, 255, 0.8) !important;
+}
+
+/* Dark theme text colors - ensure proper contrast */
+[data-theme="dark"] .upload-title,
+[data-theme="dark"] .dropzone-title {
+  color: #f8fafc !important;
+}
+
+[data-theme="dark"] .upload-subtitle,
+[data-theme="dark"] .dropzone-subtitle {
+  color: #cbd5e1 !important;
+}

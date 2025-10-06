@@ -94,12 +94,23 @@ logging.basicConfig(
 def index():
     """Main route for displaying application content - now accessible without authentication."""
     try:
+        # Set session as permanent at the very beginning
+        session.permanent = True
+
+        # Debug: Log session information
+        current_session_id = session.get("session_id", "None")
+        print(f"DEBUG: Session ID at start: {current_session_id}")
+
         # Initialize session for guest users if not already set
         if not SessionManager.get_session_data("session_id"):
             import uuid
 
-            SessionManager.set_session_data("session_id", str(uuid.uuid4()))
-            session.permanent = True
+            new_session_id = str(uuid.uuid4())
+            SessionManager.set_session_data("session_id", new_session_id)
+            print(f"DEBUG: Created new session ID: {new_session_id}")
+        else:
+            existing_session_id = SessionManager.get_session_data("session_id")
+            print(f"DEBUG: Using existing session ID: {existing_session_id}")
 
         # Check if user is authenticated (optional)
         current_user = get_current_user()
@@ -121,14 +132,14 @@ def index():
                 user_folder,
                 log_folder,
                 allure_results_folder,
-                new_methods_coditions_folder,
+                new_methods_conditions_folder,
                 user_id,
             ) = get_user_folder_for_db(current_user["id"], UPLOAD_FOLDER)
 
             SessionManager.set_session_data("user_folder", user_folder)
             SessionManager.set_session_data("log_folder", log_folder)
             SessionManager.set_session_data(
-                "new_methods_coditions_folder", new_methods_coditions_folder
+                "new_methods_conditions_folder", new_methods_conditions_folder
             )
 
             # Load user data from database to session for backward compatibility
@@ -173,27 +184,81 @@ def index():
                 except ValueError as e:
                     print("Fehler beim Analysieren des ODM:", e)
         else:
-            # For guest users, set up temporary session folder
-            import tempfile
-
+            # For guest users, set up session folder in data directory
             temp_folder = os.path.join(
-                tempfile.gettempdir(),
-                f"odm_guest_{SessionManager.get_session_data('session_id', 'temp')}",
+                UPLOAD_FOLDER,
+                f"guest_{SessionManager.get_session_data('session_id', 'temp')}",
             )
             os.makedirs(temp_folder, exist_ok=True)
             log_folder = os.path.join(temp_folder, "logs")
-            new_methods_coditions_folder = os.path.join(
-                temp_folder, "methods_conditions"
+            allure_results_folder = os.path.join(temp_folder, "allure-results")
+            new_methods_conditions_folder = os.path.join(
+                temp_folder, "NewMethods&Conditions"
             )
 
             SessionManager.set_session_data("user_folder", temp_folder)
             SessionManager.set_session_data("log_folder", log_folder)
             SessionManager.set_session_data(
-                "new_methods_coditions_folder", new_methods_coditions_folder
+                "allure_results_folder", allure_results_folder
+            )
+            SessionManager.set_session_data(
+                "new_methods_conditions_folder", new_methods_conditions_folder
             )
 
             os.makedirs(log_folder, exist_ok=True)
-            os.makedirs(new_methods_coditions_folder, exist_ok=True)
+            os.makedirs(allure_results_folder, exist_ok=True)
+            os.makedirs(new_methods_conditions_folder, exist_ok=True)
+
+            # Try to restore session data from existing files
+            print(f"DEBUG: About to restore guest session data from {temp_folder}")
+            SessionManager.restore_guest_session_data(temp_folder)
+            print("DEBUG: Guest session data restored")
+
+            # Debug: Check what session data we have
+            metadata_path = SessionManager.get_session_data("metadata_path")
+            odm_filename = SessionManager.get_session_data("ODMFileName")
+            print(
+                f"DEBUG: After restore - metadata_path: {metadata_path}, ODMFileName: {odm_filename}"
+            )
+
+            # Load data from session paths for guest users (similar to authenticated users)
+            def load_file_content(filepath):
+                return (
+                    read_content_from_file(filepath)
+                    if filepath and os.path.exists(filepath)
+                    else None
+                )
+
+            metadata_html = load_file_content(
+                SessionManager.get_session_data("metadata_path")
+            )
+            testCases_html = load_file_content(
+                SessionManager.get_session_data("testcases_path")
+            )
+            table_item_defs_html = load_file_content(
+                SessionManager.get_session_data("table_item_defs_path")
+            )
+            table_method_defs_html = load_file_content(
+                SessionManager.get_session_data("table_method_defs_path")
+            )
+            table_condition_defs_html = load_file_content(
+                SessionManager.get_session_data("table_condition_defs_path")
+            )
+            ODMFileName = SessionManager.get_session_data("ODMFileName")
+
+            # Lade den XML-Inhalt aus der gespeicherten Datei
+            xml_path = os.path.join(
+                SessionManager.get_session_data("user_folder", ""),
+                "uploaded_ODM_file.xml",
+            )
+
+            if os.path.exists(xml_path):
+                with open(xml_path, "r", encoding="utf-8") as f:
+                    xml_content = f.read()
+                try:
+                    odm_info, stats = analyze_odm(xml_content)
+                except ValueError as e:
+                    print("Fehler beim Analysieren des ODM:", e)
 
         # Wir verwenden nun das strukturierte Template-System
         return render_template(
@@ -247,34 +312,34 @@ def upload_file():
                 user_folder,
                 log_folder,
                 allure_results_folder,
-                new_methods_coditions_folder,
+                new_methods_conditions_folder,
                 user_id,
             ) = get_user_folder_for_db(current_user["id"], UPLOAD_FOLDER)
         else:
-            # For guest users, use temporary session folder
-            import tempfile
-
+            # For guest users, use session folder in data directory
             temp_folder = os.path.join(
-                tempfile.gettempdir(),
-                f"odm_guest_{SessionManager.get_session_data('session_id', 'temp')}",
+                UPLOAD_FOLDER,
+                f"guest_{SessionManager.get_session_data('session_id', 'temp')}",
             )
             user_folder = temp_folder
             log_folder = os.path.join(temp_folder, "logs")
-            allure_results_folder = os.path.join(temp_folder, "allure_results")
-            new_methods_coditions_folder = os.path.join(
-                temp_folder, "methods_conditions"
+            allure_results_folder = os.path.join(temp_folder, "allure-results")
+            new_methods_conditions_folder = os.path.join(
+                temp_folder, "NewMethods&Conditions"
             )
 
             # Create folders for guest user
             os.makedirs(user_folder, exist_ok=True)
             os.makedirs(log_folder, exist_ok=True)
             os.makedirs(allure_results_folder, exist_ok=True)
-            os.makedirs(new_methods_coditions_folder, exist_ok=True)
+            os.makedirs(new_methods_conditions_folder, exist_ok=True)
 
-        SessionManager.set_session_data(
-            "new_methods_coditions_folder", new_methods_coditions_folder
-        )
+        SessionManager.set_session_data("user_folder", user_folder)
         SessionManager.set_session_data("log_folder", log_folder)
+        SessionManager.set_session_data("allure_results_folder", allure_results_folder)
+        SessionManager.set_session_data(
+            "new_methods_conditions_folder", new_methods_conditions_folder
+        )
 
         # Handle uploaded file
         if "xml_file" not in request.files:
@@ -302,7 +367,7 @@ def upload_file():
             delete_all_files_in_folder(user_folder)
             delete_all_files_in_folder(allure_results_folder)
             delete_all_files_in_folder(log_folder)
-            delete_all_files_in_folder(new_methods_coditions_folder)
+            delete_all_files_in_folder(new_methods_conditions_folder)
 
             # Explicitly delete the test cases file if it exists
             test_cases_path = SessionManager.get_session_data("testcases_path")
@@ -402,13 +467,13 @@ def upload_file():
 
             # Generate and save definitions HTML
             method_defs_html_path = os.path.join(
-                new_methods_coditions_folder, "table_method_defs.html"
+                new_methods_conditions_folder, "table_method_defs.html"
             )
             condition_defs_html_path = os.path.join(
-                new_methods_coditions_folder, "table_condition_defs.html"
+                new_methods_conditions_folder, "table_condition_defs.html"
             )
             item_defs_html_path = os.path.join(
-                new_methods_coditions_folder, "table_item_defs.html"
+                new_methods_conditions_folder, "table_item_defs.html"
             )
 
             table_method_defs_html = make_editable_html(
@@ -419,7 +484,7 @@ def upload_file():
             )
             table_item_defs_html = make_editable_html(table_item_defs, ["OID"])
 
-            # Save updated HTML in the new_methods_coditions_folder
+            # Save updated HTML in the new_methods_conditions_folder
             with open(method_defs_html_path, "w", encoding="utf-8") as file:
                 file.write(table_method_defs_html)
 
@@ -431,10 +496,10 @@ def upload_file():
 
             # Zusätzlich als JSON speichern
             method_json_path = os.path.join(
-                new_methods_coditions_folder, "method_table.json"
+                new_methods_conditions_folder, "method_table.json"
             )
             condition_json_path = os.path.join(
-                new_methods_coditions_folder, "condition_table.json"
+                new_methods_conditions_folder, "condition_table.json"
             )
 
             # Konvertiere table_method_defs für JSON
@@ -924,7 +989,7 @@ def run_allure_server():
             user_folder,
             log_folder,
             allure_results_folder,
-            new_methods_coditions_folder,
+            new_methods_conditions_folder,
             user_id,
         ) = get_user_folder(UPLOAD_FOLDER)
 
@@ -1023,8 +1088,8 @@ def get_logs():
 def recalculate_test_cases():
     try:
         user_folder = SessionManager.get_session_data("user_folder")
-        new_methods_coditions_folder = SessionManager.get_session_data(
-            "new_methods_coditions_folder"
+        new_methods_conditions_folder = SessionManager.get_session_data(
+            "new_methods_conditions_folder"
         )
         log_folder = SessionManager.get_session_data("log_folder")
 
@@ -1041,14 +1106,14 @@ def recalculate_test_cases():
 
         # JSON-Dateien für Methods und Conditions lesen
         with open(
-            os.path.join(new_methods_coditions_folder, "method_table.json"),
+            os.path.join(new_methods_conditions_folder, "method_table.json"),
             "r",
             encoding="utf-8",
         ) as file:
             NewMethodTable = json.load(file)
 
         with open(
-            os.path.join(new_methods_coditions_folder, "condition_table.json"),
+            os.path.join(new_methods_conditions_folder, "condition_table.json"),
             "r",
             encoding="utf-8",
         ) as file:
@@ -1658,12 +1723,12 @@ def get_metadata_definitions():
     definition_type = request.args.get("type", "")
 
     try:
-        new_methods_coditions_folder = SessionManager.get_session_data(
-            "new_methods_coditions_folder"
+        new_methods_conditions_folder = SessionManager.get_session_data(
+            "new_methods_conditions_folder"
         )
 
-        if not new_methods_coditions_folder or not os.path.exists(
-            new_methods_coditions_folder
+        if not new_methods_conditions_folder or not os.path.exists(
+            new_methods_conditions_folder
         ):
             return jsonify(
                 {"error": "Definitions directory does not exist", "definitions": []}
@@ -1671,10 +1736,10 @@ def get_metadata_definitions():
 
         file_path = ""
         if definition_type == "methods":
-            file_path = os.path.join(new_methods_coditions_folder, "method_table.json")
+            file_path = os.path.join(new_methods_conditions_folder, "method_table.json")
         elif definition_type == "conditions":
             file_path = os.path.join(
-                new_methods_coditions_folder, "condition_table.json"
+                new_methods_conditions_folder, "condition_table.json"
             )
         else:
             return jsonify({"error": "Invalid definition type", "definitions": []}), 400
@@ -1705,12 +1770,12 @@ def update_metadata_definition():
         return jsonify({"error": "Missing required fields", "success": False}), 400
 
     try:
-        new_methods_coditions_folder = SessionManager.get_session_data(
-            "new_methods_coditions_folder"
+        new_methods_conditions_folder = SessionManager.get_session_data(
+            "new_methods_conditions_folder"
         )
 
-        if not new_methods_coditions_folder or not os.path.exists(
-            new_methods_coditions_folder
+        if not new_methods_conditions_folder or not os.path.exists(
+            new_methods_conditions_folder
         ):
             return jsonify(
                 {"error": "Definitions directory does not exist", "success": False}
@@ -1718,10 +1783,10 @@ def update_metadata_definition():
 
         file_path = ""
         if definition_type == "methods":
-            file_path = os.path.join(new_methods_coditions_folder, "method_table.json")
+            file_path = os.path.join(new_methods_conditions_folder, "method_table.json")
         elif definition_type == "conditions":
             file_path = os.path.join(
-                new_methods_coditions_folder, "condition_table.json"
+                new_methods_conditions_folder, "condition_table.json"
             )
         else:
             return jsonify({"error": "Invalid definition type", "success": False}), 400
@@ -1881,17 +1946,17 @@ def change_language():
 
         # Speicherpfade aktualisieren
         MetaFilePath = os.path.join(user_folder, f"{ODMFileName}_metadata.html")
-        new_methods_coditions_folder = SessionManager.get_session_data(
-            "new_methods_coditions_folder"
+        new_methods_conditions_folder = SessionManager.get_session_data(
+            "new_methods_conditions_folder"
         )
         method_defs_html_path = os.path.join(
-            new_methods_coditions_folder, "table_method_defs.html"
+            new_methods_conditions_folder, "table_method_defs.html"
         )
         condition_defs_html_path = os.path.join(
-            new_methods_coditions_folder, "table_condition_defs.html"
+            new_methods_conditions_folder, "table_condition_defs.html"
         )
         item_defs_html_path = os.path.join(
-            new_methods_coditions_folder, "table_item_defs.html"
+            new_methods_conditions_folder, "table_item_defs.html"
         )
 
         # HTML-Inhalte lesen
@@ -2276,6 +2341,12 @@ def create_project():
             }
         ), 201
 
+    except ValueError as e:
+        # Handle validation errors (like duplicate project names)
+        logging.warning(f"Validation error creating project: {e}")
+        return jsonify(
+            {"status": "error", "message": str(e)}
+        ), 400
     except Exception as e:
         logging.error(f"Error creating project: {e}", exc_info=True)
         return jsonify(
