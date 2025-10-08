@@ -80,9 +80,9 @@ export default {
         <v-divider></v-divider>
         
         <v-card-actions class="dialog-footer">
-          <a href="javascript:window.location.reload();" class="v-btn v-btn--text theme--light v-size--default primary--text close-button">
+          <v-btn @click="$emit('close')" class="v-btn v-btn--text theme--light v-size--default primary--text close-button">
             Close
-          </a>
+          </v-btn>
           <v-spacer></v-spacer>
         </v-card-actions>
         

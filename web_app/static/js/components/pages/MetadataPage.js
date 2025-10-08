@@ -78,6 +78,7 @@ export default {
                     @zoom-out="$emit('zoom-out')"
                     @reset-zoom="$emit('reset-zoom')"
                     @download-png="$emit('download-png')"
+                    @download-svg="$emit('download-svg')"
                   ></svg-viewer>
                 </v-tab-item>
                 

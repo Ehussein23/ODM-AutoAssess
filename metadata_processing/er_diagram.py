@@ -2,11 +2,12 @@ import xml.etree.ElementTree as ET
 from graphviz import Digraph
 import logging
 
+
 # Funktion zum Parsen der XML-Datei
-def parse_metadata_er_diagram(xml_file, ODMFileName, language='de'):
+def parse_metadata_er_diagram(xml_file, ODMFileName, language="de"):
     tree = ET.parse(xml_file)
     root = tree.getroot()
-    namespaces = {'odm': 'http://www.cdisc.org/ns/odm/v1.3'}  # XML-Namespace
+    namespaces = {"odm": "http://www.cdisc.org/ns/odm/v1.3"}  # XML-Namespace
 
     entities = []
     relationships = []
@@ -14,10 +15,12 @@ def parse_metadata_er_diagram(xml_file, ODMFileName, language='de'):
     methods = {}
 
     # Hilfsfunktion zum Abrufen von übersetztem Text
-    def get_translated_text(element, language='de'):
+    def get_translated_text(element, language="de"):
         """Holt den übersetzten Text für die angegebene Sprache."""
         for translated_text in element.findall(".//odm:TranslatedText", namespaces):
-            lang = translated_text.attrib.get('{http://www.w3.org/XML/1998/namespace}lang', '')
+            lang = translated_text.attrib.get(
+                "{http://www.w3.org/XML/1998/namespace}lang", ""
+            )
             if lang == language:
                 return translated_text.text
         # Fallback: Ersten verfügbaren Text nehmen
@@ -26,15 +29,15 @@ def parse_metadata_er_diagram(xml_file, ODMFileName, language='de'):
 
     # Farbzuordnung für verschiedene Entitätsarten
     entity_colors = {
-        "Study": "#A3C1AD",        # dark green
-        "StudyEvent": "#FFB6C1",   # light red
-        "Form": "#FFDAB9",         # light orange
-        "ItemGroup": "#C2DFFF",    # light blue
-        "Item": "#D8BFD8",         # lilac
-        "CodeList": "#B8E986",     # light green
-        "CodeListItem": "#FFE4E1", # pink
-        "Method": "#FFFACD",       # yellow
-        "Condition": "#D3D3D3"     # light gray
+        "Study": "#A3C1AD",  # dark green
+        "StudyEvent": "#FFB6C1",  # light red
+        "Form": "#FFDAB9",  # light orange
+        "ItemGroup": "#C2DFFF",  # light blue
+        "Item": "#D8BFD8",  # lilac
+        "CodeList": "#B8E986",  # light green
+        "CodeListItem": "#FFE4E1",  # pink
+        "Method": "#FFFACD",  # yellow
+        "Condition": "#D3D3D3",  # light gray
     }
 
     # Read conditions (OID → Name + Formal Expression)
@@ -44,7 +47,10 @@ def parse_metadata_er_diagram(xml_file, ODMFileName, language='de'):
             condition_name = condition.attrib.get("Name", "")
             formal_expr = condition.find(".//odm:FormalExpression", namespaces)
             condition_expression = formal_expr.text if formal_expr is not None else ""
-            conditions[condition_oid] = {"name": condition_name, "expression": condition_expression}
+            conditions[condition_oid] = {
+                "name": condition_name,
+                "expression": condition_expression,
+            }
         except Exception as e:
             logging.error(f"Error parsing ConditionDef: {e}")
 
@@ -65,7 +71,9 @@ def parse_metadata_er_diagram(xml_file, ODMFileName, language='de'):
         logging.error("No Study element found in XML.")
         return
     study_name_elem = study.find(".//odm:StudyName", namespaces)
-    study_name = study_name_elem.text if study_name_elem is not None else "Unknown Study"
+    study_name = (
+        study_name_elem.text if study_name_elem is not None else "Unknown Study"
+    )
     study_oid = study.attrib.get("OID", "UnknownOID")
     entities.append({"type": "Study", "name": study_name, "oid": study_oid})
 
@@ -75,7 +83,9 @@ def parse_metadata_er_diagram(xml_file, ODMFileName, language='de'):
         try:
             event_oid = event.attrib["OID"]
             event_name = event.attrib.get("Name", event_oid)
-            entities.append({"type": "StudyEvent", "name": event_name, "oid": event_oid})
+            entities.append(
+                {"type": "StudyEvent", "name": event_name, "oid": event_oid}
+            )
             relationships.append((study_oid, event_oid, None, None))
             study_event_oids.append(event_oid)
         except Exception as e:
@@ -93,16 +103,27 @@ def parse_metadata_er_diagram(xml_file, ODMFileName, language='de'):
             for event in root.findall(".//odm:StudyEventDef", namespaces):
                 for form_ref in event.findall(".//odm:FormRef", namespaces):
                     if form_ref.attrib.get("FormOID") == form_oid:
-                        condition_oid = form_ref.attrib.get("CollectionExceptionConditionOID")
+                        condition_oid = form_ref.attrib.get(
+                            "CollectionExceptionConditionOID"
+                        )
                         if condition_oid:
                             condition = conditions.get(condition_oid)
                             if condition is not None:
                                 condition_label = f"{condition_oid}\\n{condition.get('name', '')}\\n{condition.get('expression', '')}"
                             else:
                                 condition_label = f"{condition_oid}\\nUnknown Condition"
-                            relationships.append((event.attrib["OID"], form_oid, condition_label, condition_oid))
+                            relationships.append(
+                                (
+                                    event.attrib["OID"],
+                                    form_oid,
+                                    condition_label,
+                                    condition_oid,
+                                )
+                            )
                         else:
-                            relationships.append((event.attrib["OID"], form_oid, None, None))
+                            relationships.append(
+                                (event.attrib["OID"], form_oid, None, None)
+                            )
         except Exception as e:
             logging.error(f"Error parsing FormDef: {e}")
 
@@ -118,16 +139,27 @@ def parse_metadata_er_diagram(xml_file, ODMFileName, language='de'):
             for form in root.findall(".//odm:FormDef", namespaces):
                 for group_ref in form.findall(".//odm:ItemGroupRef", namespaces):
                     if group_ref.attrib.get("ItemGroupOID") == group_oid:
-                        condition_oid = group_ref.attrib.get("CollectionExceptionConditionOID")
+                        condition_oid = group_ref.attrib.get(
+                            "CollectionExceptionConditionOID"
+                        )
                         if condition_oid:
                             condition = conditions.get(condition_oid)
                             if condition is not None:
                                 condition_label = f"{condition_oid}\\n{condition.get('name', '')}\\n{condition.get('expression', '')}"
                             else:
                                 condition_label = f"{condition_oid}\\nUnknown Condition"
-                            relationships.append((form.attrib["OID"], group_oid, condition_label, condition_oid))
+                            relationships.append(
+                                (
+                                    form.attrib["OID"],
+                                    group_oid,
+                                    condition_label,
+                                    condition_oid,
+                                )
+                            )
                         else:
-                            relationships.append((form.attrib["OID"], group_oid, None, None))
+                            relationships.append(
+                                (form.attrib["OID"], group_oid, None, None)
+                            )
         except Exception as e:
             logging.error(f"Error parsing ItemGroupDef: {e}")
 
@@ -144,7 +176,11 @@ def parse_metadata_er_diagram(xml_file, ODMFileName, language='de'):
                 item_question = get_translated_text(question_elem, language)
                 # Verwende die Frage als Name, falls verfügbar
                 if item_question:
-                    item_name = item_question[:50] + "..." if len(item_question) > 50 else item_question
+                    item_name = (
+                        item_question[:50] + "..."
+                        if len(item_question) > 50
+                        else item_question
+                    )
 
             entities.append({"type": "Item", "name": item_name, "oid": item_oid})
             item_oids.append(item_oid)
@@ -153,7 +189,9 @@ def parse_metadata_er_diagram(xml_file, ODMFileName, language='de'):
             for group in root.findall(".//odm:ItemGroupDef", namespaces):
                 for item_ref in group.findall(".//odm:ItemRef", namespaces):
                     if item_ref.attrib.get("ItemOID") == item_oid:
-                        condition_oid = item_ref.attrib.get("CollectionExceptionConditionOID")
+                        condition_oid = item_ref.attrib.get(
+                            "CollectionExceptionConditionOID"
+                        )
                         method_oid = item_ref.attrib.get("MethodOID")
 
                         if condition_oid:
@@ -162,18 +200,29 @@ def parse_metadata_er_diagram(xml_file, ODMFileName, language='de'):
                                 condition_label = f"{condition_oid}\\n{condition.get('name', '')}\\n{condition.get('expression', '')}"
                             else:
                                 condition_label = f"{condition_oid}\\nUnknown Condition"
-                            relationships.append((group.attrib["OID"], item_oid, condition_label, condition_oid))
+                            relationships.append(
+                                (
+                                    group.attrib["OID"],
+                                    item_oid,
+                                    condition_label,
+                                    condition_oid,
+                                )
+                            )
                         else:
-                            relationships.append((group.attrib["OID"], item_oid, None, None))
+                            relationships.append(
+                                (group.attrib["OID"], item_oid, None, None)
+                            )
 
                         if method_oid and method_oid in methods:
                             method = methods[method_oid]
-                            entities.append({
-                                "type": "Method",
-                                "name": method["name"],
-                                "oid": method_oid,
-                                "expression": method["expression"]
-                            })
+                            entities.append(
+                                {
+                                    "type": "Method",
+                                    "name": method["name"],
+                                    "oid": method_oid,
+                                    "expression": method["expression"],
+                                }
+                            )
                             relationships.append((item_oid, method_oid, None, None))
         except Exception as e:
             logging.error(f"Error parsing ItemDef: {e}")
@@ -184,14 +233,18 @@ def parse_metadata_er_diagram(xml_file, ODMFileName, language='de'):
         try:
             codelist_oid = codelist.attrib["OID"]
             codelist_name = codelist.attrib.get("Name", codelist_oid)
-            entities.append({"type": "CodeList", "name": codelist_name, "oid": codelist_oid})
+            entities.append(
+                {"type": "CodeList", "name": codelist_name, "oid": codelist_oid}
+            )
             codelist_oids.append(codelist_oid)
 
             # Beziehungen Item → CodeList
             for item in root.findall(".//odm:ItemDef", namespaces):
                 for codelist_ref in item.findall(".//odm:CodeListRef", namespaces):
                     if codelist_ref.attrib.get("CodeListOID") == codelist_oid:
-                        relationships.append((item.attrib["OID"], codelist_oid, None, None))
+                        relationships.append(
+                            (item.attrib["OID"], codelist_oid, None, None)
+                        )
 
             # CodeListItem-Knoten
             for codelist_item in codelist.findall(".//odm:CodeListItem", namespaces):
@@ -206,19 +259,42 @@ def parse_metadata_er_diagram(xml_file, ODMFileName, language='de'):
                         decode_text = translated_decode
 
                 codelist_item_oid = f"{codelist_oid}_{coded_value}"
-                entities.append({"type": "CodeListItem", "name": decode_text, "oid": codelist_item_oid})
+                entities.append(
+                    {
+                        "type": "CodeListItem",
+                        "name": decode_text,
+                        "oid": codelist_item_oid,
+                    }
+                )
                 relationships.append((codelist_oid, codelist_item_oid, None, None))
         except Exception as e:
             logging.error(f"Error parsing CodeList: {e}")
 
     generate_er_diagram(
-        entities, relationships,
-        study_event_oids, form_oids, item_group_oids, item_oids, codelist_oids,
-        entity_colors, ODMFileName
+        entities,
+        relationships,
+        study_event_oids,
+        form_oids,
+        item_group_oids,
+        item_oids,
+        codelist_oids,
+        entity_colors,
+        ODMFileName,
     )
 
+
 # Create diagram with Graphviz
-def generate_er_diagram(entities, relationships, study_event_oids, form_oids, item_group_oids, item_oids, codelist_oids, entity_colors, output_file):
+def generate_er_diagram(
+    entities,
+    relationships,
+    study_event_oids,
+    form_oids,
+    item_group_oids,
+    item_oids,
+    codelist_oids,
+    entity_colors,
+    output_file,
+):
     try:
         dot = Digraph(comment="ER Diagram")
         dot.attr(rankdir="LR")
@@ -229,12 +305,24 @@ def generate_er_diagram(entities, relationships, study_event_oids, form_oids, it
                 if entity["type"] == "Method":
                     label += f"\\nFormal Expression: {entity.get('expression', '')}"
                 color = entity_colors.get(entity["type"], "#FFFFFF")
-                dot.node(entity["oid"], label=label, shape="rectangle", style="filled", fillcolor=color)
+                dot.node(
+                    entity["oid"],
+                    label=label,
+                    shape="rectangle",
+                    style="filled",
+                    fillcolor=color,
+                )
             except Exception as e:
                 logging.error(f"Error adding entity node: {e}")
 
         # Subgraphs for same vertical position of entities
-        for oids in [study_event_oids, form_oids, item_group_oids, item_oids, codelist_oids]:
+        for oids in [
+            study_event_oids,
+            form_oids,
+            item_group_oids,
+            item_oids,
+            codelist_oids,
+        ]:
             try:
                 with dot.subgraph() as sub:
                     sub.attr(rank="same")
@@ -247,7 +335,14 @@ def generate_er_diagram(entities, relationships, study_event_oids, form_oids, it
         for source, target, label, condition_oid in relationships:
             try:
                 if label:
-                    dot.node(condition_oid, label=label, shape="ellipse", fontsize="10", style="filled", fillcolor="lightgray")
+                    dot.node(
+                        condition_oid,
+                        label=label,
+                        shape="ellipse",
+                        fontsize="10",
+                        style="filled",
+                        fillcolor="lightgray",
+                    )
                     dot.edge(source, condition_oid)
                     dot.edge(condition_oid, target)
                 else:
@@ -266,11 +361,20 @@ def generate_er_diagram(entities, relationships, study_event_oids, form_oids, it
                     label="Condition",
                     shape="ellipse",
                     style="filled",
-                    fillcolor=entity_colors["Condition"]
+                    fillcolor=entity_colors["Condition"],
                 )
 
                 # Table-style nodes for other entity types (rectangle types)
-                for entity_type in ["Study", "StudyEvent", "Form", "ItemGroup", "Item", "Method", "CodeList", "CodeListItem"]:
+                for entity_type in [
+                    "Study",
+                    "StudyEvent",
+                    "Form",
+                    "ItemGroup",
+                    "Item",
+                    "Method",
+                    "CodeList",
+                    "CodeListItem",
+                ]:
                     color = entity_colors.get(entity_type, "#FFFFFF")
                     sub.node(
                         f"legend_{entity_type}",
@@ -282,7 +386,7 @@ def generate_er_diagram(entities, relationships, study_event_oids, form_oids, it
                             </TR>
                             </TABLE>
                         >''',
-                        shape="plaintext"
+                        shape="plaintext",
                     )
         except Exception as e:
             logging.error(f"Error creating legend: {e}")

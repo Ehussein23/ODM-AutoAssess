@@ -1,72 +1,101 @@
 import os
 import uuid
-import pdfkit
 import json
-from prettytable import PrettyTable
 from bs4 import BeautifulSoup
-from docx import Document
 from flask import send_file, session
 import time
-import requests
+
+try:
+    import pdfkit
+
+    PDFKIT_AVAILABLE = True
+except ImportError:
+    PDFKIT_AVAILABLE = False
+    pdfkit = None
+
+try:
+    from docx import Document
+
+    DOCX_AVAILABLE = True
+except ImportError:
+    DOCX_AVAILABLE = False
+    Document = None
+
 
 def allowed_file(filename, allowed_extensions):
     """Check if the file extension is allowed."""
-    return '.' in filename and filename.rsplit('.', 1)[1].lower() in allowed_extensions
+    return "." in filename and filename.rsplit(".", 1)[1].lower() in allowed_extensions
+
 
 def get_user_folder(base_folder):
     """Get the folder specific to the user session."""
-    user_id = session.get('user_id')
+    user_id = session.get("user_id")
     if not user_id:
         user_id = str(uuid.uuid4())
-        session['user_id'] = user_id
-    
+        session["user_id"] = user_id
+
     user_folder = os.path.join(base_folder, user_id)
     os.makedirs(user_folder, exist_ok=True)
-    log_folder = os.path.join(user_folder, 'logs')
-    allure_results_folder = os.path.join(user_folder, 'allure-results')
-    new_methods_conditions_folder = os.path.join(user_folder, 'NewMethods&Conditions')
+    log_folder = os.path.join(user_folder, "logs")
+    allure_results_folder = os.path.join(user_folder, "allure-results")
+    new_methods_conditions_folder = os.path.join(user_folder, "NewMethods&Conditions")
     os.makedirs(log_folder, exist_ok=True)
     os.makedirs(allure_results_folder, exist_ok=True)
     os.makedirs(new_methods_conditions_folder, exist_ok=True)
 
-    
-    return user_folder, log_folder, allure_results_folder, new_methods_conditions_folder, user_id
+    return (
+        user_folder,
+        log_folder,
+        allure_results_folder,
+        new_methods_conditions_folder,
+        user_id,
+    )
+
 
 def read_content_from_file(file_path):
-    with open(file_path, 'r', encoding='utf-8') as file:
+    with open(file_path, "r", encoding="utf-8") as file:
         return file.read()
 
+
 def save_to_pdf(html_content, pdf_name):
+    if not PDFKIT_AVAILABLE:
+        raise ImportError("pdfkit is not installed. PDF generation is not available.")
     options = {
         "enable-local-file-access": "",
-        'encoding': "UTF-8",
+        "encoding": "UTF-8",
     }
     pdfkit.from_file(html_content, pdf_name, options=options)
 
+
 def save_to_word(html_file, word_file):
-    with open(html_file, 'r', encoding='utf-8') as f:
+    if not DOCX_AVAILABLE:
+        raise ImportError(
+            "python-docx is not installed. Word document generation is not available."
+        )
+
+    with open(html_file, "r", encoding="utf-8") as f:
         html_content = f.read()
 
-    soup = BeautifulSoup(html_content, 'html.parser')
+    soup = BeautifulSoup(html_content, "html.parser")
     doc = Document()
 
     for element in soup.find_all():
-        if element.name == 'p':
+        if element.name == "p":
             doc.add_paragraph(element.text)
-        elif element.name == 'h1':
+        elif element.name == "h1":
             doc.add_heading(element.text, level=1)
-        elif element.name == 'h2':
+        elif element.name == "h2":
             doc.add_heading(element.text, level=2)
-        elif element.name == 'ul' or element.name == 'ol':
-            for li in element.find_all('li'):
-                doc.add_paragraph(f'• {li.text}')
-        elif element.name == 'table':
+        elif element.name == "ul" or element.name == "ol":
+            for li in element.find_all("li"):
+                doc.add_paragraph(f"• {li.text}")
+        elif element.name == "table":
             table = doc.add_table(rows=1, cols=1)
-            for i, tr in enumerate(element.find_all('tr')):
-                cells = tr.find_all(['td', 'th'])
+            for i, tr in enumerate(element.find_all("tr")):
+                cells = tr.find_all(["td", "th"])
                 if i == 0:
                     table = doc.add_table(rows=1, cols=len(cells))
-                    table.style = 'Table Grid'
+                    table.style = "Table Grid"
                     hdr_cells = table.rows[0].cells
                     for j, cell in enumerate(cells):
                         hdr_cells[j].text = cell.text.strip()
@@ -77,32 +106,35 @@ def save_to_word(html_file, word_file):
 
     doc.save(word_file)
 
+
 def compare_formulas(user_result, tool_result):
-    """ Function to compare user-defined formula result with the tool's result """
+    """Function to compare user-defined formula result with the tool's result"""
     return user_result == tool_result
 
+
 def make_editable_html(pretty_table, editable_columns):
-    html = pretty_table.get_html_string(attributes={'class': 'table'})
-    soup = BeautifulSoup(html, 'html.parser')
-    
+    html = pretty_table.get_html_string(attributes={"class": "table"})
+    soup = BeautifulSoup(html, "html.parser")
+
     # Get column indices for editable columns
-    header_row = soup.find('tr')
-    headers = {th.text.strip(): i for i, th in enumerate(header_row.find_all('th'))}
-    
-    for row in soup.find_all('tr')[1:]:  # Skip the header row
-        cells = row.find_all('td')
+    header_row = soup.find("tr")
+    headers = {th.text.strip(): i for i, th in enumerate(header_row.find_all("th"))}
+
+    for row in soup.find_all("tr")[1:]:  # Skip the header row
+        cells = row.find_all("td")
         for col in editable_columns:
             if col in headers:
                 cell = cells[headers[col]]
-                cell['class'] = cell.get('class', []) + ['editable']
-                cell['data-column'] = col
+                cell["class"] = cell.get("class", []) + ["editable"]
+                cell["data-column"] = col
 
     return str(soup)
+
 
 def convert_json_to_html(json_file_path, with_title=False):
     """Converts a JSON file to an HTML table representation."""
     try:
-        with open(json_file_path, 'r') as json_file:
+        with open(json_file_path, "r") as json_file:
             data = json.load(json_file)
 
         # Bestimme den Titel basierend auf dem Dateinamen
@@ -133,10 +165,10 @@ def convert_json_to_html(json_file_path, with_title=False):
                     <th>OID</th>
                     <th>Name</th>
         """
-        
+
         if is_method:
             html_content += "<th>Type</th>"
-        
+
         html_content += """
                     <th>Description</th>
                     <th>Formal Expression</th>
@@ -154,40 +186,49 @@ def convert_json_to_html(json_file_path, with_title=False):
                     <td>{item.get("OID", "")}</td>
                     <td>{item.get("Name", "")}</td>
             """
-            
+
             if is_method:
                 html_content += f"<td>{item.get('Type', 'Computation')}</td>"
-            
+
             html_content += f"""
                     <td>{item.get("Description", "")}</td>
                     <td class="editable" data-column="Formal Expression">{item.get("FormalExpression", "")}</td>
                     <td>{item.get("InUseStatus", "Used")}</td>
                 </tr>
             """
-        
+
         html_content += """
             </tbody>
         </table>
         """
-        
+
         return html_content
     except Exception as e:
         return str(e)
 
+
 def handle_log(log_path):
-    return send_file(log_path, as_attachment=True) 
-    
+    return send_file(log_path, as_attachment=True)
+
+
 def handle_metadataTreeView(svg_path):
     if not svg_path or not os.path.exists(svg_path):
         print(f"SVG file missing: {svg_path}")  # Debugging log
         from flask import abort
+
         abort(404)  # Return 404 instead of redirecting
-    return send_file(svg_path, as_attachment=True, mimetype="image/svg+xml", download_name="metadata_tree.svg")
+    return send_file(
+        svg_path,
+        as_attachment=True,
+        mimetype="image/svg+xml",
+        download_name="metadata_tree.svg",
+    )
 
 
 def handle_all_above(file_base_path, user_folder):
     # Implement logic to gather all files and offer them as a zip file or similar
     pass  # Implement this based on your requirements
+
 
 def combine_html_files(html_files, output_file_path):
     """
@@ -201,21 +242,24 @@ def combine_html_files(html_files, output_file_path):
         str: Success message or error message.
     """
     try:
-        combined_content_path = os.path.join(output_file_path, 'combined_content.html')
-        
+        combined_content_path = os.path.join(output_file_path, "combined_content.html")
+
         combined_content = ""
 
         for html_file in html_files:
-            with open(html_file, 'r', encoding='utf-8') as file:
-                combined_content += file.read() + "\n"  # Adding a newline between contents
+            with open(html_file, "r", encoding="utf-8") as file:
+                combined_content += (
+                    file.read() + "\n"
+                )  # Adding a newline between contents
 
-        with open(combined_content_path, 'w', encoding='utf-8') as output_file:
+        with open(combined_content_path, "w", encoding="utf-8") as output_file:
             output_file.write(combined_content)
 
         return combined_content_path  # Return the path to the combined HTML file
 
     except Exception as e:
         return str(e)
+
 
 def convert_all_json_to_html(directory_path):
     """Converts all JSON files in a directory to HTML and combines them into one HTML file."""
@@ -225,18 +269,18 @@ def convert_all_json_to_html(directory_path):
 
         # Durchlaufe alle Dateien im Verzeichnis
         for filename in os.listdir(directory_path):
-            if filename.endswith('.json'):
+            if filename.endswith(".json"):
                 json_file_path = os.path.join(directory_path, filename)
-                
+
                 # Konvertiere JSON zu HTML
                 with_title = True
                 html_content = convert_json_to_html(json_file_path, with_title)
-                
+
                 # Speichern des HTML-Inhalts in einer temporären Datei
                 temp_html_path = os.path.join(directory_path, f"{filename}.html")
-                with open(temp_html_path, 'w', encoding='utf-8') as file:
+                with open(temp_html_path, "w", encoding="utf-8") as file:
                     file.write(html_content)
-                
+
                 html_files.append(html_content)
 
         # Kombiniere alle temporären HTML-Dateien in eine endgültige HTML-Datei
@@ -244,28 +288,42 @@ def convert_all_json_to_html(directory_path):
             for html_file in html_files:
                 combined_content += html_file + "\n"
 
-            combine_html_files_path = os.path.join(directory_path, "combined_files.html")    
-            with open(combine_html_files_path, 'w', encoding='utf-8') as file:
+            combine_html_files_path = os.path.join(
+                directory_path, "combined_files.html"
+            )
+            with open(combine_html_files_path, "w", encoding="utf-8") as file:
                 file.write(combined_content)
             return combine_html_files_path  # Rückgabe des Pfads zur kombinierten Datei
         else:
-            return 'No JSON files found in the directory.'
+            return "No JSON files found in the directory."
 
     except Exception as e:
         return str(e)
-    
-def create_dynamic_handler(file_type, option_type, user_folder, ODMFileName, log_path, svg_path):
+
+
+def create_dynamic_handler(
+    file_type, option_type, user_folder, ODMFileName, log_path, svg_path
+):
     print(f"Received file_type: {file_type}, option_type: {option_type}")
     handlers = {
-        'onlyMetadata': lambda: handle_file_with_option(user_folder, ODMFileName,  f"{ODMFileName}_metadata", file_type),
-        'MataData&TestCases': lambda: handle_file_with_option(user_folder, ODMFileName,  f"{ODMFileName}", file_type),
-        'newDefinition&TestCases': lambda: handle_file_with_option(user_folder, ODMFileName, 'newDefinition&TestCases', file_type),
-        'All above': lambda: handle_file_with_option(user_folder, ODMFileName, 'allFiles', file_type),
-        'Log report': lambda: handle_log(log_path),
-        'metadataTreeView': lambda: handle_metadataTreeView(svg_path),
+        "onlyMetadata": lambda: handle_file_with_option(
+            user_folder, ODMFileName, f"{ODMFileName}_metadata", file_type
+        ),
+        "MataData&TestCases": lambda: handle_file_with_option(
+            user_folder, ODMFileName, f"{ODMFileName}", file_type
+        ),
+        "newDefinition&TestCases": lambda: handle_file_with_option(
+            user_folder, ODMFileName, "newDefinition&TestCases", file_type
+        ),
+        "All above": lambda: handle_file_with_option(
+            user_folder, ODMFileName, "allFiles", file_type
+        ),
+        "Log report": lambda: handle_log(log_path),
+        "metadataTreeView": lambda: handle_metadataTreeView(svg_path),
     }
-    
+
     return handlers.get(option_type)
+
 
 def handle_file_with_option(file_base_path, ODMFileName, option_suffix, file_type):
     try:
@@ -273,100 +331,115 @@ def handle_file_with_option(file_base_path, ODMFileName, option_suffix, file_typ
             # Kombiniere Metadata und Test Cases
             metadata_path = os.path.join(file_base_path, f"{ODMFileName}_metadata.html")
             test_cases_path = os.path.join(file_base_path, "test_cases.html")
-            
+
             combined_content = ""
-            
+
             # Lese Metadata
             if os.path.exists(metadata_path):
-                with open(metadata_path, 'r', encoding='utf-8') as file:
+                with open(metadata_path, "r", encoding="utf-8") as file:
                     combined_content += file.read()
-            
+
             # Lese Test Cases
             if os.path.exists(test_cases_path):
-                with open(test_cases_path, 'r', encoding='utf-8') as file:
+                with open(test_cases_path, "r", encoding="utf-8") as file:
                     combined_content += file.read()
-            
+
             # Speichere kombinierte Datei
             combined_path = os.path.join(file_base_path, f"{ODMFileName}.html")
-            with open(combined_path, 'w', encoding='utf-8') as file:
+            with open(combined_path, "w", encoding="utf-8") as file:
                 file.write(combined_content)
-            
+
             file_name = os.path.join(file_base_path, ODMFileName)
-            
-        elif option_suffix in ['newDefinition&TestCases', 'allFiles']:
+
+        elif option_suffix in ["newDefinition&TestCases", "allFiles"]:
             newDefinitionTestCases_path = create_html_content(file_base_path)
-            
-            if option_suffix == 'allFiles':
+
+            if option_suffix == "allFiles":
                 # Für "All above" alle Dateien kombinieren
-                metadata_path = os.path.join(file_base_path, f"{ODMFileName}_metadata.html")
+                metadata_path = os.path.join(
+                    file_base_path, f"{ODMFileName}_metadata.html"
+                )
                 test_cases_path = os.path.join(file_base_path, "test_cases.html")
-                
+
                 all_files_content = ""
-                
+
                 # Metadata
                 if os.path.exists(metadata_path):
-                    with open(metadata_path, 'r', encoding='utf-8') as file:
+                    with open(metadata_path, "r", encoding="utf-8") as file:
                         all_files_content += file.read()
-                
+
                 # Test Cases
                 if os.path.exists(test_cases_path):
-                    with open(test_cases_path, 'r', encoding='utf-8') as file:
+                    with open(test_cases_path, "r", encoding="utf-8") as file:
                         all_files_content += file.read()
-                
+
                 # New Definitions & Test Cases
-                if newDefinitionTestCases_path and os.path.exists(newDefinitionTestCases_path):
-                    with open(newDefinitionTestCases_path, 'r', encoding='utf-8') as file:
+                if newDefinitionTestCases_path and os.path.exists(
+                    newDefinitionTestCases_path
+                ):
+                    with open(
+                        newDefinitionTestCases_path, "r", encoding="utf-8"
+                    ) as file:
                         all_files_content += file.read()
-                
-                all_files_content_path = os.path.join(file_base_path, 'allFiles.html')
-                with open(all_files_content_path, 'w', encoding='utf-8') as allFiles:
+
+                all_files_content_path = os.path.join(file_base_path, "allFiles.html")
+                with open(all_files_content_path, "w", encoding="utf-8") as allFiles:
                     allFiles.write(all_files_content)
-                
+
                 file_name = os.path.join(file_base_path, option_suffix)
             else:
                 file_name = os.path.join(file_base_path, option_suffix)
         else:
             file_name = os.path.join(file_base_path, option_suffix)
-        
-        if file_type == 'html':
+
+        if file_type == "html":
             return send_file(f"{file_name}.html", as_attachment=True)
-        elif file_type == 'pdf':
+        elif file_type == "pdf":
             pdf_name = f"{file_name}.pdf"
             save_to_pdf(f"{file_name}.html", pdf_name)
             return send_file(pdf_name, as_attachment=True)
-        elif file_type == 'word':
+        elif file_type == "word":
             word_name = f"{file_name}.docx"
             save_to_word(f"{file_name}.html", word_name)
             return send_file(word_name, as_attachment=True)
-        
-        return 'Invalid file type selected.'
+
+        return "Invalid file type selected."
     except Exception as e:
         return str(e)
 
+
 def create_html_content(file_base_path):
     try:
-        new_methods_conditions_path = os.path.join(file_base_path, 'NewMethods&Conditions')
-        new_test_case_path = os.path.join(file_base_path, 'new_test_cases.html')
+        new_methods_conditions_path = os.path.join(
+            file_base_path, "NewMethods&Conditions"
+        )
+        new_test_case_path = os.path.join(file_base_path, "new_test_cases.html")
 
         # Konvertiere alle JSON-Dateien in HTML und kombiniere sie
         combined_html_path = convert_all_json_to_html(new_methods_conditions_path)
 
         newDefinitionTestCases_html_content = ""
-        
+
         if os.path.exists(combined_html_path):
-            with open(combined_html_path, 'r', encoding='utf-8') as combined_file:
+            with open(combined_html_path, "r", encoding="utf-8") as combined_file:
                 new_def_html_content = combined_file.read()
 
             if os.path.exists(new_test_case_path):
-                with open(new_test_case_path, 'r', encoding='utf-8') as file:
+                with open(new_test_case_path, "r", encoding="utf-8") as file:
                     new_test_cases_content = file.read()
 
-                newDefinitionTestCases_html_content = new_def_html_content + new_test_cases_content
-                
-                newDefinitionTestCases_path = os.path.join(file_base_path, 'newDefinition&TestCases.html')
+                newDefinitionTestCases_html_content = (
+                    new_def_html_content + new_test_cases_content
+                )
+
+                newDefinitionTestCases_path = os.path.join(
+                    file_base_path, "newDefinition&TestCases.html"
+                )
 
                 # Speichere den kombinierten HTML-Inhalt in eine Datei
-                with open(newDefinitionTestCases_path, 'w', encoding='utf-8') as newDefinitionTestCases:
+                with open(
+                    newDefinitionTestCases_path, "w", encoding="utf-8"
+                ) as newDefinitionTestCases:
                     newDefinitionTestCases.write(newDefinitionTestCases_html_content)
 
                 return newDefinitionTestCases_path
@@ -375,14 +448,68 @@ def create_html_content(file_base_path):
     except Exception as e:
         return str(e)
 
+
 def wait_for_server(url, timeout=20):
     import requests
+
     start_time = time.time()
     while time.time() - start_time < timeout:
         try:
             response = requests.get(url)
             if response.status_code == 200:
                 return True
-        except:
+        except Exception:
             time.sleep(1)
     return False
+
+
+def setup_folder_paths_for_session(user_id, project_id, base_folder):
+    """Set up folder paths for user session - works for both authenticated and guest users."""
+    from app.session_manager import SessionManager
+
+    if user_id is None:
+        # Guest user - use session ID for folder structure
+        session_id = session.get("session_id")
+        if not session_id:
+            import uuid
+
+            session_id = str(uuid.uuid4())
+            session["session_id"] = session_id
+
+        # Guest folder structure: data/guest_{session_id}/project_1_default/
+        guest_folder = os.path.join(base_folder, f"guest_{session_id}")
+        project_folder = os.path.join(guest_folder, "project_1_default")
+
+        # Create directories
+        os.makedirs(project_folder, exist_ok=True)
+
+        # Set up subfolders
+        log_folder = os.path.join(project_folder, "logs")
+        allure_results_folder = os.path.join(project_folder, "allure-results")
+        new_methods_conditions_folder = os.path.join(
+            project_folder, "NewMethods&Conditions"
+        )
+        session_data_folder = os.path.join(project_folder, "sessiondata")
+
+        # Create subdirectories
+        os.makedirs(log_folder, exist_ok=True)
+        os.makedirs(allure_results_folder, exist_ok=True)
+        os.makedirs(new_methods_conditions_folder, exist_ok=True)
+        os.makedirs(session_data_folder, exist_ok=True)
+
+        # Store paths in SessionManager
+        SessionManager.set_session_data("user_folder", project_folder)
+        SessionManager.set_session_data("project_folder", project_folder)
+        SessionManager.set_session_data("log_folder", log_folder)
+        SessionManager.set_session_data("allure_results_folder", allure_results_folder)
+        SessionManager.set_session_data(
+            "new_methods_conditions_folder", new_methods_conditions_folder
+        )
+        SessionManager.set_session_data("session_data_folder", session_data_folder)
+
+    else:
+        # Authenticated user - this should use get_project_folder_for_db
+        # This case should not happen since authenticated users use get_project_folder_for_db directly
+        raise ValueError(
+            "Authenticated users should use get_project_folder_for_db directly"
+        )

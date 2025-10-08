@@ -9,7 +9,6 @@ from flask import (
     flash,
     redirect,
     url_for,
-    Response,
 )
 from werkzeug.utils import secure_filename
 import os
@@ -1131,7 +1130,7 @@ def download_file():
         project_id = request.form.get("project_id")  # Optional project_id parameter
 
         if project_id:
-            # Handle project-specific downloads
+            # Handle project-specific downloads for authenticated users
             current_user = get_current_user()
             if not current_user:
                 flash("User not authenticated", "error")
@@ -1144,123 +1143,47 @@ def download_file():
                 flash("Project not found", "error")
                 return redirect(url_for("main.index"))
 
-            # Get project data
-            project_data = db_manager.get_project_data(int(project_id))
-            ODMFileName = project["odm_filename"] or "project"
+            # Set up folder paths for the specific project (file-based approach)
+            setup_folder_paths_for_session(current_user, project_id, UPLOAD_FOLDER)
 
-            # Create temporary files for download
-            import tempfile
+        # Unified logic for both authenticated users (with project_id) and guest users
+        ODMFileName = SessionManager.get_session_data("ODMFileName")
+        svg_path = SessionManager.get_session_data("svg_path")
 
-            with tempfile.TemporaryDirectory() as temp_dir:
-                # Create files from project data
-                if option_type == "onlyMetadata":
-                    metadata_html = project_data.get("metadata_html", "")
-                    file_path = os.path.join(temp_dir, f"{ODMFileName}_metadata.html")
-                    with open(file_path, "w", encoding="utf-8") as f:
-                        f.write(metadata_html)
-
-                elif option_type == "MataData&TestCases":
-                    # Combine metadata and test cases (prefer recalculated if available)
-                    metadata_html = project_data.get("metadata_html", "")
-                    test_cases_html = project_data.get(
-                        "recalculated_test_cases_html"
-                    ) or project_data.get("test_cases_html", "")
-                    combined_content = metadata_html + test_cases_html
-
-                    file_path = os.path.join(temp_dir, f"{ODMFileName}.html")
-                    with open(file_path, "w", encoding="utf-8") as f:
-                        f.write(combined_content)
-
-                elif option_type in ["newDefinition&TestCases", "All above"]:
-                    # Create combined HTML with definitions and test cases (prefer recalculated if available)
-                    metadata_html = project_data.get("metadata_html", "")
-                    test_cases_html = project_data.get(
-                        "recalculated_test_cases_html"
-                    ) or project_data.get("test_cases_html", "")
-                    method_defs_html = project_data.get("table_method_defs_html", "")
-                    condition_defs_html = project_data.get(
-                        "table_condition_defs_html", ""
-                    )
-
-                    combined_content = metadata_html
-                    if method_defs_html:
-                        combined_content += (
-                            f"<h2>Method Definitions</h2>{method_defs_html}"
-                        )
-                    if condition_defs_html:
-                        combined_content += (
-                            f"<h2>Condition Definitions</h2>{condition_defs_html}"
-                        )
-                    combined_content += test_cases_html
-
-                    file_path = os.path.join(temp_dir, f"{ODMFileName}_complete.html")
-                    with open(file_path, "w", encoding="utf-8") as f:
-                        f.write(combined_content)
-
-                # Convert to requested format
-                if file_type == "html":
-                    return send_file(
-                        file_path,
-                        as_attachment=True,
-                        download_name=f"{ODMFileName}_{option_type}.html",
-                    )
-                elif file_type == "pdf":
-                    # Convert HTML to PDF
-                    pdf_path = os.path.join(
-                        temp_dir, f"{ODMFileName}_{option_type}.pdf"
-                    )
-                    save_to_pdf(file_path, pdf_path)
-                    return send_file(
-                        pdf_path,
-                        as_attachment=True,
-                        download_name=f"{ODMFileName}_{option_type}.pdf",
-                    )
-                elif file_type == "word":
-                    # Convert HTML to Word
-                    word_path = os.path.join(
-                        temp_dir, f"{ODMFileName}_{option_type}.docx"
-                    )
-                    save_to_word(file_path, word_path)
-                    return send_file(
-                        word_path,
-                        as_attachment=True,
-                        download_name=f"{ODMFileName}_{option_type}.docx",
-                    )
-
-        else:
-            # Original logic for guest users
-            ODMFileName = SessionManager.get_session_data("ODMFileName")
-            svg_path = SessionManager.get_session_data("svg_path")
-
-            if not ODMFileName:
-                flash("No ODM file processed for this session", "error")
-                return redirect(url_for("main.index"))
-
-            # Use the correct guest folder from SessionManager
-            user_folder = SessionManager.get_session_data("user_folder")
-            log_folder = SessionManager.get_session_data("log_folder")
-            allure_results_folder = SessionManager.get_session_data(
-                "allure_results_folder"
-            )
-            new_methods_conditions_folder = SessionManager.get_session_data(
-                "new_methods_conditions_folder"
-            )
-
-            if not user_folder:
-                flash("No user session found", "error")
-                return redirect(url_for("main.index"))
-
-            file_base_path = os.path.join(user_folder, ODMFileName)
-            log_path = os.path.join(log_folder, "log_file.log") if log_folder else None
-
-            handler = create_dynamic_handler(
-                file_type, option_type, user_folder, ODMFileName, log_path, svg_path
-            )
-
-            if handler:
-                return handler()
-            flash("Invalid file type or option type selected", "error")
+        if not ODMFileName:
+            flash("No ODM file processed for this session", "error")
             return redirect(url_for("main.index"))
+
+        # Use the correct folder from SessionManager (now set for the project or guest)
+        user_folder = SessionManager.get_session_data("user_folder")
+        log_folder = SessionManager.get_session_data("log_folder")
+        allure_results_folder = SessionManager.get_session_data("allure_results_folder")
+        new_methods_conditions_folder = SessionManager.get_session_data(
+            "new_methods_conditions_folder"
+        )
+
+        if not user_folder:
+            flash("No user session found", "error")
+            return redirect(url_for("main.index"))
+
+        # For SVG downloads, ensure svg_path is set if not already
+        if file_type == "svg" and not svg_path:
+            svg_files = [f for f in os.listdir(user_folder) if f.endswith(".svg")]
+            if svg_files:
+                svg_path = os.path.join(user_folder, svg_files[0])
+                SessionManager.set_session_data("svg_path", svg_path)
+
+        file_base_path = os.path.join(user_folder, ODMFileName)
+        log_path = os.path.join(log_folder, "log_file.log") if log_folder else None
+
+        handler = create_dynamic_handler(
+            file_type, option_type, user_folder, ODMFileName, log_path, svg_path
+        )
+
+        if handler:
+            return handler()
+        flash("Invalid file type or option type selected", "error")
+        return redirect(url_for("main.index"))
 
     except Exception as e:
         flash(str(e), "error")
@@ -1696,7 +1619,7 @@ def get_svg():
 
         project_id = request.args.get("project_id")
 
-        # If authenticated user with project_id, try to get SVG from project database
+        # If authenticated user with project_id, try to get SVG from project folder
         if is_authenticated and project_id:
             # Verify project belongs to user
             projects = db_manager.get_user_projects(current_user["id"])
@@ -1705,27 +1628,33 @@ def get_svg():
             )
 
             if project:
-                # Try to get SVG data from project database
-                svg_data = db_manager.get_project_data(int(project_id), "svg_content")
-                if svg_data:
-                    # Return SVG data from database
-                    return Response(svg_data, mimetype="image/svg+xml")
+                # Get the SVG path from project data
+                svg_path = db_manager.get_project_data(int(project_id), "svg_path")
+                if not svg_path:
+                    # Fallback: Find existing SVG file in project folder
+                    from app.auth import get_project_folder_for_db
 
-                # If no SVG in database, try to get from session and save it to project
-                svg_path = SessionManager.get_session_data("svg_path")
+                    base_folder = os.path.join(
+                        os.path.dirname(__file__), "..", "..", "data"
+                    )
+                    project_folder, _, _, _, _, _, _ = get_project_folder_for_db(
+                        current_user["id"],
+                        int(project_id),
+                        base_folder,
+                        project["project_name"],
+                    )
+                    svg_files = []
+                    if os.path.exists(project_folder):
+                        svg_files = [
+                            f for f in os.listdir(project_folder) if f.endswith(".svg")
+                        ]
+                    if svg_files:
+                        svg_path = os.path.join(project_folder, svg_files[0])
+
                 if svg_path and os.path.exists(svg_path):
-                    try:
-                        with open(svg_path, "r", encoding="utf-8") as f:
-                            svg_content = f.read()
-                            db_manager.save_project_data(
-                                int(project_id), "svg_content", svg_content, "text"
-                            )
-                        return send_file(svg_path, mimetype="image/svg+xml")
-                    except Exception as e:
-                        logging.warning(f"Could not save SVG to project database: {e}")
+                    return send_file(svg_path, mimetype="image/svg+xml")
 
         # Fall back to session-based approach (works for both guest and authenticated users)
-        ODMFileName = SessionManager.get_session_data("ODMFileName")
         svg_path = SessionManager.get_session_data("svg_path")
 
         if not svg_path:
@@ -1758,37 +1687,52 @@ def download_svg():
             if not project:
                 return jsonify({"error": "Project not found"}), 404
 
-            # Try to get SVG data from database
-            svg_data = db_manager.get_project_data(int(project_id), "svg_content")
-            if svg_data:
-                # Create a temporary file for download
-                import tempfile
-                import os
+            # Get the project folder
+            from app.auth import get_project_folder_for_db
 
-                with tempfile.NamedTemporaryFile(
-                    mode="w", suffix=".svg", delete=False
-                ) as temp_file:
-                    temp_file.write(svg_data)
-                    temp_file_path = temp_file.name
+            base_folder = os.path.join(os.path.dirname(__file__), "..", "..", "data")
+            project_folder, _, _, _, _, _, _ = get_project_folder_for_db(
+                current_user["id"],
+                int(project_id),
+                base_folder,
+                project["project_name"],
+            )
+            logging.info(f"DEBUG: download_svg project_folder: {project_folder}")
+
+            # Get the ODM filename from project data
+            odm_filename = db_manager.get_project_data(int(project_id), "ODMFileName")
+            logging.info(f"DEBUG: download_svg odm_filename: {odm_filename}")
+            if odm_filename:
+                svg_path = os.path.join(project_folder, f"{odm_filename}.svg")
+                logging.info(
+                    f"DEBUG: download_svg svg_path: {svg_path}, exists: {os.path.exists(svg_path)}"
+                )
+                if os.path.exists(svg_path):
+                    # Send the file
+                    return send_file(
+                        svg_path,
+                        mimetype="image/svg+xml",
+                        as_attachment=True,
+                        download_name=f"{project['odm_filename'] or odm_filename}.svg",
+                    )
+
+            # Fallback: Find existing SVG file in project folder
+            svg_files = []
+            if os.path.exists(project_folder):
+                svg_files = [
+                    f for f in os.listdir(project_folder) if f.endswith(".svg")
+                ]
+            logging.info(f"DEBUG: download_svg svg_files found: {svg_files}")
+            if svg_files:
+                svg_path = os.path.join(project_folder, svg_files[0])
 
                 # Send the file
-                response = send_file(
-                    temp_file_path,
+                return send_file(
+                    svg_path,
                     mimetype="image/svg+xml",
                     as_attachment=True,
                     download_name=f"{project['odm_filename'] or 'project'}.svg",
                 )
-
-                # Clean up temp file after sending
-                import atexit
-
-                atexit.register(
-                    lambda: os.unlink(temp_file_path)
-                    if os.path.exists(temp_file_path)
-                    else None
-                )
-
-                return response
             else:
                 return jsonify({"error": "SVG data not found for project"}), 404
 
@@ -2244,34 +2188,44 @@ def terminate_and_cleanup():
         if not user_folder:
             return jsonify({"status": "error", "message": "No user session found"}), 400
 
+        # Get the parent user folder (e.g., data/user_1 or data/guest_xxx)
+        parent_user_folder = os.path.dirname(user_folder)
+
         # Überprüfen, ob der Ordner existiert und innerhalb des UPLOAD_FOLDER liegt
-        if not os.path.exists(user_folder) or not os.path.isdir(user_folder):
+        if not os.path.exists(parent_user_folder) or not os.path.isdir(
+            parent_user_folder
+        ):
             return jsonify({"status": "error", "message": "User folder not found"}), 404
 
         # Sicherstellen, dass der Pfad wirklich innerhalb des UPLOAD_FOLDER liegt
         upload_folder = os.path.abspath(UPLOAD_FOLDER)
-        user_folder_abs = os.path.abspath(user_folder)
+        parent_user_folder_abs = os.path.abspath(parent_user_folder)
 
-        if not user_folder_abs.startswith(upload_folder):
+        if not parent_user_folder_abs.startswith(upload_folder):
             return jsonify(
                 {"status": "error", "message": "Security restriction: Access denied"}
             ), 403
 
-        # Ordner löschen
+        # Delete all project folders in the user folder without checking DB
         try:
             # Close all log handlers before deleting files
             for handler in logging.getLogger().handlers[:]:
                 if isinstance(handler, logging.FileHandler):
                     # Check if the handler uses a file in the folder to be deleted
                     log_path = os.path.abspath(handler.baseFilename)
-                    if log_path.startswith(user_folder_abs):
+                    if log_path.startswith(parent_user_folder_abs):
                         logging.info(f"Closing log handler for: {log_path}")
                         handler.close()
                         logging.getLogger().removeHandler(handler)
 
-            # Ordner löschen
-            shutil.rmtree(user_folder)
-            logging.info(f"User folder deleted: {user_folder}")
+            # Delete all project folders (folders starting with "project_")
+            for item in os.listdir(parent_user_folder):
+                item_path = os.path.join(parent_user_folder, item)
+                if os.path.isdir(item_path) and item.startswith("project_"):
+                    shutil.rmtree(item_path)
+                    logging.info(f"Project folder deleted: {item_path}")
+
+            logging.info(f"All project folders deleted in: {parent_user_folder}")
 
             # Session-Daten löschen
             session.clear()
@@ -2289,12 +2243,12 @@ def terminate_and_cleanup():
             return jsonify(
                 {
                     "status": "success",
-                    "message": "Application will be terminated and data will be deleted",
+                    "message": "Application will be terminated and all project data will be deleted",
                 }
             )
 
         except Exception as e:
-            logging.error(f"Error when deleting the folder: {e}", exc_info=True)
+            logging.error(f"Error when deleting the folders: {e}", exc_info=True)
             return jsonify(
                 {"status": "error", "message": f"Error when deleting: {str(e)}"}
             ), 500
@@ -2473,29 +2427,7 @@ def get_json_metadata():
         if not file_type:
             return jsonify({"error": "File type required"}), 400
 
-        # If authenticated user with project_id, try to get data from project database
-        if is_authenticated and project_id:
-            # Verify project belongs to user
-            projects = db_manager.get_user_projects(current_user["id"])
-            project = next(
-                (p for p in projects if str(p["id"]) == str(project_id)), None
-            )
-
-            print(f"DEBUG: Authenticated user, project found: {project is not None}")
-
-            if project:
-                project_data = db_manager.get_project_data(int(project_id))
-                print(f"DEBUG: Project data keys: {list(project_data.keys())}")
-                print(
-                    f"DEBUG: Checking for {file_type} in project_data: {file_type in project_data}"
-                )
-
-                # Check if the requested data is stored in project data
-                if file_type in project_data:
-                    print(f"DEBUG: Returning data from database for {file_type}")
-                    return jsonify(project_data[file_type])
-
-        # Fall back to file-based approach (works for both guest and authenticated users)
+        # Use file-based approach for all users (project data is stored as files)
         user_folder = SessionManager.get_session_data("user_folder")
         print(f"DEBUG: user_folder from session: {user_folder}")
 
@@ -2506,8 +2438,10 @@ def get_json_metadata():
         file_path = None
         if file_type == "metadata_complete":
             odm_file_name = SessionManager.get_session_data("ODMFileName")
+            print(f"DEBUG: ODMFileName from session: '{odm_file_name}'")
             if odm_file_name:
                 file_path = os.path.join(user_folder, f"{odm_file_name}_metadata.json")
+                print(f"DEBUG: Constructed metadata file path: {file_path}")
         else:
             file_path = os.path.join(user_folder, f"{file_type}.json")
 
@@ -3328,6 +3262,46 @@ def load_project(project_id):
                     print(f"DEBUG: odm_info found: {session_data['odm_info']}")
             else:
                 print("DEBUG: No project folder found for guest user")
+
+        # Find existing SVG file in project folder
+        svg_files = []
+        if os.path.exists(project_folder):
+            svg_files = [f for f in os.listdir(project_folder) if f.endswith(".svg")]
+
+        if svg_files:
+            # Use the first SVG file found (could be sorted by modification time if needed)
+            svg_filename = svg_files[0]
+            svg_path = os.path.join(project_folder, svg_filename)
+            SessionManager.set_session_data("svg_path", svg_path)
+
+            # Extract ODM filename from SVG filename (remove .svg extension)
+            odm_file_name = svg_filename[:-4]  # Remove .svg
+
+            # Set other paths based on the found SVG file
+            SessionManager.set_session_data(
+                "metadata_path",
+                os.path.join(project_folder, f"{odm_file_name}_metadata.html"),
+            )
+            SessionManager.set_session_data(
+                "testcases_path", os.path.join(project_folder, "test_cases.json")
+            )
+            SessionManager.set_session_data(
+                "testcases_html_path",
+                os.path.join(project_folder, f"{odm_file_name}_test_cases.html"),
+            )
+            SessionManager.set_session_data(
+                "metadata_json_path",
+                os.path.join(project_folder, f"{odm_file_name}_metadata.json"),
+            )
+            SessionManager.set_session_data("ODMFileName", odm_file_name)
+
+            print(f"DEBUG: Found existing SVG file: {svg_filename}")
+            print(f"DEBUG: SVG path: {svg_path}")
+        else:
+            # Project has no SVG files yet, clear paths
+            SessionManager.set_session_data("svg_path", None)
+            SessionManager.set_session_data("ODMFileName", None)
+            print("DEBUG: No SVG files found in project folder, cleared paths")
 
         # Return project data with session data (JSON only for webpage display)
         response_data = {**project, **session_data}

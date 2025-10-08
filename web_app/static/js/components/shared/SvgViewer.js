@@ -38,13 +38,14 @@ export default {
         
         <!-- Aktions-Buttons für SVG -->
         <div v-if="svgLoaded" class="svg-action-buttons d-flex justify-end mt-4">
-          <a 
-            :href="downloadSvgUrl" 
-            class="v-btn v-btn--text theme--light v-size--default primary--text modern-btn mr-2"
-            target="_blank"
+          <v-btn 
+            text 
+            color="primary" 
+            class="modern-btn mr-2"
+            @click="handleDownloadSvg"
           >
             <v-icon left>mdi-download</v-icon> SVG download
-          </a>
+          </v-btn>
           
           <v-btn 
             text 
@@ -75,14 +76,10 @@ export default {
     svgLoaded: Boolean,
     projectId: String
   },
-  computed: {
-    downloadSvgUrl() {
-      const params = new URLSearchParams();
-      if (this.projectId) {
-        params.append('project_id', this.projectId);
-      }
-      const queryString = params.toString();
-      return `/download_svg${queryString ? '?' + queryString : ''}`;
+  methods: {
+    handleDownloadSvg() {
+      console.log('SVG download button clicked');
+      this.$emit('download-svg');
     }
   }
 }

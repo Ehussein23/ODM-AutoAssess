@@ -2,7 +2,7 @@ from flask import Blueprint
 
 # Create a Blueprint object
 main = Blueprint(
-    'main',
+    "main",
     __name__,
 )
 

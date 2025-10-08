@@ -186,7 +186,8 @@ export default {
   projectSearchQuery: '',
   projectSearchExpanded: false,
   maxVisibleProjects: 5,
-  isLoadingProject: false
+  isLoadingProject: false,
+  componentKey: 0, // Key to force component re-rendering
 };
 
 

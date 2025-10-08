@@ -73,7 +73,7 @@ class DatabaseManager:
                     )
                 """)
 
-                # User projects table (each project stores session-like data)
+                # User projects table - simplified to only store metadata
                 cursor.execute("""
                     CREATE TABLE IF NOT EXISTS user_projects (
                         id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -83,24 +83,6 @@ class DatabaseManager:
                         created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
                         updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
                         is_active BOOLEAN DEFAULT 1,
-                        -- Session-like data stored as JSON
-                        item_defs TEXT,
-                        code_lists TEXT,
-                        method_defs TEXT,
-                        condition_defs TEXT,
-                        metadata_path TEXT,
-                        testcases_path TEXT,
-                        testcases_html_path TEXT,
-                        table_item_defs_path TEXT,
-                        table_method_defs_path TEXT,
-                        table_condition_defs_path TEXT,
-                        svg_path TEXT,
-                        odm_info TEXT,
-                        study_events TEXT,
-                        forms TEXT,
-                        item_group_defs TEXT,
-                        measurement_units TEXT,
-                        selected_language TEXT DEFAULT 'en',
                         FOREIGN KEY (user_id) REFERENCES users (id) ON DELETE CASCADE
                     )
                 """)
@@ -509,8 +491,7 @@ class DatabaseManager:
                 cursor = conn.cursor()
                 cursor.execute(
                     """
-                    SELECT id, project_name, odm_filename, created_at, updated_at,
-                           odm_info
+                    SELECT id, project_name, odm_filename, created_at, updated_at
                     FROM user_projects
                     WHERE user_id = ? AND is_active = 1
                     ORDER BY created_at DESC
@@ -526,15 +507,8 @@ class DatabaseManager:
                         "odm_filename": row[2],
                         "created_at": row[3],
                         "updated_at": row[4],
+                        "user_id": user_id,  # Add user_id for folder path construction
                     }
-
-                    # Add parsed JSON data if available
-                    if row[5]:  # odm_info
-                        try:
-                            project["odm_info"] = json.loads(row[5])
-                        except Exception:
-                            project["odm_info"] = None
-
                     projects.append(project)
 
                 return projects
@@ -543,141 +517,290 @@ class DatabaseManager:
             logging.error(f"Error getting user projects: {e}")
             return []
 
-    def save_project_session_data(self, project_id: int, session_data: Dict[str, Any]):
-        """Save session-like data for a project."""
+    def get_user_project_by_id(self, project_id: int) -> Optional[Dict[str, Any]]:
+        """Get a specific project by ID."""
         try:
             with sqlite3.connect(self.db_path) as conn:
                 cursor = conn.cursor()
-
-                # Build the update query dynamically based on available data
-                update_fields = []
-                values = []
-
-                field_mappings = {
-                    "item_defs": "item_defs",
-                    "code_lists": "code_lists",
-                    "method_defs": "method_defs",
-                    "condition_defs": "condition_defs",
-                    "metadata_path": "metadata_path",
-                    "testcases_path": "testcases_path",
-                    "testcases_html_path": "testcases_html_path",
-                    "table_item_defs_path": "table_item_defs_path",
-                    "table_method_defs_path": "table_method_defs_path",
-                    "table_condition_defs_path": "table_condition_defs_path",
-                    "svg_path": "svg_path",
-                    "odm_info": "odm_info",
-                    "study_events": "study_events",
-                    "forms": "forms",
-                    "item_group_defs": "item_group_defs",
-                    "measurement_units": "measurement_units",
-                    "selected_language": "selected_language",
-                    "ODMFileName": "odm_filename",  # Map to the correct column
-                }
-
-                for session_key, db_column in field_mappings.items():
-                    if session_key in session_data:
-                        value = session_data[session_key]
-                        if value is not None:
-                            if isinstance(value, (dict, list)):
-                                value = json.dumps(value)
-                            update_fields.append(f"{db_column} = ?")
-                            values.append(value)
-
-                if update_fields:
-                    update_fields.append("updated_at = CURRENT_TIMESTAMP")
-                    query = f"""
-                        UPDATE user_projects 
-                        SET {", ".join(update_fields)}
-                        WHERE id = ?
+                cursor.execute(
                     """
-                    values.append(project_id)
+                    SELECT id, user_id, project_name, odm_filename, created_at, updated_at
+                    FROM user_projects
+                    WHERE id = ? AND is_active = 1
+                """,
+                    (project_id,),
+                )
 
-                    cursor.execute(query, values)
-                    conn.commit()
+                row = cursor.fetchone()
+                if row:
+                    return {
+                        "id": row[0],
+                        "user_id": row[1],
+                        "project_name": row[2],
+                        "odm_filename": row[3],
+                        "created_at": row[4],
+                        "updated_at": row[5],
+                    }
+
+                return None
+
+        except Exception as e:
+            logging.error(f"Error getting user project by ID: {e}")
+            return None
+
+    def save_project_session_data(self, project_id: int, session_data: Dict[str, Any]):
+        """Save session data as JSON files in the project folder."""
+        try:
+            # Get project information to determine folder path
+            project_info = self.get_user_project_by_id(project_id)
+            if not project_info:
+                raise ValueError(f"Project {project_id} not found")
+
+            # Determine project folder path
+            from app.auth import get_project_folder_for_db
+
+            user_id = project_info["user_id"]
+            project_name = project_info["project_name"]
+            base_folder = os.path.join(os.path.dirname(__file__), "..", "..", "data")
+
+            project_folder, _, _, _, _, _, _ = get_project_folder_for_db(
+                user_id, project_id, base_folder, project_name
+            )
+
+            # Ensure project folder exists
+            os.makedirs(project_folder, exist_ok=True)
+
+            # Save JSON data to files
+            json_fields = [
+                "item_defs",
+                "code_lists",
+                "method_defs",
+                "condition_defs",
+                "odm_info",
+                "study_events",
+                "forms",
+                "item_group_defs",
+                "measurement_units",
+                "stats",
+                "svg_path",
+            ]
+
+            for field in json_fields:
+                if field in session_data and session_data[field] is not None:
+                    file_path = os.path.join(project_folder, f"{field}.json")
+                    try:
+                        with open(file_path, "w", encoding="utf-8") as f:
+                            json.dump(
+                                session_data[field], f, indent=2, ensure_ascii=False
+                            )
+                        logging.info(f"Saved {field} to {file_path}")
+                    except Exception as e:
+                        logging.warning(f"Could not save {field} to {file_path}: {e}")
+
+            # Save HTML content to files
+            html_mappings = {
+                "metadata_html": "metadata.html",
+                "testCases_html": "test_cases.html",
+                "table_item_defs_html": "table_item_defs.html",
+                "table_method_defs_html": "table_method_defs.html",
+                "table_condition_defs_html": "table_condition_defs.html",
+            }
+
+            for session_key, filename in html_mappings.items():
+                if session_key in session_data and session_data[session_key]:
+                    file_path = os.path.join(project_folder, filename)
+                    try:
+                        with open(file_path, "w", encoding="utf-8") as f:
+                            f.write(session_data[session_key])
+                        logging.info(f"Saved {filename} to {file_path}")
+                    except Exception as e:
+                        logging.warning(
+                            f"Could not save {filename} to {file_path}: {e}"
+                        )
+
+            # Update the project's updated_at timestamp
+            with sqlite3.connect(self.db_path) as conn:
+                cursor = conn.cursor()
+                cursor.execute(
+                    "UPDATE user_projects SET updated_at = CURRENT_TIMESTAMP WHERE id = ?",
+                    (project_id,),
+                )
+                conn.commit()
 
         except Exception as e:
             logging.error(f"Error saving project session data: {e}")
             raise
 
     def get_project_session_data(self, project_id: int) -> Dict[str, Any]:
-        """Get all session-like data for a project."""
+        """Retrieve session data from JSON files in the project folder."""
         try:
-            with sqlite3.connect(self.db_path) as conn:
-                cursor = conn.cursor()
-                cursor.execute(
-                    """
-                    SELECT item_defs, code_lists, method_defs, condition_defs,
-                           metadata_path, testcases_path, testcases_html_path,
-                           table_item_defs_path, table_method_defs_path, table_condition_defs_path,
-                           svg_path, odm_info, study_events, forms, item_group_defs,
-                           measurement_units, selected_language, odm_filename
-                    FROM user_projects 
-                    WHERE id = ?
-                    """,
-                    (project_id,),
+            # Get project information to determine folder path
+            project_info = self.get_user_project_by_id(project_id)
+            if not project_info:
+                raise ValueError(f"Project {project_id} not found")
+
+            # Determine project folder path
+            from app.auth import get_project_folder_for_db
+
+            user_id = project_info["user_id"]
+            project_name = project_info["project_name"]
+            base_folder = os.path.join(os.path.dirname(__file__), "..", "..", "data")
+
+            project_folder, _, _, _, _, _, _ = get_project_folder_for_db(
+                user_id, project_id, base_folder, project_name
+            )
+
+            # Debug: Print project folder path
+            logging.info(
+                f"DEBUG: Project folder path for project {project_id}: {project_folder}"
+            )
+
+            session_data = {}
+
+            # Load JSON data from files
+            json_fields = [
+                "item_defs",
+                "code_lists",
+                "method_defs",
+                "condition_defs",
+                "odm_info",
+                "study_events",
+                "forms",
+                "item_group_defs",
+                "measurement_units",
+                "stats",
+            ]
+
+            for field in json_fields:
+                file_path = os.path.join(project_folder, f"{field}.json")
+                # Debug: Print each metadata JSON file path
+                logging.info(
+                    f"DEBUG: Checking metadata JSON file: {file_path} (exists: {os.path.exists(file_path)})"
                 )
+                if os.path.exists(file_path):
+                    try:
+                        with open(file_path, "r", encoding="utf-8") as f:
+                            session_data[field] = json.load(f)
+                        logging.info(f"Loaded {field} from {file_path}")
+                    except Exception as e:
+                        logging.warning(f"Could not load {field} from {file_path}: {e}")
+                        session_data[field] = None
+                else:
+                    session_data[field] = None
 
-                result = cursor.fetchone()
-                if not result:
-                    return {}
+            # Load HTML content from files
+            html_mappings = {
+                "metadata_html": "metadata.html",
+                "testCases_html": "test_cases.html",
+                "table_item_defs_html": "table_item_defs.html",
+                "table_method_defs_html": "table_method_defs.html",
+                "table_condition_defs_html": "table_condition_defs.html",
+            }
 
-                session_data = {}
-                columns = [
-                    "item_defs",
-                    "code_lists",
-                    "method_defs",
-                    "condition_defs",
-                    "metadata_path",
-                    "testcases_path",
-                    "testcases_html_path",
-                    "table_item_defs_path",
-                    "table_method_defs_path",
-                    "table_condition_defs_path",
-                    "svg_path",
-                    "odm_info",
-                    "study_events",
-                    "forms",
-                    "item_group_defs",
-                    "measurement_units",
-                    "selected_language",
-                    "ODMFileName",
-                ]
+            for session_key, filename in html_mappings.items():
+                file_path = os.path.join(project_folder, filename)
+                # Debug: Print each HTML file path
+                logging.info(
+                    f"DEBUG: Checking HTML file: {file_path} (exists: {os.path.exists(file_path)})"
+                )
+                if os.path.exists(file_path):
+                    try:
+                        with open(file_path, "r", encoding="utf-8") as f:
+                            session_data[session_key] = f.read()
+                        logging.info(f"Loaded {filename} to {file_path}")
+                    except Exception as e:
+                        logging.warning(
+                            f"Could not load {filename} from {file_path}: {e}"
+                        )
+                        session_data[session_key] = None
+                else:
+                    session_data[session_key] = None
 
-                for i, column in enumerate(columns):
-                    value = result[i]
-                    if value and column in [
-                        "item_defs",
-                        "code_lists",
-                        "method_defs",
-                        "condition_defs",
-                        "odm_info",
-                        "study_events",
-                        "forms",
-                        "item_group_defs",
-                        "measurement_units",
-                    ]:
-                        try:
-                            loaded_value = json.loads(value)
-                            if loaded_value is not None:
-                                session_data[column] = loaded_value
-                        except Exception:
-                            pass  # Don't set if can't load or is None
-                    else:
-                        session_data[column] = value
-
-                return session_data
+            return session_data
 
         except Exception as e:
-            logging.error(f"Error getting project session data: {e}")
-            return {}
+            logging.error(f"Error retrieving project session data: {e}")
+            raise
 
-    def get_project_data(self, project_id: int, key: str = None) -> Any:
-        """Get project data from the database. If key is provided, get specific key, else get all session data."""
-        if key:
-            session_data = self.get_project_session_data(project_id)
-            return session_data.get(key)
-        else:
-            return self.get_project_session_data(project_id)
+    def get_project_data(self, project_id: int, data_key: str = None) -> Any:
+        """Retrieve project data from files. If data_key is None, returns all session data.
+        If data_key is provided, returns specific data for that key."""
+        try:
+            # Get project information to determine folder path
+            project_info = self.get_user_project_by_id(project_id)
+            if not project_info:
+                raise ValueError(f"Project {project_id} not found")
+
+            # Determine project folder path
+            from app.auth import get_project_folder_for_db
+
+            user_id = project_info["user_id"]
+            project_name = project_info["project_name"]
+            base_folder = os.path.join(os.path.dirname(__file__), "..", "..", "data")
+
+            project_folder, _, _, _, _, _, _ = get_project_folder_for_db(
+                user_id, project_id, base_folder, project_name
+            )
+
+            # If no data_key specified, return all session data
+            if data_key is None:
+                return self.get_project_session_data(project_id)
+
+            # Handle specific data keys
+            if data_key == "svg_content":
+                # Load SVG content
+                svg_file = os.path.join(project_folder, "test_output.svg")
+                if os.path.exists(svg_file):
+                    with open(svg_file, "r", encoding="utf-8") as f:
+                        return f.read()
+                return None
+
+            # Handle JSON data keys
+            json_file_map = {
+                "item_defs": "item_defs.json",
+                "code_lists": "code_lists.json",
+                "method_defs": "method_defs.json",
+                "condition_defs": "condition_defs.json",
+                "odm_info": "odm_info.json",
+                "study_events": "study_events.json",
+                "forms": "forms.json",
+                "item_group_defs": "item_group_defs.json",
+                "measurement_units": "measurement_units.json",
+                "stats": "stats.json",
+                "complete_metadata": "complete_metadata.json",
+                "test_cases_json": "test_cases.json",
+                "svg_path": "svg_path.json",
+            }
+
+            if data_key in json_file_map:
+                json_file = os.path.join(project_folder, json_file_map[data_key])
+                if os.path.exists(json_file):
+                    with open(json_file, "r", encoding="utf-8") as f:
+                        return json.load(f)
+                return None
+
+            # Handle HTML data keys
+            html_file_map = {
+                "metadata_html": "metadata.html",
+                "testCases_html": "test_cases.html",
+                "table_item_defs_html": "table_item_defs.html",
+                "table_method_defs_html": "table_method_defs.html",
+                "table_condition_defs_html": "table_condition_defs.html",
+            }
+
+            if data_key in html_file_map:
+                html_file = os.path.join(project_folder, html_file_map[data_key])
+                if os.path.exists(html_file):
+                    with open(html_file, "r", encoding="utf-8") as f:
+                        return f.read()
+                return None
+
+            # Data key not found
+            return None
+
+        except Exception as e:
+            logging.error(f"Error retrieving project data for key '{data_key}': {e}")
+            return None
 
     def clear_all_user_data(self, user_id: int) -> bool:
         """Clear all data for a user (projects and associated files)."""

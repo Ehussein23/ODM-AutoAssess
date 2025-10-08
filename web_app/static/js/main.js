@@ -127,7 +127,7 @@ new Vue({
     
     // Computed property to check if ODM data exists
     hasData() {
-      return this.odmInfo && Object.keys(this.odmInfo).length > 0;
+      return (this.odmInfo && Object.keys(this.odmInfo).length > 0) || (this.currentProject && Object.keys(this.currentProject).length > 0);
     },
     
     // Computed property to show/hide sidebar
@@ -357,6 +357,66 @@ new Vue({
       console.log('🔄 Performing full page refresh...');
       // This will completely reload the page and reset all state
       window.location.reload();
+    },
+
+    // Smooth application refresh for project loading (alternative to page reload)
+    refreshApplicationForProjectLoad() {
+      console.log('🔄 Refreshing application for project load (smooth refresh)...');
+
+      // Use Vue's nextTick to ensure DOM updates
+      this.$nextTick(() => {
+        // Clear project cache (SVG, JSON, methods, conditions, logs)
+        this.clearProjectCache();
+
+        // Reset UI tabs to default state
+        this.metadataMainTab = 0;
+        this.metadataRedefTab = 0;
+        this.testCasesTab = 0;
+
+        // Clear previous test cases and reset test case states
+        this.testCases_data = [];
+        this.recalculatedTestCases = null;
+        this.testCasesError = '';
+
+        // Reset test case generation states
+        this.numTestCases = 1;
+        this.generatingTestCases = false;
+        this.testRunning = false;
+        this.generatingReport = false;
+        this.testButtonDisabled = false;
+        this.allureButtonDisabled = true;
+        this.generationMethod = 'rule-based';
+
+        // Clear upload states (since we're loading existing data)
+        this.selectedFile = null;
+        this.fileName = '';
+        this.isUploading = false;
+        this.uploadProgress = 0;
+        this.uploadSuccess = false;
+        this.uploadError = '';
+
+        // Close any open dialogs
+        this.showMetadataDialog = false;
+        this.showDetailDialog = false;
+        this.showMetadataEditDialog = false;
+        this.selectedDetailItem = null;
+        this.selectedMetadataItem = null;
+
+        // Reset confirm dialog state
+        this.confirmDialog.show = false;
+        this.confirmDialog.title = '';
+        this.confirmDialog.message = '';
+        this.confirmDialog.confirmText = 'Confirm';
+        this.confirmDialog.confirmColor = 'primary';
+        this.confirmDialog.icon = 'mdi-alert-circle';
+        this.confirmDialog.iconColor = 'warning';
+        this.confirmDialog.action = null;
+
+        // Force re-render of reactive components
+        this.$forceUpdate();
+
+        console.log('✅ Application refreshed smoothly for project load');
+      });
     },
     
     // EINZIGE DIALOG-IMPLEMENTIERUNG
@@ -726,6 +786,12 @@ new Vue({
     handleAuthPageNavigation(page) {
       this.currentPage = `auth-${page}`;
     },
+
+    // Handle refresh projects request from AuthPage component
+    handleRefreshProjects() {
+      console.log('🔄 Refreshing projects list from profile page...');
+      this.fetchUserProjects();
+    },
     
     // Clear previous user session data
     clearPreviousSessionData() {
@@ -943,10 +1009,34 @@ new Vue({
             this.odmInfo = projectData.odm_info;
             console.log('Setting odmInfo:', this.odmInfo);
             
-            // Ensure fileOID is set for hasData check
-            if (!this.odmInfo.fileOID && projectData.odm_filename) {
+            // Ensure fileOID is set for hasData check - try multiple sources
+            if (!this.odmInfo.fileOID) {
+              if (projectData.ODMFileName) {
+                this.odmInfo.fileOID = projectData.ODMFileName;
+                console.log('Set fileOID from ODMFileName:', this.odmInfo.fileOID);
+              } else if (projectData.odm_filename) {
+                this.odmInfo.fileOID = projectData.odm_filename;
+                console.log('Set fileOID from odm_filename:', this.odmInfo.fileOID);
+              } else if (projectData.project_name) {
+                this.odmInfo.fileOID = projectData.project_name;
+                console.log('Set fileOID from project_name:', this.odmInfo.fileOID);
+              }
+            }
+          } else {
+            // If odm_info is not available, create a basic odmInfo object
+            this.odmInfo = {};
+            console.log('odm_info not available, creating empty odmInfo');
+            
+            // Try to set fileOID from available sources
+            if (projectData.ODMFileName) {
+              this.odmInfo.fileOID = projectData.ODMFileName;
+              console.log('Set fileOID from ODMFileName:', this.odmInfo.fileOID);
+            } else if (projectData.odm_filename) {
               this.odmInfo.fileOID = projectData.odm_filename;
               console.log('Set fileOID from odm_filename:', this.odmInfo.fileOID);
+            } else if (projectData.project_name) {
+              this.odmInfo.fileOID = projectData.project_name;
+              console.log('Set fileOID from project_name:', this.odmInfo.fileOID);
             }
           }
           if (projectData.stats !== undefined && projectData.stats !== null) {
@@ -966,6 +1056,7 @@ new Vue({
           // Update HTML content
           this.metadata_html = projectData.metadata_html || '';
           this.testCases_html = projectData.test_cases_html || '';
+          this.table_item_defs_html = projectData.table_item_defs_html || '';
           this.table_condition_defs_html = projectData.table_condition_defs_html || '';
           this.table_method_defs_html = projectData.table_method_defs_html || '';
           
@@ -990,13 +1081,19 @@ new Vue({
           
           console.log('✅ Project data loaded successfully');
           this.showSnackbar(`Project "${projectData.project_name}" loaded successfully!`, 'success');
-          
+
+          // Force component re-render by updating the key
+          this.componentKey += 1;
+
+          // Refresh application state for project load (smooth refresh instead of page reload)
+          this.refreshApplicationForProjectLoad();
+
+          // Reload the window after successful project load
+          window.location.reload();
+
+          // For newly created projects, refresh the project list
           if (isNewProject) {
-            // For newly created projects, just refresh the project list
             await this.fetchUserProjects();
-          } else {
-            // For existing projects, reload the page to refresh all data
-            window.location.reload();
           }
         } else {
           const error = await loadResponse.json();
@@ -1115,11 +1212,16 @@ new Vue({
         });
         
         if (response.ok) {
-          // Remove project from local list
+          // Remove project from local list and refresh
           this.userProjects = this.userProjects.filter(p => p.id !== projectId);
+          await this.fetchUserProjects(); // Ensure server state is synced
           this.showSnackbar('Project deleted successfully', 'success');
-          // Reload the page to refresh all data
-          window.location.reload();
+
+          // If current project was deleted, clear it and navigate to start
+          if (this.currentProject && this.currentProject.id === projectId) {
+            this.clearProjectData();
+            this.currentPage = 'start';
+          }
         } else {
           const error = await response.json();
           this.showSnackbar(error.message || 'Failed to delete project', 'error');
@@ -1206,10 +1308,10 @@ new Vue({
           // Load the created project
           await this.loadProject(projectData.project.id, true);
           
+          // Refresh projects list and navigate to home
+          await this.fetchUserProjects();
           this.showSnackbar('Project created successfully!', 'success');
-          
-          // Reload the window after creating a new project
-          window.location.reload();
+          this.currentPage = 'home';
         } else {
           // Fallback: refresh projects and navigate to home
           await this.fetchUserProjects();
@@ -1708,6 +1810,73 @@ new Vue({
       document.body.appendChild(link);
       link.click();
       document.body.removeChild(link);
+    },
+
+    // ===== SVG DOWNLOAD METHOD =====
+    async downloadSvg() {
+      console.log('Download SVG event received');
+      try {
+        // Create form data for SVG download
+        const formData = new FormData();
+        formData.append('file_type', 'svg');
+        formData.append('option_type', 'metadataTreeView');
+        
+        // Add project_id if we have a current project
+        if (this.currentProject && this.currentProject.id) {
+          formData.append('project_id', this.currentProject.id);
+        }
+        
+        console.log('Downloading SVG:', {
+          file_type: 'svg',
+          option_type: 'metadataTreeView',
+          project_id: this.currentProject ? this.currentProject.id : null
+        });
+        
+        // Make download request to /download_file
+        const response = await fetch('/download_file', {
+          method: 'POST',
+          body: formData
+        });
+        
+        if (response.ok) {
+          // Get filename from response headers or create one
+          const contentDisposition = response.headers.get('Content-Disposition');
+          let filename = 'ODM_ER_Diagram.svg';
+          
+          if (contentDisposition) {
+            const filenameMatch = contentDisposition.match(/filename="?([^"]+)"?/);
+            if (filenameMatch) {
+              filename = filenameMatch[1];
+            }
+          }
+          
+          // Handle file download
+          const blob = await response.blob();
+          
+          // Check if blob has content
+          if (blob.size === 0) {
+            throw new Error('Downloaded SVG file is empty. Please check if the content exists.');
+          }
+          
+          const url = window.URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = filename;
+          document.body.appendChild(a);
+          a.click();
+          window.URL.revokeObjectURL(url);
+          document.body.removeChild(a);
+          
+          // Show success message
+          this.showSuccessMessage('SVG download started successfully!');
+        } else {
+          const errorText = await response.text();
+          throw new Error(`SVG download failed: ${response.status} - ${errorText}`);
+        }
+      } catch (error) {
+        console.error('SVG download error:', error);
+        this.showErrorMessage('SVG download error: ' + error.message);
+      }
     },
 
     // ===== RESET SESSION HANDLER =====

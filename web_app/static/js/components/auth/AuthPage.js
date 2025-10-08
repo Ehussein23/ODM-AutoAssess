@@ -78,6 +78,7 @@ export default {
         @navigate-to-page="handleNavigateToPage"
         @go-dashboard="handleGoToDashboard"
         @show-snackbar="handleShowSnackbar"
+        @refresh-projects="handleRefreshProjects"
       />
     </div>
   `,
@@ -118,6 +119,11 @@ export default {
     handleNavigateToPage(page) {
       // Emit event to parent to navigate to a specific page (like 'start' for home)
       this.$emit('navigate-to-page', page);
+    },
+
+    handleRefreshProjects() {
+      // Emit event to parent to refresh projects list
+      this.$emit('refresh-projects');
     }
   },
   

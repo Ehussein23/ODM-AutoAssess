@@ -18,7 +18,11 @@ export function loadSvg() {
   this.svgError = null;
   
   // SVG vom Server laden
-  fetch('/get_svg')
+  let url = '/get_svg';
+  if (this.isAuthenticated && this.currentProject && this.currentProject.id) {
+    url += `?project_id=${this.currentProject.id}`;
+  }
+  fetch(url)
     .then(response => {
       if (!response.ok) {
         throw new Error('Error loading SVG: ' + response.statusText);
@@ -89,14 +93,18 @@ export function initializeSvgPanZoom(svgElement) {
  * SVG-Datei herunterladen
  */
 export function downloadSvg() {
-  window.location.href = '/download_svg';
+  let url = '/download_svg';
+  if (this.isAuthenticated && this.currentProject && this.currentProject.id) {
+    url += `?project_id=${this.currentProject.id}`;
+  }
+  window.location.href = url;
 }
 
 /**
  * SVG als PNG exportieren
  */
 export function downloadPng() {
-  const svgElement = document.querySelector('#svg-container svg');
+  const svgElement = document.querySelector('#er-model-svg-container svg');
   if (!svgElement) {
     this.svgError = "No SVG to export";
     return;

@@ -450,8 +450,8 @@ export default {
         
         if (data.status === 'success') {
           this.$emit('show-snackbar', 'Project deleted successfully!', 'success');
-          // Reload the page to refresh the projects list
-          window.location.reload();
+          // Emit event to refresh projects list instead of reloading
+          this.$emit('refresh-projects');
         } else {
           this.$emit('show-snackbar', data.message || 'Failed to delete project', 'error');
         }
