@@ -1,13 +1,15 @@
 const { Builder } = require('selenium-webdriver');
 const chrome = require('selenium-webdriver/chrome');
+const path = require('path');
 
 const isWindows = process.platform === "win32";
+const projectRoot = path.resolve(__dirname, '..');
 const customChromePath = isWindows 
-    ? "config/Chrome/chrome.exe" 
+    ? path.join(projectRoot, "config", "chrome", "chrome.exe") 
     : "/usr/bin/google-chrome";  // Linux Docker path
 
 const chromeDriverPath = isWindows 
-    ? "config/chromedriver/chromedriver.exe" 
+    ? path.join(projectRoot, "config", "chromeDriver", "chromedriver.exe") 
     : "/usr/local/bin/chromedriver"; // Default for Linux
 
 // Set system property for ChromeDriver executable path
@@ -18,7 +20,7 @@ module.exports.createChromeWebDriver = function() {
     const options = new chrome.Options()
     .setChromeBinaryPath(customChromePath)
     .windowSize({ width: 1920, height: 1080 })
-    .addArguments("--headless"); // Set the window size
+    //.addArguments("--headless"); // Set the window size
 
 if (!isWindows) {
     options.addArguments("--no-sandbox")

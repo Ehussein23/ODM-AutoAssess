@@ -17,6 +17,9 @@ describe('Start Modal Page controls', () => {
      // odmFilePath zusammenstellen
      odmFilePath = path.join(envFilePath, fileName);
 
+     // Sicherstellen, dass der Pfad absolut ist (für Selenium erforderlich)
+     odmFilePath = path.resolve(odmFilePath);
+
 
 
     beforeAll(async () => {

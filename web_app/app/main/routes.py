@@ -525,6 +525,9 @@ def upload_file():
             ODMFilePath = os.path.join(project_folder or user_folder, filename)
             xml_file.save(ODMFilePath)
 
+            # Set FILE_PATH environment variable for Selenium tests
+            os.environ["FILE_PATH"] = project_folder or user_folder
+
             # Prüfe die XML-Syntax bevor die Datei weiterverarbeitet wird
             try:
                 with open(ODMFilePath, "r", encoding="utf-8") as f:

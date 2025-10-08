@@ -26,7 +26,7 @@ module.exports = {
 function getOutputDir() {
   // Logic to generate the dynamic path
   const userIdentifier = process.env.FILE_PATH || 'default-user';
-  const outputDir = path.join(userIdentifier, 'allure-results');
+  const outputDir = path.join(userIdentifier, 'allure_results');
   console.log('Output directory:', outputDir);
   return outputDir;
 }
