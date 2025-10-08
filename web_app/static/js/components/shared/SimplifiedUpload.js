@@ -149,6 +149,16 @@ export default {
       />
     </div>
   `,
+  props: {
+    projectName: {
+      type: String,
+      default: ''
+    },
+    noUpload: {
+      type: Boolean,
+      default: false
+    }
+  },
   data() {
     return {
       selectedFile: null,
@@ -210,6 +220,18 @@ export default {
     async uploadFile() {
       if (!this.selectedFile) return;
       
+      if (this.noUpload) {
+        // Just emit the file for manual upload
+        this.$emit('upload-data', {
+          file: this.selectedFile,
+          filename: this.selectedFile.name,
+          file_size: this.selectedFile.size
+        });
+        this.uploadSuccess = true;
+        this.$emit('upload-success');
+        return;
+      }
+      
       this.isUploading = true;
       this.uploadProgress = 0;
       this.uploadStatus = 'Starting upload...';
@@ -221,6 +243,9 @@ export default {
         const formData = new FormData();
         formData.append('xml_file', this.selectedFile);
         formData.append('num_test_cases', 0);
+        
+        // Note: project_name is no longer supported in upload
+        // Projects must be created explicitly first
         
         // Simulate upload progress with better control
         let progressStep = 0;

@@ -774,6 +774,11 @@ def extract_metadata(xml_file, num_test_cases, user_folder, language="de"):
             code_lists,
             method_defs,
             condition_defs,
+            study_events,
+            forms,
+            item_group_defs,
+            measurement_units,
+            odm_info,
         )
     except Exception as e:
         # Error handling and logging of errors

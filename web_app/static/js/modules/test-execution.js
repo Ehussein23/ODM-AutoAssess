@@ -10,7 +10,11 @@ export function runSeleniumTests() {
   // Benachrichtigung anzeigen
   this.showSnackbar("Tests are being executed. This may take some time...");
   
-  axios.post("/run_selenium_tests", {})
+  // Get current project_id if available
+  const projectId = (this.isAuthenticated && this.currentProject) ? this.currentProject.id : null;
+  const requestData = projectId ? { project_id: projectId } : {};
+  
+  axios.post("/run_selenium_tests", requestData)
     .then(response => {
       if (response.data.status && response.data.task_id) {
         const taskId = response.data.task_id;
@@ -86,7 +90,11 @@ export function runAllureServer() {
   this.generatingReport = true;
   this.showSnackbar("Generating test reports, please wait...");
   
-  axios.post("/run_allure_server", {})
+  // Get current project_id if available
+  const projectId = (this.isAuthenticated && this.currentProject) ? this.currentProject.id : null;
+  const requestData = projectId ? { project_id: projectId } : {};
+  
+  axios.post("/run_allure_server", requestData)
     .then(response => {
       if (response.data.url) {
         console.log("Open Allure report under:", response.data.url);

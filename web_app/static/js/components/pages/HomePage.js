@@ -7,6 +7,20 @@
 
 export default {
   name: 'HomePage',
+  props: {
+    darkMode: Boolean,
+    odmInfo: Object,
+    stats: Object,
+    isAuthenticated: Boolean,
+    currentUser: Object,
+    userProjects: Array,
+    currentProject: Object,
+    isUploading: Boolean,
+    uploadProgress: Number,
+    uploadError: String,
+    uploadSuccess: Boolean,
+    isLoadingProject: Boolean
+  },
   template: `
     <div class="modern-home-page">
       <!-- Enhanced Header Section -->
@@ -61,7 +75,7 @@ export default {
       -->
       
       <!-- Loading Message - Show while auto-loading first project -->
-      <div v-if="!hasData" class="loading-section">
+      <div v-if="(!hasData && isAuthenticated) || isLoadingProject" class="loading-section">
         <v-card class="text-center pa-8" elevation="0">
           <v-progress-circular
             indeterminate
@@ -196,13 +210,29 @@ export default {
     // uploadError: String,
     // uploadSuccess: Boolean
   },
-  data() {
-    return {
-    }
+  updated() {
+    console.log('HomePage updated with props:', {
+      odmInfo: this.odmInfo,
+      currentProject: this.currentProject,
+      hasData: this.hasData
+    });
+  },
+  mounted() {
+    console.log('HomePage mounted with props:', {
+      odmInfo: this.odmInfo,
+      currentProject: this.currentProject,
+      hasData: this.hasData
+    });
   },
   computed: {
     hasData() {
-      return this.odmInfo && this.odmInfo.fileOID && this.odmInfo.fileOID.trim() !== '';
+      const result = this.odmInfo && this.odmInfo.fileOID && this.odmInfo.fileOID.trim() !== '';
+      console.log('HomePage hasData check:', {
+        odmInfo: this.odmInfo,
+        fileOID: this.odmInfo?.fileOID,
+        result: result
+      });
+      return result;
     },
     
     currentProjectName() {
@@ -235,6 +265,24 @@ export default {
       }
       
       return null;
+    }
+  },
+  watch: {
+    currentProject: {
+      handler(newProject, oldProject) {
+        if (newProject !== oldProject) {
+          console.log('HomePage: Project changed from', oldProject?.project_name, 'to', newProject?.project_name);
+        }
+      },
+      deep: true
+    },
+    odmInfo: {
+      handler(newOdmInfo, oldOdmInfo) {
+        if (newOdmInfo !== oldOdmInfo) {
+          console.log('HomePage: ODM info changed');
+        }
+      },
+      deep: true
     }
   },
   methods: {

@@ -105,7 +105,9 @@ def clear_user_session():
 
 
 def get_user_folder_for_db(user_id, base_folder):
-    """Get user folder based on database user ID instead of session UUID."""
+    """Get user folder based on database user ID instead of session UUID.
+    DEPRECATED: Use get_project_folder_for_db for new implementations.
+    """
     import os
 
     user_folder = os.path.join(base_folder, f"user_{user_id}")
@@ -125,6 +127,70 @@ def get_user_folder_for_db(user_id, base_folder):
         allure_results_folder,
         new_methods_conditions_folder,
         user_id,
+    )
+
+
+def get_project_folder_for_db(user_id, project_id, base_folder, project_name=None):
+    """Get project-specific folder structure for authenticated users with multiple projects.
+
+    User folder structure:
+    data/user_{user_id}/
+    └── project_{project_id}_{project_name}/
+        ├── logs/ (common)
+        ├── allure_results/ (common)
+        ├── NewMethods&Conditions/ (common)
+        └── sessiondata/ (common)
+    """
+    import os
+
+    # Get project name if not provided
+    if project_name is None:
+        try:
+            projects = db_manager.get_user_projects(user_id)
+            project = next(
+                (p for p in projects if str(p["id"]) == str(project_id)), None
+            )
+            project_name = (
+                project["project_name"] if project else f"project_{project_id}"
+            )
+        except Exception:
+            project_name = f"project_{project_id}"
+
+    # Sanitize project name for folder creation
+    safe_project_name = "".join(
+        c for c in project_name if c.isalnum() or c in (" ", "-", "_")
+    ).rstrip()
+    safe_project_name = safe_project_name.replace(" ", "_")
+
+    # User folder path
+    user_folder = os.path.join(base_folder, f"user_{user_id}")
+
+    # Create project folder: user_{user_id}/project_{project_id}_{project_name}/
+    project_folder = os.path.join(
+        user_folder, f"project_{project_id}_{safe_project_name}"
+    )
+    os.makedirs(project_folder, exist_ok=True)
+
+    # Check if common folders exist, create them if this is the first time
+    log_folder = os.path.join(project_folder, "logs")
+    allure_results_folder = os.path.join(project_folder, "allure_results")
+    new_methods_conditions_folder = os.path.join(
+        project_folder, "NewMethods&Conditions"
+    )
+    session_data_folder = os.path.join(project_folder, "sessiondata")
+
+    # Create common folders if they don't exist
+    if not os.path.exists(log_folder):
+        db_manager.setup_user_common_folders(user_id, project_id, project_name)
+
+    return (
+        project_folder,  # project-specific folder
+        log_folder,  # project-level common folders
+        allure_results_folder,
+        new_methods_conditions_folder,
+        session_data_folder,
+        user_id,
+        project_id,
     )
 
 

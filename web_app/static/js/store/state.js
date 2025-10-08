@@ -182,9 +182,11 @@ export default {
   
   // Project management
   currentProject: null, // Currently loaded project information
+  currentProjectId: initialCurrentProjectId || null,
   projectSearchQuery: '',
   projectSearchExpanded: false,
-  maxVisibleProjects: 5
+  maxVisibleProjects: 5,
+  isLoadingProject: false
 };
 
 

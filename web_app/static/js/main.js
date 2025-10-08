@@ -127,7 +127,7 @@ new Vue({
     
     // Computed property to check if ODM data exists
     hasData() {
-      return this.odmInfo && this.odmInfo.fileOID && this.odmInfo.fileOID.trim() !== '';
+      return this.odmInfo && Object.keys(this.odmInfo).length > 0;
     },
     
     // Computed property to show/hide sidebar
@@ -192,7 +192,8 @@ new Vue({
             isUploading: this.isUploading,
             uploadProgress: this.uploadProgress,
             uploadError: this.uploadError,
-            uploadSuccess: this.uploadSuccess
+            uploadSuccess: this.uploadSuccess,
+            isLoadingProject: this.isLoadingProject
           };
         case 'test-cases':
           return {
@@ -403,7 +404,10 @@ new Vue({
         this.methodsError = null;
         
         axios.get('/get_metadata_definitions', {
-          params: { type: 'methods' }
+          params: { 
+            type: 'methods',
+            project_id: this.currentProject ? this.currentProject.id : null
+          }
         })
         .then(response => {
           console.log('Methods data loaded:', response.data);
@@ -421,7 +425,10 @@ new Vue({
         this.conditionsError = null;
         
         axios.get('/get_metadata_definitions', {
-          params: { type: 'conditions' }
+          params: { 
+            type: 'conditions',
+            project_id: this.currentProject ? this.currentProject.id : null
+          }
         })
         .then(response => {
           console.log('Conditions data loaded:', response.data);
@@ -793,9 +800,9 @@ new Vue({
       if (this.userProjects.length > 0) {
         console.log('User has projects, loading latest project and navigating to home page');
         
-        // Sort projects by updated_at to get the latest one
+        // Sort projects by created_at to get the most recently added one
         const sortedProjects = [...this.userProjects].sort((a, b) => {
-          return new Date(b.updated_at || b.created_at) - new Date(a.updated_at || a.created_at);
+          return new Date(b.created_at) - new Date(a.created_at);
         });
         
         const latestProject = sortedProjects[0];
@@ -819,6 +826,30 @@ new Vue({
     // Handle going back to dashboard from auth pages
     handleGoToDashboard() {
       this.currentPage = 'home';
+    },
+    
+    // Handle updating ODM data from project loading
+    handleUpdateOdmData(data) {
+      console.log('Updating ODM data:', data);
+      if (data.odm_info !== undefined && data.odm_info !== null) {
+        this.odmInfo = data.odm_info;
+      }
+      if (data.stats !== undefined && data.stats !== null) {
+        this.stats = data.stats;
+      }
+      if (data.currentProject) {
+        this.currentProject = data.currentProject;
+      }
+      this.metadata_html = data.metadata_html || this.metadata_html;
+      this.testCases_html = data.testCases_html || this.testCases_html;
+      this.table_condition_defs_html = data.table_condition_defs_html || this.table_condition_defs_html;
+      this.table_method_defs_html = data.table_method_defs_html || this.table_method_defs_html;
+      
+      // Update UI state
+      this.hasODMData = !!(this.odmInfo && Object.keys(this.odmInfo).length > 0);
+      this.hasTestCases = !!(this.testCases_html || this.testCases_data && this.testCases_data.length > 0);
+      
+      console.log('ODM data updated, hasData:', this.hasODMData);
     },
     
     // Logout method
@@ -883,8 +914,9 @@ new Vue({
     },
 
     // Load an existing project
-    async loadProject(projectId) {
+    async loadProject(projectId, isNewProject = false) {
       try {
+        this.isLoadingProject = true;
         this.showSnackbar('Loading project...', 'info');
         
         // Load project data into current session
@@ -900,11 +932,27 @@ new Vue({
           const projectData = result.project;
           
           console.log('📊 Loading project data:', projectData.project_name);
+          console.log('📊 Project data keys:', Object.keys(projectData));
+          console.log('📊 odm_info in projectData:', projectData.odm_info);
+          
+          // Clear any cached data that might interfere with the new project
+          this.clearProjectCache();
           
           // Update application state with loaded project data
-          this.odmInfo = projectData.odm_info || {};
-          this.stats = projectData.stats || {};
-          this.testCases_data = projectData.test_cases || [];
+          if (projectData.odm_info !== undefined && projectData.odm_info !== null) {
+            this.odmInfo = projectData.odm_info;
+            console.log('Setting odmInfo:', this.odmInfo);
+            
+            // Ensure fileOID is set for hasData check
+            if (!this.odmInfo.fileOID && projectData.odm_filename) {
+              this.odmInfo.fileOID = projectData.odm_filename;
+              console.log('Set fileOID from odm_filename:', this.odmInfo.fileOID);
+            }
+          }
+          if (projectData.stats !== undefined && projectData.stats !== null) {
+            this.stats = projectData.stats;
+            console.log('Setting stats:', this.stats);
+          }
           
           // Store current project information
           this.currentProject = {
@@ -922,8 +970,15 @@ new Vue({
           this.table_method_defs_html = projectData.table_method_defs_html || '';
           
           // Update UI state
-          this.hasODMData = !!(projectData.metadata_html);
-          this.hasTestCases = !!(projectData.test_cases && projectData.test_cases.length > 0);
+          this.hasODMData = !!(this.odmInfo && Object.keys(this.odmInfo).length > 0);
+          this.hasTestCases = !!(projectData.test_cases_html || projectData.testCases_data && projectData.testCases_data.length > 0);
+          
+          // Load additional metadata content (SVG, JSON) after project data is set
+          // Don't await this - let it run in background so project loading doesn't hang
+          this.loadProjectMetadata().catch(error => {
+            console.warn('Error loading project metadata:', error);
+            // Continue anyway - the main project data is loaded
+          });
           
           // Clear upload states since we're loading existing data
           this.selectedFile = null;
@@ -935,6 +990,14 @@ new Vue({
           
           console.log('✅ Project data loaded successfully');
           this.showSnackbar(`Project "${projectData.project_name}" loaded successfully!`, 'success');
+          
+          if (isNewProject) {
+            // For newly created projects, just refresh the project list
+            await this.fetchUserProjects();
+          } else {
+            // For existing projects, reload the page to refresh all data
+            window.location.reload();
+          }
         } else {
           const error = await loadResponse.json();
           this.showSnackbar(error.message || 'Failed to load project', 'error');
@@ -942,6 +1005,84 @@ new Vue({
       } catch (error) {
         console.error('Error loading project:', error);
         this.showSnackbar('Error loading project', 'error');
+      } finally {
+        this.isLoadingProject = false;
+      }
+    },
+
+    // Save current session data to the current project
+    async saveCurrentProjectSession() {
+      if (!this.currentProject || !this.currentProject.id) {
+        console.warn('No current project to save session data');
+        return;
+      }
+
+      try {
+        const response = await fetch(`/api/projects/${this.currentProject.id}/save`, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+          }
+        });
+
+        if (response.ok) {
+          console.log('✅ Project session data saved successfully');
+        } else {
+          console.error('❌ Failed to save project session data');
+        }
+      } catch (error) {
+        console.error('Error saving project session data:', error);
+      }
+    },
+
+    // Clear cached data that might interfere when loading a new project
+    clearProjectCache() {
+      // Clear SVG and JSON metadata cache
+      this.svgContent = '';
+      this.svgLoaded = false;
+      this.loadingSvg = false;
+      this.svgError = '';
+      
+      // Clear JSON metadata cache
+      this.jsonMetadata = {};
+      this.loadingJsonMetadata = false;
+      
+      // Clear methods and conditions data
+      this.methodsData = null;
+      this.loadingMethodsData = false;
+      this.methodsError = '';
+      this.conditionsData = null;
+      this.loadingConditionsData = false;
+      this.conditionsError = '';
+      
+      // Reset tab states
+      this.metadataMainTab = 0;
+      this.metadataRedefTab = 0;
+      
+      // Clear logs
+      this.logContent = '';
+      this.logsLoading = false;
+      this.logsError = '';
+      
+      console.log('🧹 Project cache cleared');
+    },
+
+    // Load additional metadata content (SVG, JSON) for loaded project
+    async loadProjectMetadata() {
+      try {
+        console.log('🔄 Loading project metadata content...');
+
+        // Skip SVG and JSON loading for now to avoid hanging
+        // Load methods and conditions data if available
+        if (this.hasODMData) {
+          this.refreshMetadataDefinitions('methods');
+          this.refreshMetadataDefinitions('conditions');
+        }
+
+        console.log('✅ Project metadata content loaded (SVG/JSON skipped)');
+      } catch (error) {
+        console.error('Error loading project metadata:', error);
+        // Don't show error to user as this might be expected for some projects
       }
     },
 
@@ -977,6 +1118,8 @@ new Vue({
           // Remove project from local list
           this.userProjects = this.userProjects.filter(p => p.id !== projectId);
           this.showSnackbar('Project deleted successfully', 'success');
+          // Reload the page to refresh all data
+          window.location.reload();
         } else {
           const error = await response.json();
           this.showSnackbar(error.message || 'Failed to delete project', 'error');
@@ -1041,41 +1184,8 @@ new Vue({
           this.showSnackbar(`Deleted ${deletedCount} projects, ${failedCount} failed`, 'warning');
         } else {
           this.showSnackbar(`All ${deletedCount} projects deleted successfully`, 'success');
-        }
+        }      
         
-        // Step 2: Log out to clear remaining user data
-        this.showSnackbar('Logging out to complete data cleanup...', 'info');
-        
-        setTimeout(async () => {
-          try {
-            const logoutResponse = await fetch('/auth/logout', {
-              method: 'POST',
-              headers: {
-                'Content-Type': 'application/json',
-              }
-            });
-            
-            if (logoutResponse.ok) {
-              // Clear all local data
-              this.userProjects = [];
-              this.currentUser = null;
-              this.isAuthenticated = false;
-              
-              this.showSnackbar('All data cleared and logged out successfully', 'success');
-              
-              // Redirect to start page
-              setTimeout(() => {
-                this.currentPage = 'start';
-                window.location.reload();
-              }, 1500);
-            } else {
-              this.showSnackbar('Projects deleted but logout failed', 'warning');
-            }
-          } catch (error) {
-            console.error('Logout error:', error);
-            this.showSnackbar('Projects deleted but logout failed', 'warning');
-          }
-        }, 2000);
         
       } catch (error) {
         console.error('Error clearing all data:', error);
@@ -1086,41 +1196,30 @@ new Vue({
     // Handle project creation from AddProjectPage
     async handleProjectCreated(projectData) {
       try {
-        this.showSnackbar('Creating project...', 'info');
+        this.showSnackbar('Finalizing project...', 'info');
         
-        // Create project via API
-        const response = await fetch('/api/projects', {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-          },
-          body: JSON.stringify(projectData)
-        });
-        
-        if (response.ok) {
-          const result = await response.json();
+        // The project was created and file uploaded, load it
+        if (projectData.project && projectData.project.id) {
+          // Save the current session data to the project first
+          await this.saveCurrentProjectSession();
           
-          // Refresh the projects list
-          await this.fetchUserProjects();
+          // Load the created project
+          await this.loadProject(projectData.project.id, true);
           
           this.showSnackbar('Project created successfully!', 'success');
           
-          // Automatically load the newly created project
-          if (result.project_id) {
-            await this.loadProject(result.project_id);
-            // Navigate to home page to show the loaded data
-            this.currentPage = 'home';
-          } else {
-            // Fallback: navigate to home page
-            this.currentPage = 'home';
-          }
+          // Reload the window after creating a new project
+          window.location.reload();
         } else {
-          const error = await response.json();
-          this.showSnackbar(error.message || 'Failed to create project', 'error');
+          // Fallback: refresh projects and navigate to home
+          await this.fetchUserProjects();
+          this.showSnackbar('Project created successfully!', 'success');
+          this.currentPage = 'home';
         }
+        
       } catch (error) {
-        console.error('Error creating project:', error);
-        this.showSnackbar('Error creating project', 'error');
+        console.error('Error finalizing project:', error);
+        this.showSnackbar('Error finalizing project', 'error');
       }
     },
 
@@ -1447,40 +1546,42 @@ new Vue({
     // Auto-load first project if no data is loaded but projects exist
     async autoLoadFirstProjectIfNeeded() {
       try {
-        // Check if we already have ODM data loaded
-        const hasOdmData = this.odmInfo && this.odmInfo.fileOID && this.odmInfo.fileOID.trim() !== '';
-        const hasCurrentProject = this.currentProject && this.currentProject.id;
-        
-        console.log('🔍 Auto-load check:');
-        console.log('  - hasOdmData:', hasOdmData);
-        console.log('  - hasCurrentProject:', hasCurrentProject);
-        console.log('  - userProjects count:', this.userProjects?.length);
-        console.log('  - odmInfo:', this.odmInfo);
-        console.log('  - currentProject:', this.currentProject);
-        
-        // If we already have data loaded, don't auto-load
-        if (hasOdmData || hasCurrentProject) {
-          console.log('✅ Data already loaded, skipping auto-load');
-          return;
-        }
-        
-        if (this.userProjects && this.userProjects.length > 0) {
-          console.log('🔄 Auto-loading first project...', this.userProjects[0]);
-          const firstProject = this.userProjects[0];
-          this.showSnackbar(`Auto-loading ${firstProject.project_name}...`, 'info');
-          
-          await this.loadProject(firstProject.id);
-          
-          console.log('✅ Auto-load completed');
-          console.log('  - New hasOdmData:', !!(this.odmInfo && this.odmInfo.fileOID));
-          console.log('  - New currentProject:', this.currentProject);
-        } else {
+        // For authenticated users with projects, load project data if not already loaded
+        if (this.isAuthenticated && this.userProjects && this.userProjects.length > 0) {
+          if (!this.hasData) {
+            // Determine which project to load
+            let projectToLoad;
+            if (this.currentProject) {
+              // If currentProject is set but no data, load that project's data
+              projectToLoad = this.currentProject;
+              console.log('🔍 Loading data for current project:', projectToLoad.project_name);
+            } else {
+              // No current project set, load the most recent
+              projectToLoad = this.userProjects[0]; // Already sorted by created_at DESC
+              console.log('🔍 Auto-loading most recent project for authenticated user:');
+              console.log('  - Most recent project:', projectToLoad.project_name);
+            }
+            
+            this.isLoadingProject = true;
+            this.showSnackbar(`Loading ${projectToLoad.project_name}...`, 'info');
+            
+            await this.loadProject(projectToLoad.id);
+            
+            console.log('✅ Auto-load completed');
+          } else {
+            console.log('✅ Data already loaded, skipping auto-load');
+          }
+        } else if (this.isAuthenticated && (!this.userProjects || this.userProjects.length === 0)) {
           console.log('🔄 No projects available - redirecting to add project');
           this.currentPage = 'add-project';
+        } else {
+          console.log('🔄 User not authenticated or no projects - skipping auto-load');
         }
       } catch (error) {
-        console.error('❌ Error auto-loading first project:', error);
+        console.error('❌ Error auto-loading project:', error);
         this.showSnackbar('Error loading project', 'error');
+      } finally {
+        this.isLoadingProject = false;
       }
     },
 
@@ -1593,7 +1694,16 @@ new Vue({
       
       // Erstelle einen temporären Link zum Download
       const link = document.createElement('a');
-      link.href = `/download_json_metadata?type=${fileType}`;
+      const params = new URLSearchParams({
+        type: fileType
+      });
+      
+      // Add project_id if we have a current project
+      if (this.currentProject && this.currentProject.id) {
+        params.append('project_id', this.currentProject.id);
+      }
+      
+      link.href = `/download_json_metadata?${params.toString()}`;
       link.download = `${fileType}.json`;
       document.body.appendChild(link);
       link.click();
@@ -1690,6 +1800,15 @@ new Vue({
   async mounted() {
     // Initialize user authentication and projects
     await this.initializeUserSession();
+    
+    // Set current project from initial data if available
+    if (this.currentProjectId && this.userProjects.length > 0) {
+      const project = this.userProjects.find(p => p.id == this.currentProjectId);
+      if (project) {
+        this.currentProject = project;
+        console.log('Set current project from initial data:', project.project_name);
+      }
+    }
     
     // Auto-load first project if on home page and no data loaded
     if (this.currentPage === 'home' && this.isAuthenticated) {
@@ -1861,7 +1980,7 @@ new Vue({
     },
     metadataMainTab(newVal) {
       // Wenn der JSON View Tab ausgewählt wird (jetzt Tab-Index 1)
-      if (newVal === 1 && !this.jsonMetadata.odmInfo) {
+      if (newVal === 1) {
         this.loadJsonMetadata();
       }
       

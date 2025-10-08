@@ -391,6 +391,25 @@ export default {
         const data = await response.json();
         
         if (data.status === 'success') {
+          const projectData = data.project;
+          
+          // Update the main app with loaded project data
+          this.$emit('update-odm-data', {
+            odm_info: projectData.odm_info,
+            stats: projectData.stats,
+            currentProject: {
+              id: projectData.id,
+              project_name: projectData.project_name,
+              odm_filename: projectData.odm_filename,
+              created_at: projectData.created_at,
+              updated_at: projectData.updated_at
+            },
+            metadata_html: projectData.metadata_html || '',
+            testCases_html: projectData.testCases_html || '',
+            table_condition_defs_html: projectData.table_condition_defs_html || '',
+            table_method_defs_html: projectData.table_method_defs_html || '',
+          });
+          
           this.$emit('show-snackbar', 'Project loaded successfully!', 'success');
           // Navigate to dashboard after successful load
           this.$emit('go-dashboard');
@@ -490,9 +509,9 @@ export default {
     confirmClearAllData() {
       this.confirmDialog = {
         show: true,
-        title: 'Delete All Projects & Account Data',
-        message: 'This will permanently delete ALL your projects data',
-        confirmText: 'Delete All & Logout',
+        title: 'Delete All Projects & Data',
+        message: 'This will permanently delete ALL your projects and associated data. This action cannot be undone.',
+        confirmText: 'Delete All Data',
         color: 'error',
         action: () => this.clearAllData(),
         loading: false
@@ -502,38 +521,23 @@ export default {
     async clearAllData() {
       this.confirmDialog.loading = true;
       try {
-        // Step 1: Delete all projects first
-        this.$emit('show-snackbar', 'Deleting all projects...', 'info');
+        // Delete all user data
+        this.$emit('show-snackbar', 'Deleting all projects and data...', 'info');
         
-        const projectsToDelete = [...this.projects]; // Create a copy
-        let deletedCount = 0;
-        let failedCount = 0;
-        
-        for (const project of projectsToDelete) {
-          try {
-            const response = await fetch(`/api/projects/${project.id}`, {
-              method: 'DELETE',
-              headers: {
-                'Content-Type': 'application/json',
-              }
-            });
-            
-            if (response.ok) {
-              deletedCount++;
-            } else {
-              failedCount++;
-              console.error(`Failed to delete project ${project.project_name}`);
-            }
-          } catch (error) {
-            failedCount++;
-            console.error(`Error deleting project ${project.project_name}:`, error);
+        const response = await fetch('/api/user/clear_all_data', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
           }
-        }
+        });
         
-        if (failedCount > 0) {
-          this.$emit('show-snackbar', `Deleted ${deletedCount} projects, ${failedCount} failed`, 'warning');
+        if (response.ok) {
+          this.$emit('show-snackbar', 'All data deleted successfully', 'success');
+          // Refresh the projects list
+          window.location.reload();
         } else {
-          this.$emit('show-snackbar', `All ${deletedCount} projects deleted successfully`, 'success');
+          const errorData = await response.json();
+          this.$emit('show-snackbar', errorData.message || 'Failed to delete data', 'error');
         }
         
         this.confirmDialog.show = false;

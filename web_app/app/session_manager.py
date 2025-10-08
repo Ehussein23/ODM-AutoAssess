@@ -15,20 +15,17 @@ class SessionManager:
 
     @staticmethod
     def get_session_file_path(session_id: str, key: str) -> str:
-        """Generate file path for session data - use user folder if available, otherwise temp dir"""
-        # Check if we have a user folder (for guest users with persistent data)
-        user_folder = session.get("user_folder")
-        if user_folder and os.path.exists(user_folder):
-            # Use the user's data folder for persistence
-            session_dir = os.path.join(user_folder, "session_data")
-            os.makedirs(session_dir, exist_ok=True)
-            return os.path.join(session_dir, f"{key}.json")
-        else:
-            # Fallback to temp directory
-            temp_dir = tempfile.gettempdir()
-            session_dir = os.path.join(temp_dir, "odm_sessions", session_id)
-            os.makedirs(session_dir, exist_ok=True)
-            return os.path.join(session_dir, f"{key}.json")
+        """Generate file path for session data - use project folder if available, otherwise temp dir"""
+        # Check if we have a session_data_folder (preferred for project-specific storage)
+        session_data_folder = session.get("session_data_folder")
+        if session_data_folder and os.path.exists(session_data_folder):
+            return os.path.join(session_data_folder, f"{key}.json")
+
+        # Fallback to temp directory (for guest users or when no project is set)
+        temp_dir = tempfile.gettempdir()
+        session_dir = os.path.join(temp_dir, "odm_sessions", session_id)
+        os.makedirs(session_dir, exist_ok=True)
+        return os.path.join(session_dir, f"{key}.json")
 
     @staticmethod
     def set_session_data(key: str, value: Any):
@@ -50,9 +47,11 @@ class SessionManager:
             "session_id",
             "is_authenticated",
             "user_folder",
+            "project_folder",
             "log_folder",
             "allure_results_folder",
-            "new_methods_conditions_folder",
+            "new_test_cases_folder",
+            "session_data_folder",
         ]:
             session[key] = value
         else:
@@ -107,19 +106,37 @@ class SessionManager:
 
     @staticmethod
     def restore_guest_session_data(user_folder: str):
-        """Restore session data references from guest user folder"""
-        session_data_dir = os.path.join(user_folder, "session_data")
-        if not os.path.exists(session_data_dir):
-            return
+        """Restore session data references from guest user or project folder"""
+        # First try project folder sessiondata (new structure)
+        project_folder = session.get("project_folder")
+        if project_folder:
+            session_data_dir = os.path.join(project_folder, "sessiondata")
+            if os.path.exists(session_data_dir):
+                # Look for session data files and restore references
+                for filename in os.listdir(session_data_dir):
+                    if filename.endswith(".json"):
+                        key = filename[:-5]  # Remove .json extension
+                        file_path = os.path.join(session_data_dir, filename)
+                        # Set the reference in session
+                        session[f"{key}_ref"] = file_path
+                        print(
+                            f"DEBUG: Restored session data reference for {key}: {file_path}"
+                        )
+                return
 
-        # Look for session data files and restore references
-        for filename in os.listdir(session_data_dir):
-            if filename.endswith(".json"):
-                key = filename[:-5]  # Remove .json extension
-                file_path = os.path.join(session_data_dir, filename)
-                # Set the reference in session
-                session[f"{key}_ref"] = file_path
-                print(f"DEBUG: Restored session data reference for {key}: {file_path}")
+        # Fallback to user folder session_data (old structure)
+        session_data_dir = os.path.join(user_folder, "session_data")
+        if os.path.exists(session_data_dir):
+            # Look for session data files and restore references
+            for filename in os.listdir(session_data_dir):
+                if filename.endswith(".json"):
+                    key = filename[:-5]  # Remove .json extension
+                    file_path = os.path.join(session_data_dir, filename)
+                    # Set the reference in session
+                    session[f"{key}_ref"] = file_path
+                    print(
+                        f"DEBUG: Restored session data reference for {key}: {file_path}"
+                    )
 
     @staticmethod
     def clear_session_data():

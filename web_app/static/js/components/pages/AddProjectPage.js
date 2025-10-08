@@ -93,6 +93,8 @@ export default {
               
               <simplified-upload
                 ref="uploadComponent"
+                :project-name="projectName"
+                :no-upload="true"
                 @upload-success="handleUploadSuccess"
                 @upload-data="handleUploadData"
                 @upload-error="handleUploadError"
@@ -208,6 +210,7 @@ export default {
       projectDescription: '',
       projectFormValid: false,
       uploadedData: null,
+      selectedFile: null,
       uploadedFileName: '',
       uploadedFileSize: '',
       isCreating: false,
@@ -271,6 +274,7 @@ export default {
     
     handleUploadData(data) {
       this.uploadedData = data;
+      this.selectedFile = data.file;
       this.uploadedFileName = data.filename || 'Unknown file';
       this.uploadedFileSize = this.formatFileSize(data.file_size || 0);
       console.log('Upload data received:', data);
@@ -297,25 +301,62 @@ export default {
       this.isCreating = true;
       
       try {
-        // Create new project object with correct field names for backend API
-        const newProject = {
-          project_name: this.projectName.trim(),
-          project_description: this.projectDescription.trim(),
-          upload_data: this.uploadedData
-        };
+        // First, create the project via API
+        const createResponse = await fetch('/api/projects', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify({
+            project_name: this.projectName.trim()
+          })
+        });
         
-        // Emit project creation event to parent
-        this.$emit('project-created', newProject);
+        if (!createResponse.ok) {
+          const error = await createResponse.json();
+          throw new Error(error.message || 'Failed to create project');
+        }
         
-        // Show success message
-        this.$emit('show-snackbar', `Project "${newProject.project_name}" created successfully!`, 'success');
+        const createResult = await createResponse.json();
+        const projectId = createResult.project.id;
         
-        // Navigate to home page
-        this.$emit('navigate-to-page', 'home');
+        // Now upload the file to the created project
+        if (this.selectedFile) {
+          const formData = new FormData();
+          formData.append('xml_file', this.selectedFile);
+          formData.append('num_test_cases', 0);
+          formData.append('project_id', projectId);
+          
+          const uploadResponse = await fetch('/upload', {
+            method: 'POST',
+            body: formData
+          });
+          
+          if (!uploadResponse.ok) {
+            const uploadError = await uploadResponse.json();
+            throw new Error(uploadError.message || 'Failed to upload file');
+          }
+          
+          const uploadResult = await uploadResponse.json();
+          
+          // Emit project creation event with upload data
+          this.$emit('project-created', {
+            project: createResult.project,
+            upload_data: uploadResult
+          });
+        } else {
+          // No file uploaded, just emit project creation
+          this.$emit('project-created', {
+            project: createResult.project
+          });
+        }
+        
+        // Reset form after successful emission
+        this.resetForm();
         
       } catch (error) {
         console.error('Error creating project:', error);
-        this.$emit('show-snackbar', 'Failed to create project. Please try again.', 'error');
+        this.$emit('show-snackbar', error.message || 'Failed to create project. Please try again.', 'error');
       } finally {
         this.isCreating = false;
       }
@@ -327,6 +368,7 @@ export default {
       this.projectDescription = '';
       this.projectFormValid = false;
       this.uploadedData = null;
+      this.selectedFile = null;
       this.uploadedFileName = '';
       this.uploadedFileSize = '';
       this.isCreating = false;

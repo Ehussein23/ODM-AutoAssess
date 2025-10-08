@@ -72,6 +72,7 @@ export default {
                     :loading-svg="loadingSvg"
                     :svg-error="svgError"
                     :svg-loaded="svgLoaded"
+                    :project-id="currentProject ? currentProject.id : null"
                     @load-svg="$emit('load-svg')"
                     @zoom-in="$emit('zoom-in')"
                     @zoom-out="$emit('zoom-out')"
@@ -204,6 +205,24 @@ export default {
       }
       
       return null;
+    }
+  },
+  watch: {
+    currentProject: {
+      handler(newProject, oldProject) {
+        if (newProject !== oldProject) {
+          console.log('MetadataPage: Project changed from', oldProject?.project_name, 'to', newProject?.project_name);
+        }
+      },
+      deep: true
+    },
+    odmInfo: {
+      handler(newOdmInfo, oldOdmInfo) {
+        if (newOdmInfo !== oldOdmInfo) {
+          console.log('MetadataPage: ODM info changed');
+        }
+      },
+      deep: true
     }
   }
 }

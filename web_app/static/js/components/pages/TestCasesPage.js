@@ -165,5 +165,17 @@ export default {
       
       return null;
     }
+  },
+  watch: {
+    currentProject: {
+      handler(newProject, oldProject) {
+        // Reset component state when project changes
+        if (newProject !== oldProject) {
+          console.log('TestCasesPage: Project changed, resetting state');
+          // The component will re-render due to the key in the parent template
+        }
+      },
+      deep: true
+    }
   }
 }

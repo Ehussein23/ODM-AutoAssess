@@ -42,6 +42,9 @@
     var initialTableConditionDefsHtml = {{ table_condition_defs_html|tojson|safe }};
     var initialTableMethodDefsHtml = {{ table_method_defs_html|tojson|safe }};
     
+    // Current project ID for authenticated users
+    var initialCurrentProjectId = {{ current_project_id|tojson|safe }};
+    
     // Authentication data - will be set from backend
     var initialIsAuthenticated = {{ is_authenticated|tojson|safe }};
     var initialCurrentUser = {{ current_user|tojson|safe }};
@@ -607,6 +610,7 @@
           <!-- Dynamische Komponenten basierend auf currentPage -->
           <component 
             :is="currentPageComponent"
+            :key="currentPage + (currentProject ? currentProject.id : 'no-project')"
             v-bind="currentPageProps"
             @browse-files="browseFiles"
             @file-selected="handleFileSelected"

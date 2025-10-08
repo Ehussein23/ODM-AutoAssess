@@ -206,7 +206,11 @@ export function preprocessTestCaseData(testCases) {
 export function refreshTestCases() {
   console.log("Load test cases from server...");
   
-  axios.get('/get_test_cases')
+  // Get current project ID (only for authenticated users with loaded projects)
+  const projectId = (this.isAuthenticated && this.currentProject) ? this.currentProject.id : null;
+  const url = projectId ? `/get_test_cases?project_id=${projectId}` : '/get_test_cases';
+  
+  axios.get(url)
     .then(response => {
       if (response.data.status === 'success') {
         // Verarbeite JSON-Daten anstatt HTML
@@ -273,9 +277,19 @@ export async function generateTestCases() {
   // Debugging-Ausgabe
   console.log("Generate test cases with number:", this.numTestCases);
   
-  axios.post('/generate_test_cases', {
+  // Get current project ID
+  const projectId = this.currentProject ? this.currentProject.id : null;
+  
+  const requestData = {
     num_test_cases: this.numTestCases
-  })
+  };
+  
+  // Only add project_id if we have a current project (authenticated user)
+  if (projectId) {
+    requestData.project_id = projectId;
+  }
+  
+  axios.post('/generate_test_cases', requestData)
   .then(response => {
     console.log("Response from server:", response.data);
     if (response.data.status === 'success') {

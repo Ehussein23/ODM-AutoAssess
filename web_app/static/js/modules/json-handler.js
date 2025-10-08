@@ -9,6 +9,9 @@
 export function loadJsonMetadata() {
   this.loadingJsonMetadata = true;
   
+  // Get current project ID (only for authenticated users with loaded projects)
+  const projectId = (this.isAuthenticated && this.currentProject) ? this.currentProject.id : null;
+  
   // Lade jede Datei einzeln
   const fileTypes = [
     'odm_info', 
@@ -24,49 +27,64 @@ export function loadJsonMetadata() {
   
   // Erstelle ein Array von Promises für alle Anfragen
   const promises = fileTypes.map(fileType => {
-    return axios.get(`/get_json_metadata?type=${fileType}`)
+    const url = projectId ? `/get_json_metadata?type=${fileType}&project_id=${projectId}` : `/get_json_metadata?type=${fileType}`;
+    
+    // Bestimme den richtigen Speicherort basierend auf fileType
+    let targetProperty;
+    switch(fileType) {
+      case 'odm_info':
+        targetProperty = 'odmInfo';
+        break;
+      case 'study_events':
+        targetProperty = 'studyEvents';
+        break;
+      case 'forms':
+        targetProperty = 'forms';
+        break;
+      case 'item_group_defs':
+        targetProperty = 'itemGroupDefs';
+        break;
+      case 'item_defs':
+        targetProperty = 'itemDefs';
+        break;
+      case 'code_lists':
+        targetProperty = 'codeLists';
+        break;
+      case 'condition_defs':
+        targetProperty = 'conditionDefs';
+        break;
+      case 'method_defs':
+        targetProperty = 'methodDefs';
+        break;
+      case 'measurement_units':
+        targetProperty = 'measurementUnits';
+        break;
+    }
+    
+    return axios.get(url)
       .then(response => {
-        // Bestimme den richtigen Speicherort basierend auf fileType
-        let targetProperty;
-        switch(fileType) {
-          case 'odm_info':
-            targetProperty = 'odmInfo';
-            break;
-          case 'study_events':
-            targetProperty = 'studyEvents';
-            break;
-          case 'forms':
-            targetProperty = 'forms';
-            break;
-          case 'item_group_defs':
-            targetProperty = 'itemGroupDefs';
-            break;
-          case 'item_defs':
-            targetProperty = 'itemDefs';
-            break;
-          case 'code_lists':
-            targetProperty = 'codeLists';
-            break;
-          case 'condition_defs':
-            targetProperty = 'conditionDefs';
-            break;
-          case 'method_defs':
-            targetProperty = 'methodDefs';
-            break;
-          case 'measurement_units':
-            targetProperty = 'measurementUnits';
-            break;
+        // Convert objects to arrays for table display (but not for odmInfo)
+        let data = response.data;
+        if (data && typeof data === 'object' && !Array.isArray(data) && targetProperty !== 'odmInfo') {
+          // Convert object to array of values for table display
+          data = Object.values(data);
         }
         
         if (targetProperty) {
-          this.jsonMetadata[targetProperty] = response.data;
+          // Use Vue.set for reactive updates
+          this.$set(this.jsonMetadata, targetProperty, data);
         }
         
-        return response.data;
+        return data;
       })
       .catch(error => {
         console.error(`Error loading ${fileType}:`, error);
-        return null;
+        // Set to empty array/object so the UI shows "no data" instead of hiding the section
+        let defaultValue = targetProperty === 'odmInfo' ? {} : [];
+        if (targetProperty) {
+          this.$set(this.jsonMetadata, targetProperty, defaultValue);
+        }
+        return defaultValue;
       });
   });
   
@@ -98,7 +116,11 @@ export function loadJsonMetadata() {
  * Lädt JSON-Metadaten für einen bestimmten Typ
  */
 export function loadJsonMetadataType(fileType) {
-  return axios.get(`/get_json_metadata?type=${fileType}`)
+  // Get current project ID (only for authenticated users with loaded projects)
+  const projectId = (this.isAuthenticated && this.currentProject) ? this.currentProject.id : null;
+  const url = projectId ? `/get_json_metadata?type=${fileType}&project_id=${projectId}` : `/get_json_metadata?type=${fileType}`;
+  
+  return axios.get(url)
     .then(response => {
       console.log(`${fileType} JSON data loaded:`, response.data);
       return response.data;

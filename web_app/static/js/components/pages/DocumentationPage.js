@@ -337,6 +337,24 @@ export default {
       return null;
     }
   },
+  watch: {
+    currentProject: {
+      handler(newProject, oldProject) {
+        if (newProject !== oldProject) {
+          console.log('DocumentationPage: Project changed from', oldProject?.project_name, 'to', newProject?.project_name);
+        }
+      },
+      deep: true
+    },
+    odmInfo: {
+      handler(newOdmInfo, oldOdmInfo) {
+        if (newOdmInfo !== oldOdmInfo) {
+          console.log('DocumentationPage: ODM info changed');
+        }
+      },
+      deep: true
+    }
+  },
   data() {
     return {
       selectedFormat: null,
@@ -422,9 +440,15 @@ export default {
         formData.append('file_type', this.selectedFormat);
         formData.append('option_type', this.selectedOption);
         
+        // Add project_id if we have a current project
+        if (this.currentProject && this.currentProject.id) {
+          formData.append('project_id', this.currentProject.id);
+        }
+        
         console.log('Downloading:', {
           file_type: this.selectedFormat,
-          option_type: this.selectedOption
+          option_type: this.selectedOption,
+          project_id: this.currentProject ? this.currentProject.id : null
         });
         
         // Make download request

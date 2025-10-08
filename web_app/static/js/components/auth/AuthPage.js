@@ -75,6 +75,7 @@ export default {
         :user="user"
         :projects="projects"
         @navigate="handleNavigation"
+        @navigate-to-page="handleNavigateToPage"
         @go-dashboard="handleGoToDashboard"
         @show-snackbar="handleShowSnackbar"
       />

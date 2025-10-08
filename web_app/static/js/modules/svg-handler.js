@@ -154,8 +154,12 @@ export function loadSvgContent() {
   this.svgError = null;
   this.zoomLevel = 1; // Zoom-Level zurücksetzen
   
+  // Get current project ID (only for authenticated users with loaded projects)
+  const projectId = (this.isAuthenticated && this.currentProject) ? this.currentProject.id : null;
+  
   // SVG vom Server laden
-  fetch('/get_svg')
+  const url = projectId ? `/get_svg?project_id=${projectId}` : '/get_svg';
+  fetch(url)
     .then(response => {
       if (!response.ok) {
         throw new Error('Error loading SVG: ' + response.statusText);

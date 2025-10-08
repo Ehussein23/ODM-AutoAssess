@@ -7,6 +7,7 @@ import hashlib
 import os
 import uuid
 import json
+import shutil
 from datetime import datetime, timedelta
 from typing import Optional, Dict, Any, List
 import logging
@@ -72,7 +73,7 @@ class DatabaseManager:
                     )
                 """)
 
-                # User projects table (for organizing work sessions)
+                # User projects table (each project stores session-like data)
                 cursor.execute("""
                     CREATE TABLE IF NOT EXISTS user_projects (
                         id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -82,22 +83,25 @@ class DatabaseManager:
                         created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
                         updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
                         is_active BOOLEAN DEFAULT 1,
+                        -- Session-like data stored as JSON
+                        item_defs TEXT,
+                        code_lists TEXT,
+                        method_defs TEXT,
+                        condition_defs TEXT,
+                        metadata_path TEXT,
+                        testcases_path TEXT,
+                        testcases_html_path TEXT,
+                        table_item_defs_path TEXT,
+                        table_method_defs_path TEXT,
+                        table_condition_defs_path TEXT,
+                        svg_path TEXT,
+                        odm_info TEXT,
+                        study_events TEXT,
+                        forms TEXT,
+                        item_group_defs TEXT,
+                        measurement_units TEXT,
+                        selected_language TEXT DEFAULT 'en',
                         FOREIGN KEY (user_id) REFERENCES users (id) ON DELETE CASCADE
-                    )
-                """)
-
-                # User project data (specific data for each project)
-                cursor.execute("""
-                    CREATE TABLE IF NOT EXISTS user_project_data (
-                        id INTEGER PRIMARY KEY AUTOINCREMENT,
-                        project_id INTEGER NOT NULL,
-                        data_key TEXT NOT NULL,
-                        data_value TEXT,
-                        data_type TEXT DEFAULT 'json',
-                        created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-                        updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-                        FOREIGN KEY (project_id) REFERENCES user_projects (id) ON DELETE CASCADE,
-                        UNIQUE(project_id, data_key)
                     )
                 """)
 
@@ -163,6 +167,10 @@ class DatabaseManager:
 
                 user_id = cursor.lastrowid
                 conn.commit()
+
+                # Create user folder
+                self.create_user_folder(user_id)
+
                 logging.info(f"User created successfully: {username}")
                 return user_id
 
@@ -474,7 +482,7 @@ class DatabaseManager:
                 """,
                     (user_id, project_name),
                 )
-                
+
                 if cursor.fetchone():
                     raise ValueError(f"Project name '{project_name}' already exists")
 
@@ -501,25 +509,33 @@ class DatabaseManager:
                 cursor = conn.cursor()
                 cursor.execute(
                     """
-                    SELECT id, project_name, odm_filename, created_at, updated_at
+                    SELECT id, project_name, odm_filename, created_at, updated_at,
+                           odm_info
                     FROM user_projects
                     WHERE user_id = ? AND is_active = 1
-                    ORDER BY updated_at DESC
+                    ORDER BY created_at DESC
                 """,
                     (user_id,),
                 )
 
                 projects = []
                 for row in cursor.fetchall():
-                    projects.append(
-                        {
-                            "id": row[0],
-                            "project_name": row[1],
-                            "odm_filename": row[2],
-                            "created_at": row[3],
-                            "updated_at": row[4],
-                        }
-                    )
+                    project = {
+                        "id": row[0],
+                        "project_name": row[1],
+                        "odm_filename": row[2],
+                        "created_at": row[3],
+                        "updated_at": row[4],
+                    }
+
+                    # Add parsed JSON data if available
+                    if row[5]:  # odm_info
+                        try:
+                            project["odm_info"] = json.loads(row[5])
+                        except Exception:
+                            project["odm_info"] = None
+
+                    projects.append(project)
 
                 return projects
 
@@ -527,85 +543,141 @@ class DatabaseManager:
             logging.error(f"Error getting user projects: {e}")
             return []
 
-    def save_project_data(
-        self, project_id: int, data_key: str, data_value: Any, data_type: str = "json"
-    ):
-        """Save project-specific data."""
+    def save_project_session_data(self, project_id: int, session_data: Dict[str, Any]):
+        """Save session-like data for a project."""
         try:
             with sqlite3.connect(self.db_path) as conn:
                 cursor = conn.cursor()
 
-                if data_type == "json":
-                    data_value = json.dumps(data_value)
+                # Build the update query dynamically based on available data
+                update_fields = []
+                values = []
 
+                field_mappings = {
+                    "item_defs": "item_defs",
+                    "code_lists": "code_lists",
+                    "method_defs": "method_defs",
+                    "condition_defs": "condition_defs",
+                    "metadata_path": "metadata_path",
+                    "testcases_path": "testcases_path",
+                    "testcases_html_path": "testcases_html_path",
+                    "table_item_defs_path": "table_item_defs_path",
+                    "table_method_defs_path": "table_method_defs_path",
+                    "table_condition_defs_path": "table_condition_defs_path",
+                    "svg_path": "svg_path",
+                    "odm_info": "odm_info",
+                    "study_events": "study_events",
+                    "forms": "forms",
+                    "item_group_defs": "item_group_defs",
+                    "measurement_units": "measurement_units",
+                    "selected_language": "selected_language",
+                    "ODMFileName": "odm_filename",  # Map to the correct column
+                }
+
+                for session_key, db_column in field_mappings.items():
+                    if session_key in session_data:
+                        value = session_data[session_key]
+                        if value is not None:
+                            if isinstance(value, (dict, list)):
+                                value = json.dumps(value)
+                            update_fields.append(f"{db_column} = ?")
+                            values.append(value)
+
+                if update_fields:
+                    update_fields.append("updated_at = CURRENT_TIMESTAMP")
+                    query = f"""
+                        UPDATE user_projects 
+                        SET {", ".join(update_fields)}
+                        WHERE id = ?
+                    """
+                    values.append(project_id)
+
+                    cursor.execute(query, values)
+                    conn.commit()
+
+        except Exception as e:
+            logging.error(f"Error saving project session data: {e}")
+            raise
+
+    def get_project_session_data(self, project_id: int) -> Dict[str, Any]:
+        """Get all session-like data for a project."""
+        try:
+            with sqlite3.connect(self.db_path) as conn:
+                cursor = conn.cursor()
                 cursor.execute(
                     """
-                    INSERT OR REPLACE INTO user_project_data 
-                    (project_id, data_key, data_value, data_type, updated_at)
-                    VALUES (?, ?, ?, ?, CURRENT_TIMESTAMP)
-                """,
-                    (project_id, data_key, data_value, data_type),
-                )
-
-                # Also update the parent project's updated_at timestamp
-                cursor.execute(
-                    """
-                    UPDATE user_projects 
-                    SET updated_at = CURRENT_TIMESTAMP 
+                    SELECT item_defs, code_lists, method_defs, condition_defs,
+                           metadata_path, testcases_path, testcases_html_path,
+                           table_item_defs_path, table_method_defs_path, table_condition_defs_path,
+                           svg_path, odm_info, study_events, forms, item_group_defs,
+                           measurement_units, selected_language, odm_filename
+                    FROM user_projects 
                     WHERE id = ?
-                """,
+                    """,
                     (project_id,),
                 )
 
-                conn.commit()
+                result = cursor.fetchone()
+                if not result:
+                    return {}
+
+                session_data = {}
+                columns = [
+                    "item_defs",
+                    "code_lists",
+                    "method_defs",
+                    "condition_defs",
+                    "metadata_path",
+                    "testcases_path",
+                    "testcases_html_path",
+                    "table_item_defs_path",
+                    "table_method_defs_path",
+                    "table_condition_defs_path",
+                    "svg_path",
+                    "odm_info",
+                    "study_events",
+                    "forms",
+                    "item_group_defs",
+                    "measurement_units",
+                    "selected_language",
+                    "ODMFileName",
+                ]
+
+                for i, column in enumerate(columns):
+                    value = result[i]
+                    if value and column in [
+                        "item_defs",
+                        "code_lists",
+                        "method_defs",
+                        "condition_defs",
+                        "odm_info",
+                        "study_events",
+                        "forms",
+                        "item_group_defs",
+                        "measurement_units",
+                    ]:
+                        try:
+                            loaded_value = json.loads(value)
+                            if loaded_value is not None:
+                                session_data[column] = loaded_value
+                        except Exception:
+                            pass  # Don't set if can't load or is None
+                    else:
+                        session_data[column] = value
+
+                return session_data
 
         except Exception as e:
-            logging.error(f"Error saving project data: {e}")
-            raise
+            logging.error(f"Error getting project session data: {e}")
+            return {}
 
-    def get_project_data(self, project_id: int, data_key: str = None) -> Any:
-        """Get project-specific data."""
-        try:
-            with sqlite3.connect(self.db_path) as conn:
-                cursor = conn.cursor()
-
-                if data_key:
-                    cursor.execute(
-                        """
-                        SELECT data_value, data_type FROM user_project_data 
-                        WHERE project_id = ? AND data_key = ?
-                    """,
-                        (project_id, data_key),
-                    )
-
-                    result = cursor.fetchone()
-                    if result:
-                        data_value, data_type = result
-                        if data_type == "json":
-                            return json.loads(data_value)
-                        return data_value
-                    return None
-                else:
-                    cursor.execute(
-                        """
-                        SELECT data_key, data_value, data_type FROM user_project_data 
-                        WHERE project_id = ?
-                    """,
-                        (project_id,),
-                    )
-
-                    results = cursor.fetchall()
-                    data = {}
-                    for data_key, data_value, data_type in results:
-                        if data_type == "json":
-                            data[data_key] = json.loads(data_value)
-                        else:
-                            data[data_key] = data_value
-                    return data
-
-        except Exception as e:
-            logging.error(f"Error getting project data: {e}")
-            return None
+    def get_project_data(self, project_id: int, key: str = None) -> Any:
+        """Get project data from the database. If key is provided, get specific key, else get all session data."""
+        if key:
+            session_data = self.get_project_session_data(project_id)
+            return session_data.get(key)
+        else:
+            return self.get_project_session_data(project_id)
 
     def clear_all_user_data(self, user_id: int) -> bool:
         """Clear all data for a user (projects and associated files)."""
@@ -613,28 +685,181 @@ class DatabaseManager:
             with sqlite3.connect(self.db_path) as conn:
                 cursor = conn.cursor()
 
-                # Delete all project data first
+                # Get all project IDs for this user (for logging)
                 cursor.execute(
-                    "DELETE FROM project_data WHERE project_id IN (SELECT id FROM user_projects WHERE user_id = ?)",
+                    "SELECT COUNT(*) FROM user_projects WHERE user_id = ?",
                     (user_id,),
                 )
+                project_count = cursor.fetchone()[0]
 
                 # Delete all user projects
                 cursor.execute(
                     "DELETE FROM user_projects WHERE user_id = ?", (user_id,)
                 )
 
-                # Clear any user sessions
-                cursor.execute(
-                    "DELETE FROM user_sessions WHERE user_id = ?", (user_id,)
-                )
+                # Don't delete user sessions to keep the user logged in
+                # cursor.execute(
+                #     "DELETE FROM user_sessions WHERE user_id = ?", (user_id,)
+                # )
+
+                # Clear any user data
+                cursor.execute("DELETE FROM user_data WHERE user_id = ?", (user_id,))
 
                 conn.commit()
+
+                logging.info(f"Deleted {project_count} projects for user {user_id}")
+
+                # Delete all project folders from file system
+                user_folder = os.path.join(
+                    os.path.dirname(__file__), "..", "..", "data", f"user_{user_id}"
+                )
+                if os.path.exists(user_folder):
+                    for item in os.listdir(user_folder):
+                        item_path = os.path.join(user_folder, item)
+                        if item.startswith("project_") and os.path.isdir(item_path):
+                            try:
+                                shutil.rmtree(item_path)
+                                logging.info(f"Deleted project folder: {item_path}")
+                            except Exception as e:
+                                logging.error(
+                                    f"Error deleting project folder {item_path}: {e}"
+                                )
+                    logging.info(f"All project folders deleted for user {user_id}")
+                else:
+                    logging.info(f"User folder not found: {user_folder}")
+
                 logging.info(f"Successfully cleared all data for user {user_id}")
                 return True
 
         except Exception as e:
             logging.error(f"Error clearing user data: {e}")
+            return False
+
+    def create_user_folder(self, user_id: int) -> bool:
+        """Create the user folder structure. Initially empty."""
+        try:
+            data_dir = os.path.join(os.path.dirname(__file__), "..", "..", "data")
+            user_folder = os.path.join(data_dir, f"user_{user_id}")
+            os.makedirs(user_folder, exist_ok=True)
+            logging.info(f"User folder created: {user_folder}")
+            return True
+        except Exception as e:
+            logging.error(f"Error creating user folder: {e}")
+            return False
+
+    def setup_user_common_folders(
+        self, user_id: int, project_id: int, project_name: str = None
+    ) -> bool:
+        """Set up common folders for user within a specific project folder."""
+        try:
+            data_dir = os.path.join(os.path.dirname(__file__), "..", "..", "data")
+            user_folder = os.path.join(data_dir, f"user_{user_id}")
+
+            # Get project name if not provided
+            if project_name is None:
+                try:
+                    projects = self.get_user_projects(user_id)
+                    project = next((p for p in projects if p["id"] == project_id), None)
+                    project_name = (
+                        project["project_name"] if project else f"project_{project_id}"
+                    )
+                except Exception:
+                    project_name = f"project_{project_id}"
+
+            # Sanitize project name for folder creation
+            safe_project_name = "".join(
+                c for c in project_name if c.isalnum() or c in (" ", "-", "_")
+            ).rstrip()
+            safe_project_name = safe_project_name.replace(" ", "_")
+
+            # Project folder path
+            project_folder = os.path.join(
+                user_folder, f"project_{project_id}_{safe_project_name}"
+            )
+
+            # Create common folders inside project folder
+            log_folder = os.path.join(project_folder, "logs")
+            allure_results_folder = os.path.join(project_folder, "allure_results")
+            new_methods_conditions_folder = os.path.join(
+                project_folder, "NewMethods&Conditions"
+            )
+            session_data_folder = os.path.join(project_folder, "sessiondata")
+
+            os.makedirs(log_folder, exist_ok=True)
+            os.makedirs(allure_results_folder, exist_ok=True)
+            os.makedirs(new_methods_conditions_folder, exist_ok=True)
+            os.makedirs(session_data_folder, exist_ok=True)
+
+            logging.info(
+                f"Common folders created for project {project_id} of user {user_id}"
+            )
+            return True
+        except Exception as e:
+            logging.error(f"Error setting up common folders: {e}")
+            return False
+
+    def delete_project_folder(
+        self, user_id: int, project_id: int, project_name: str = None
+    ) -> bool:
+        """Delete a specific project folder from the file system."""
+        try:
+            data_dir = os.path.join(os.path.dirname(__file__), "..", "..", "data")
+            user_folder = os.path.join(data_dir, f"user_{user_id}")
+
+            if not os.path.exists(user_folder):
+                logging.warning(f"User folder not found: {user_folder}")
+                return True  # Not an error if user folder doesn't exist
+
+            # Find all folders that match the project_id pattern for this user
+            # This handles cases where project names changed or folders were created with different names
+            deleted_any = False
+            for item in os.listdir(user_folder):
+                if item.startswith(f"project_{project_id}_") and os.path.isdir(
+                    os.path.join(user_folder, item)
+                ):
+                    project_folder = os.path.join(user_folder, item)
+                    try:
+                        shutil.rmtree(project_folder)
+                        logging.info(f"Project folder deleted: {project_folder}")
+                        deleted_any = True
+                    except Exception as e:
+                        logging.error(
+                            f"Error deleting project folder {project_folder}: {e}"
+                        )
+
+            # Also try the expected folder name for backward compatibility
+            if project_name:
+                # Sanitize project name for folder
+                safe_project_name = "".join(
+                    c for c in project_name if c.isalnum() or c in (" ", "-", "_")
+                ).rstrip()
+                safe_project_name = safe_project_name.replace(" ", "_")
+
+                expected_folder = os.path.join(
+                    user_folder, f"project_{project_id}_{safe_project_name}"
+                )
+                if os.path.exists(expected_folder):
+                    try:
+                        shutil.rmtree(expected_folder)
+                        logging.info(
+                            f"Expected project folder deleted: {expected_folder}"
+                        )
+                        deleted_any = True
+                    except Exception as e:
+                        logging.error(
+                            f"Error deleting expected project folder {expected_folder}: {e}"
+                        )
+
+            if deleted_any:
+                return True
+            else:
+                logging.warning(
+                    f"No project folders found for project {project_id} of user {user_id}"
+                )
+                return True  # Not an error if no folders exist
+
+        except Exception as e:
+            logging.error(f"Error deleting project folder: {e}")
             return False
 
 
