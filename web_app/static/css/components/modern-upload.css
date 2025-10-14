@@ -339,11 +339,155 @@
 
 /* Dark theme text colors - ensure proper contrast */
 [data-theme="dark"] .upload-title,
-[data-theme="dark"] .dropzone-title {
-  color: #f8fafc !important;
+[data-theme="dark"] .dropzone-title,
+[data-theme="dark"] h2.upload-title {
+  color: #ffffff !important;
+  text-shadow: rgba(0, 0, 0, 0.5) 0px 2px 4px !important;
 }
 
 [data-theme="dark"] .upload-subtitle,
 [data-theme="dark"] .dropzone-subtitle {
+  color: #cbd5e1 !important;
+}
+
+/* Light theme styles for better contrast */
+[data-theme="light"] .modern-upload-card {
+  background: linear-gradient(135deg, #e0f2fe 0%, #f3e5f5 50%, #fff3e0 100%) !important;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1) !important;
+}
+
+[data-theme="light"] .modern-upload-card .v-card__text {
+  color: #1e293b !important;
+}
+
+[data-theme="light"] .upload-dropzone {
+  border-color: rgba(30, 41, 59, 0.3) !important;
+  background: rgba(30, 41, 59, 0.02) !important;
+}
+
+[data-theme="light"] .upload-dropzone:hover {
+  border-color: rgba(30, 41, 59, 0.5) !important;
+  background: rgba(30, 41, 59, 0.05) !important;
+}
+
+[data-theme="light"] .upload-title,
+[data-theme="light"] .dropzone-title {
+  color: #1e293b !important;
+}
+
+[data-theme="light"] .upload-subtitle,
+[data-theme="light"] .dropzone-subtitle {
+  color: #64748b !important;
+}
+
+[data-theme="light"] .v-icon {
+  color: #475569 !important;
+}
+
+[data-theme="light"] .v-chip {
+  background: rgba(30, 41, 59, 0.05) !important;
+  border-color: rgba(30, 41, 59, 0.2) !important;
+  color: #475569 !important;
+}
+
+[data-theme="light"] .v-btn.white {
+  background: #ffffff !important;
+  color: #1e293b !important;
+  border: 1px solid rgba(30, 41, 59, 0.2) !important;
+}
+
+[data-theme="light"] .v-btn.white .v-icon {
+  color: #475569 !important;
+}
+
+/* Start page specific styling for light mode */
+.start-page-upload.modern-upload-card {
+  background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 50%, #fef7ff 100%) !important;
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.08) !important;
+}
+
+.start-page-upload .v-card__text {
+  color: #0f172a !important;
+}
+
+.start-page-upload .upload-title,
+.start-page-upload .dropzone-title,
+.start-page-upload h2.upload-title {
+  color: #0f172a !important;
+  text-shadow: none !important;
+}
+
+.start-page-upload .upload-subtitle,
+.start-page-upload .dropzone-subtitle {
+  color: #475569 !important;
+}
+
+.start-page-upload .upload-dropzone {
+  border-color: rgba(15, 23, 42, 0.2) !important;
+  background: rgba(15, 23, 42, 0.02) !important;
+}
+
+.start-page-upload .upload-dropzone:hover {
+  border-color: rgba(15, 23, 42, 0.3) !important;
+  background: rgba(15, 23, 42, 0.04) !important;
+}
+
+.start-page-upload .v-icon {
+  color: #334155 !important;
+}
+
+.start-page-upload .v-chip {
+  background: rgba(15, 23, 42, 0.05) !important;
+  border-color: rgba(15, 23, 42, 0.15) !important;
+  color: #475569 !important;
+}
+
+.start-page-upload .v-chip .v-icon {
+  color: #64748b !important;
+}
+
+/* Start page specific styling for dark mode */
+[data-theme="dark"] .start-page-upload.modern-upload-card {
+  background: linear-gradient(135deg, #1e1e2e 0%, #2d1b69 100%) !important;
+  box-shadow: 0 20px 40px rgba(30, 30, 46, 0.5) !important;
+}
+
+[data-theme="dark"] .start-page-upload .v-card__text {
+  color: #ffffff !important;
+}
+
+[data-theme="dark"] .start-page-upload .upload-title,
+[data-theme="dark"] .start-page-upload .dropzone-title,
+[data-theme="dark"] .start-page-upload h2.upload-title {
+  color: #ffffff !important;
+  text-shadow: rgba(0, 0, 0, 0.5) 0px 2px 4px !important;
+}
+
+[data-theme="dark"] .start-page-upload .upload-subtitle,
+[data-theme="dark"] .start-page-upload .dropzone-subtitle {
+  color: #cbd5e1 !important;
+}
+
+[data-theme="dark"] .start-page-upload .upload-dropzone {
+  border-color: rgba(255, 255, 255, 0.2) !important;
+  background: rgba(255, 255, 255, 0.03) !important;
+}
+
+[data-theme="dark"] .start-page-upload .upload-dropzone:hover {
+  border-color: rgba(255, 255, 255, 0.6) !important;
+  background: rgba(255, 255, 255, 0.08) !important;
+}
+
+[data-theme="dark"] .start-page-upload .v-icon {
+  color: #cbd5e1 !important;
+}
+
+[data-theme="dark"] .start-page-upload .v-chip {
+  background: rgba(255, 255, 255, 0.1) !important;
+  border-color: rgba(255, 255, 255, 0.2) !important;
+  color: #ffffff !important;
+}
+
+[data-theme="dark"] .start-page-upload .v-chip .v-icon {
   color: #cbd5e1 !important;
 }

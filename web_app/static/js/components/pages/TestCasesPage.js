@@ -53,16 +53,21 @@ export default {
             <test-cases-controls
           v-if="odmInfo.fileOID"
           :num-test-cases="numTestCases"
+          :use-ai="useAi"
           :generating-test-cases="generatingTestCases"
           :test-running="testRunning"
           :generating-report="generatingReport"
           :test-button-disabled="testButtonDisabled"
           :allure-button-disabled="allureButtonDisabled"
           :test-cases-error="testCasesError"
+          :has-test-cases="hasTestCases"
+          :recalculating-test-cases="recalculatingTestCases"
           @generate-test-cases="$emit('generate-test-cases', $event)"
+          @recalculate-test-cases="$emit('recalculate-test-cases')"
           @run-selenium-tests="$emit('run-selenium-tests')"
           @run-allure-server="$emit('run-allure-server')"
           @update:num-test-cases="$emit('update:num-test-cases', $event)"
+          @update:use-ai="$emit('update:use-ai', $event)"
         ></test-cases-controls>
         
         <!-- Test Cases Tabs -->
@@ -100,7 +105,7 @@ export default {
           title="No Test Cases Generated"
           description="Your ODM file has been uploaded successfully. Click 'Generate Test Cases' above to create test cases based on your metadata."
           button-text="GENERATE TEST CASES"
-          @button-click="$emit('generate-test-cases', 50)"
+          @button-click="$emit('generate-test-cases', { numTestCases, useAi })"
         ></empty-state>
           </v-card-text>
         </v-card>

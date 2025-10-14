@@ -17,8 +17,6 @@ from .auth import (
     set_user_session,
     clear_user_session,
     get_current_user,
-    migrate_session_data_to_user,
-    load_user_data_to_session,
 )
 import logging
 
@@ -144,10 +142,10 @@ def login():
         set_user_session(user_data, remember_me)
 
         # Migrate any existing session data to the user account
-        migrate_session_data_to_user(user_data["id"])
+        # migrate_session_data_to_user(user_data["id"])  # Removed - user_data table no longer exists
 
         # Load user's previous data from database
-        load_user_data_to_session(user_data["id"])
+        # load_user_data_to_session(user_data["id"])  # Removed - user_data table no longer exists
 
         if request.is_json:
             return jsonify(

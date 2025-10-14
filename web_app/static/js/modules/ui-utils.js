@@ -175,7 +175,7 @@ export async function startNewProject() {
       this.generatingTestCases = false;
       this.testRunning = false;
       this.generatingReport = false;
-      this.numTestCases = 50;
+      // Keep current numTestCases value from input field
       
       // Reset metadata state
       this.jsonMetadata = {};

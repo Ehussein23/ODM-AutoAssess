@@ -94,7 +94,8 @@ export default {
               <simplified-upload
                 ref="uploadComponent"
                 :project-name="projectName"
-                :no-upload="true"
+                :no-upload="false"
+                :project-id="createdProjectId"
                 @upload-success="handleUploadSuccess"
                 @upload-data="handleUploadData"
                 @upload-error="handleUploadError"
@@ -214,6 +215,7 @@ export default {
       uploadedFileName: '',
       uploadedFileSize: '',
       isCreating: false,
+      createdProjectId: null,
       rules: {
         required: value => !!value || 'Project name is required',
         minLength: value => (value && value.length >= 3) || 'Project name must be at least 3 characters',
@@ -248,6 +250,12 @@ export default {
         if (!this.$refs.projectForm.validate()) {
           return;
         }
+        
+        // For authenticated users, create the project when moving to step 2
+        if (this.isAuthenticated) {
+          this.createProjectForUpload();
+          return; // Don't advance step yet, wait for creation
+        }
       }
       
       if (this.currentStep < 3 && this.canProceedToNextStep) {
@@ -255,21 +263,51 @@ export default {
       }
     },
     
-    previousStep() {
-      if (this.currentStep > 1) {
-        this.currentStep--;
+    async createProjectForUpload() {
+      this.isCreating = true;
+      
+      try {
+        const createResponse = await fetch('/api/projects', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify({
+            project_name: this.projectName.trim()
+          })
+        });
+        
+        if (!createResponse.ok) {
+          const error = await createResponse.json();
+          throw new Error(error.message || 'Failed to create project');
+        }
+        
+        const createResult = await createResponse.json();
+        this.createdProjectId = createResult.project.id;
+        this.currentStep = 2; // Now advance to step 2
+        
+      } catch (error) {
+        console.error('Error creating project for upload:', error);
+        this.$emit('show-snackbar', error.message || 'Failed to create project. Please try again.', 'error');
+      } finally {
+        this.isCreating = false;
       }
     },
     
     handleUploadSuccess() {
       // Upload component handles success internally
       console.log('Upload successful');
-      // Auto-advance to next step after successful upload
-      setTimeout(() => {
-        if (this.uploadedData) {
-          this.nextStep();
-        }
-      }, 1500);
+      // For authenticated users, advance to step 3 immediately
+      if (this.isAuthenticated) {
+        this.currentStep = 3;
+      } else {
+        // Auto-advance to next step after successful upload
+        setTimeout(() => {
+          if (this.uploadedData) {
+            this.nextStep();
+          }
+        }, 1500);
+      }
     },
     
     handleUploadData(data) {
@@ -298,6 +336,17 @@ export default {
         return;
       }
       
+      // For authenticated users, project is already created and uploaded
+      if (this.isAuthenticated && this.createdProjectId) {
+        this.$emit('project-created', {
+          project: { id: this.createdProjectId, project_name: this.projectName },
+          upload_data: this.uploadedData
+        });
+        this.resetForm();
+        return;
+      }
+      
+      // Fallback for guest users or other cases
       this.isCreating = true;
       
       try {
@@ -334,6 +383,16 @@ export default {
           
           if (!uploadResponse.ok) {
             const uploadError = await uploadResponse.json();
+            
+            // If upload failed, delete the created project
+            try {
+              await fetch(`/api/projects/${projectId}`, {
+                method: 'DELETE'
+              });
+            } catch (deleteError) {
+              console.error('Failed to delete project after upload error:', deleteError);
+            }
+            
             throw new Error(uploadError.message || 'Failed to upload file');
           }
           

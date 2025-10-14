@@ -69,24 +69,8 @@ def test_database():
             print("   ❌ Session validation failed")
             return False
 
-        # Test 6: Save user data
-        print("6. Testing user data storage...")
-        db_manager.save_user_data(
-            test_user["id"], "test_key", {"message": "Hello World"}
-        )
-        print("   ✅ User data saved")
-
-        # Test 7: Retrieve user data
-        print("7. Testing user data retrieval...")
-        user_data = db_manager.get_user_data(test_user["id"], "test_key")
-        if user_data and user_data.get("message") == "Hello World":
-            print("   ✅ User data retrieved successfully")
-        else:
-            print("   ❌ User data retrieval failed")
-            return False
-
-        # Test 8: Password recovery
-        print("8. Testing password recovery...")
+        # Test 6: Password recovery
+        print("6. Testing password recovery...")
         security_question = db_manager.get_security_question("testuser")
         if security_question == "What is your favorite color?":
             print("   ✅ Security question retrieved")

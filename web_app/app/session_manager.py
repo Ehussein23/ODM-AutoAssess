@@ -119,9 +119,9 @@ class SessionManager:
                         file_path = os.path.join(session_data_dir, filename)
                         # Set the reference in session
                         session[f"{key}_ref"] = file_path
-                        print(
-                            f"DEBUG: Restored session data reference for {key}: {file_path}"
-                        )
+                        # print(
+                        #     f"DEBUG: Restored session data reference for {key}: {file_path}"
+                        # )
                 return
 
         # Fallback to user folder session_data (old structure)
@@ -134,9 +134,9 @@ class SessionManager:
                     file_path = os.path.join(session_data_dir, filename)
                     # Set the reference in session
                     session[f"{key}_ref"] = file_path
-                    print(
-                        f"DEBUG: Restored session data reference for {key}: {file_path}"
-                    )
+                    # print(
+                    #     f"DEBUG: Restored session data reference for {key}: {file_path}"
+                    # )
 
     @staticmethod
     def clear_session_data():

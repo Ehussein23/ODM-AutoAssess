@@ -7,6 +7,38 @@
   border: 1px solid var(--border-color);
 }
 
+/* Improve spacing between controls */
+.test-cases-controls .v-col {
+  padding-top: 8px;
+  padding-bottom: 8px;
+}
+
+.test-cases-controls .v-text-field .v-input__control {
+  height: 44px !important;
+  min-height: 44px !important;
+}
+
+.test-cases-controls .v-text-field .v-input__slot {
+  height: 44px !important;
+  min-height: 44px !important;
+  display: flex !important;
+  align-items: center !important;
+  padding: 0 12px !important;
+}
+
+.test-cases-controls .v-text-field {
+  margin: 0 !important;
+}
+
+.test-cases-controls .v-text-field .v-text-field__details {
+  margin-bottom: 0 !important;
+  min-height: 0 !important;
+}
+
+.test-cases-controls .v-col + .v-col {
+  margin-top: 0;
+}
+
 .test-cases-content {
   margin-top: 20px;
 }

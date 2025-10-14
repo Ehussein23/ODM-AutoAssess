@@ -22,7 +22,7 @@ export default {
                     <v-icon 
                       small 
                       class="ml-2"
-                      :style="{ color: generationMethod === 'llm' ? '#1b5e20 !important' : '#e65100 !important' }"
+                      :style="{ color: generationMethod === 'llm' ? '#e65100 !important' : '#e65100 !important' }"
                       v-bind="attrs" 
                       v-on="on"
                     >
@@ -32,7 +32,7 @@ export default {
                   <span>
                     {{ generationMethod === 'llm' 
                         ? 'Smart Generation: AI-powered test data' 
-                        : 'Standard Generation: Rule-based test data (AI not configured yet)' 
+                        : 'Standard Generation: Rule-based test data (AI not active)' 
                     }}
                   </span>
                 </v-tooltip>

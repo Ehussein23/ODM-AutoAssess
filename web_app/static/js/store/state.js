@@ -9,7 +9,7 @@ export default {
   darkMode: false, // Light-Mode standardmäßig aktiviert
   sidebarVisible: true, // Sidebar visible by default
   sidebarMini: true, // Start in mini mode when shown
-  currentPage: 'home',
+  currentPage: initialCurrentPage || 'home',
   showMetadataDialog: false,
   metadata_html: initialMetadataHtml || '',
   testCases_html: initialTestCasesHtml || '',
@@ -83,8 +83,10 @@ export default {
 
   // Eigenschaften für Testfälle
   numTestCases: 1,
+  useAi: typeof initialUseAi !== 'undefined' ? initialUseAi : false, // Load from session or default to false
   generatingTestCases: false,
   testCasesError: '',
+  recalculatingTestCases: false,
 
   // HTML-Inhalte für Tabellen
   table_condition_defs_html: initialTableConditionDefsHtml || '',
@@ -116,7 +118,7 @@ export default {
 
   // Test Cases Tabs
   testCasesTab: 0,
-  generationMethod: 'rule-based', // 'llm' or 'rule-based'
+  generationMethod: typeof initialGenerationMethod !== 'undefined' ? initialGenerationMethod : 'rule-based', // 'llm' or 'rule-based'
 
   // Tabs für die Metadata-Seite
   metadataMainTab: 0, // Standardmäßig Tree View Tab (war vorher 0, ist korrekt)

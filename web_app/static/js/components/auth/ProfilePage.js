@@ -54,10 +54,15 @@ export default {
                       <span class="stat-number">{{ projects.length }}</span>
                       <span class="stat-label">Total Projects</span>
                     </div>
-                    <div class="stat-item">
-                      <span class="stat-number">{{ activeProjectsCount }}</span>
-                      <span class="stat-label">Active</span>
-                    </div>
+                    <v-tooltip bottom>
+                      <template v-slot:activator="{ on, attrs }">
+                        <div class="stat-item" v-bind="attrs" v-on="on">
+                          <span class="stat-number">{{ activeProjectsCount }}</span>
+                          <span class="stat-label">Active</span>
+                        </div>
+                      </template>
+                      <span>Projects updated within the last 30 days</span>
+                    </v-tooltip>
                     <div class="stat-item">
                       <span class="stat-number">{{ lastActivity }}</span>
                       <span class="stat-label">Last Activity</span>
@@ -133,6 +138,15 @@ export default {
                       </div>
                       
                       <div class="project-actions">
+                        <v-btn
+                          color="secondary"
+                          small
+                          outlined
+                          @click="openRenameDialog(project)"
+                          class="mr-2"
+                        >
+                          <v-icon size="16">mdi-pencil</v-icon>
+                        </v-btn>
                         <v-btn
                           color="primary"
                           small
@@ -234,6 +248,48 @@ export default {
         </v-row>
       </v-container>
       
+      <!-- Rename Project Dialog -->
+      <v-dialog v-model="renameDialog.show" max-width="500">
+        <v-card>
+          <v-card-title class="headline d-flex align-center">
+            <v-icon color="secondary" class="mr-3">mdi-pencil</v-icon>
+            Rename Project
+          </v-card-title>
+          <v-card-text class="py-4">
+            <v-text-field
+              v-model="renameDialog.newName"
+              label="New Project Name"
+              outlined
+              :rules="[
+                v => !!v || 'Project name is required',
+                v => v.length >= 3 || 'Project name must be at least 3 characters',
+                v => v.length <= 100 || 'Project name must be less than 100 characters'
+              ]"
+              counter="100"
+              autofocus
+            ></v-text-field>
+          </v-card-text>
+          <v-card-actions class="px-6 pb-4">
+            <v-spacer></v-spacer>
+            <v-btn 
+              text 
+              @click="closeRenameDialog"
+              :disabled="renameDialog.loading"
+            >
+              Cancel
+            </v-btn>
+            <v-btn 
+              color="secondary" 
+              @click="renameProject"
+              :loading="renameDialog.loading"
+              :disabled="!renameDialog.newName || renameDialog.newName.length < 3"
+            >
+              Rename Project
+            </v-btn>
+          </v-card-actions>
+        </v-card>
+      </v-dialog>
+      
       <!-- Confirmation Dialogs -->
       <v-dialog v-model="confirmDialog.show" max-width="500">
         <v-card>
@@ -269,6 +325,12 @@ export default {
     return {
 
       loadingProject: null,
+      renameDialog: {
+        show: false,
+        project: null,
+        newName: '',
+        loading: false
+      },
       confirmDialog: {
         show: false,
         title: '',
@@ -282,7 +344,14 @@ export default {
   },
   computed: {
     activeProjectsCount() {
-      return this.projects.filter(p => p.is_active).length;
+      const thirtyDaysAgo = new Date();
+      thirtyDaysAgo.setDate(thirtyDaysAgo.getDate() - 30);
+      
+      return this.projects.filter(p => {
+        if (!p.updated_at) return false;
+        const updatedDate = new Date(p.updated_at + (p.updated_at.includes('Z') ? '' : 'Z'));
+        return updatedDate >= thirtyDaysAgo;
+      }).length;
     },
     
     lastActivity() {
@@ -378,6 +447,60 @@ export default {
       }
     },
     
+    // Open rename dialog
+    openRenameDialog(project) {
+      this.renameDialog.project = project;
+      this.renameDialog.newName = project.project_name;
+      this.renameDialog.show = true;
+    },
+    
+    // Close rename dialog
+    closeRenameDialog() {
+      this.renameDialog.show = false;
+      this.renameDialog.project = null;
+      this.renameDialog.newName = '';
+      this.renameDialog.loading = false;
+    },
+    
+    // Rename project
+    async renameProject() {
+      if (!this.renameDialog.newName || this.renameDialog.newName.trim().length < 3) {
+        return;
+      }
+      
+      this.renameDialog.loading = true;
+      
+      try {
+        const response = await fetch(`/api/projects/${this.renameDialog.project.id}/rename`, {
+          method: 'PUT',
+          headers: {
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify({
+            new_name: this.renameDialog.newName.trim()
+          })
+        });
+        
+        const data = await response.json();
+        
+        if (data.status === 'success') {
+          this.$emit('show-snackbar', 'Project renamed successfully!', 'success');
+          // Update the local project name
+          this.renameDialog.project.project_name = this.renameDialog.newName.trim();
+          // Emit event to refresh projects list
+          this.$emit('refresh-projects');
+          this.closeRenameDialog();
+        } else {
+          this.$emit('show-snackbar', data.message || 'Failed to rename project', 'error');
+        }
+      } catch (error) {
+        console.error('Rename project error:', error);
+        this.$emit('show-snackbar', 'Error renaming project', 'error');
+      } finally {
+        this.renameDialog.loading = false;
+      }
+    },
+    
     async loadProject(projectId) {
       this.loadingProject = projectId;
       try {
@@ -452,6 +575,9 @@ export default {
           this.$emit('show-snackbar', 'Project deleted successfully!', 'success');
           // Emit event to refresh projects list instead of reloading
           this.$emit('refresh-projects');
+          
+          // Reload the window after successful project deletion
+          window.location.reload();
         } else {
           this.$emit('show-snackbar', data.message || 'Failed to delete project', 'error');
         }

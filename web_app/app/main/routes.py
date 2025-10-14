@@ -31,7 +31,6 @@ from app.auth import (
     login_required,
     get_current_user,
     get_project_folder_for_db,
-    load_user_data_to_session,
 )
 from app.models import db_manager
 from app.session_manager import SessionManager
@@ -155,7 +154,7 @@ task_pid_map = {}
 
 # routes.py
 logging.basicConfig(
-    level=logging.DEBUG, format="%(asctime)s - %(levelname)s - %(message)s"
+    level=logging.INFO, format="%(asctime)s - %(levelname)s - %(message)s"
 )
 
 # Completely disable HTTP request logs
@@ -171,8 +170,8 @@ def index():
         session.permanent = True
 
         # Debug: Log session information
-        current_session_id = session.get("session_id", "None")
-        print(f"DEBUG: Session ID at start: {current_session_id}")
+        # current_session_id = session.get("session_id", "None")
+        # print(f"DEBUG: Session ID at start: {current_session_id}")
 
         # Initialize session for guest users if not already set
         if not SessionManager.get_session_data("session_id"):
@@ -180,10 +179,10 @@ def index():
 
             new_session_id = str(uuid.uuid4())
             SessionManager.set_session_data("session_id", new_session_id)
-            print(f"DEBUG: Created new session ID: {new_session_id}")
+            # print(f"DEBUG: Created new session ID: {new_session_id}")
         else:
             existing_session_id = SessionManager.get_session_data("session_id")
-            print(f"DEBUG: Using existing session ID: {existing_session_id}")
+            # print(f"DEBUG: Using existing session ID: {existing_session_id}")
 
         # Check if user is authenticated (optional)
         current_user = get_current_user()
@@ -198,38 +197,63 @@ def index():
         ODMFileName = None
         odm_info = None
         stats = None
+        user_projects = []
 
         if is_authenticated:
-            # For authenticated users: Which project → SessionManager → folder paths
-            current_project_id = request.args.get(
-                "project_id"
-            ) or SessionManager.get_session_data("current_project_id")
+            # Get user projects for all authenticated users
+            user_projects = db_manager.get_user_projects(current_user["id"])
 
-            if not current_project_id:
-                # No project specified - get user's most recent project
-                user_projects = db_manager.get_user_projects(current_user["id"])
-                if user_projects:
-                    current_project_id = user_projects[0]["id"]
-                    print(f"Using most recent project for index: {current_project_id}")
-                else:
-                    # No projects yet, skip project setup
-                    current_project_id = None
-
-            if current_project_id:
-                # Set up folder paths using the unified helper function
-                setup_folder_paths_for_session(
-                    current_user, current_project_id, UPLOAD_FOLDER
+            if not user_projects:
+                # User has no projects - clear session data and clean up file system
+                print(
+                    f"User {current_user['id']} has no projects - clearing session data and cleaning up file system"
                 )
 
-                # Load project data from database for backward compatibility
-                load_user_data_to_session(current_user["id"])
+                # Clear all session data
+                SessionManager.clear_session_data()
 
-                # Try to restore project-specific session data
-                project_folder = SessionManager.get_session_data("project_folder")
-                if project_folder:
-                    SessionManager.restore_guest_session_data(project_folder)
-            else:
+                # Clean up user's file system
+                data_dir = os.path.join(os.path.dirname(__file__), "..", "..", "data")
+                user_folder = os.path.join(data_dir, f"user_{current_user['id']}")
+
+                if os.path.exists(user_folder):
+                    try:
+                        shutil.rmtree(user_folder)
+                        print(f"Cleaned up user folder: {user_folder}")
+                    except Exception as e:
+                        print(f"Error cleaning up user folder {user_folder}: {e}")
+
                 current_project_id = None
+            else:
+                # User has projects - proceed with normal setup
+                # For authenticated users: Which project → SessionManager → folder paths
+                current_project_id = request.args.get(
+                    "project_id"
+                ) or SessionManager.get_session_data("current_project_id")
+
+                if not current_project_id:
+                    # No project specified - get user's most recent project
+                    current_project_id = user_projects[0]["id"]
+                    print(f"Using most recent project for index: {current_project_id}")
+
+                # Store the current project ID in session
+                SessionManager.set_session_data(
+                    "current_project_id", current_project_id
+                )
+
+                if current_project_id:
+                    # Set up folder paths using the unified helper function
+                    setup_folder_paths_for_session(
+                        current_user, current_project_id, UPLOAD_FOLDER
+                    )
+
+                    # Load project data from database for backward compatibility
+                    # load_user_data_to_session(current_user["id"])  # Removed - user_data table no longer exists
+
+                    # Try to restore project-specific session data
+                    project_folder = SessionManager.get_session_data("project_folder")
+                    if project_folder:
+                        SessionManager.restore_guest_session_data(project_folder)
 
             # Load data from session paths
             def load_file_content(filepath):
@@ -276,16 +300,16 @@ def index():
             # Try to restore session data from existing files
             user_folder = SessionManager.get_session_data("user_folder")
             if user_folder:
-                print(f"DEBUG: About to restore guest session data from {user_folder}")
+                # print(f"DEBUG: About to restore guest session data from {user_folder}")
                 SessionManager.restore_guest_session_data(user_folder)
-                print("DEBUG: Guest session data restored")
+                # print("DEBUG: Guest session data restored")
 
             # Debug: Check what session data we have
-            metadata_path = SessionManager.get_session_data("metadata_path")
-            odm_filename = SessionManager.get_session_data("ODMFileName")
-            print(
-                f"DEBUG: After restore - metadata_path: {metadata_path}, ODMFileName: {odm_filename}"
-            )
+            # metadata_path = SessionManager.get_session_data("metadata_path")
+            # odm_filename = SessionManager.get_session_data("ODMFileName")
+            # print(
+            #     f"DEBUG: After restore - metadata_path: {metadata_path}, ODMFileName: {odm_filename}"
+            # )
 
             # Load data from session paths for guest users (similar to authenticated users)
             def load_file_content(filepath):
@@ -327,7 +351,17 @@ def index():
                 except ValueError as e:
                     print("Fehler beim Analysieren des ODM:", e)
 
-        # Wir verwenden nun das strukturierte Template-System
+        # Determine initial page
+        if not is_authenticated:
+            initial_current_page = "start" if not metadata_html else "home"
+        else:
+            # For authenticated users, check if they have projects
+            user_projects = (
+                db_manager.get_user_projects(current_user["id"])
+                if is_authenticated
+                else []
+            )
+            initial_current_page = "add-project" if not user_projects else "home"
         return render_template(
             "index.html",
             html_content_1=metadata_html,
@@ -340,10 +374,13 @@ def index():
             stats=stats,
             is_authenticated=is_authenticated,
             current_user=current_user,
-            user_projects=[]
-            if not is_authenticated
-            else [],  # TODO: Implement user projects
+            user_projects=user_projects if is_authenticated else [],
             current_project_id=current_project_id if is_authenticated else None,
+            initialCurrentPage=initial_current_page,
+            generation_method=SessionManager.get_session_data(
+                "generation_method", "rule-based"
+            ),
+            use_ai=SessionManager.get_session_data("use_ai", False),
         )
 
     except Exception as e:
@@ -363,6 +400,7 @@ def index():
             current_user=None,
             user_projects=[],
             current_project_id=None,
+            initialCurrentPage="home",
             error_message=str(e),
         )
 
@@ -493,6 +531,21 @@ def upload_file():
 
         # If there's a valid file, delete existing files
         if xml_file.filename:
+            # Validate that allure_results_folder is project-specific (contains user or project info)
+            if not allure_results_folder or not (
+                (
+                    "user_" in allure_results_folder
+                    and "project_" in allure_results_folder
+                )
+                or ("guest_" in allure_results_folder)
+            ):
+                return jsonify(
+                    {
+                        "status": "error",
+                        "message": "Invalid session configuration. Please reload the page.",
+                    }
+                ), 400
+
             delete_all_files_in_folder(user_folder)
             delete_all_files_in_folder(allure_results_folder)
             delete_all_files_in_folder(log_folder)
@@ -806,27 +859,6 @@ def upload_file():
                     "ODMFileName": ODMFileName,
                 }
                 db_manager.save_project_session_data(project_id, session_data)
-            elif is_authenticated:
-                # For authenticated users without projects (fallback), save to user_data
-                db_manager.save_user_data(current_user["id"], "item_defs", item_defs)
-                db_manager.save_user_data(current_user["id"], "code_lists", code_lists)
-                db_manager.save_user_data(
-                    current_user["id"], "method_defs", method_defs
-                )
-                db_manager.save_user_data(
-                    current_user["id"], "condition_defs", condition_defs
-                )
-                db_manager.save_user_data(
-                    current_user["id"], "study_events", study_events
-                )
-                db_manager.save_user_data(current_user["id"], "forms", forms)
-                db_manager.save_user_data(
-                    current_user["id"], "item_group_defs", item_group_defs
-                )
-                db_manager.save_user_data(
-                    current_user["id"], "measurement_units", measurement_units
-                )
-                db_manager.save_user_data(current_user["id"], "odm_info", odm_info)
 
             # Extrahiere ODM-Informationen für JSON-Antwort
             odm_info = None
@@ -1231,7 +1263,17 @@ def run_selenium_tests_route():
 
         delete_all_files_in_folder(allure_results_folder)
 
-        delete_all_files_in_folder(allure_results_folder)
+        # Validate that allure_results_folder is project-specific (contains user or project info)
+        if not allure_results_folder or not (
+            ("user_" in allure_results_folder and "project_" in allure_results_folder)
+            or ("guest_" in allure_results_folder)
+        ):
+            return jsonify(
+                {
+                    "status": "error",
+                    "message": "Invalid session configuration. Please reload the page.",
+                }
+            ), 400
 
         # Hole die ausgewählte Sprache aus der Session
         selected_language = SessionManager.get_session_data("selected_language", "de")
@@ -1265,18 +1307,6 @@ def run_selenium_tests_route():
 
         project_dir = os.path.abspath(
             os.path.join(os.path.dirname(__file__), "..", "..", "..")
-        )
-
-        # Run task asynchronously mit Sprache
-        task = run_selenium_tests.apply_async(
-            args=[
-                project_dir,
-                user_id,
-                user_folder,
-                log_folder,
-                allure_results_folder,
-                selected_language,
-            ]
         )
 
         logging.info(
@@ -1343,6 +1373,23 @@ def run_allure_server():
         # 🔹 Prepare folder
         ODMFileName = SessionManager.get_session_data("ODMFileName")
         allure_report_folder = os.path.join(user_folder, "allure-report")
+
+        # 🔹 Check if there are test results to generate report from
+        if not os.path.exists(allure_results_folder):
+            return jsonify(
+                {"error": "No test results found. Please run tests first."}
+            ), 400
+
+        # Check for actual result files
+        result_files = [
+            f
+            for f in os.listdir(allure_results_folder)
+            if f.endswith((".json", ".xml")) or f.startswith("result-")
+        ]
+        if not result_files:
+            return jsonify(
+                {"error": "No test result files found. Please run tests first."}
+            ), 400
 
         # 🔹 Delete old report (optional)
         if os.path.exists(allure_report_folder):
@@ -1421,6 +1468,54 @@ def serve_allure_report(filename):
     return send_from_directory(allure_report_folder, filename)
 
 
+@main.route("/check_test_results", methods=["GET"])
+def check_test_results():
+    """Check if there are existing test results in the allure_results folder."""
+    try:
+        current_user = get_current_user()
+        is_authenticated = current_user is not None
+
+        # Check for project_id parameter
+        project_id = request.args.get("project_id") or SessionManager.get_session_data(
+            "current_project_id"
+        )
+
+        if is_authenticated and project_id:
+            # Set up folder paths using unified function
+            setup_folder_paths_for_session(current_user, project_id, UPLOAD_FOLDER)
+        else:
+            # For guest users, ensure folder paths are set
+            if not SessionManager.get_session_data("user_folder"):
+                setup_folder_paths_for_session(None, None, UPLOAD_FOLDER)
+
+        # Get folder paths from session
+        allure_results_folder = SessionManager.get_session_data("allure_results_folder")
+
+        if not allure_results_folder:
+            return jsonify(
+                {"has_results": False, "error": "Session data not found"}
+            ), 400
+
+        # Check if allure_results folder exists and contains result files
+        if os.path.exists(allure_results_folder):
+            # Look for common Allure result files
+            result_files = [
+                f
+                for f in os.listdir(allure_results_folder)
+                if f.endswith((".json", ".xml")) or f.startswith("result-")
+            ]
+            has_results = len(result_files) > 0
+            return jsonify(
+                {"has_results": has_results, "result_count": len(result_files)}
+            )
+        else:
+            return jsonify({"has_results": False, "result_count": 0})
+
+    except Exception as e:
+        logging.error(f"Error checking test results: {e}")
+        return jsonify({"has_results": False, "error": str(e)}), 500
+
+
 @main.route("/get_logs", methods=["GET"])
 def get_logs():
     try:
@@ -1452,6 +1547,40 @@ def get_logs():
 
     except Exception as e:
         return jsonify(error=f"An unexpected error occurred: {str(e)}"), 500
+
+
+@main.route("/api/cleanup_old_folders", methods=["POST"])
+@login_required
+def cleanup_old_folders():
+    """Clean up old empty project folders that use the old naming scheme."""
+    try:
+        from app.auth import cleanup_old_project_folders
+
+        cleanup_old_project_folders(UPLOAD_FOLDER)
+        return jsonify({"status": "success", "message": "Old folders cleaned up"}), 200
+    except Exception as e:
+        logging.error(f"Error cleaning up old folders: {e}")
+        return jsonify({"status": "error", "message": str(e)}), 500
+
+
+@main.route("/api/cleanup_orphan_folders", methods=["POST"])
+@login_required
+def cleanup_orphan_folders():
+    """Clean up orphan project folders that don't correspond to database entries."""
+    try:
+        current_user = get_current_user()
+        if not current_user:
+            return jsonify(
+                {"status": "error", "message": "User not authenticated"}
+            ), 401
+
+        db_manager.cleanup_orphan_project_folders(current_user["id"])
+        return jsonify(
+            {"status": "success", "message": "Orphan folders cleaned up"}
+        ), 200
+    except Exception as e:
+        logging.error(f"Error cleaning up orphan folders: {e}")
+        return jsonify({"status": "error", "message": str(e)}), 500
 
 
 @main.route("/recalculate_test_cases", methods=["POST"])
@@ -1507,7 +1636,12 @@ def recalculate_test_cases():
         # Die vorhandenen Testfälle lesen
         json_test_cases_path = os.path.join(user_folder, "test_cases.json")
         if not os.path.exists(json_test_cases_path):
-            return jsonify({"status": "error", "message": "No test cases found"}), 404
+            return jsonify(
+                {
+                    "status": "no_test_cases",
+                    "message": "No test cases found. Please generate test cases first before recalculating.",
+                }
+            ), 200
 
         with open(json_test_cases_path, "r", encoding="utf-8") as file:
             test_cases = json.load(file)
@@ -1700,16 +1834,16 @@ def download_svg():
                 base_folder,
                 project["project_name"],
             )
-            logging.info(f"DEBUG: download_svg project_folder: {project_folder}")
+            # logging.info(f"DEBUG: download_svg project_folder: {project_folder}")
 
             # Get the ODM filename from project data
             odm_filename = db_manager.get_project_data(int(project_id), "ODMFileName")
-            logging.info(f"DEBUG: download_svg odm_filename: {odm_filename}")
+            # logging.info(f"DEBUG: download_svg odm_filename: {odm_filename}")
             if odm_filename:
                 svg_path = os.path.join(project_folder, f"{odm_filename}.svg")
-                logging.info(
-                    f"DEBUG: download_svg svg_path: {svg_path}, exists: {os.path.exists(svg_path)}"
-                )
+                # logging.info(
+                #     f"DEBUG: download_svg svg_path: {svg_path}, exists: {os.path.exists(svg_path)}"
+                # )
                 if os.path.exists(svg_path):
                     # Send the file
                     return send_file(
@@ -1725,7 +1859,7 @@ def download_svg():
                 svg_files = [
                     f for f in os.listdir(project_folder) if f.endswith(".svg")
                 ]
-            logging.info(f"DEBUG: download_svg svg_files found: {svg_files}")
+            # logging.info(f"DEBUG: download_svg svg_files found: {svg_files}")
             if svg_files:
                 svg_path = os.path.join(project_folder, svg_files[0])
 
@@ -2023,6 +2157,7 @@ def generate_test_cases_route():
         # Pfade in SessionManager aktualisieren
         SessionManager.set_session_data("testcases_path", json_test_cases_path)
         SessionManager.set_session_data("testcases_html_path", html_file_path)
+        SessionManager.set_session_data("generation_method", generation_method)
 
         # Save test cases to project database (only for authenticated users with projects)
         if is_authenticated and project_id:
@@ -2309,6 +2444,13 @@ def get_metadata_definitions():
                 "new_methods_conditions_folder"
             )
 
+            # If folder paths are not set up yet, initialize them for guest users
+            if not new_methods_conditions_folder:
+                setup_folder_paths_for_session(None, None, UPLOAD_FOLDER)
+                new_methods_conditions_folder = SessionManager.get_session_data(
+                    "new_methods_conditions_folder"
+                )
+
             if not new_methods_conditions_folder or not os.path.exists(
                 new_methods_conditions_folder
             ):
@@ -2331,12 +2473,8 @@ def get_metadata_definitions():
                 ), 400
 
             if not os.path.exists(file_path):
-                return jsonify(
-                    {
-                        "error": f"File {definition_type} does not exist",
-                        "definitions": [],
-                    }
-                ), 404
+                # For guest users, return empty array instead of error if files don't exist yet
+                return jsonify({"definitions": []}), 200
 
             with open(file_path, "r") as file:
                 definitions = json.load(file)
@@ -2423,16 +2561,16 @@ def get_json_metadata():
         file_type = request.args.get("type")
         project_id = request.args.get("project_id")
 
-        print(
-            f"DEBUG: get_json_metadata called with file_type={file_type}, project_id={project_id}, is_authenticated={is_authenticated}"
-        )
+        # print(
+        #     f"DEBUG: get_json_metadata called with file_type={file_type}, project_id={project_id}, is_authenticated={is_authenticated}"
+        # )
 
         if not file_type:
             return jsonify({"error": "File type required"}), 400
 
         # Use file-based approach for all users (project data is stored as files)
         user_folder = SessionManager.get_session_data("user_folder")
-        print(f"DEBUG: user_folder from session: {user_folder}")
+        # print(f"DEBUG: user_folder from session: {user_folder}")
 
         if not user_folder:
             return jsonify({"error": "No user session found"}), 404
@@ -2441,17 +2579,17 @@ def get_json_metadata():
         file_path = None
         if file_type == "metadata_complete":
             odm_file_name = SessionManager.get_session_data("ODMFileName")
-            print(f"DEBUG: ODMFileName from session: '{odm_file_name}'")
+            # print(f"DEBUG: ODMFileName from session: '{odm_file_name}'")
             if odm_file_name:
                 file_path = os.path.join(user_folder, f"{odm_file_name}_metadata.json")
-                print(f"DEBUG: Constructed metadata file path: {file_path}")
+                # print(f"DEBUG: Constructed metadata file path: {file_path}")
         else:
             file_path = os.path.join(user_folder, f"{file_type}.json")
 
-        print(f"DEBUG: Looking for file: {file_path}")
-        print(
-            f"DEBUG: File exists: {os.path.exists(file_path) if file_path else False}"
-        )
+        # print(f"DEBUG: Looking for file: {file_path}")
+        # print(
+        #     f"DEBUG: File exists: {os.path.exists(file_path) if file_path else False}"
+        # )
 
         if not file_path or not os.path.exists(file_path):
             return jsonify({"error": f"JSON file not found: {file_type}"}), 404
@@ -2929,6 +3067,35 @@ def clear_logs():
 # ============================================================================
 
 
+@main.route("/api/user", methods=["GET"])
+@login_required
+def get_current_user_info():
+    """Get current user information."""
+    try:
+        current_user = get_current_user()
+        if not current_user:
+            return jsonify(
+                {"status": "error", "message": "User not authenticated"}
+            ), 401
+
+        return jsonify(
+            {
+                "status": "success",
+                "user": {
+                    "id": current_user["id"],
+                    "username": current_user["username"],
+                    "email": current_user.get("email", ""),
+                },
+            }
+        ), 200
+
+    except Exception as e:
+        logging.error(f"Error getting current user info: {e}", exc_info=True)
+        return jsonify(
+            {"status": "error", "message": f"Error retrieving user info: {str(e)}"}
+        ), 500
+
+
 @main.route("/api/projects", methods=["GET"])
 @login_required
 def get_user_projects():
@@ -3068,6 +3235,9 @@ def update_project(project_id):
                     )
                     conn.commit()
 
+                # Note: Folder renaming will be handled automatically by get_project_folder_for_db
+                # when it's next called with the updated project name from the database
+
         return jsonify(
             {"status": "success", "message": "Project updated successfully"}
         ), 200
@@ -3097,6 +3267,16 @@ def delete_project(project_id):
         if not project:
             return jsonify({"status": "error", "message": "Project not found"}), 404
 
+        # Check if this is the current project
+        current_project_id = SessionManager.get_session_data("current_project_id")
+        if current_project_id == project_id:
+            return jsonify(
+                {
+                    "status": "error",
+                    "message": "Cannot delete the currently opened project. Please switch to another project first, or use the profile page to clean all data.",
+                }
+            ), 400
+
         # Delete the project
         with sqlite3.connect(db_manager.db_path) as conn:
             cursor = conn.cursor()
@@ -3111,14 +3291,154 @@ def delete_project(project_id):
             logging.error(f"Failed to delete project folder for project {project_id}")
             # Continue anyway, as DB deletion is done
 
-        return jsonify(
-            {"status": "success", "message": "Project deleted successfully"}
-        ), 200
+        # Clean up any orphan project folders
+        db_manager.cleanup_orphan_project_folders(current_user["id"])
+
+        # Also run comprehensive cleanup for this user
+        try:
+            import os
+            import shutil
+
+            data_dir = os.path.join(os.path.dirname(__file__), "..", "..", "data")
+            user_folder = os.path.join(data_dir, f"user_{current_user['id']}")
+
+            if os.path.exists(user_folder):
+                # Get valid project IDs for this user
+                user_projects = db_manager.get_user_projects(current_user["id"])
+                valid_project_ids = {str(p["id"]) for p in user_projects}
+
+                # Check all project folders
+                for item in os.listdir(user_folder):
+                    item_path = os.path.join(user_folder, item)
+                    if os.path.isdir(item_path) and item.startswith("project_"):
+                        try:
+                            # Extract project ID from folder name (project_123_name -> 123)
+                            parts = item.split("_")
+                            if len(parts) >= 2:
+                                project_id = parts[1]
+                                if project_id not in valid_project_ids:
+                                    print(
+                                        f"Cleaning up orphaned project folder: {item_path} (project {project_id} not in database)"
+                                    )
+                                    try:
+                                        shutil.rmtree(item_path)
+                                    except OSError as e:
+                                        if (
+                                            hasattr(e, "winerror") and e.winerror == 32
+                                        ):  # File in use (Windows)
+                                            print(
+                                                f"Skipping {item_path} - files in use by another process"
+                                            )
+                                        else:
+                                            print(f"Error deleting {item_path}: {e}")
+                                    except Exception as e:
+                                        print(f"Error deleting {item_path}: {e}")
+                        except (ValueError, IndexError, Exception) as e:
+                            print(f"Error processing project folder {item_path}: {e}")
+        except Exception as e:
+            logging.error(f"Error in comprehensive cleanup: {e}")
+
+        # Clear session data if this was the current project
+        was_current = (
+            SessionManager.get_session_data("current_project_id") == project_id
+        )
+        remaining_projects = None
+        new_current_id = None
+        if was_current:
+            # Find the index of the project being deleted
+            project_index = next(
+                (i for i, p in enumerate(projects) if p["id"] == project_id), 0
+            )
+
+            SessionManager.remove_session_data("current_project_id")
+            SessionManager.remove_session_data("project_folder")
+            SessionManager.remove_session_data("user_folder")
+            SessionManager.remove_session_data("log_folder")
+            SessionManager.remove_session_data("allure_results_folder")
+            SessionManager.remove_session_data("new_methods_conditions_folder")
+            SessionManager.remove_session_data("session_data_folder")
+
+            # Set current project to the next project in the list, or the previous if it was the last
+            remaining_projects = db_manager.get_user_projects(current_user["id"])
+            if remaining_projects:
+                # Choose the project at the same index, or the last one if index is out of range
+                new_index = min(project_index, len(remaining_projects) - 1)
+                new_current_id = remaining_projects[new_index]["id"]
+                SessionManager.set_session_data("current_project_id", new_current_id)
+
+        response_data = {"status": "success", "message": "Project deleted successfully"}
+
+        if was_current and remaining_projects:
+            response_data["new_current_project_id"] = new_current_id
+        elif was_current:
+            response_data["no_projects_remaining"] = True
+
+        # If no projects remain at all, set the flag
+        if not remaining_projects:
+            response_data["no_projects_remaining"] = True
+
+        return jsonify(response_data), 200
 
     except Exception as e:
         logging.error(f"Error deleting project: {e}", exc_info=True)
         return jsonify(
             {"status": "error", "message": f"Error deleting project: {str(e)}"}
+        ), 500
+
+
+@main.route("/api/projects/<int:project_id>/rename", methods=["PUT"])
+@login_required
+def rename_project(project_id):
+    """Rename a project."""
+    try:
+        current_user = get_current_user()
+        if not current_user:
+            return jsonify(
+                {"status": "error", "message": "User not authenticated"}
+            ), 401
+
+        # Verify project belongs to user
+        projects = db_manager.get_user_projects(current_user["id"])
+        project = next((p for p in projects if p["id"] == project_id), None)
+
+        if not project:
+            return jsonify({"status": "error", "message": "Project not found"}), 404
+
+        data = request.get_json()
+        if not data or "new_name" not in data:
+            return jsonify({"status": "error", "message": "New name is required"}), 400
+
+        new_name = data["new_name"].strip()
+        if not new_name or len(new_name) < 3:
+            return jsonify(
+                {
+                    "status": "error",
+                    "message": "Project name must be at least 3 characters",
+                }
+            ), 400
+
+        # Get the old project name for folder renaming
+        old_project_name = project["project_name"]
+        logging.info(
+            f"Renaming project {project_id} from '{old_project_name}' to '{new_name}'"
+        )
+
+        # Rename the project in database
+        db_manager.update_project_name(project_id, new_name)
+
+        # Note: Folder renaming is no longer needed since get_project_folder_for_db
+        # now finds existing folders by project ID regardless of name
+
+        return jsonify(
+            {"status": "success", "message": "Project renamed successfully"}
+        ), 200
+
+    except ValueError as e:
+        return jsonify({"status": "error", "message": str(e)}), 400
+    except Exception as e:
+        logging.error(f"Error renaming project: {e}", exc_info=True)
+        return jsonify(
+            {"status": "error", "message": f"Error renaming project: {str(e)}"}
         ), 500
 
 
@@ -3178,9 +3498,9 @@ def load_project(project_id):
                 "user_folder"
             ) or SessionManager.get_session_data("project_folder")
             if project_folder:
-                print(
-                    f"DEBUG: Restoring guest session data for project {project_id} from {project_folder}"
-                )
+                # print(
+                #     f"DEBUG: Restoring guest session data for project {project_id} from {project_folder}"
+                # )
                 SessionManager.restore_guest_session_data(project_folder)
 
         # Set up folder paths for the project
@@ -3226,6 +3546,42 @@ def load_project(project_id):
         )
         SessionManager.set_session_data("session_data_folder", session_data_folder)
 
+        # Check if project folder exists and has data
+        if not os.path.exists(project_folder):
+            return jsonify(
+                {
+                    "status": "error",
+                    "message": "Project folder does not exist. The project has no data or is corrupt.",
+                    "error_type": "corrupt_project",
+                    "project_id": project_id,
+                }
+            ), 400
+
+        # Check if folder is empty of data files (exclude system folders)
+        data_files = [
+            f
+            for f in os.listdir(project_folder)
+            if not f.startswith(".")
+            and f
+            not in [
+                "logs",
+                "allure-results",
+                "new_methods_conditions",
+                "session_data",
+                "sessiondata",
+            ]
+            and os.path.isfile(os.path.join(project_folder, f))
+        ]
+        if not data_files:
+            return jsonify(
+                {
+                    "status": "error",
+                    "message": "Project folder is empty of data. The project has no data or is corrupt.",
+                    "error_type": "corrupt_project",
+                    "project_id": project_id,
+                }
+            ), 400
+
         # Load project session data into SessionManager
         if is_authenticated:
             session_data = db_manager.get_project_session_data(project_id)
@@ -3234,7 +3590,7 @@ def load_project(project_id):
                     SessionManager.set_session_data(key, value)
         else:
             # For guest users, collect session data by directly loading from JSON files
-            print(f"DEBUG: Loading session data for guest user, project {project_id}")
+            # print(f"DEBUG: Loading session data for guest user, project {project_id}")
 
             # Try to find the project folder and load session data directly from JSON files
             project_folder = SessionManager.get_session_data(
@@ -3245,7 +3601,7 @@ def load_project(project_id):
             if project_folder:
                 sessiondata_dir = os.path.join(project_folder, "sessiondata")
                 if os.path.exists(sessiondata_dir):
-                    print(f"DEBUG: Loading from sessiondata dir: {sessiondata_dir}")
+                    # print(f"DEBUG: Loading from sessiondata dir: {sessiondata_dir}")
                     # Load all JSON files from sessiondata directory
                     for filename in os.listdir(sessiondata_dir):
                         if filename.endswith(".json"):
@@ -3254,17 +3610,19 @@ def load_project(project_id):
                             try:
                                 with open(file_path, "r", encoding="utf-8") as f:
                                     session_data[key] = json.load(f)
-                                    print(f"DEBUG: Loaded {key} from {file_path}")
+                                    # print(f"DEBUG: Loaded {key} from {file_path}")
                             except Exception as e:
-                                print(f"DEBUG: Failed to load {key}: {e}")
+                                # print(f"DEBUG: Failed to load {key}: {e}")
+                                pass
 
                 # Filter out None values
                 session_data = {k: v for k, v in session_data.items() if v is not None}
-                print(f"DEBUG: Final session data keys: {list(session_data.keys())}")
-                if "odm_info" in session_data:
-                    print(f"DEBUG: odm_info found: {session_data['odm_info']}")
+                # print(f"DEBUG: Final session data keys: {list(session_data.keys())}")
+                # if "odm_info" in session_data:
+                #     print(f"DEBUG: odm_info found: {session_data['odm_info']}")
             else:
-                print("DEBUG: No project folder found for guest user")
+                # print("DEBUG: No project folder found for guest user")
+                pass
 
         # Find existing SVG file in project folder
         svg_files = []
@@ -3298,13 +3656,13 @@ def load_project(project_id):
             )
             SessionManager.set_session_data("ODMFileName", odm_file_name)
 
-            print(f"DEBUG: Found existing SVG file: {svg_filename}")
-            print(f"DEBUG: SVG path: {svg_path}")
+            # print(f"DEBUG: Found existing SVG file: {svg_filename}")
+            # print(f"DEBUG: SVG path: {svg_path}")
         else:
             # Project has no SVG files yet, clear paths
             SessionManager.set_session_data("svg_path", None)
             SessionManager.set_session_data("ODMFileName", None)
-            print("DEBUG: No SVG files found in project folder, cleared paths")
+            # print("DEBUG: No SVG files found in project folder, cleared paths")
 
         # Return project data with session data (JSON only for webpage display)
         response_data = {**project, **session_data}
@@ -3370,6 +3728,7 @@ def save_project_session(project_id):
             "measurement_units": SessionManager.get_session_data("measurement_units"),
             "stats": SessionManager.get_session_data("stats"),
             "selected_language": SessionManager.get_session_data("selected_language"),
+            "generation_method": SessionManager.get_session_data("generation_method"),
         }
 
         # Save to project
@@ -3383,4 +3742,76 @@ def save_project_session(project_id):
         logging.error(f"Error saving project session: {e}", exc_info=True)
         return jsonify(
             {"status": "error", "message": f"Error saving project session: {str(e)}"}
+        ), 500
+
+
+# Admin endpoints for system configuration
+@main.route("/admin/ai-toggle", methods=["GET", "POST"])
+def admin_ai_toggle():
+    """Toggle AI test case generation setting"""
+    try:
+        current_user = get_current_user()
+        is_authenticated = current_user is not None
+
+        # Only allow authenticated users (could add admin role check later)
+        if not is_authenticated:
+            return jsonify({"error": "Authentication required"}), 401
+
+        if request.method == "GET":
+            # Return current AI setting
+            ai_enabled = (
+                os.getenv("AI_TEST_CASE_GENERATION_ENABLED", "true").lower() == "true"
+            )
+            return jsonify({"status": "success", "ai_enabled": ai_enabled})
+
+        elif request.method == "POST":
+            # Toggle the AI setting
+            data = request.get_json()
+            ai_enabled = data.get("ai_enabled", True)
+
+            # Update environment variable (this will persist for the session)
+            os.environ["AI_TEST_CASE_GENERATION_ENABLED"] = str(ai_enabled).lower()
+
+            return jsonify(
+                {
+                    "status": "success",
+                    "ai_enabled": ai_enabled,
+                    "message": f"AI test case generation {'enabled' if ai_enabled else 'disabled'}",
+                }
+            )
+
+    except Exception as e:
+        logging.error(f"Error toggling AI setting: {e}", exc_info=True)
+        return jsonify(
+            {"status": "error", "message": f"Error toggling AI setting: {str(e)}"}
+        ), 500
+
+
+@main.route("/api/save-user-setting", methods=["POST"])
+def save_user_setting():
+    """Save a user setting to session data."""
+    try:
+        data = request.get_json()
+        if not data:
+            return jsonify({"status": "error", "message": "No data provided"}), 400
+
+        setting = data.get("setting")
+        value = data.get("value")
+
+        if not setting:
+            return jsonify(
+                {"status": "error", "message": "Setting name is required"}
+            ), 400
+
+        # Save the setting to session data
+        SessionManager.set_session_data(setting, value)
+
+        return jsonify(
+            {"status": "success", "message": f"Setting {setting} saved"}
+        ), 200
+
+    except Exception as e:
+        logging.error(f"Error saving user setting: {e}", exc_info=True)
+        return jsonify(
+            {"status": "error", "message": f"Error saving setting: {str(e)}"}
         ), 500

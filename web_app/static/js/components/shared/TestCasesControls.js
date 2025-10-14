@@ -27,12 +27,35 @@ export default {
             color="primary"
             :loading="generatingTestCases"
             :disabled="generatingTestCases"
-            @click="$emit('generate-test-cases', numTestCases)"
+            @click="$emit('generate-test-cases', { numTestCases, useAi })"
             class="modern-btn"
           >
             <v-icon left small>mdi-arrow-right-circle</v-icon>
             Generate Test Cases
           </v-btn>
+        </v-col>
+        <v-col cols="auto" v-if="hasTestCases">
+          <v-btn
+            color="secondary"
+            :loading="recalculatingTestCases"
+            :disabled="recalculatingTestCases"
+            @click="$emit('recalculate-test-cases')"
+            class="modern-btn"
+          >
+            <v-icon left small>mdi-calculator</v-icon>
+            Recalculate Test Cases
+          </v-btn>
+        </v-col>
+        <v-spacer></v-spacer>
+        <v-col cols="auto">
+          <v-switch
+            v-model="useAi"
+            label="Use AI Generation"
+            color="primary"
+            inset
+            class="modern-switch"
+            @change="$emit('update:use-ai', $event)"
+          ></v-switch>
         </v-col>
       </v-row>
       <v-alert
@@ -53,6 +76,12 @@ export default {
     generatingReport: Boolean,
     testButtonDisabled: Boolean,
     allureButtonDisabled: Boolean,
-    testCasesError: String
+    testCasesError: String,
+    hasTestCases: Boolean,
+    recalculatingTestCases: Boolean,
+    useAi: {
+      type: Boolean,
+      default: true
+    }
   }
 }

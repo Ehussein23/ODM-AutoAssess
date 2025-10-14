@@ -157,6 +157,10 @@ export default {
     noUpload: {
       type: Boolean,
       default: false
+    },
+    projectId: {
+      type: [String, Number],
+      default: null
     }
   },
   data() {
@@ -209,6 +213,11 @@ export default {
       
       this.selectedFile = file;
       this.resetUploadState();
+      
+      // Auto-upload if configured
+      if (!this.noUpload && this.projectId) {
+        this.uploadFile();
+      }
     },
     
     removeFile() {
@@ -244,8 +253,9 @@ export default {
         formData.append('xml_file', this.selectedFile);
         formData.append('num_test_cases', 0);
         
-        // Note: project_name is no longer supported in upload
-        // Projects must be created explicitly first
+        if (this.projectId) {
+          formData.append('project_id', this.projectId);
+        }
         
         // Simulate upload progress with better control
         let progressStep = 0;

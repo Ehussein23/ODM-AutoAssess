@@ -48,7 +48,14 @@
     // Authentication data - will be set from backend
     var initialIsAuthenticated = {{ is_authenticated|tojson|safe }};
     var initialCurrentUser = {{ current_user|tojson|safe }};
+    var initialCurrentPage = {{ initialCurrentPage|tojson|safe }};
     var initialUserProjects = {{ user_projects|tojson|safe }};
+    
+    // Generation method for test cases
+    var initialGenerationMethod = {{ generation_method|tojson|safe }};
+    
+    // AI toggle setting for test cases
+    var initialUseAi = {{ use_ai|tojson|safe }};
   </script>
   
 
@@ -335,13 +342,28 @@
         <!-- Project Management Section (Only for authenticated users) -->
         <div v-if="isAuthenticated && userProjects && userProjects.length > 0" class="projects-section">
           <div class="projects-header px-3 py-2">
-            <div class="d-flex align-items-center">
-              <v-icon color="primary" class="mr-2">mdi-folder-multiple</v-icon>
-              <span class="projects-title">My Projects</span>
-              <v-spacer></v-spacer>
-              
-              <!-- Header actions - Always present but hidden in mini mode via CSS -->
+              <div class="d-flex align-items-center">
+                <v-icon color="primary" class="mr-2">mdi-folder-multiple</v-icon>      
+                <span class="projects-title">My Projects</span>
+                <v-spacer></v-spacer>              <!-- Header actions - Always present but hidden in mini mode via CSS -->
               <div class="header-actions d-flex align-center">
+                <!-- Edit Projects Button -->
+                <v-tooltip bottom>
+                  <template v-slot:activator="{ on, attrs }">
+                    <v-btn
+                      icon
+                      x-small
+                      color="secondary"
+                      class="projects-edit-btn mr-1"
+                      @click="currentPage = 'auth-profile'"
+                      v-bind="attrs"
+                      v-on="on"
+                    >
+                      <v-icon size="16">mdi-pencil</v-icon>
+                    </v-btn>
+                  </template>
+                  <span>Manage Projects</span>
+                </v-tooltip>
                 <!-- Search button (only if more than 3 projects) -->
                 <v-tooltip v-if="userProjects && userProjects.length > 3" bottom>
                   <template v-slot:activator="{ on, attrs }">
@@ -410,7 +432,6 @@
               >
                 <v-list-item-avatar size="24">
                   <v-avatar size="24" color="success">
-                    <v-icon color="white" size="12">mdi-file-document</v-icon>
                   </v-avatar>
                 </v-list-item-avatar>
                 
@@ -621,9 +642,11 @@
             @cancel-upload="cancelUpload"
             @show-metadata-dialog="showMetadataStructureDialog"
             @generate-test-cases="generateTestCases"
+            @recalculate-test-cases="recalculateTestCases"
             @run-selenium-tests="runSeleniumTests"
             @run-allure-server="runAllureServer"
             @update:num-test-cases="numTestCases = $event"
+            @update:use-ai="useAi = $event"
             @update:test-cases-tab="testCasesTab = $event"
             @show-item-details="showItemDetails"
             @refresh-logs="refreshLogs"

@@ -58,21 +58,6 @@ class DatabaseManager:
                     )
                 """)
 
-                # User data storage table (replaces file-based storage)
-                cursor.execute("""
-                    CREATE TABLE IF NOT EXISTS user_data (
-                        id INTEGER PRIMARY KEY AUTOINCREMENT,
-                        user_id INTEGER NOT NULL,
-                        data_key TEXT NOT NULL,
-                        data_value TEXT,
-                        data_type TEXT DEFAULT 'json',
-                        created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-                        updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-                        FOREIGN KEY (user_id) REFERENCES users (id) ON DELETE CASCADE,
-                        UNIQUE(user_id, data_key)
-                    )
-                """)
-
                 # User projects table - simplified to only store metadata
                 cursor.execute("""
                     CREATE TABLE IF NOT EXISTS user_projects (
@@ -349,104 +334,6 @@ class DatabaseManager:
             logging.error(f"Error getting security question: {e}")
             return None
 
-    # Data storage methods
-    def save_user_data(
-        self, user_id: int, data_key: str, data_value: Any, data_type: str = "json"
-    ):
-        """Save user data to the database."""
-        try:
-            with sqlite3.connect(self.db_path) as conn:
-                cursor = conn.cursor()
-
-                if data_type == "json":
-                    data_value = json.dumps(data_value)
-
-                cursor.execute(
-                    """
-                    INSERT OR REPLACE INTO user_data 
-                    (user_id, data_key, data_value, data_type, updated_at)
-                    VALUES (?, ?, ?, ?, CURRENT_TIMESTAMP)
-                """,
-                    (user_id, data_key, data_value, data_type),
-                )
-
-                conn.commit()
-
-        except Exception as e:
-            logging.error(f"Error saving user data: {e}")
-            raise
-
-    def get_user_data(self, user_id: int, data_key: str = None) -> Any:
-        """Get user data from the database."""
-        try:
-            with sqlite3.connect(self.db_path) as conn:
-                cursor = conn.cursor()
-
-                if data_key:
-                    cursor.execute(
-                        """
-                        SELECT data_value, data_type FROM user_data 
-                        WHERE user_id = ? AND data_key = ?
-                    """,
-                        (user_id, data_key),
-                    )
-
-                    result = cursor.fetchone()
-                    if result:
-                        data_value, data_type = result
-                        if data_type == "json":
-                            return json.loads(data_value)
-                        return data_value
-                    return None
-                else:
-                    cursor.execute(
-                        """
-                        SELECT data_key, data_value, data_type FROM user_data 
-                        WHERE user_id = ?
-                    """,
-                        (user_id,),
-                    )
-
-                    results = cursor.fetchall()
-                    data = {}
-                    for data_key, data_value, data_type in results:
-                        if data_type == "json":
-                            data[data_key] = json.loads(data_value)
-                        else:
-                            data[data_key] = data_value
-                    return data
-
-        except Exception as e:
-            logging.error(f"Error getting user data: {e}")
-            return None
-
-    def delete_user_data(self, user_id: int, data_key: str = None):
-        """Delete user data from the database."""
-        try:
-            with sqlite3.connect(self.db_path) as conn:
-                cursor = conn.cursor()
-
-                if data_key:
-                    cursor.execute(
-                        """
-                        DELETE FROM user_data WHERE user_id = ? AND data_key = ?
-                    """,
-                        (user_id, data_key),
-                    )
-                else:
-                    cursor.execute(
-                        """
-                        DELETE FROM user_data WHERE user_id = ?
-                    """,
-                        (user_id,),
-                    )
-
-                conn.commit()
-
-        except Exception as e:
-            logging.error(f"Error deleting user data: {e}")
-            raise
-
     # Project management methods
     def create_project(
         self, user_id: int, project_name: str, odm_filename: str = None
@@ -547,6 +434,44 @@ class DatabaseManager:
         except Exception as e:
             logging.error(f"Error getting user project by ID: {e}")
             return None
+
+    def update_project_name(self, project_id: int, new_name: str) -> bool:
+        """Update the name of a project."""
+        try:
+            with sqlite3.connect(self.db_path) as conn:
+                cursor = conn.cursor()
+
+                # Check if another project with the same name exists for this user
+                cursor.execute(
+                    """
+                    SELECT id FROM user_projects 
+                    WHERE user_id = (SELECT user_id FROM user_projects WHERE id = ?) 
+                    AND project_name = ? AND id != ? AND is_active = 1
+                    """,
+                    (project_id, new_name, project_id),
+                )
+
+                if cursor.fetchone():
+                    raise ValueError(f"Project name '{new_name}' already exists")
+
+                # Update the project name
+                cursor.execute(
+                    """
+                    UPDATE user_projects SET project_name = ?, updated_at = CURRENT_TIMESTAMP 
+                    WHERE id = ? AND is_active = 1
+                    """,
+                    (new_name, project_id),
+                )
+
+                if cursor.rowcount == 0:
+                    raise ValueError(f"Project {project_id} not found")
+
+                conn.commit()
+                return True
+
+        except Exception as e:
+            logging.error(f"Error updating project name: {e}")
+            raise
 
     def save_project_session_data(self, project_id: int, session_data: Dict[str, Any]):
         """Save session data as JSON files in the project folder."""
@@ -651,9 +576,9 @@ class DatabaseManager:
             )
 
             # Debug: Print project folder path
-            logging.info(
-                f"DEBUG: Project folder path for project {project_id}: {project_folder}"
-            )
+            # logging.info(
+            #     f"DEBUG: Project folder path for project {project_id}: {project_folder}"
+            # )
 
             session_data = {}
 
@@ -674,9 +599,9 @@ class DatabaseManager:
             for field in json_fields:
                 file_path = os.path.join(project_folder, f"{field}.json")
                 # Debug: Print each metadata JSON file path
-                logging.info(
-                    f"DEBUG: Checking metadata JSON file: {file_path} (exists: {os.path.exists(file_path)})"
-                )
+                # logging.info(
+                #     f"DEBUG: Checking metadata JSON file: {file_path} (exists: {os.path.exists(file_path)})"
+                # )
                 if os.path.exists(file_path):
                     try:
                         with open(file_path, "r", encoding="utf-8") as f:
@@ -700,9 +625,9 @@ class DatabaseManager:
             for session_key, filename in html_mappings.items():
                 file_path = os.path.join(project_folder, filename)
                 # Debug: Print each HTML file path
-                logging.info(
-                    f"DEBUG: Checking HTML file: {file_path} (exists: {os.path.exists(file_path)})"
-                )
+                # logging.info(
+                #     f"DEBUG: Checking HTML file: {file_path} (exists: {os.path.exists(file_path)})"
+                # )
                 if os.path.exists(file_path):
                     try:
                         with open(file_path, "r", encoding="utf-8") as f:
@@ -825,9 +750,6 @@ class DatabaseManager:
                 #     "DELETE FROM user_sessions WHERE user_id = ?", (user_id,)
                 # )
 
-                # Clear any user data
-                cursor.execute("DELETE FROM user_data WHERE user_id = ?", (user_id,))
-
                 conn.commit()
 
                 logging.info(f"Deleted {project_count} projects for user {user_id}")
@@ -895,7 +817,7 @@ class DatabaseManager:
             ).rstrip()
             safe_project_name = safe_project_name.replace(" ", "_")
 
-            # Project folder path
+            # Use project_{project_id}_{safe_project_name} as folder name (same as get_project_folder_for_db)
             project_folder = os.path.join(
                 user_folder, f"project_{project_id}_{safe_project_name}"
             )
@@ -984,6 +906,71 @@ class DatabaseManager:
         except Exception as e:
             logging.error(f"Error deleting project folder: {e}")
             return False
+
+    def cleanup_orphan_project_folders(self, user_id: int) -> None:
+        """Clean up project folders that don't correspond to existing database entries."""
+        try:
+            data_dir = os.path.join(os.path.dirname(__file__), "..", "..", "data")
+            user_folder = os.path.join(data_dir, f"user_{user_id}")
+
+            if not os.path.exists(user_folder):
+                return
+
+            # Get all existing project IDs for this user
+            existing_projects = self.get_user_projects(user_id)
+            existing_project_ids = {str(p["id"]) for p in existing_projects}
+
+            # Scan for project folders
+            for item in os.listdir(user_folder):
+                if item.startswith("project_") and os.path.isdir(
+                    os.path.join(user_folder, item)
+                ):
+                    # Extract project_id from folder name (project_{id}_...)
+                    parts = item.split("_")
+                    if len(parts) >= 2:
+                        try:
+                            project_id = int(parts[1])
+                            if str(project_id) not in existing_project_ids:
+                                # Orphan folder found
+                                project_folder = os.path.join(user_folder, item)
+
+                                # Check if it's empty (no data files)
+                                has_data = False
+                                data_files = []
+                                for root, dirs, files in os.walk(project_folder):
+                                    for file in files:
+                                        if not (
+                                            file.startswith(".")
+                                            or file.endswith(".log")
+                                            or "temp" in file.lower()
+                                        ):
+                                            has_data = True
+                                            data_files.append(os.path.join(root, file))
+
+                                if not has_data:
+                                    # Safe to delete empty orphan folder
+                                    shutil.rmtree(project_folder)
+                                    logging.info(
+                                        f"Cleaned up empty orphan project folder: {project_folder}"
+                                    )
+                                else:
+                                    # Delete orphan folder with data - log the data files being removed
+                                    logging.warning(
+                                        f"Deleting orphan project folder with data: {project_folder}. "
+                                        f"Data files: {data_files}"
+                                    )
+                                    shutil.rmtree(project_folder)
+                                    logging.info(
+                                        f"Cleaned up orphan project folder with data: {project_folder}"
+                                    )
+                        except ValueError:
+                            # Invalid project_id in folder name
+                            pass
+
+        except Exception as e:
+            logging.error(
+                f"Error cleaning up orphan project folders for user {user_id}: {e}"
+            )
 
 
 # Global database manager instance

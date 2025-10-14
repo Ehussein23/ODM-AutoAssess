@@ -21,6 +21,9 @@ export default {
     uploadSuccess: Boolean,
     isLoadingProject: Boolean
   },
+  components: {
+    // SimplifiedUpload component removed - now using navigation to add-project page
+  },
   template: `
     <div class="modern-home-page">
       <!-- Enhanced Header Section -->
@@ -74,8 +77,27 @@ export default {
       </div>
       -->
       
+      <!-- Modern Upload Section - Show when no ODM file and no projects for authenticated users -->
+      <div v-if="!hasData && isAuthenticated && (!userProjects || userProjects.length === 0)" class="upload-section">
+        <v-card class="text-center pa-8 mb-6" elevation="0">
+          <v-btn
+            fab
+            large
+            color="primary"
+            class="mb-4"
+            @click="$emit('navigate-to-page', 'add-project')"
+          >
+            <v-icon size="32">mdi-plus</v-icon>
+          </v-btn>
+          <h2 class="text-h4 mb-2">Welcome! Let&apos;s get started</h2>
+          <p class="text-body-1 text--secondary mb-6">
+            You don&apos;t have any projects yet. Click the + button above to create your first project.
+          </p>
+        </v-card>
+      </div>
+      
       <!-- Loading Message - Show while auto-loading first project -->
-      <div v-if="(!hasData && isAuthenticated) || isLoadingProject" class="loading-section">
+      <div v-if="(!hasData && isAuthenticated && userProjects && userProjects.length > 0) || isLoadingProject" class="loading-section">
         <v-card class="text-center pa-8" elevation="0">
           <v-progress-circular
             indeterminate
@@ -286,17 +308,6 @@ export default {
     }
   },
   methods: {
-    // COMMENTED OUT: Upload methods moved to AddProjectPage
-    // handleUploadSuccess() {
-    //   // Show success message
-    //   this.$emit('show-snackbar', 'ODM file uploaded and processed successfully!', 'success');
-    // },
-    // 
-    // handleUploadData(data) {
-    //   // Update the parent component with the uploaded data
-    //   this.$emit('update-odm-data', data);
-    // },
-    
     handleNavigateToMetadata(navigationData) {
       console.log('HomePage handling navigation to metadata:', navigationData);
       

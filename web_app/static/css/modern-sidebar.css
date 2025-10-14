@@ -743,7 +743,7 @@
 
 .user-name,
 .guest-name {
-  font-weight: 600 !important;
+  font-weight: 700 !important;
   font-size: 14px !important;
   color: var(--text-primary) !important;
   line-height: 1.2 !important;
@@ -1232,6 +1232,10 @@
 }
 
 .v-navigation-drawer--mini-variant .header-actions {
+  display: none;
+}
+
+.v-navigation-drawer--mini-variant .projects-edit-btn {
   display: none;
 }
 

@@ -151,6 +151,197 @@
   color: #f8fafc !important;
 }
 
+/* Icon spacing in modern buttons */
+.modern-btn .v-icon {
+  margin-right: 8px !important;
+  margin-left: 0 !important;
+}
+
+/* Modern switch styling to match buttons exactly */
+.modern-switch {
+  border-radius: 12px !important;
+  text-transform: none !important;
+  font-weight: 600 !important;
+  padding: 8px 12px 12px 12px !important;
+  height: 44px !important;
+  align-items: baseline !important;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1) !important;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+  background-color: rgba(var(--primary-rgb), 0.1) !important;
+  border: 1px solid rgba(var(--primary-rgb), 0.2) !important;
+}
+
+.modern-switch:hover {
+  transform: translateY(-1px) !important;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15) !important;
+  background-color: rgba(var(--primary-rgb), 0.15) !important;
+}
+
+.modern-switch .v-input__control {
+  background-color: transparent !important;
+  border: none !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  height: 100% !important;
+}
+
+.modern-switch .v-label {
+  font-weight: 600 !important;
+  text-transform: none !important;
+}
+
+.modern-switch .v-input__slot {
+  margin: 0 !important;
+}
+
+/* Icon spacing in modern switch (for consistency) */
+.modern-switch .v-icon {
+  margin-right: 8px !important;
+  margin-left: 0 !important;
+}
+
+/* Dark theme modern switch */
+[data-theme="dark"] .modern-switch {
+  box-shadow: 0 2px 8px rgba(255, 255, 255, 0.1) !important;
+  background-color: rgba(var(--primary-rgb), 0.2) !important;
+  border: 1px solid rgba(var(--primary-rgb), 0.3) !important;
+}
+
+[data-theme="dark"] .modern-switch:hover {
+  box-shadow: 0 4px 16px rgba(255, 255, 255, 0.15) !important;
+  background-color: rgba(var(--primary-rgb), 0.3) !important;
+}
+
+[data-theme="dark"] .modern-switch .v-label {
+  color: #f8fafc !important;
+  text-transform: none !important;
+}
+
+/* Disabled buttons in dark mode - make them more visually distinct */
+[data-theme="dark"] .modern-btn.v-btn--disabled {
+  background-color: rgba(71, 85, 105, 0.3) !important;
+  border: 1px solid rgba(71, 85, 105, 0.5) !important;
+  color: rgba(203, 213, 225, 0.5) !important;
+  opacity: 0.6 !important;
+}
+
+[data-theme="dark"] .modern-btn.v-btn--disabled .v-icon {
+  color: rgba(203, 213, 225, 0.5) !important;
+}
+
+/* Switch styling in dark mode for better visibility */
+[data-theme="dark"] .v-input--switch .v-input__slot {
+  color: var(--text-primary) !important;
+}
+
+[data-theme="dark"] .v-input--switch .v-input__slot .v-label {
+  color: var(--text-primary) !important;
+}
+
+/* Switch styling in dark mode for better visibility */
+[data-theme="dark"] .v-input--switch .v-input__slot {
+  color: var(--text-primary) !important;
+}
+
+[data-theme="dark"] .v-input--switch .v-input__slot .v-label {
+  color: var(--text-primary) !important;
+}
+
+/* Button color overrides in dark mode for better visibility */
+[data-theme="dark"] .v-btn.success {
+  background-color: #4caf50 !important;
+  color: white !important;
+  border-color: #4caf50 !important;
+}
+
+[data-theme="dark"] .v-btn.success:hover {
+  background-color: #45a049 !important;
+  border-color: #45a049 !important;
+}
+
+[data-theme="dark"] .v-btn.info {
+  background-color: #2196f3 !important;
+  color: white !important;
+  border-color: #2196f3 !important;
+}
+
+[data-theme="dark"] .v-btn.info:hover {
+  background-color: #1976d2 !important;
+  border-color: #1976d2 !important;
+}
+
+[data-theme="dark"] .v-btn.primary:not(.v-btn--outlined) {
+  background-color: #6366f1 !important;
+  color: white !important;
+  border-color: #6366f1 !important;
+}
+
+[data-theme="dark"] .v-btn.primary:not(.v-btn--outlined):hover {
+  background-color: #5855eb !important;
+  border-color: #5855eb !important;
+}
+
+[data-theme="dark"] .v-btn.secondary {
+  background-color: #8b5cf6 !important;
+  color: white !important;
+  border-color: #8b5cf6 !important;
+}
+
+[data-theme="dark"] .v-btn.secondary:hover {
+  background-color: #7c3aed !important;
+  border-color: #7c3aed !important;
+}
+
+/* Outlined button variants in dark mode */
+[data-theme="dark"] .v-btn.success.v-btn--outlined {
+  background-color: transparent !important;
+  color: #4caf50 !important;
+  border-color: #4caf50 !important;
+}
+
+[data-theme="dark"] .v-btn.success.v-btn--outlined:hover {
+  background-color: rgba(76, 175, 80, 0.1) !important;
+}
+
+/* Enhanced AI Generation switch styling in dark mode */
+[data-theme="dark"] .v-input--switch .v-input__control .v-input__slot .v-input--switch__track {
+  background-color: rgba(71, 85, 105, 0.5) !important;
+}
+
+[data-theme="dark"] .v-input--switch .v-input__control .v-input__slot .v-input--switch__thumb {
+  background-color: rgba(203, 213, 225, 0.8) !important;
+}
+
+/* Active state - make it light up with color in light mode */
+.v-input--switch.v-input--is-dirty .v-input__control .v-input__slot .v-input--switch__track {
+  background-color: var(--primary-color) !important; /* Primary color for active state */
+  opacity: 0.8 !important;
+}
+
+.v-input--switch.v-input--is-dirty .v-input__control .v-input__slot .v-input--switch__thumb {
+  background-color: var(--primary-color) !important; /* Primary thumb when active */
+}
+
+.v-input--switch.v-input--is-dirty .v-input__control .v-input__slot .v-label {
+  color: var(--primary-color) !important; /* Primary label when active */
+  font-weight: 600 !important;
+}
+
+/* Active state - make it light up with color */
+[data-theme="dark"] .v-input--switch.v-input--is-dirty .v-input__control .v-input__slot .v-input--switch__track {
+  background-color: #ff9800 !important; /* Orange color for active state */
+  opacity: 0.8 !important;
+}
+
+[data-theme="dark"] .v-input--switch.v-input--is-dirty .v-input__control .v-input__slot .v-input--switch__thumb {
+  background-color: #ff9800 !important; /* Orange thumb when active */
+}
+
+[data-theme="dark"] .v-input--switch.v-input--is-dirty .v-input__control .v-input__slot .v-label {
+  color: #ff9800 !important; /* Orange label when active */
+  font-weight: 600 !important;
+}
+
 /* Section Headers */
 .section-header {
   margin-bottom: 32px;

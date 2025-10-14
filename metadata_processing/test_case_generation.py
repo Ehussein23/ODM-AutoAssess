@@ -520,7 +520,7 @@ def generate_test_cases(
         file_path = os.path.join(user_folder, file_name)
 
         # Debugging-Ausgabe hinzufügen
-        print(f"Speichere Testfälle in: {file_path}")
+        print(f"Saving test cases to: {file_path}")
 
         save_test_cases_to_html(file_name, test_cases, user_folder)
 

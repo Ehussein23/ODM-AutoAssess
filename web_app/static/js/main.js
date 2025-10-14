@@ -200,6 +200,7 @@ new Vue({
             ...baseProps,
             currentProject: this.currentProject,
             numTestCases: this.numTestCases,
+            useAi: this.useAi,
             generatingTestCases: this.generatingTestCases,
             testRunning: this.testRunning,
             generatingReport: this.generatingReport,
@@ -213,7 +214,8 @@ new Vue({
             logContent: this.logContent,
             logsLoading: this.logsLoading,
             logsError: this.logsError,
-            generationMethod: this.generationMethod
+            generationMethod: this.generationMethod,
+            recalculatingTestCases: this.recalculatingTestCases
           };
         case 'metadata':
           return {
@@ -281,6 +283,11 @@ new Vue({
     // Projects to display based on available space
     displayedProjects() {
       return this.filteredProjects.slice(0, this.maxVisibleProjects);
+    },
+
+    // Check if test cases exist
+    hasTestCases() {
+      return this.testCases_data && this.testCases_data.length > 0;
     }
   },
   
@@ -323,6 +330,7 @@ new Vue({
         
         // Reset test case generation states
         this.numTestCases = 1;
+        this.useAi = true;
         this.generatingTestCases = false;
         this.testRunning = false;
         this.generatingReport = false;
@@ -610,8 +618,12 @@ new Vue({
               }
             }
             
-            // Testfälle neu berechnen
-            this.recalculateTestCases();
+            // Testfälle neu berechnen, falls vorhanden
+            if (this.hasTestCases) {
+              this.recalculateTestCases();
+            } else {
+              this.showSnackbar("Metadata updated. Note: No test cases exist yet. Generate test cases first to see recalculated values.", "info");
+            }
             
             this.savingMetadata = false;
             this.showMetadataEditDialog = false;
@@ -654,6 +666,21 @@ new Vue({
             this.showRecalculatedTestCases = true;
             this.currentPage = 'test-cases'; // Wechsle zum Test-Cases Tab
             this.showSnackbar('Test cases successfully recalculated', 'success');
+          } else if (response.data.status === 'no_test_cases') {
+            // Show dialog to generate test cases first
+            this.showConfirmDialog({
+              title: 'No Test Cases Found',
+              message: response.data.message + ' Would you like to generate test cases now?',
+              icon: 'mdi-file-document-plus',
+              iconColor: 'warning',
+              confirmText: 'Generate Test Cases',
+              confirmColor: 'primary',
+              action: () => {
+                this.currentPage = 'test-cases';
+                // Optionally trigger generate dialog
+                this.showSnackbar('Please go to the Test Cases page and generate test cases first.', 'info');
+              }
+            });
           } else {
             console.error('Error recalculating test cases:', response.data.message);
             this.showSnackbar('Error recalculating test cases: ' + response.data.message, 'error');
@@ -664,7 +691,7 @@ new Vue({
           this.showSnackbar('Error recalculating test cases: ' + (error.message || 'Unknown error'), 'error');
         })
         .finally(() => {
-          //this.recalculatingTestCases = false;
+          this.recalculatingTestCases = false;
         });
     },
     
@@ -1097,7 +1124,13 @@ new Vue({
           }
         } else {
           const error = await loadResponse.json();
-          this.showSnackbar(error.message || 'Failed to load project', 'error');
+          
+          // Check if this is a corrupt project error
+          if (error.error_type === 'corrupt_project') {
+            this.showCorruptProjectDialog(error.project_id, error.message);
+          } else {
+            this.showSnackbar(error.message || 'Failed to load project', 'error');
+          }
         }
       } catch (error) {
         console.error('Error loading project:', error);
@@ -1199,6 +1232,22 @@ new Vue({
       }
     },
 
+    // Show confirmation dialog for corrupt project
+    async showCorruptProjectDialog(projectId, errorMessage) {
+      const confirmed = await this.showConfirmDialog({
+        title: 'Corrupt Project Detected',
+        message: `${errorMessage}\n\nWould you like to delete this corrupt project? This action cannot be undone.`,
+        confirmText: 'Delete Project',
+        confirmColor: 'error',
+        icon: 'mdi-alert-circle',
+        iconColor: 'error'
+      });
+      
+      if (confirmed) {
+        this.deleteProject(projectId);
+      }
+    },
+
     // Delete a project
     async deleteProject(projectId) {
       try {
@@ -1211,20 +1260,29 @@ new Vue({
           }
         });
         
-        if (response.ok) {
+        const data = await response.json();
+        
+        if (data.status === 'success') {
           // Remove project from local list and refresh
           this.userProjects = this.userProjects.filter(p => p.id !== projectId);
           await this.fetchUserProjects(); // Ensure server state is synced
           this.showSnackbar('Project deleted successfully', 'success');
 
-          // If current project was deleted, clear it and navigate to start
+          // If current project was deleted, clear it
           if (this.currentProject && this.currentProject.id === projectId) {
             this.clearProjectData();
-            this.currentPage = 'start';
           }
+          
+          // If no projects remain, go to add-project page, otherwise stay on current page
+          if (data.no_projects_remaining) {
+            this.clearProjectData();
+            this.currentPage = 'add-project';
+          }
+          
+          // Reload the window after successful project deletion
+          window.location.reload();
         } else {
-          const error = await response.json();
-          this.showSnackbar(error.message || 'Failed to delete project', 'error');
+          this.showSnackbar(data.message || 'Failed to delete project', 'error');
         }
       } catch (error) {
         console.error('Error deleting project:', error);
@@ -1410,8 +1468,10 @@ new Vue({
 
     // Initialize user session on app startup
     async initializeUserSession() {
+      console.log('🔄 Initializing user session...');
       try {
         // Check if user is authenticated by trying to fetch projects
+        console.log('📡 Checking authentication via /api/projects...');
         const response = await fetch('/api/projects', {
           method: 'GET',
           headers: {
@@ -1419,27 +1479,53 @@ new Vue({
           }
         });
         
+        console.log('📡 Projects API response status:', response.status);
+        
         if (response.ok) {
           // User is authenticated, fetch their data
+          console.log('✅ User is authenticated, fetching projects...');
           const result = await response.json();
           this.isAuthenticated = true;
           this.userProjects = result.projects || [];
+          console.log('✅ Set userProjects:', this.userProjects.length, 'projects');
           
-          // TODO: Fetch current user info if needed
-          // For now, we just set authenticated status
+          // Also fetch current user information
+          try {
+            console.log('📡 Fetching current user info...');
+            const userResponse = await fetch('/api/user', {
+              method: 'GET',
+              headers: {
+                'Content-Type': 'application/json',
+              }
+            });
+            
+            if (userResponse.ok) {
+              const userResult = await userResponse.json();
+              this.currentUser = userResult.user;
+              console.log('✅ Set currentUser:', this.currentUser.username);
+            } else {
+              console.warn('⚠️ Could not fetch current user info, status:', userResponse.status);
+            }
+          } catch (userError) {
+            console.warn('⚠️ Error fetching current user info:', userError);
+          }
         } else if (response.status === 401) {
           // User not authenticated
+          console.log('❌ User not authenticated (401)');
           this.isAuthenticated = false;
           this.currentUser = null;
           this.userProjects = [];
+        } else {
+          console.warn('⚠️ Unexpected response status:', response.status);
         }
       } catch (error) {
-        console.error('Error initializing user session:', error);
+        console.error('❌ Error initializing user session:', error);
         // On error, assume not authenticated
         this.isAuthenticated = false;
         this.currentUser = null;
         this.userProjects = [];
       }
+      console.log('🏁 User session initialization complete. Authenticated:', this.isAuthenticated);
     },
 
     // Format project creation date - showing exact timestamp
@@ -1634,6 +1720,130 @@ new Vue({
       console.log('Dialog fullscreen:', this.dialogFullscreen);
     },
 
+    // ===== DATA MANAGEMENT METHODS =====
+    clearProjectData() {
+      console.log('🧹 Clearing all project data...');
+      
+      // Clear ODM information
+      this.odmInfo = {
+        description: '',
+        fileOID: '',
+        creationDateTime: '',
+        odmVersion: '',
+        metaDataVersionOID: '',
+        studyName: '',
+        protocolName: ''
+      };
+
+      // Clear statistics
+      this.stats = {
+        forms: null,
+        itemGroups: null,
+        items: null,
+        languages: null,
+        codeLists: null,
+        codeListItems: null,
+        conditions: null,
+        methods: null
+      };
+
+      // Clear test cases data
+      this.testCases_data = null;
+      this.numTestCases = 1;
+      this.generatingTestCases = false;
+      this.testCasesError = '';
+      this.recalculatingTestCases = false;
+
+      // Clear HTML contents
+      this.metadata_html = '';
+      this.testCases_html = '';
+      this.table_condition_defs_html = '';
+      this.table_method_defs_html = '';
+
+      // Clear JSON data
+      this.methodDefinitions = [];
+      this.conditionDefinitions = [];
+      this.methodsData = [];
+      this.conditionsData = [];
+      this.itemsData = null;
+      this.expressionItemIds = [];
+      this.expressionItemDetails = [];
+
+      // Clear SVG data
+      this.svgLoaded = false;
+      this.svgError = null;
+      this.svgContent = null;
+      this.loadingSvg = false;
+
+      // Clear logs
+      this.logContent = null;
+      this.logsLoading = false;
+      this.logsError = null;
+
+      // Clear JSON metadata
+      this.jsonMetadata = {
+        odmInfo: null,
+        studyEvents: null,
+        forms: null,
+        itemGroupDefs: null,
+        itemDefs: null,
+        codeLists: null,
+        methodDefs: null,
+        conditionDefs: null,
+        measurementUnits: null,
+        complete: null
+      };
+      this.loadingJsonMetadata = false;
+
+      // Clear metadata redefinitions
+      this.conditions = [];
+      this.methods = [];
+
+      // Clear current project
+      this.currentProject = null;
+      this.currentProjectId = null;
+
+      // Clear test execution state
+      this.testRunning = false;
+      this.testButtonDisabled = false;
+      this.allureButtonDisabled = true;
+      this.generatingReport = false;
+
+      // Clear language data
+      this.availableLanguages = [];
+      this.loadingLanguages = false;
+      this.languagesError = null;
+
+      // Clear metadata edit state
+      this.showMetadataEditDialog = false;
+      this.selectedMetadataItem = null;
+      this.editedFormalExpression = "";
+      this.editingMetadataType = "";
+      this.savingMetadata = false;
+
+      // Clear recalculated test cases
+      this.recalculatedTestCases = null;
+      this.showRecalculatedTestCases = false;
+
+      // Reset tabs
+      this.metadataMainTab = 0;
+      this.metadataRedefTab = 0;
+      this.testCasesTab = 0;
+      this.metadataTab = 0;
+      this.metadataRedefinitionsTab = 0;
+
+      // Reset zoom
+      this.zoomLevel = 1;
+
+      // Clear text input
+      this.textInputValue = "";
+
+      // Force component re-rendering
+      this.componentKey++;
+
+      console.log('✅ All project data cleared');
+    },
+
     // ===== NAVIGATION METHODS =====
     async navigateToPage(pageName) {
       console.log('Navigating to page:', pageName);
@@ -1674,7 +1884,8 @@ new Vue({
             console.log('✅ Data already loaded, skipping auto-load');
           }
         } else if (this.isAuthenticated && (!this.userProjects || this.userProjects.length === 0)) {
-          console.log('🔄 No projects available - redirecting to add project');
+          console.log('🔄 No projects available - clearing data and redirecting to add project');
+          this.clearProjectData();
           this.currentPage = 'add-project';
         } else {
           console.log('🔄 User not authenticated or no projects - skipping auto-load');
@@ -1979,6 +2190,22 @@ new Vue({
       }
     }
     
+    // Check for existing test results and enable/disable allure button accordingly
+    testExecution.checkExistingTestResults.call(this);
+    
+    // Clean up old empty project folders from before the naming scheme change
+    setTimeout(() => {
+      fetch('/api/cleanup_old_folders', { method: 'POST' })
+        .then(response => {
+          if (response.ok) {
+            console.log('Cleaned up old project folders');
+          }
+        })
+        .catch(error => {
+          console.warn('Could not cleanup old folders:', error);
+        });
+    }, 2000); // Delay to avoid interfering with app initialization
+    
     // Auto-load first project if on home page and no data loaded
     if (this.currentPage === 'home' && this.isAuthenticated) {
       // Small delay to ensure DOM is ready and state is updated
@@ -2173,22 +2400,60 @@ new Vue({
       });
     },
     
-    // Watch for sidebar mini mode changes to recalculate projects and close search
-    sidebarMini(newValue) {
-      // Close search when going to mini mode
-      if (newValue) {
-        this.projectSearchExpanded = false;
-        this.projectSearchQuery = '';
-      }
-      
-      // Recalculate available projects
-      this.$nextTick(() => {
-        this.calculateMaxVisibleProjects();
-      });
-    }
-  },
+      // Watch for sidebar mini mode changes to recalculate projects and close search
+      sidebarMini(newValue) {
+        // Close search when going to mini mode
+        if (newValue) {
+          this.projectSearchExpanded = false;
+          this.projectSearchQuery = '';
+        }
+        
+        // Recalculate available projects
+        this.$nextTick(() => {
+          this.calculateMaxVisibleProjects();
+        });
+      },
 
-  // Cleanup when Vue instance is destroyed
+      // Watch for AI toggle changes - prompt to regenerate test cases when AI is enabled
+      useAi(newValue, oldValue) {
+        // Save the setting to session data
+        fetch('/api/save-user-setting', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify({
+            setting: 'use_ai',
+            value: newValue
+          })
+        }).catch(error => {
+          console.warn('Failed to save AI setting:', error);
+        });
+
+        // Only prompt when AI is being activated (changed from false to true)
+        if (newValue === true && oldValue === false && this.hasTestCases) {
+          // Show confirmation dialog
+          this.showConfirmDialog({
+            title: 'Regenerate Test Cases with AI?',
+            message: 'You have existing test cases. Enabling AI will regenerate all test cases using AI-powered generation. **Warning: All current changes and modifications to test cases will be lost.** Do you want to proceed?',
+            confirmText: 'Regenerate with AI',
+            confirmColor: 'primary',
+            icon: 'mdi-robot',
+            iconColor: 'primary'
+          }).then(confirmed => {
+            if (confirmed) {
+              // User confirmed - regenerate test cases with AI
+              console.log('User confirmed AI regeneration - regenerating test cases...');
+              this.generateTestCases({ numTestCases: this.numTestCases, useAi: true });
+            } else {
+              // User cancelled - revert the AI toggle back to false
+              console.log('User cancelled AI regeneration - reverting toggle');
+              this.useAi = false;
+            }
+          });
+        }
+      }
+    },  // Cleanup when Vue instance is destroyed
   beforeDestroy() {
     this.stopTimestampUpdates();
     

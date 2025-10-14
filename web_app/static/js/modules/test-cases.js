@@ -258,10 +258,21 @@ export function findItemById(itemOID, testCaseId) {
 /**
  * Testfälle generieren - Aktualisiert für JSON
  */
-export async function generateTestCases() {
+export async function generateTestCases(params = {}) {
+  // Handle both old format (just numTestCases) and new format (object with numTestCases and useAi)
+  let numTestCases, useAi;
+  if (typeof params === 'object' && params.numTestCases !== undefined) {
+    numTestCases = params.numTestCases;
+    useAi = params.useAi;
+  } else {
+    // Fallback for old format
+    numTestCases = params || this.numTestCases;
+    useAi = this.useAi;
+  }
+  
   const confirmed = await this.showConfirmDialog({
     title: 'Generate Test Cases',
-    message: `Are you sure you want to generate ${this.numTestCases} test case(s)? This will replace any existing test cases.`,
+    message: `Are you sure you want to generate ${numTestCases} test case(s)? This will replace any existing test cases.`,
     icon: 'mdi-file-document-multiple',
     iconColor: 'primary',
     confirmText: 'Generate'
@@ -275,13 +286,14 @@ export async function generateTestCases() {
   this.testCasesError = '';
   
   // Debugging-Ausgabe
-  console.log("Generate test cases with number:", this.numTestCases);
+  console.log("Generate test cases with number:", numTestCases, "use AI:", useAi);
   
   // Get current project ID
   const projectId = this.currentProject ? this.currentProject.id : null;
   
   const requestData = {
-    num_test_cases: this.numTestCases
+    num_test_cases: numTestCases,
+    use_ai: useAi
   };
   
   // Only add project_id if we have a current project (authenticated user)

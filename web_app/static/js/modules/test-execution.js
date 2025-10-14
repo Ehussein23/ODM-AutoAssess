@@ -112,6 +112,27 @@ export function runAllureServer() {
     });
 }
 
+export function checkExistingTestResults() {
+  // Get current project_id if available
+  const projectId = (this.isAuthenticated && this.currentProject) ? this.currentProject.id : null;
+  const params = projectId ? { project_id: projectId } : {};
+  
+  axios.get("/check_test_results", { params })
+    .then(response => {
+      if (response.data.has_results) {
+        console.log(`Found ${response.data.result_count} existing test result files`);
+        this.allureButtonDisabled = false;
+      } else {
+        console.log("No existing test results found");
+        this.allureButtonDisabled = true;
+      }
+    })
+    .catch(error => {
+      console.error("Error checking for existing test results:", error);
+      this.allureButtonDisabled = true;
+    });
+}
+
 export function cancelTests() {
   if (this.statusCheckInterval) {
     clearInterval(this.statusCheckInterval);
