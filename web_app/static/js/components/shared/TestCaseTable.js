@@ -78,7 +78,7 @@ export default {
                       :disabled="detailsButtonDisabled"
                       :loading="detailsButtonLoading"
                     >
-                      <v-icon small>mdi-information-outline</v-icon>
+                      <v-icon small>mdi-pencil-outline</v-icon>
                     </v-btn>
                   </div>
                   
@@ -131,9 +131,9 @@ export default {
         { text: 'Form Condition OID', value: 'FormConditionOID', width: '150px' }
       ];
       
-      // Füge Details-Spalte nur bei Original Test Cases hinzu
+      // Füge Change Answers-Spalte nur bei Original Test Cases hinzu
       if (!this.isRecalculated) {
-        baseHeaders.push({ text: 'Details', value: 'actions', sortable: false, width: '80px' });
+        baseHeaders.push({ text: 'Change Answers', value: 'actions', sortable: false, width: '80px' });
       }
       
       return baseHeaders;

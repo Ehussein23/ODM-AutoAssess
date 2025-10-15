@@ -57,13 +57,9 @@ python setup_database.py
 This will:
 - Initialize the SQLite database
 - Create all required tables
-- Create a default admin user:
-  - Username: `admin`
-  - Password: `admin123`
-  - Security Question: "What was the name of your first pet?"
-  - Security Answer: `fluffy`
+- **Securely set up admin credentials** (see docs/setup.md for details)
 
-⚠️ **Important**: Change the default admin credentials after first login!
+⚠️ **Important**: Always change the admin password after first login!
 
 ### 2. Start the Application
 ```bash

@@ -107,8 +107,8 @@ export default {
                         </h3>
                         <div class="text-body-1 mb-4">
                           <p class="mb-3">
-                            A next-generation platform for validating and testing <strong>ODM (Operational Data Model)</strong> 
-                            files used in clinical research. Our solution automatically analyzes ODM structures, generates 
+                            A next-generation platform for validating and testing <a href="https://www.cdisc.org/standards/data-exchange/odm" target="_blank" class="primary--text text-decoration-none font-weight-bold">CDISC ODM</a> 
+                            (vendor-neutral format for clinical research data exchange) files used in clinical research. Our solution automatically analyzes ODM structures, generates 
                             intelligent test cases, and validates data integrity through automated workflows.
                           </p>
                           <p class="mb-3">
@@ -428,7 +428,7 @@ export default {
                               <v-list dense class="transparent">
                                 <v-list-item class="px-0">
                                   <v-list-item-content>
-                                    <v-list-item-title class="text-body-2">Gemini 1.5 Flash</v-list-item-title>
+                                    <v-list-item-title class="text-body-2">Gemma-3-12b-it</v-list-item-title>
                                     <v-list-item-subtitle class="text-caption">Temperature=1.0, top-p=1.0 for diverse output generation</v-list-item-subtitle>
                                   </v-list-item-content>
                                 </v-list-item>
@@ -887,7 +887,7 @@ export default {
                                       md="6"
                                     >
                                       <v-card outlined class="mb-2 feature-card about-section-card">
-                                        <v-card-text class="pa-3">
+                                        <v-card-text class="pa-2">
                                           <div class="d-flex align-center mb-2">
                                             <v-icon :color="feature.color" class="mr-2">{{ feature.icon }}</v-icon>
                                             <span class="font-weight-bold">{{ feature.name }}</span>
@@ -1163,7 +1163,7 @@ export default {
                                 </v-chip>
                                 <v-chip color="info" text-color="white">
                                   <v-icon left small>mdi-chart-line</v-icon>
-                                  Allure Reports
+                                  Test Reports
                                 </v-chip>
                                 <v-chip color="warning" text-color="white">
                                   <v-icon left small>mdi-git</v-icon>
@@ -1470,7 +1470,7 @@ export default {
                               <h4 class="text-h6 error--text mb-2">Testing Suite</h4>
                               <v-chip-group column>
                                 <v-chip small color="error" text-color="white">Selenium Grid</v-chip>
-                                <v-chip small color="error" text-color="white">Allure Reports</v-chip>
+                                <v-chip small color="error" text-color="white">Test Reports</v-chip>
                                 <v-chip small color="error" text-color="white">Cross-browser</v-chip>
                                 <v-chip small color="error" text-color="white">CI/CD Ready</v-chip>
                               </v-chip-group>
@@ -1639,7 +1639,7 @@ export default {
                                 </h4>
                                 <v-chip-group column>
                                   <v-chip small color="warning" text-color="white">Selenium WebDriver</v-chip>
-                                  <v-chip small color="warning" text-color="white">Allure Reports</v-chip>
+                                  <v-chip small color="warning" text-color="white">Test Reports</v-chip>
                                   <v-chip small color="warning" text-color="white">Automated Testing</v-chip>
                                   <v-chip small color="warning" text-color="white">Cross-browser</v-chip>
                                   <v-chip small color="warning" text-color="white">CI/CD Ready</v-chip>
@@ -1921,7 +1921,7 @@ SOFTWARE.</pre>
       },
       {
         title: 'AI-Powered Testing',
-        description: 'Machine learning algorithms generate realistic test scenarios',
+        description: 'LLM for generating realistic test scenarios',
         icon: 'mdi-robot',
         color: 'secondary'
       },
@@ -1975,10 +1975,10 @@ SOFTWARE.</pre>
       },
       {
         title: 'Review & Export',
-        description: 'Analyze test results through Allure reports and export data in multiple formats.',
+        description: 'Analyze test results through test reports and export data in multiple formats.',
         color: 'info',
         icon: 'mdi-download',
-        tips: ['Allure reports', 'Multi-format', 'Comprehensive docs']
+        tips: ['Test reports', 'Multi-format', 'Comprehensive docs']
       }
       ],
       appSections: [

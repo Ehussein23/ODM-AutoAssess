@@ -26,13 +26,13 @@ export default {
                       v-bind="attrs" 
                       v-on="on"
                     >
-                      {{ generationMethod === 'llm' ? 'mdi-brain' : 'mdi-alert-circle-outline' }}
+                      {{ generationMethod === 'llm' ? 'mdi-brain' : 'mdi-arrow-decision-auto' }}
                     </v-icon>
                   </template>
                   <span>
                     {{ generationMethod === 'llm' 
                         ? 'Smart Generation: AI-powered test data' 
-                        : 'Standard Generation: Rule-based test data (AI not active)' 
+                        : 'Standard Generation: Rule-based test data (AI not used)' 
                     }}
                   </span>
                 </v-tooltip>

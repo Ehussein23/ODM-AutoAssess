@@ -46,6 +46,7 @@ services:
     ports:
       - "5000:5000"
     restart: unless-stopped
+    env_file: .env
     environment:
       - FLASK_ENV=production
       - CELERY_BROKER_URL=redis://redis:6379/0
@@ -63,6 +64,7 @@ services:
     image: odm-autoassess
     build: .
     restart: unless-stopped
+    env_file: .env
     environment:
       - FLASK_ENV=production
       - CELERY_BROKER_URL=redis://redis:6379/0

@@ -1,244 +1,70 @@
-# Project Setup Guide
+# ODM AutoAssess
 
-This document provides step-by-step instructions to clone the repository, set up the required virtual environment, and install all necessary dependencies to run the project. Follow the instructions carefully to ensure a smooth setup.
+**Automated Assessment Tool for ODM (Operational Data Model) Forms**
 
----
+A Flask-based web application for automated testing and assessment of clinical data collection forms, developed by Heidelberg University Medical Informatics.
 
-## 🚀 Clone the Git Repository
+## � Documentation
 
-Start by cloning the project repository to your local machine:
+📚 **[Complete Documentation](docs/)** - Setup, architecture, authentication, and implementation guides
 
-```bash
-git clone <repository-url>
-cd <project-directory>
-```
+### Quick Links
+- **[Setup Guide](docs/setup.md)** - Installation and getting started
+- **[Architecture](docs/architecture.md)** - System design and components
+- **[Authentication](docs/authentication.md)** - User management and security
+- **[Implementation](docs/implementation.md)** - Database and deployment details
 
-Replace `<repository-url>` with the actual URL of the Git repository, e.g., `https://github.com/username/project.git`.
+## 🚀 Quick Start
 
----
+1. **Clone the repository**
+   ```bash
+   git clone <repository-url>
+   cd ODM-AutoAssess
+   ```
 
-## 🐍 Set Up a Python Virtual Environment (Recommended)
+3. **Follow the [Setup Guide](docs/setup.md)** for detailed installation instructions
 
-To avoid conflicts with global Python packages, create a virtual environment within the project directory:
+4. **Start the application**
+   ```bash
+   python web_app/wsgi.py
+   ```
 
-```bash
-# For Unix/macOS:
-python3 -m venv .venv
-source .venv/bin/activate
+5. **Access at**: http://localhost:5000
 
-# For Windows:
-python -m venv .venv
-.venv\Scripts\activate
-```
+**Admin Credentials:**
+- Set during database setup (see [Setup Guide](docs/setup.md))
+- Change password immediately after first login!
 
-Once activated, the virtual environment will isolate the Python dependencies for this project.
+## 🏗️ Features
 
----
+- **Automated Testing**: Selenium-based test automation for web forms
+- **User Management**: Secure authentication with database persistence
+- **Cross-Device Sync**: Access your work from any device
+- **Docker Support**: Containerized deployment
+- **Modern UI**: Bootstrap 5 responsive interface
 
-## 📦 Install Python Dependencies
+## 🛠️ Tech Stack
 
-Install the necessary Python packages listed in `requirements.txt`:
-
-```bash
-pip install -r requirements.txt
-```
-
-Verify that all dependencies are installed successfully. If any issues occur, ensure `pip` is up to date:
-
-```bash
-pip install --upgrade pip
-```
-
----
-
-## 🛠 Install Node.js and Dependencies
-
-This project includes a frontend (or Node.js-based components). Install Node.js, restart your IDE, and then install the required packages:
-
-```bash
-# Install dependencies from package-lock.json or package.json
-npm install
-```
-
----
-
-## 🏗 Install System-Level Dependencies
-
-Certain libraries or applications need to be installed directly on your operating system.
-
-### **Debian-based systems (e.g., Ubuntu, Debian):**
-
-```bash
-sudo apt update
-sudo apt install -y graphviz wkhtmltopdf
-```
-
-### **macOS:**
-
-Use Homebrew:
-
-```bash
-brew install graphviz wkhtmltopdf
-```
-
-### **Windows:**
-
-Download and install the necessary dependencies:
-
-- [Graphviz](https://graphviz.gitlab.io/download/)
-- [wkhtmltopdf](https://wkhtmltopdf.org/downloads.html)
-- **Java:** If not installed, follow [this guide](https://www.java.com/download/ie_manual.jsp)
-
-Follow the installation guides provided on the respective websites.
-
----
-
-## ▶ Running the Project
-
-Once all dependencies are installed, you can start the application.
-
-### Start the Python Backend:
-
-Activate the virtual environment if it isn’t already active:
-
-```bash
-# For Unix/macOS:
-source .venv/bin/activate
-
-# For Windows:
-.venv\Scripts\activate
-```
-
-Run the application:
-
-```bash
-python web_app\run.py
-```
-
----
-
-## 🐳 Build and Run a Docker Container
-
-To containerize the application, follow these steps:
-
-### Build a Docker Image
-
-Run the following command inside the project directory:
-
-```bash
-docker build -t my-flask-app .
-```
-
-This command:
-- `docker build` instructs Docker to build an image.
-- `-t my-flask-app` assigns the name `my-flask-app` to the image.
-- `.` specifies the current directory as the build context.
-
-### Run the Docker Container
-
-Once the image is built, start a container with:
-
-```bash
-docker run -p 5000:5000 -p 5002:5002 --name flask-container my-flask-app
-```
-
-This command:
-- `docker run` starts a new container.
-- `-p 5000:5000 -p 5002:5002` maps ports 5000 and 5002 of the container to the same ports on the host.
-- `--name flask-container` names the container `flask-container`.
-- `my-flask-app` is the image name to run.
-
-To stop the container:
-
-```bash
-docker stop flask-container
-```
-
-To remove the container:
-
-```bash
-docker rm flask-container
-```
-
----
-
-## ℹ️ Additional Notes
-
-- If you encounter issues, check for missing dependencies or environment configurations.
-- Ensure that your Python version matches the required version (check `requirements.txt` or project documentation).
-- Make sure Node.js and **npm** are installed. You can download them from [Node.js Official Site](https://nodejs.org/).
-
-
-
-
-# Testautomatisierungsprojekt README
-
-Dieses Projekt enthält automatisierte Tests für die Webanwendung IMI-EDC.
-
-## Projektstruktur
-
-Das Projekt ist in verschiedene Ordner organisiert, um die Testautomatisierung effizient zu gestalten:
-
-- **tests/spec/**: Enthält die Testskripte, die auf spezifische Funktionen oder Sektionen der Anwendung abzielen.
-
-- **tests/pageObjects/**: Enthält die Page Object Model-Klassen, die die Interaktionen mit den Elementen auf den Seiten der Anwendung abstrahieren.
-
-- **config/**: Enthält Konfigurationsdateien für die Testumgebung, z. B. Dateien für die Konfiguration von WebDriver oder Testläufen.
-
-- **utils/**: Enthält Hilfsdateien und benutzerdefinierte Funktionen, die von den Tests oder Page Object Models verwendet werden.
-
-## Verwendung
-
-Um die automatisierten Tests auszuführen, führen Sie die folgenden Schritte aus:
-
-1. Stellen Sie sicher, dass Node.js und npm auf Ihrem System installiert sind.
-
-2. Installieren Sie die Projektabhängigkeiten, indem Sie `npm install` im Projektverzeichnis ausführen.
-
-3. Führen Sie die Tests aus, indem Sie `npm test` im Projektverzeichnis ausführen.
-
-## Hinweise
-
-- Bitte stellen Sie sicher, dass die Webanwendung während der Ausführung der Tests verfügbar ist.
-
-- Stellen Sie sicher, dass die Konfigurationsdateien in `config/` entsprechend Ihren Anforderungen konfiguriert sind.
-
-- Bei Fragen oder Problemen wenden Sie sich bitte an den Projektleiter oder das Entwicklungsteam.
-
----
+- **Backend**: Flask (Python)
+- **Database**: SQLite with SQLAlchemy
+- **Frontend**: Bootstrap 5, HTML5
+- **Testing**: Selenium WebDriver, Jest
+- **Deployment**: Docker, docker-compose
 
 ## 📄 License
 
 This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
 
-### What this means:
-- ✅ **Free to use** - Use this software for any purpose, including commercial projects
-- ✅ **Modify and distribute** - Change the code and share your improvements
-- ✅ **No restrictions** - Very permissive license with minimal requirements
-- ⚠️ **Include license** - Just include the original license and copyright notice
-
-### Quick Summary:
-```
-Copyright (c) 2025 Heidelberg University Medical Informatics - ODM-AutoAssess Team
-
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction...
-```
-
-For the full license text, see the [LICENSE](LICENSE) file in the root directory.
-
----
-
 ## 🤝 Contributing
 
-We welcome contributions! This is an open-source academic project from Heidelberg University Medical Informatics. Feel free to:
+We welcome contributions! This is an open-source academic project from Heidelberg University Medical Informatics.
 
 - Fork the repository
 - Create feature branches
 - Submit pull requests
 - Report issues
-- Suggest improvements
 
-When contributing, please ensure your code follows the existing style and includes appropriate tests.
+---
+
+*For detailed documentation, see the [docs/](docs/) folder.*
 

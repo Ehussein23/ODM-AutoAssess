@@ -54,6 +54,24 @@ def create_app():
     app.register_blueprint(main)
     app.register_blueprint(auth_bp)
 
+    # Initialize APScheduler
+    from flask_apscheduler import APScheduler
+
+    scheduler = APScheduler()
+    scheduler.init_app(app)
+    scheduler.start()
+
+    # Schedule weekly cleanup
+    from app.cleanup import weekly_cleanup
+
+    scheduler.add_job(
+        func=weekly_cleanup,
+        trigger="interval",
+        weeks=1,
+        id="weekly_cleanup",
+        name="Weekly cleanup of user and guest folders",
+    )
+
     # Add session handling for guest users
     @app.before_request
     def before_request():

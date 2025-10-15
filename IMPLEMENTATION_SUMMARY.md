@@ -63,7 +63,7 @@ I have successfully implemented a comprehensive database-backed user management 
 ### Setup & Documentation
 - `setup_database.py` - Database initialization script
 - `test_database.py` - Database testing script
-- `AUTHENTICATION_README.md` - Comprehensive documentation
+- `docs/authentication.md` - Comprehensive documentation
 
 ### Database File
 - `web_app/app_database.db` - SQLite database (auto-created)
@@ -77,12 +77,16 @@ I have successfully implemented a comprehensive database-backed user management 
 
 ## 🚀 How to Use
 
-### 1. **Database is Already Set Up!**
-The database has been initialized with:
-- **Username**: `admin`
-- **Password**: `admin123`
-- **Security Question**: "What was the name of your first pet?"
-- **Security Answer**: `fluffy`
+### 1. **Set Up the Database**
+Run the secure database setup script:
+```bash
+python setup_database.py
+```
+
+This will:
+- Initialize the SQLite database with all required tables
+- **Securely set up admin credentials** (see docs/setup.md for details)
+- Create your admin user with custom credentials
 
 ### 2. **Start the Application**
 ```bash
@@ -174,15 +178,14 @@ I've created comprehensive tests that verify:
 ## 📞 Support
 
 ### If You Need Help
-1. Check the `AUTHENTICATION_README.md` for detailed documentation
+1. Check the `docs/authentication.md` for detailed documentation
 2. Run `python test_database.py` to verify everything is working
 3. Check the application logs in `data/user_<id>/logs/`
 
-### Default Admin Access
+### Admin Access
 - **URL**: http://localhost:5000
-- **Username**: admin
-- **Password**: admin123
-- **Security Answer**: fluffy
+- **Credentials**: Set during `python setup_database.py`
+- **Security**: Use the password you configured during setup
 
 **🔐 Remember to change the admin password after first login!**
 
