@@ -5,6 +5,7 @@ Handles efficient session data storage to avoid cookie size limits
 
 import os
 import json
+import logging
 import tempfile
 from flask import session
 from typing import Any, Optional
@@ -63,7 +64,7 @@ class SessionManager:
                 # Store only a reference in session
                 session[f"{key}_ref"] = file_path
             except Exception as e:
-                print(f"Warning: Could not store session data for {key}: {e}")
+                logging.warning(f"Could not store session data for {key}: {e}")
                 # Fallback to session storage for small data
                 if isinstance(value, str) and len(str(value)) < 1000:
                     session[key] = value
@@ -84,7 +85,7 @@ class SessionManager:
                     with open(file_path, "r", encoding="utf-8") as f:
                         return json.load(f)
                 except Exception as e:
-                    print(f"Warning: Could not load session data for {key}: {e}")
+                    logging.warning(f"Could not load session data for {key}: {e}")
 
         return default
 
@@ -102,7 +103,7 @@ class SessionManager:
                 try:
                     os.remove(file_path)
                 except Exception as e:
-                    print(f"Warning: Could not remove session file for {key}: {e}")
+                    logging.warning(f"Could not remove session file for {key}: {e}")
 
     @staticmethod
     def restore_guest_session_data(user_folder: str):
@@ -152,7 +153,7 @@ class SessionManager:
 
                     shutil.rmtree(session_dir)
                 except Exception as e:
-                    print(f"Warning: Could not clear session directory: {e}")
+                    logging.warning(f"Could not clear session directory: {e}")
 
         # Clear session
         session.clear()
@@ -181,6 +182,6 @@ class SessionManager:
                         import shutil
 
                         shutil.rmtree(session_path)
-                        print(f"Cleaned up old session: {session_id}")
+                        logging.info(f"Cleaned up old session: {session_id}")
         except Exception as e:
-            print(f"Warning: Error during session cleanup: {e}")
+            logging.error(f"Error during session cleanup: {e}")

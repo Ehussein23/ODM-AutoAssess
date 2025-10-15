@@ -1,5 +1,6 @@
 import sys
 import os
+import logging
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 # Add the root project directory to sys.path
@@ -16,7 +17,7 @@ os.environ["PATH"] = "C:\\Program Files\\nodejs;" + os.environ["PATH"]
 
 if __name__ == "__main__":
     pool_type = "solo" if sys.platform == "win32" else "threads"  # "prefork"
-    print(f"Starting Celery with pool: {pool_type}")
+    logging.info(f"Starting Celery with pool: {pool_type}")
     celery.worker_main(
         ["worker", "--pool=" + pool_type, "--concurrency=10", "--loglevel=info"]
     )

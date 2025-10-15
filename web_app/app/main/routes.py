@@ -109,7 +109,7 @@ def setup_folder_paths_for_session(
             return True
 
         except Exception as e:
-            print(f"Error setting up authenticated user folder paths: {e}")
+            logging.error(f"Error setting up authenticated user folder paths: {e}")
             return False
 
     else:
@@ -205,9 +205,9 @@ def index():
 
             if not user_projects:
                 # User has no projects - clear session data and clean up file system
-                print(
-                    f"User {current_user['id']} has no projects - clearing session data and cleaning up file system"
-                )
+                # print(
+                #     f"User {current_user['id']} has no projects - clearing session data and cleaning up file system"
+                # )
 
                 # Clear all session data
                 SessionManager.clear_session_data()
@@ -219,9 +219,11 @@ def index():
                 if os.path.exists(user_folder):
                     try:
                         shutil.rmtree(user_folder)
-                        print(f"Cleaned up user folder: {user_folder}")
+                        # print(f"Cleaned up user folder: {user_folder}")
                     except Exception as e:
-                        print(f"Error cleaning up user folder {user_folder}: {e}")
+                        logging.error(
+                            f"Error cleaning up user folder {user_folder}: {e}"
+                        )
 
                 current_project_id = None
             else:
@@ -234,7 +236,7 @@ def index():
                 if not current_project_id:
                     # No project specified - get user's most recent project
                     current_project_id = user_projects[0]["id"]
-                    print(f"Using most recent project for index: {current_project_id}")
+                    # print(f"Using most recent project for index: {current_project_id}")
 
                 # Store the current project ID in session
                 SessionManager.set_session_data(
@@ -292,7 +294,7 @@ def index():
                 try:
                     odm_info, stats = analyze_odm(xml_content)
                 except ValueError as e:
-                    print("Fehler beim Analysieren des ODM:", e)
+                    logging.error(f"Error analyzing ODM: {e}")
         else:
             # For guest users: SessionManager creates folder paths directly
             setup_folder_paths_for_session()
@@ -349,7 +351,7 @@ def index():
                 try:
                     odm_info, stats = analyze_odm(xml_content)
                 except ValueError as e:
-                    print("Fehler beim Analysieren des ODM:", e)
+                    logging.error(f"Error analyzing ODM: {e}")
 
         # Determine initial page
         if not is_authenticated:
@@ -384,7 +386,7 @@ def index():
         )
 
     except Exception as e:
-        print(f"Error in index route: {e}")
+        logging.error(f"Error in index route: {e}")
         # Don't redirect to avoid infinite loops, render with minimal data
         return render_template(
             "index.html",
@@ -667,7 +669,7 @@ def upload_file():
                                 (ODMFileName, ODMFileName, current_project_id),
                             )
                             conn.commit()
-                        print(f"Updated project name to: {ODMFileName}")
+                        # print(f"Updated project name to: {ODMFileName}")
 
             # Generate and save metadata HTML
             MetaFilePath = os.path.join(
@@ -1789,7 +1791,9 @@ def get_svg():
                         svg_path = os.path.join(project_folder, svg_files[0])
 
                 if svg_path and os.path.exists(svg_path):
-                    return send_file(svg_path, mimetype="image/svg+xml")
+                    response = send_file(svg_path, mimetype="image/svg+xml")
+                    response.headers["Cache-Control"] = "no-cache"
+                    return response
 
         # Fall back to session-based approach (works for both guest and authenticated users)
         svg_path = SessionManager.get_session_data("svg_path")
@@ -1800,7 +1804,9 @@ def get_svg():
         if not os.path.exists(svg_path):
             return jsonify({"error": "SVG file not found"}), 404
 
-        return send_file(svg_path, mimetype="image/svg+xml")
+        response = send_file(svg_path, mimetype="image/svg+xml")
+        response.headers["Cache-Control"] = "no-cache"
+        return response
 
     except Exception as e:
         return jsonify({"error": str(e)}), 500

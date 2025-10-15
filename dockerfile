@@ -1,14 +1,14 @@
 # Use a minimal Debian-based image
-FROM debian:bullseye-slim
+FROM debian:bookworm-slim
 
-# Install necessary dependencies and OpenJDK 11
+# Install necessary dependencies and OpenJDK 17
 RUN apt-get update && apt-get install -y \
     curl \
     wget \
     gnupg \
     ca-certificates \
     unzip \
-    openjdk-11-jre \
+    openjdk-17-jre \
     lsb-release \
     libx11-6 \
     libxcomposite1 \
@@ -28,6 +28,7 @@ RUN apt-get update && apt-get install -y \
     python3-venv \
     redis \
     nano \
+    wkhtmltopdf \
     graphviz 
 
 # Install dependencies
@@ -45,11 +46,8 @@ RUN apt-get update && apt-get install -y \
 RUN apt-get update && apt-get install -y redis-server
 
 
-# Download and install the latest stable wkhtmltopdf
-RUN curl -L -o /tmp/wkhtmltopdf.deb \
-    https://github.com/wkhtmltopdf/packaging/releases/download/0.12.6-1/wkhtmltox_0.12.6-1.buster_amd64.deb && \
-    dpkg -i /tmp/wkhtmltopdf.deb && \
-    rm /tmp/wkhtmltopdf.deb
+# Install wkhtmltopdf from Debian repos
+#RUN apt-get update && apt-get install -y wkhtmltopdf
 
 # Copy and run ChromeDriver installation script
 RUN CHROME_VERSION="133.0.6943.98" && \

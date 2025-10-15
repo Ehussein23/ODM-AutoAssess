@@ -1,6 +1,7 @@
 import os
 import uuid
 import json
+import logging
 from bs4 import BeautifulSoup
 from flask import send_file, session
 import time
@@ -213,16 +214,18 @@ def handle_log(log_path):
 
 def handle_metadataTreeView(svg_path):
     if not svg_path or not os.path.exists(svg_path):
-        print(f"SVG file missing: {svg_path}")  # Debugging log
+        logging.error(f"SVG file missing: {svg_path}")
         from flask import abort
 
         abort(404)  # Return 404 instead of redirecting
-    return send_file(
+    response = send_file(
         svg_path,
         as_attachment=True,
         mimetype="image/svg+xml",
         download_name="metadata_tree.svg",
     )
+    response.headers["Cache-Control"] = "no-cache"
+    return response
 
 
 def handle_all_above(file_base_path, user_folder):
@@ -304,7 +307,7 @@ def convert_all_json_to_html(directory_path):
 def create_dynamic_handler(
     file_type, option_type, user_folder, ODMFileName, log_path, svg_path
 ):
-    print(f"Received file_type: {file_type}, option_type: {option_type}")
+    # print(f"Received file_type: {file_type}, option_type: {option_type}")
     handlers = {
         "onlyMetadata": lambda: handle_file_with_option(
             user_folder, ODMFileName, f"{ODMFileName}_metadata", file_type
