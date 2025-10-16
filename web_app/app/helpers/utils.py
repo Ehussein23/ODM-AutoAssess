@@ -2,8 +2,10 @@ import os
 import uuid
 import json
 import logging
+import glob
+import re
 from bs4 import BeautifulSoup
-from flask import send_file, session
+from flask import send_file, session, make_response
 import time
 
 try:
@@ -155,7 +157,7 @@ def convert_json_to_html(json_file_path, with_title=False):
 
         # Add title if with_title is True
         if with_title:
-            html_content += f"<h3>{title}</h3>\n"
+            html_content += f'<h2 class="table-title">{title}</h2>\n'
 
         # Erstelle die Kopfzeile dynamisch
         html_content += """
@@ -209,6 +211,8 @@ def convert_json_to_html(json_file_path, with_title=False):
 
 
 def handle_log(log_path):
+    if not log_path or not os.path.exists(log_path):
+        return make_response("Log file not found.", 400)
     return send_file(log_path, as_attachment=True)
 
 
@@ -310,16 +314,16 @@ def create_dynamic_handler(
     # print(f"Received file_type: {file_type}, option_type: {option_type}")
     handlers = {
         "onlyMetadata": lambda: handle_file_with_option(
-            user_folder, ODMFileName, f"{ODMFileName}_metadata", file_type
+            user_folder, ODMFileName, "onlyMetadata", file_type
         ),
-        "MataData&TestCases": lambda: handle_file_with_option(
-            user_folder, ODMFileName, f"{ODMFileName}", file_type
+        "MetaData&TestCases": lambda: handle_file_with_option(
+            user_folder, ODMFileName, "MetaData&TestCases", file_type
         ),
         "newDefinition&TestCases": lambda: handle_file_with_option(
             user_folder, ODMFileName, "newDefinition&TestCases", file_type
         ),
         "All above": lambda: handle_file_with_option(
-            user_folder, ODMFileName, "allFiles", file_type
+            user_folder, ODMFileName, "All above", file_type
         ),
         "Log report": lambda: handle_log(log_path),
         "metadataTreeView": lambda: handle_metadataTreeView(svg_path),
@@ -328,87 +332,204 @@ def create_dynamic_handler(
     return handlers.get(option_type)
 
 
-def handle_file_with_option(file_base_path, ODMFileName, option_suffix, file_type):
+def find_latest_file(file_base_path, pattern):
+    """Find the latest file matching the pattern in the directory."""
+    files = glob.glob(os.path.join(file_base_path, pattern))
+    if files:
+        files.sort(key=os.path.getmtime, reverse=True)
+        return files[0]
+    return None
+
+
+def extract_body_content(html_content):
+    """Extract content between <body> and </body> tags from HTML."""
+    body_match = re.search(
+        r"<body[^>]*>(.*?)</body>", html_content, re.DOTALL | re.IGNORECASE
+    )
+    if body_match:
+        return body_match.group(1)
+    return html_content  # Fallback to full content if no body tags
+
+
+def combine_html_bodies(file_paths, title="Combined Documentation"):
+    """Combine multiple HTML files into one valid HTML document by extracting body content."""
+    combined_body = ""
+
+    for file_path in file_paths:
+        if os.path.exists(file_path):
+            with open(file_path, "r", encoding="utf-8") as file:
+                content = file.read()
+                body_content = extract_body_content(content)
+                combined_body += body_content + "\n"
+
+    # Create a single HTML document
+    html_template = f"""<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{title}</title>
+    <style>
+        body {{
+            width: 100vw;
+            margin: 0;
+            padding: 0;
+        }}
+        table {{
+            max-width: 100%;
+            border-collapse: collapse;
+        }}
+        th, td {{
+            border: 1px solid #ddd;
+            padding: 8px;
+            text-align: left;
+            font-size: 1em;
+        }}
+        th {{
+            font-weight: bold;
+        }}
+        tr {{
+            line-height: 1.5;
+        }}
+        .table-title {{
+            font-size: medium;
+            margin-top: 20px;
+        }}
+    </style>
+</head>
+<body>
+{combined_body}
+</body>
+</html>"""
+
+    return html_template
+
+
+def handle_file_with_option(file_base_path, ODMFileName, option_type, file_type):
     try:
-        if option_suffix == f"{ODMFileName}":  # MataData&TestCases
-            # Kombiniere Metadata und Test Cases
-            metadata_path = os.path.join(file_base_path, f"{ODMFileName}_metadata.html")
-            test_cases_path = os.path.join(file_base_path, "test_cases.html")
+        if option_type == "onlyMetadata":
+            # Find the latest metadata HTML file
+            metadata_file = find_latest_file(file_base_path, "*_metadata.html")
+            if not metadata_file:
+                return make_response(
+                    "No metadata file found. Please upload an ODM file first.", 400
+                )
+
+            file_name = os.path.splitext(os.path.basename(metadata_file))[
+                0
+            ]  # remove .html
+
+        elif option_type == "MetaData&TestCases":
+            # Find the latest metadata and test cases files
+            metadata_file = find_latest_file(file_base_path, "*_metadata.html")
+            test_cases_file = find_latest_file(file_base_path, "test_cases.html")
+
+            if not metadata_file:
+                return make_response(
+                    "No metadata file found. Please upload an ODM file first.", 400
+                )
 
             combined_content = ""
 
-            # Lese Metadata
-            if os.path.exists(metadata_path):
-                with open(metadata_path, "r", encoding="utf-8") as file:
-                    combined_content += file.read()
+            # Read Metadata
+            with open(metadata_file, "r", encoding="utf-8") as file:
+                combined_content += file.read()
 
-            # Lese Test Cases
-            if os.path.exists(test_cases_path):
-                with open(test_cases_path, "r", encoding="utf-8") as file:
+            # Read Test Cases if exists
+            if test_cases_file:
+                with open(test_cases_file, "r", encoding="utf-8") as file:
                     combined_content += file.read()
+            else:
+                combined_content += "<h2>Test Cases</h2><p>No test cases generated yet. Please generate test cases first.</p>"
 
-            # Speichere kombinierte Datei
-            combined_path = os.path.join(file_base_path, f"{ODMFileName}.html")
+            # Save combined file
+            combined_path = os.path.join(file_base_path, "MetaData&TestCases.html")
             with open(combined_path, "w", encoding="utf-8") as file:
                 file.write(combined_content)
 
-            file_name = os.path.join(file_base_path, ODMFileName)
+            file_name = "MetaData&TestCases"
 
-        elif option_suffix in ["newDefinition&TestCases", "allFiles"]:
+        elif option_type == "newDefinition&TestCases":
             newDefinitionTestCases_path = create_html_content(file_base_path)
-
-            if option_suffix == "allFiles":
-                # Für "All above" alle Dateien kombinieren
-                metadata_path = os.path.join(
-                    file_base_path, f"{ODMFileName}_metadata.html"
+            if not newDefinitionTestCases_path:
+                return make_response(
+                    "No new definitions and test cases found. Please recalculate test cases first.",
+                    400,
                 )
-                test_cases_path = os.path.join(file_base_path, "test_cases.html")
+            file_name = "newDefinition&TestCases"
 
-                all_files_content = ""
+        elif option_type == "All above":
+            # Combine all available files into a single valid HTML document
+            file_paths = []
 
-                # Metadata
-                if os.path.exists(metadata_path):
-                    with open(metadata_path, "r", encoding="utf-8") as file:
-                        all_files_content += file.read()
+            # Metadata
+            metadata_file = find_latest_file(file_base_path, "*_metadata.html")
+            if metadata_file:
+                file_paths.append(metadata_file)
 
-                # Test Cases
-                if os.path.exists(test_cases_path):
-                    with open(test_cases_path, "r", encoding="utf-8") as file:
-                        all_files_content += file.read()
+            # Test Cases
+            test_cases_file = find_latest_file(file_base_path, "test_cases.html")
+            if test_cases_file:
+                file_paths.append(test_cases_file)
 
-                # New Definitions & Test Cases
-                if newDefinitionTestCases_path and os.path.exists(
-                    newDefinitionTestCases_path
-                ):
-                    with open(
-                        newDefinitionTestCases_path, "r", encoding="utf-8"
-                    ) as file:
-                        all_files_content += file.read()
+            # New Definitions & Test Cases (always try to include redefined methods/conditions)
+            new_methods_conditions_path = os.path.join(
+                file_base_path, "NewMethods&Conditions"
+            )
+            if os.path.exists(new_methods_conditions_path):
+                # Convert JSON files to HTML if they exist
+                combined_html_path = convert_all_json_to_html(
+                    new_methods_conditions_path
+                )
+                if combined_html_path and os.path.exists(combined_html_path):
+                    file_paths.append(combined_html_path)
 
-                all_files_content_path = os.path.join(file_base_path, "allFiles.html")
-                with open(all_files_content_path, "w", encoding="utf-8") as allFiles:
-                    allFiles.write(all_files_content)
+            # Also include new test cases if they exist
+            new_test_cases_file = find_latest_file(
+                file_base_path, "new_test_cases.html"
+            )
+            if new_test_cases_file:
+                file_paths.append(new_test_cases_file)
 
-                file_name = os.path.join(file_base_path, option_suffix)
-            else:
-                file_name = os.path.join(file_base_path, option_suffix)
+            if not file_paths:
+                return make_response(
+                    "No files available for download. Please upload an ODM file and generate content first.",
+                    400,
+                )
+
+            # Combine into a single HTML document
+            all_files_content = combine_html_bodies(
+                file_paths, "Complete ODM Documentation"
+            )
+
+            all_files_path = os.path.join(file_base_path, "allFiles.html")
+            with open(all_files_path, "w", encoding="utf-8") as allFiles:
+                allFiles.write(all_files_content)
+
+            file_name = "allFiles"
+
         else:
-            file_name = os.path.join(file_base_path, option_suffix)
+            return make_response("Invalid option type selected.", 400)
+
+        # Check if the HTML file exists and has content
+        html_file_path = f"{os.path.join(file_base_path, file_name)}.html"
+        if not os.path.exists(html_file_path) or os.path.getsize(html_file_path) == 0:
+            return make_response("Requested file not found or is empty.", 400)
 
         if file_type == "html":
-            return send_file(f"{file_name}.html", as_attachment=True)
+            return send_file(html_file_path, as_attachment=True)
         elif file_type == "pdf":
-            pdf_name = f"{file_name}.pdf"
-            save_to_pdf(f"{file_name}.html", pdf_name)
+            pdf_name = f"{os.path.join(file_base_path, file_name)}.pdf"
+            save_to_pdf(html_file_path, pdf_name)
             return send_file(pdf_name, as_attachment=True)
         elif file_type == "word":
-            word_name = f"{file_name}.docx"
-            save_to_word(f"{file_name}.html", word_name)
+            word_name = f"{os.path.join(file_base_path, file_name)}.docx"
+            save_to_word(html_file_path, word_name)
             return send_file(word_name, as_attachment=True)
 
-        return "Invalid file type selected."
+        return make_response("Invalid file type selected.", 400)
     except Exception as e:
-        return str(e)
+        return make_response(f"Error processing download: {str(e)}", 500)
 
 
 def create_html_content(file_base_path):

@@ -372,7 +372,7 @@ export default {
           pages: '15-25'
         },
         {
-          value: 'MataData&TestCases',
+          value: 'MetaData&TestCases',
           title: 'Metadata & Test Cases',
           description: 'Complete documentation with generated test cases',
           icon: 'mdi-file-document-multiple',

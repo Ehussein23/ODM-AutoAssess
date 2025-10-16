@@ -2786,6 +2786,13 @@ def change_language():
         svg_path = os.path.join(project_folder or user_folder, ODMFileName)
         parse_metadata_er_diagram(xml_path, svg_path, selected_language)
 
+        # Clean up old files after SVG creation
+        from metadata_processing.metadata_utils import cleanup_old_metadata_files
+
+        cleanup_old_metadata_files(
+            project_folder or user_folder, ODMFileName.split("_")[0]
+        )
+
         # SVG-Pfad in SessionManager aktualisieren
         SessionManager.set_session_data(
             "svg_path", os.path.join(user_folder, f"{ODMFileName}.svg")

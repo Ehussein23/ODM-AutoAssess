@@ -1,5 +1,6 @@
 import datetime
 import os
+import glob
 import xml.etree.ElementTree as ET
 import json  # JSON-Modul importieren
 
@@ -26,6 +27,55 @@ def get_translated_text(element, xpath, ns, lang="de"):
 
     # Wenn gar nichts gefunden wurde
     return "-"
+
+
+def cleanup_old_metadata_files(user_folder, file_oid):
+    """Remove old metadata and SVG files for the given FileOID, keeping only the latest."""
+    # Pattern for metadata files: {file_oid}_*_metadata.*
+    metadata_pattern = os.path.join(user_folder, f"{file_oid}_*_metadata.*")
+    svg_pattern = os.path.join(user_folder, f"{file_oid}_*.svg")
+
+    # Get all matching files
+    metadata_files = glob.glob(metadata_pattern)
+    svg_files = glob.glob(svg_pattern)
+
+    # Combine all files
+    all_files = metadata_files + svg_files
+
+    if not all_files:
+        return
+
+    # Sort by modification time (newest first)
+    all_files.sort(key=os.path.getmtime, reverse=True)
+
+    # Find the most recent timestamp from the newest file
+    newest_file = all_files[0]
+    basename = os.path.basename(newest_file)
+
+    # Extract timestamp: for metadata files, it's between file_oid and _metadata
+    # for svg files, it's after file_oid
+    if "_metadata." in basename:
+        # e.g., TEST_OID_2025-10-16_12-00_metadata.html
+        timestamp_part = (
+            basename.replace(f"{file_oid}_", "")
+            .replace("_metadata", "")
+            .rsplit(".", 1)[0]
+        )
+    else:
+        # e.g., TEST_OID_2025-10-16_12-00.svg
+        timestamp_part = basename.replace(f"{file_oid}_", "").rsplit(".", 1)[0]
+
+    # Keep all files with this timestamp
+    files_to_keep_pattern = f"{file_oid}_{timestamp_part}"
+
+    # Delete files that don't match the newest timestamp
+    for file_path in all_files:
+        if files_to_keep_pattern not in os.path.basename(file_path):
+            try:
+                os.remove(file_path)
+                logging.info(f"Removed old file: {file_path}")
+            except Exception as e:
+                logging.warning(f"Could not remove {file_path}: {e}")
 
 
 def extract_metadata(xml_file, num_test_cases, user_folder, language="de"):
@@ -762,6 +812,9 @@ def extract_metadata(xml_file, num_test_cases, user_folder, language="de"):
 
         with open(json_measurement_units_path, "w", encoding="utf-8") as json_file:
             json.dump(measurement_units, json_file, indent=2, ensure_ascii=False)
+
+        # Clean up old metadata files after creating new ones
+        cleanup_old_metadata_files(user_folder, FileOID)
 
         # logging.info(f"Alle Metadaten wurden erfolgreich als JSON in {user_folder} gespeichert.")
 
