@@ -1428,6 +1428,8 @@ def run_allure_server():
 
         allure_url = f"{base_url}{script_root}{relative_url}"
 
+        # allure_url = f"{base_url}{script_root}/odm-auto-assess{relative_url}"
+
         logging.info(
             f"Base URL: {base_url}, Script Root: {script_root}, Relative URL: {relative_url}, Allure URL: {allure_url}"
         )
